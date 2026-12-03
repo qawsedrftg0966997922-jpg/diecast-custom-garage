@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diecast Custom Garage | 會員登入</title>
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #101010;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.card {
+  width: 330px;
+  padding: 30px;
+  background: #1c1c1c;
+  border: 1px solid #b99548;
+  border-radius: 14px;
+  text-align: center;
+}
+h1 { color: #d6b66b; font-size: 23px; }
+p { color: #bbb; }
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 6px;
+  font-size: 15px;
+}
+input { background: #292929; color: white; border: 1px solid #555; }
+button {
+  border: none;
+  background: #c5a45e;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+.google { background: white; }
+#message { font-size: 13px; color: #e5c879; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Diecast Custom Garage</h1>
+  <p>1:64 Diecast Custom & Collection</p>
+  <h2>會員登入</h2>
+
+  <input id="email" type="email" placeholder="電子郵件">
+  <input id="password" type="password" placeholder="密碼">
+
+  <button onclick="signUp()">註冊會員</button>
+  <button onclick="signIn()">電子郵件登入</button>
+  <button class="google" onclick="googleLogin()">使用 Google 登入</button>
+
+  <p id="message">歡迎加入 Diecast Custom Garage</p>
+</div>
+
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+
+const SUPABASE_URL = 'https://fevdtmokwtvgqhwrnotu.supabase.co';
+const SUPABASE_KEY = '請填入你的 Supabase publishable key';
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+const message = document.getElementById('message');
+
+window.signUp = async function() {
+  const { data, error } = await supabase.auth.signUp({
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  });
+  message.textContent = error ? error.message : '註冊成功！請查看電子郵件完成驗證。';
+};
+
+window.signIn = async function() {
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  });
+  message.textContent = error ? error.message : '登入成功！';
+};
+
+window.googleLogin = async function() {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: window.location.origin }
+  });
+  if (error) message.textContent = error.message;
+};
+</script>
+</body>
+</html>
