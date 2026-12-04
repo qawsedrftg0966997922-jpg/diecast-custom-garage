@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diecast Custom Garage | 會員專區</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px}
+.card{width:min(100%,720px);background:#1c1c1c;border:1px solid #b99548;border-radius:16px;padding:32px;text-align:center}
+h1{color:#d6b66b;margin-top:0}p{color:#ccc;line-height:1.7}
+.email{color:#e5c879;overflow-wrap:anywhere}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
+a,button{display:inline-block;padding:12px 18px;border:0;border-radius:7px;background:#c5a45e;color:#111;text-decoration:none;font-weight:bold;cursor:pointer}
+.secondary{background:#333;color:#f5f5f5;border:1px solid #777}
+#message{color:#e5c879}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Diecast Custom Garage</h1>
+<p>1:64 Diecast Custom &amp; Collection</p>
+<h2>會員專區</h2>
+<p>登入帳號：<span class="email" id="memberEmail">確認登入狀態中……</span></p>
+<p id="message">歡迎回到壓鑄定制車庫。</p>
+<div class="links">
+<a href="news.html">模型車最新情報</a>
+<a class="secondary" href="https://sites.google.com/">返回 Google Sites</a>
+<button id="logoutButton" type="button">登出</button>
+</div>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+const supabase = createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const emailEl = document.getElementById('memberEmail');
+const message = document.getElementById('message');
+const { data, error } = await supabase.auth.getSession();
+if (error || !data.session) {
+  window.location.replace('./');
+} else {
+  emailEl.textContent = data.session.user.email || '已登入會員';
+}
+document.getElementById('logoutButton').addEventListener('click', async () => {
+  const { error: logoutError } = await supabase.auth.signOut();
+  if (logoutError) {
+    message.textContent = '登出時發生問題：' + logoutError.message;
+    return;
+  }
+  window.location.replace('./');
+});
+</script>
+</body>
+</html>
