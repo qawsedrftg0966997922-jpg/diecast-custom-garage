@@ -41,7 +41,7 @@ BRANDS = [
 def clean_text(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
     value = html.unescape(value)
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 def brand_for(text):
     lower = text.lower()
