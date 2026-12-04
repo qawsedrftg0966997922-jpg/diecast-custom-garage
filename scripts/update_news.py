@@ -9,12 +9,12 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 TZ_TW = timezone(timedelta(hours=8))
-DAYS = 7
+DAYS = 30
 MAX_ITEMS = 100
 
 BRANDS = [
-    ("Tomica Limited Vintage", ["tomica limited vintage", "tlv"]),
-    ("Tomica", ["tomica"]),
+    ("Tomica Limited Vintage", ["tomica limited vintage", "tomica limited vintage neo", "tlv"]),
+    ("Tomica", ["tomica", "トミカ", "多美卡"]),
     ("Mini GT", ["mini gt", "minigt"]),
     ("Tarmac Works", ["tarmac works"]),
     ("INNO64", ["inno64", "inno 64"]),
@@ -27,37 +27,47 @@ BRANDS = [
     ("Bburago", ["bburago"]),
 ]
 
-# Search each brand with explicit scale/model-car context to reduce unrelated results.
-FEEDS = [
-    '"Tomica" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Tomica Limited Vintage" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Mini GT" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Tarmac Works" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"INNO64" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"POP RACE" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Para64" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Hobby Japan" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Kyosho" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"LCD Models" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"AR Box" ("1:64" OR "1/64" OR diecast OR "model car")',
-    '"Bburago" ("1:64" OR "1/64" OR diecast OR "model car")',
-]
+# Broader searches: the brand name is paired with release/model-car terms,
+# rather than requiring every publisher to write "1:64" in the article.
+FEEDS = []
+for brand, terms in BRANDS:
+    search_name = '"' + brand + '"'
+    FEEDS.append(search_name + ' (diecast OR "model car" OR miniature OR "1:64" OR "1/64" OR preorder OR "new release" OR 新品 OR 新製品 OR 予約 OR 発売)')
+FEEDS.extend([
+    '"Tomica Limited Vintage" (new OR release OR preorder OR 新製品 OR 予約)',
+    'site:takaratomy.co.jp/products/tomica (新製品 OR 発売 OR トミカ)',
+    'site:tomytec.co.jp (トミカリミテッドヴィンテージ OR 新製品 OR 発売)',
+    '"1:64 diecast" (new release OR preorder OR 2026 OR 2027)',
+    '"1/64 scale model car" (new release OR preorder OR 2026 OR 2027)',
+    '"Taiwan" ("1:64" OR diecast) (Tomica OR Mini GT OR Tarmac Works OR INNO64)',
+])
 
-SCALE_TERMS = ("1:64", "1/64", "diecast", "die-cast", "die cast", "model car", "scale model")
+SCALE_TERMS = ("1:64", "1/64", "diecast", "die-cast", "die cast", "model car", "scale model", "miniature", "ミニカー", "トミカ")
+ACTION_TERMS = (
+    "new", "release", "preorder", "pre-order", "pre order", "launch", "announce",
+    "announced", "announcement", "revealed", "coming soon", "available", "2026",
+    "2027", "新品", "新製品", "予約", "発売", "預購", "發售", "上市", "代理",
+    "展會", "展覽", "expo", "show", "series", "model", "diecast", "ミニカー"
+)
 NOISE_TERMS = (
-    "gift guide", "christmas gift", "buying guide", "unboxing", "versus",
-    " vs ", "game guide", "video game", "remote control", "rc car", "for $", "deal of the day", "discount", "coupon", "price drop"
+    "gift guide", "christmas gift", "buying guide", "game guide", "video game",
+    "remote control", "rc car", "coupon", "discount code", "promo code",
+    "clearance sale", "deal of the day", "price drop"
 )
 
 def clean_text(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
     value = html.unescape(value)
-    return re.sub(r"\s+", " ", value).strip()
+    return re.sub(r"\\s+", " ", value).strip()
 
-def brand_for(title):
-    lower = title.lower()
+def brand_for(title, summary=""):
+    title_lower = title.lower()
+    all_lower = (title + " " + summary).lower()
     for brand, terms in BRANDS:
-        if any(re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", lower) for term in terms):
+        if any(re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", title_lower) for term in terms):
+            return brand
+    for brand, terms in BRANDS:
+        if any(term in all_lower for term in terms):
             return brand
     return "其他品牌"
 
@@ -65,7 +75,14 @@ def is_relevant(title, summary):
     text = (title + " " + summary).lower()
     if any(term in text for term in NOISE_TERMS):
         return False
-    return any(term in text for term in SCALE_TERMS)
+    brand = brand_for(title, summary)
+    has_scale_context = any(term in text for term in SCALE_TERMS)
+    has_news_context = any(term in text for term in ACTION_TERMS)
+    # A known brand plus a model/release signal is enough; do not insist
+    # on the scale being repeated in every publisher's headline.
+    if brand != "其他品牌" and (has_scale_context or has_news_context):
+        return True
+    return has_scale_context and has_news_context
 
 def translate_zh(text):
     if not text:
@@ -74,7 +91,7 @@ def translate_zh(text):
     url = "https://translate.googleapis.com/translate_a/single?" + params
     request = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
     try:
-        with urllib.request.urlopen(request, timeout=15) as response:
+        with urllib.request.urlopen(request, timeout=12) as response:
             payload = json.loads(response.read().decode("utf-8"))
         translated = "".join(part[0] for part in payload[0] if part and part[0])
         return translated.strip() or text
@@ -84,13 +101,15 @@ def translate_zh(text):
 
 def classify(text):
     lower = text.lower()
-    if any(word in lower for word in ["pre-order", "preorder", "on sale", "release date", "available now", "預購", "發售"]):
-        return "預購／發售"
-    if any(word in lower for word in ["taiwan", "台灣", "代理", "distributor"]):
+    if any(word in lower for word in ["taiwan", "台灣", "代理", "distributor", "總代理"]):
         return "台灣代理情報"
-    if any(word in lower for word in ["new", "announce", "新品", "launch", "revealed"]):
+    if any(word in lower for word in ["pre-order", "preorder", "pre order", "on sale", "release date", "available now", "預購", "發售", "予約", "発売"]):
+        return "預購／發售"
+    if any(word in lower for word in ["expo", "show", "展會", "展覽", "イベント"]):
+        return "展會／活動"
+    if any(word in lower for word in ["new", "announce", "新品", "新製品", "launch", "revealed"]):
         return "新品情報"
-    return "其他消息"
+    return "品牌消息"
 
 def main():
     items, seen_links, seen_titles = [], set(), set()
@@ -101,9 +120,9 @@ def main():
             "q": query + f" when:{DAYS}d",
             "hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"
         })
-        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; DCG-NewsBot/1.1)"})
+        request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; DCG-NewsBot/2.0)"})
         try:
-            with urllib.request.urlopen(request, timeout=25) as response:
+            with urllib.request.urlopen(request, timeout=20) as response:
                 root = ET.fromstring(response.read())
         except Exception as exc:
             print(f"Feed failed ({query}): {exc}")
@@ -132,7 +151,7 @@ def main():
             if not is_relevant(title, description):
                 continue
 
-            normalized_title = re.sub(r"[^a-z0-9]+", "", title.lower())
+            normalized_title = re.sub(r"[^a-z0-9\\u4e00-\\u9fff]+", "", title.lower())
             if normalized_title in seen_titles:
                 continue
 
@@ -143,11 +162,11 @@ def main():
                 "title": title,
                 "title_zh": "",
                 "link": link,
-                "summary": description[:260],
+                "summary": description[:320],
                 "summary_zh": "",
                 "source": source or "Google News RSS",
                 "date": date,
-                "brand": brand_for(title),
+                "brand": brand_for(title, description),
                 "type": classify(combined)
             })
 
@@ -162,9 +181,9 @@ def main():
     target = Path("data/news.json")
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Saved {len(output['items'])} relevant news items.")
+    print(f"Saved {len(output['items'])} relevant news items from {len(FEEDS)} search feeds.")
     if not output["items"]:
-        print("No items passed the strict 1:64/diecast relevance filter.")
+        print("No relevant items found in the 30-day search window.")
 
 if __name__ == "__main__":
     main()
