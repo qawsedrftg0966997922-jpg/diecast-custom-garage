@@ -46,7 +46,7 @@ FEEDS = [
 SCALE_TERMS = ("1:64", "1/64", "diecast", "die-cast", "die cast", "model car", "scale model")
 NOISE_TERMS = (
     "gift guide", "christmas gift", "buying guide", "unboxing", "versus",
-    " vs ", "game guide", "video game", "remote control", "rc car"
+    " vs ", "game guide", "video game", "remote control", "rc car", "for $", "deal of the day", "discount", "coupon", "price drop"
 )
 
 def clean_text(value):
@@ -67,6 +67,21 @@ def is_relevant(title, summary):
         return False
     return any(term in text for term in SCALE_TERMS)
 
+def translate_zh(text):
+    if not text:
+        return ""
+    params = urllib.parse.urlencode({"client":"gtx","sl":"auto","tl":"zh-TW","dt":"t","q":text[:4500]})
+    url = "https://translate.googleapis.com/translate_a/single?" + params
+    request = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        translated = "".join(part[0] for part in payload[0] if part and part[0])
+        return translated.strip() or text
+    except Exception as exc:
+        print(f"Translation unavailable; retaining source text: {exc}")
+        return text
+
 def classify(text):
     lower = text.lower()
     if any(word in lower for word in ["pre-order", "preorder", "on sale", "release date", "available now", "預購", "發售"]):
@@ -84,7 +99,7 @@ def main():
     for query in FEEDS:
         url = "https://news.google.com/rss/search?" + urllib.parse.urlencode({
             "q": query + f" when:{DAYS}d",
-            "hl": "en-US", "gl": "US", "ceid": "US:en"
+            "hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"
         })
         request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (compatible; DCG-NewsBot/1.1)"})
         try:
@@ -126,8 +141,10 @@ def main():
             combined = title + " " + description
             items.append({
                 "title": title,
+                "title_zh": "",
                 "link": link,
                 "summary": description[:260],
+                "summary_zh": "",
                 "source": source or "Google News RSS",
                 "date": date,
                 "brand": brand_for(title),
@@ -135,6 +152,9 @@ def main():
             })
 
     items.sort(key=lambda item: item["date"], reverse=True)
+    for item in items[:MAX_ITEMS]:
+        item["title_zh"] = translate_zh(item["title"])
+        item["summary_zh"] = translate_zh(item["summary"]) if item["summary"] else ""
     output = {
         "updated": datetime.now(TZ_TW).strftime("%Y-%m-%d %H:%M（台灣時間）"),
         "items": items[:MAX_ITEMS]
