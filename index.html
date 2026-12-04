@@ -70,6 +70,10 @@ const SUPABASE_KEY = 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
 const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 const message = document.getElementById('message');
 
+// Google 登入返回本站後，若已有有效登入狀態，前往會員專區。
+const { data: initialSession } = await supabase.auth.getSession();
+if (initialSession.session) window.location.replace('member.html');
+
 window.signUp = async function() {
   const { data, error } = await supabase.auth.signUp({
     email: document.getElementById('email').value,
@@ -83,7 +87,9 @@ window.signIn = async function() {
     email: document.getElementById('email').value,
     password: document.getElementById('password').value
   });
-  message.textContent = error ? error.message : '登入成功！';
+  if (error) { message.textContent = error.message; return; }
+  message.textContent = '登入成功！正在進入會員專區……';
+  window.location.href = 'member.html';
 };
 
 window.googleLogin = async function() {
