@@ -41,15 +41,52 @@ footer{text-align:center;color:#777;padding:30px 15px;font-size:12px}
 <script>
 let allNews=[];
 const $=id=>document.getElementById(id);
+function addText(parent,tag,text,className){
+ const el=document.createElement(tag);
+ if(className)el.className=className;
+ el.textContent=text||"";
+ parent.appendChild(el);
+ return el;
+}
+function safeNewsUrl(value){
+ try{const u=new URL(value);return u.protocol==="https:"?u.href:"#";}catch{return "#";}
+}
 function render(){
  const q=$("search").value.trim().toLowerCase(), brand=$("brand").value, type=$("type").value;
- const rows=allNews.filter(n=>(!brand||n.brand===brand)&&(!type||n.type===type)&&(!q||(n.title+" "+n.summary+" "+n.brand).toLowerCase().includes(q)));
- $("news").innerHTML=rows.length?rows.map(n=>`<article class="item"><div class="tags"><span>${n.brand||"其他品牌"}</span><span>｜${n.type||"其他消息"}</span><span>｜${n.date||""}</span></div><h2><a href="${n.link}" target="_blank" rel="noopener noreferrer">${n.title}</a></h2><p>${n.summary||"前往原始來源查看完整資訊。"}</p><div class="meta">來源：${n.source||"原始網站"} · <a href="${n.link}" target="_blank" rel="noopener noreferrer">閱讀原文 ↗</a></div></article>`).join(""):'<div class="empty">目前沒有符合條件的新聞。可以清除搜尋條件，或稍後再查看。</div>';
+ const rows=allNews.filter(n=>(!brand||n.brand===brand)&&(!type||n.type===type)&&(!q||[n.title,n.summary,n.brand].join(" ").toLowerCase().includes(q)));
+ const root=$("news");
+ root.replaceChildren();
+ if(!rows.length){addText(root,"div","目前沒有符合條件的新聞。可以清除搜尋條件，或稍後再查看。","empty");return;}
+ rows.forEach(n=>{
+  const article=document.createElement("article");article.className="item";
+  const tags=document.createElement("div");tags.className="tags";
+  addText(tags,"span",n.brand||"其他品牌");
+  addText(tags,"span","｜"+(n.type||"其他消息"));
+  addText(tags,"span","｜"+(n.date||""));
+  article.appendChild(tags);
+  const heading=document.createElement("h2");
+  const titleLink=addText(heading,"a",n.title||"未命名消息");
+  titleLink.href=safeNewsUrl(n.link);titleLink.target="_blank";titleLink.rel="noopener noreferrer";
+  article.appendChild(heading);
+  addText(article,"p",n.summary||"前往原始來源查看完整資訊。");
+  const meta=document.createElement("div");meta.className="meta";
+  meta.appendChild(document.createTextNode("來源："+(n.source||"原始網站")+" · "));
+  const sourceLink=addText(meta,"a","閱讀原文 ↗");
+  sourceLink.href=safeNewsUrl(n.link);sourceLink.target="_blank";sourceLink.rel="noopener noreferrer";
+  article.appendChild(meta);
+  root.appendChild(article);
+ });
 }
 ["search","brand","type"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
-fetch("data/news.json").then(r=>{if(!r.ok)throw new Error("news.json 尚未建立");return r.json()}).then(data=>{
- allNews=data.items||[]; $("updated").textContent="最後更新："+(data.updated||"尚無更新紀錄")+"｜共 "+allNews.length+" 則消息";render();
-}).catch(()=>{$("updated").textContent="新聞資料尚未產生；自動更新工作流程完成首次執行後，這裡就會顯示新聞。";$("news").innerHTML='<div class="empty">目前尚無新聞資料，請稍後再回來查看。</div>';});
+fetch("data/news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("news.json 尚未建立");return r.json();}).then(data=>{
+ allNews=Array.isArray(data.items)?data.items:[];
+ $("updated").textContent="最後更新："+(data.updated||"尚無更新紀錄")+"｜共 "+allNews.length+" 則消息";
+ render();
+}).catch(()=>{
+ $("updated").textContent="新聞資料尚未產生；自動更新工作流程完成首次執行後，這裡就會顯示新聞。";
+ $("news").replaceChildren();
+ addText($("news"),"div","目前尚無新聞資料，請稍後再回來查看。","empty");
+});
 </script>
 </body>
 </html>
