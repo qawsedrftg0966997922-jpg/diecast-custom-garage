@@ -58,7 +58,7 @@ NOISE_TERMS = (
 def clean_text(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
     value = html.unescape(value)
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 def brand_for(title, summary=""):
     title_lower = title.lower()
@@ -151,7 +151,7 @@ def main():
             if not is_relevant(title, description):
                 continue
 
-            normalized_title = re.sub(r"[^a-z0-9\\u4e00-\\u9fff]+", "", title.lower())
+            normalized_title = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", title.lower())
             if normalized_title in seen_titles:
                 continue
 
