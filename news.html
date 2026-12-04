@@ -6,22 +6,21 @@
 <meta name="description" content="Diecast Custom Garage 模型車情報，整理 1:64 模型車新品、預購與品牌消息。">
 <title>模型車情報｜Diecast Custom Garage</title>
 <style>
-:root{color-scheme:dark;--bg:#111;--panel:#171717;--line:#34302a;--gold:#c5a45e;--text:#e9e6df;--muted:#999}
+:root{color-scheme:dark;--bg:#111;--line:#34302a;--gold:#c5a45e;--text:#e9e6df;--muted:#999}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}
-a{color:inherit;text-decoration:none}
-a:hover{color:var(--gold)}
+a{color:inherit;text-decoration:none}a:hover{color:var(--gold)}
 .top{border-bottom:1px solid var(--line);padding:18px max(22px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}
-.brand{font-size:13px;letter-spacing:2px;color:var(--gold);font-weight:700}
-.home{font-size:13px;color:#bbb}
+.brand{font-size:13px;letter-spacing:2px;color:var(--gold);font-weight:700}.home{font-size:13px;color:#bbb}
 main{max-width:1080px;margin:0 auto;padding:52px 22px 70px}
 .kicker{font-size:12px;letter-spacing:2px;color:var(--gold);margin-bottom:8px}
 h1{font-size:clamp(30px,5vw,46px);font-weight:600;letter-spacing:2px;margin:0}
 .intro{color:#aaa;margin:8px 0 30px;font-size:14px}
 .rule{height:1px;background:var(--line);margin:25px 0}
-.filters{display:grid;grid-template-columns:minmax(180px,1fr) 190px 170px;gap:10px;margin:22px 0 14px}
+.filters{display:grid;grid-template-columns:minmax(180px,1fr) 190px 170px auto;gap:10px;margin:22px 0 14px}
 input,select{width:100%;background:#191919;color:var(--text);border:1px solid #49433a;border-radius:0;padding:12px 13px;font:inherit;font-size:14px}
 input:focus,select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.reset{background:transparent;color:#c5a45e;border:1px solid #62543a;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}.reset:hover{background:#211d16}
 .status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:15px 0 8px}
 .story{display:grid;grid-template-columns:125px minmax(0,1fr);gap:22px;padding:23px 0;border-bottom:1px solid var(--line)}
 .story-date{font-size:12px;color:var(--muted);padding-top:4px}
@@ -29,22 +28,24 @@ input:focus,select:focus{outline:1px solid var(--gold);border-color:var(--gold)}
 .story h2{font-size:19px;font-weight:500;line-height:1.5;margin:4px 0 8px}
 .story p{font-size:14px;color:#bcb8b0;margin:0 0 10px;line-height:1.8}
 .story-foot{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
-.original{font-size:12px;color:#888;margin-top:8px}
-.original summary{cursor:pointer}
-.empty{padding:36px 0;color:#aaa;border-top:1px solid var(--line)}
+.original{font-size:12px;color:#888;margin-top:8px}.original summary{cursor:pointer}
+.empty{padding:34px 0;color:#aaa;border-top:1px solid var(--line)}
+.empty strong{display:block;color:#ddd;font-size:16px;font-weight:500;margin-bottom:5px}
+.sources{margin-top:46px;padding-top:20px;border-top:1px solid var(--line)}
+.sources h2{font-size:14px;font-weight:500;color:#ddd;margin:0 0 8px}
+.sources p{font-size:13px;color:#999;margin:0 0 10px}
+.sources a{display:inline-block;font-size:13px;color:var(--gold);margin-right:20px;text-decoration:underline;text-underline-offset:3px}
 footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#777;font-size:12px}
-@media(max-width:650px){main{padding-top:35px}.filters{grid-template-columns:1fr}.story{grid-template-columns:1fr;gap:5px}.story-date{order:0}.story-body{order:1}}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+@media(max-width:650px){main{padding-top:35px}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.story{grid-template-columns:1fr;gap:5px}.story-date{order:0}.story-body{order:1}}
 </style>
 </head>
 <body>
-<nav class="top">
-<a class="brand" href="./">DIECAST CUSTOM GARAGE</a>
-<a class="home" href="./">返回網站首頁</a>
-</nav>
+<nav class="top"><a class="brand" href="./">DIECAST CUSTOM GARAGE</a><a class="home" href="./">返回網站首頁</a></nav>
 <main>
 <div class="kicker">DCG ／ NEWS</div>
 <h1>模型車情報</h1>
-<p class="intro">1:64 模型車新品、預購發售與品牌消息整理</p>
+<p class="intro">整理各品牌新品、預購發售、代理消息與模型車相關報導。</p>
 <div class="rule"></div>
 <div class="filters">
 <input id="search" type="search" placeholder="搜尋品牌、車款或關鍵字" aria-label="搜尋新聞">
@@ -52,11 +53,19 @@ footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#77
 <option value="">全部品牌</option><option>Tomica</option><option>Tomica Limited Vintage</option><option>Mini GT</option><option>Tarmac Works</option><option>INNO64</option><option>POP RACE</option><option>Para64</option><option>Hobby Japan</option><option>Kyosho</option><option>LCD Models</option><option>AR Box</option><option>Bburago</option><option>其他品牌</option>
 </select>
 <select id="type" aria-label="依消息類型篩選">
-<option value="">全部消息類型</option><option>新品情報</option><option>預購／發售</option><option>台灣代理情報</option><option>其他消息</option>
+<option value="">全部消息類型</option><option>新品情報</option><option>預購／發售</option><option>台灣代理情報</option><option>展會／活動</option><option>品牌消息</option>
 </select>
+<button class="reset" id="reset" type="button">清除篩選</button>
 </div>
 <div class="status"><span id="updated">正在讀取資料…</span><span id="count"></span></div>
 <section id="news" aria-live="polite"><div class="empty">資料讀取中…</div></section>
+<section class="sources">
+<h2>品牌官方資訊</h2>
+<p>若目前沒有新消息，可直接查看品牌公告與新品頁面。實際發售資訊以品牌公告為準。</p>
+<a href="https://www.takaratomy.co.jp/products/tomica/new/" target="_blank" rel="noopener noreferrer">Tomica 官方新品</a>
+<a href="https://www.takaratomy.co.jp/release/" target="_blank" rel="noopener noreferrer">Takara Tomy 新聞稿</a>
+<a href="https://www.tomytec.co.jp/" target="_blank" rel="noopener noreferrer">TOMYTEC 官方網站</a>
+</section>
 </main>
 <footer>Diecast Custom Garage　｜　資訊以品牌官方公告及原始報導為準</footer>
 <script>
@@ -70,12 +79,17 @@ function render(){
  const rows=allNews.filter(n=>(!brand||n.brand===brand)&&(!type||n.type===type)&&(!q||[n.title_zh,n.summary_zh,n.title,n.brand].join(" ").toLocaleLowerCase().includes(q)));
  const root=$("news");root.replaceChildren();
  $("count").textContent="顯示 "+rows.length+" 則";
- if(!rows.length){node(root,"div","目前沒有符合條件的資料。請更改篩選條件或稍後再查看。","empty");return}
+ if(!rows.length){
+  const empty=document.createElement("div");empty.className="empty";
+  node(empty,"strong",allNews.length?"沒有符合目前條件的情報":"目前尚無最新模型車情報");
+  node(empty,"span",allNews.length?"請調整搜尋文字或品牌／消息類型，亦可按「清除篩選」。":"可以先查看下方品牌官方新品公告，最新資料會在下一次更新時重新整理。");
+  root.appendChild(empty);return
+ }
  rows.forEach(n=>{
   const article=document.createElement("article");article.className="story";
   node(article,"div",n.date||"","story-date");
   const body=document.createElement("div");body.className="story-body";
-  node(body,"div",(n.brand||"其他品牌")+"　／　"+(n.type||"其他消息"),"story-brand");
+  node(body,"div",(n.brand||"其他品牌")+"　／　"+(n.type||"品牌消息"),"story-brand");
   const h=node(body,"h2","");const a=node(h,"a",n.title_zh||n.title||"未命名消息");
   a.href=safeUrl(n.link);a.target="_blank";a.rel="noopener noreferrer";
   if(n.summary_zh||n.summary)node(body,"p",n.summary_zh||n.summary);
@@ -88,6 +102,7 @@ function render(){
  });
 }
 ["search","brand","type"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
+$("reset").addEventListener("click",()=>{$("search").value="";$("brand").value="";$("type").value="";render()});
 fetch("data/news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("資料讀取失敗");return r.json()}).then(data=>{
  allNews=Array.isArray(data.items)?data.items:[];
  $("updated").textContent="資料更新時間："+(data.updated||"尚無紀錄");
