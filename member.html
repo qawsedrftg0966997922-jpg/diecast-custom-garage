@@ -2,17 +2,20 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Diecast Custom Garage | 會員專區</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Diecast Custom Garage 會員專區。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>會員專區｜Diecast Custom Garage</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#101010;color:#f5f5f5;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;padding:24px}
+body{margin:0;min-height:100vh;background:#101010;color:#f5f5f5;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;justify-content:center;align-items:center;padding:24px}
 .card{width:min(100%,720px);background:#1c1c1c;border:1px solid #b99548;border-radius:16px;padding:32px;text-align:center}
 h1{color:#d6b66b;margin-top:0}p{color:#ccc;line-height:1.7}
 .email{color:#e5c879;overflow-wrap:anywhere}
 .links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
 a,button{display:inline-block;padding:12px 18px;border:0;border-radius:7px;background:#c5a45e;color:#111;text-decoration:none;font-weight:bold;cursor:pointer}
 .secondary{background:#333;color:#f5f5f5;border:1px solid #777}
+button:disabled{opacity:.6;cursor:wait}
 #message{color:#e5c879}
 </style>
 </head>
@@ -21,32 +24,49 @@ a,button{display:inline-block;padding:12px 18px;border:0;border-radius:7px;backg
 <h1>Diecast Custom Garage</h1>
 <p>1:64 Diecast Custom &amp; Collection</p>
 <h2>會員專區</h2>
-<p>登入帳號：<span class="email" id="memberEmail">確認登入狀態中……</span></p>
-<p id="message">歡迎回到壓鑄定制車庫。</p>
+<p>登入帳號：<span class="email" id="memberEmail">正在確認登入狀態……</span></p>
+<p id="message" role="status" aria-live="polite">歡迎回到壓鑄定制車庫。</p>
 <div class="links">
 <a href="news.html">模型車最新情報</a>
-<a class="secondary" href="https://sites.google.com/">返回 Google Sites</a>
-<button id="logoutButton" type="button">登出</button>
+<a class="secondary" href="https://diecastcustomgarage.freeflarum.com/">車友交流論壇</a>
+<button id="logoutButton" type="button" disabled>登出</button>
 </div>
 </main>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
-const supabase = createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
-const emailEl = document.getElementById('memberEmail');
-const message = document.getElementById('message');
-const { data, error } = await supabase.auth.getSession();
-if (error || !data.session) {
-  window.location.replace('./');
-} else {
-  emailEl.textContent = data.session.user.email || '已登入會員';
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const emailEl=document.getElementById('memberEmail');
+const message=document.getElementById('message');
+const logoutButton=document.getElementById('logoutButton');
+let redirecting=false;
+function requireLogin(){
+  if(redirecting)return;
+  redirecting=true;
+  message.textContent='尚未登入，正在返回登入頁面……';
+  window.location.replace(SITE_URL);
 }
-document.getElementById('logoutButton').addEventListener('click', async () => {
-  const { error: logoutError } = await supabase.auth.signOut();
-  if (logoutError) {
-    message.textContent = '登出時發生問題：' + logoutError.message;
+try{
+  const {data,error}=await supabase.auth.getSession();
+  if(error||!data.session){requireLogin();}
+  else{
+    emailEl.textContent=data.session.user.email||'已登入會員';
+    logoutButton.disabled=false;
+  }
+}catch(error){requireLogin();}
+supabase.auth.onAuthStateChange((event,session)=>{
+  if(event==='SIGNED_OUT'||!session) requireLogin();
+});
+logoutButton.addEventListener('click',async()=>{
+  logoutButton.disabled=true;
+  message.textContent='正在安全登出……';
+  const {error}=await supabase.auth.signOut();
+  if(error){
+    message.textContent='登出暫時失敗，請確認網路後再試。';
+    logoutButton.disabled=false;
     return;
   }
-  window.location.replace('./');
+  requireLogin();
 });
 </script>
 </body>
