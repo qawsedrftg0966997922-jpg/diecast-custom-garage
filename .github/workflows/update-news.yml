@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 2,5,8,11,14 * * *"
+    # 06:00, 10:00, 13:00, 16:00, 19:00 and 22:00 Taiwan time
+    - cron: "0 22,2,5,8,11,14 * * *"
   workflow_dispatch:
 
 permissions:
