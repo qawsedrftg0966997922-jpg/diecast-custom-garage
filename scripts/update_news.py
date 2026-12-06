@@ -9,6 +9,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 TZ_TW = timezone(timedelta(hours=8))
+NEWS_DAY_START_HOUR = 6  # Taiwan time: hold 00:00–05:59 articles until 06:00
 DAYS = 30
 MAX_ITEMS = 100
 PREVIOUS_DAY_KEEP = 2
@@ -141,7 +142,13 @@ def main():
                     dt = dt.replace(tzinfo=timezone.utc)
                 if dt < cutoff:
                     continue
-                date = dt.astimezone(TZ_TW).strftime("%Y-%m-%d %H:%M")
+                published_tw = dt.astimezone(TZ_TW)
+                now_tw = datetime.now(TZ_TW)
+                # During the Taiwan 00:00–05:59 buffer, do not publish overnight
+                # international news yet. It becomes eligible from 06:00 onward.
+                if now_tw.hour < NEWS_DAY_START_HOUR and published_tw.date() == now_tw.date():
+                    continue
+                date = published_tw.strftime("%Y-%m-%d %H:%M")
             except Exception:
                 continue
 
