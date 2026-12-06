@@ -11,7 +11,6 @@ from pathlib import Path
 TZ_TW = timezone(timedelta(hours=8))
 DAYS = 30
 MAX_ITEMS = 100
-MIN_DAILY_ITEMS = 3
 PREVIOUS_DAY_KEEP = 2
 
 BRANDS = [
@@ -168,12 +167,13 @@ def main():
                 "type": classify(combined)
             })
 
-    # If fewer than three fresh articles appeared today, carry over up to
-    # two articles from yesterday's saved edition so the page stays useful.
+    # Keep up to two articles from yesterday only while there are no fresh
+    # articles dated today. As soon as today's news appears on a later run,
+    # the carryovers disappear from the published list automatically.
     today = datetime.now(TZ_TW).strftime("%Y-%m-%d")
     yesterday = (datetime.now(TZ_TW) - timedelta(days=1)).strftime("%Y-%m-%d")
     today_count = sum(1 for item in items if item.get("date", "").startswith(today))
-    if today_count < MIN_DAILY_ITEMS:
+    if today_count == 0:
         target = Path("data/news.json")
         try:
             previous_output = json.loads(target.read_text(encoding="utf-8"))
@@ -194,7 +194,7 @@ def main():
                 carried["carryover"] = True
                 carried["type"] = "昨日補充"
                 items.append(carried)
-        print(f"Today's fresh news: {today_count}; kept up to {PREVIOUS_DAY_KEEP} article(s) from yesterday.")
+        print(f"No fresh news dated today; kept up to {PREVIOUS_DAY_KEEP} article(s) from yesterday.")
 
     items.sort(key=lambda item: item["date"], reverse=True)
     for item in items[:MAX_ITEMS]:
