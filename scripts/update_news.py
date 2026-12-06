@@ -11,6 +11,8 @@ from pathlib import Path
 TZ_TW = timezone(timedelta(hours=8))
 DAYS = 30
 MAX_ITEMS = 100
+MIN_DAILY_ITEMS = 3
+PREVIOUS_DAY_KEEP = 2
 
 BRANDS = [
     ("Tomica Limited Vintage", ["tomica limited vintage", "tomica limited vintage neo", "tlv"]),
@@ -27,8 +29,6 @@ BRANDS = [
     ("Bburago", ["bburago"]),
 ]
 
-# Broader searches: the brand name is paired with release/model-car terms,
-# rather than requiring every publisher to write "1:64" in the article.
 FEEDS = []
 for brand, terms in BRANDS:
     search_name = '"' + brand + '"'
@@ -78,8 +78,6 @@ def is_relevant(title, summary):
     brand = brand_for(title, summary)
     has_scale_context = any(term in text for term in SCALE_TERMS)
     has_news_context = any(term in text for term in ACTION_TERMS)
-    # A known brand plus a model/release signal is enough; do not insist
-    # on the scale being repeated in every publisher's headline.
     if brand != "其他品牌" and (has_scale_context or has_news_context):
         return True
     return has_scale_context and has_news_context
@@ -170,10 +168,40 @@ def main():
                 "type": classify(combined)
             })
 
+    # If fewer than three fresh articles appeared today, carry over up to
+    # two articles from yesterday's saved edition so the page stays useful.
+    today = datetime.now(TZ_TW).strftime("%Y-%m-%d")
+    yesterday = (datetime.now(TZ_TW) - timedelta(days=1)).strftime("%Y-%m-%d")
+    today_count = sum(1 for item in items if item.get("date", "").startswith(today))
+    if today_count < MIN_DAILY_ITEMS:
+        target = Path("data/news.json")
+        try:
+            previous_output = json.loads(target.read_text(encoding="utf-8"))
+            previous_items = previous_output.get("items", [])
+        except (OSError, json.JSONDecodeError):
+            previous_items = []
+
+        carryovers = [item for item in previous_items
+                      if item.get("date", "").startswith(yesterday)]
+        carryovers.sort(key=lambda item: item.get("date", ""), reverse=True)
+        for old_item in carryovers[:PREVIOUS_DAY_KEEP]:
+            existing = next((item for item in items if item.get("link") == old_item.get("link")), None)
+            if existing is not None:
+                existing["carryover"] = True
+                existing["type"] = "昨日補充"
+            else:
+                carried = dict(old_item)
+                carried["carryover"] = True
+                carried["type"] = "昨日補充"
+                items.append(carried)
+        print(f"Today's fresh news: {today_count}; kept up to {PREVIOUS_DAY_KEEP} article(s) from yesterday.")
+
     items.sort(key=lambda item: item["date"], reverse=True)
     for item in items[:MAX_ITEMS]:
-        item["title_zh"] = translate_zh(item["title"])
-        item["summary_zh"] = translate_zh(item["summary"]) if item["summary"] else ""
+        if not item.get("title_zh"):
+            item["title_zh"] = translate_zh(item["title"])
+        if not item.get("summary_zh") and item.get("summary"):
+            item["summary_zh"] = translate_zh(item["summary"])
     output = {
         "updated": datetime.now(TZ_TW).strftime("%Y-%m-%d %H:%M（台灣時間）"),
         "items": items[:MAX_ITEMS]
