@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /login.html
+Disallow: /member.html
+Disallow: /update-password.html
+
+Sitemap: https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/sitemap.xml
