@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Diecast Custom Garage 會員登入與註冊。">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>會員登入／註冊｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1c1c1c;--gold:#c5a45e;--gold2:#d6b66b;--text:#f5f5f5;--muted:#aaa;--line:#49433a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.card{width:min(100%,390px);padding:30px;background:var(--panel);border:1px solid #b99548;border-radius:14px;text-align:center;box-shadow:0 14px 45px #0008}
+h1{color:var(--gold2);font-size:23px;margin:0 0 8px}
+.subtitle{color:var(--muted);margin:0 0 24px;font-size:14px}
+h2{font-size:19px;font-weight:600;margin:0 0 14px}
+input,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;font-size:15px}
+input{background:#292929;color:white;border:1px solid #555}
+input:focus{outline:2px solid var(--gold);outline-offset:1px}
+button{border:0;background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+.google{background:#fff;color:#222}
+.secondary{background:transparent;color:var(--gold2);border:1px solid #62543a}
+.helper{font-size:12px;color:#aaa;line-height:1.6;text-align:left}
+#message{min-height:44px;font-size:13px;color:#e5c879;line-height:1.6;overflow-wrap:anywhere}
+a{color:var(--gold2)}
+.divider{border:0;border-top:1px solid #38332b;margin:18px 0}
+.back{display:inline-block;margin-top:8px;font-size:13px}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>Diecast Custom Garage</h1>
+  <p class="subtitle">1:64 Diecast Custom &amp; Collection</p>
+  <h2>會員登入／註冊</h2>
+  <form id="authForm" novalidate>
+    <label class="helper" for="email">電子郵件</label>
+    <input id="email" type="email" autocomplete="email" placeholder="請輸入電子郵件" maxlength="254" required>
+    <label class="helper" for="password">密碼</label>
+    <input id="password" type="password" autocomplete="current-password" placeholder="請輸入密碼" minlength="8" required>
+    <p class="helper">註冊密碼需至少 8 個字元，並包含英文大寫、小寫、數字及特殊符號。</p>
+    <button id="loginButton" type="submit">電子郵件登入</button>
+    <button id="signupButton" type="button" class="secondary">註冊新會員</button>
+  </form>
+  <button id="googleButton" type="button" class="google">使用 Google 登入</button>
+  <button id="resetButton" type="button" class="secondary">忘記密碼</button>
+  <hr class="divider">
+  <p id="message" role="status" aria-live="polite">歡迎加入 Diecast Custom Garage。</p>
+  <a class="back" href="./">← 返回 DCG 公開首頁</a>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL = 'https://fevdtmokwtvgqhwrnotu.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
+const SITE_URL = 'https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $ = id => document.getElementById(id);
+const message = $('message');
+const buttons = [$('loginButton'), $('signupButton'), $('googleButton'), $('resetButton')];
+function setBusy(busy, text) { buttons.forEach(button => button.disabled = busy); if (text) message.textContent = text; }
+function friendlyError(error, action) {
+  const raw = (error?.message || '').toLowerCase();
+  if (raw.includes('invalid login credentials') || raw.includes('invalid email or password')) return '電子郵件或密碼不正確，請重新確認。';
+  if (raw.includes('email not confirmed')) return '電子郵件尚未完成驗證，請先到信箱收取驗證信。';
+  if (raw.includes('already registered') || raw.includes('user already')) return '如果此信箱已註冊，請直接登入或使用忘記密碼功能。';
+  if (raw.includes('password') && (raw.includes('weak') || raw.includes('least'))) return '密碼強度不足，請使用大小寫英文字母、數字及特殊符號。';
+  if (raw.includes('rate limit') || raw.includes('too many')) return '操作太頻繁，請稍等一段時間再試。';
+  if (raw.includes('network') || raw.includes('fetch')) return '網路連線不穩定，請確認網路後再試。';
+  return action + '目前無法完成，請稍後再試。';
+}
+function credentials() {
+  const email = $('email').value.trim(), password = $('password').value;
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { message.textContent = '請輸入有效的電子郵件地址。'; return null; }
+  if (!password) { message.textContent = '請輸入密碼。'; return null; }
+  return {email,password};
+}
+try {
+  const {data,error}=await supabase.auth.getSession();
+  if(error) throw error;
+  if(data.session) window.location.replace(SITE_URL+'member.html');
+} catch(error) { message.textContent='目前無法確認登入狀態，請重新整理頁面後再試。'; }
+$('authForm').addEventListener('submit',async event=>{
+  event.preventDefault(); const values=credentials(); if(!values)return;
+  setBusy(true,'正在登入，請稍候……');
+  try { const {error}=await supabase.auth.signInWithPassword(values); if(error)throw error; message.textContent='登入成功，正在前往會員專區……'; window.location.replace(SITE_URL+'member.html'); }
+  catch(error){message.textContent=friendlyError(error,'登入');setBusy(false);}
+});
+$('signupButton').addEventListener('click',async()=>{
+  const values=credentials();if(!values)return;
+  const strongPassword=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
+  if(!strongPassword.test(values.password)){message.textContent='密碼至少 8 個字元，並包含大寫、小寫、數字及特殊符號。';return;}
+  setBusy(true,'正在建立會員資料……');
+  try{
+    const {data,error}=await supabase.auth.signUp({email:values.email,password:values.password,options:{emailRedirectTo:SITE_URL+'member.html'}});
+    if(error)throw error;
+    message.textContent=data.session?'註冊成功，正在進入會員專區……':'註冊申請已送出！請開啟電子郵件中的驗證信完成註冊，再回到本網站登入。';
+    if(data.session)window.location.replace(SITE_URL+'member.html');else setBusy(false);
+  }catch(error){message.textContent=friendlyError(error,'註冊');setBusy(false);}
+});
+$('googleButton').addEventListener('click',async()=>{
+  setBusy(true,'正在連接 Google……');
+  try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE_URL+'member.html'}});if(error)throw error;}
+  catch(error){message.textContent=friendlyError(error,'Google 登入');setBusy(false);}
+});
+$('resetButton').addEventListener('click',async()=>{
+  const email=$('email').value.trim();
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){message.textContent='請先在電子郵件欄位輸入有效的信箱，再按忘記密碼。';return;}
+  setBusy(true,'正在寄送密碼重設信……');
+  try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:SITE_URL+'update-password.html'});if(error)throw error;message.textContent='如果此信箱已註冊，系統會寄出密碼重設信，請查看收件匣及垃圾郵件匣。';}
+  catch(error){message.textContent=friendlyError(error,'寄送重設信');}
+  setBusy(false);
+});
+</script>
+</body>
+</html>
