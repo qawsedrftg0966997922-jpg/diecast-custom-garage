@@ -2,165 +2,135 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Diecast Custom Garage 會員登入與註冊。">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>會員登入／註冊｜Diecast Custom Garage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Diecast Custom Garage（DCG）是 1:64 壓鑄模型車改裝、收藏與交流平台，分享 Tomica、Mini GT、AR Box 模型車改裝教學、作品展示及最新情報。">
+<meta name="keywords" content="小車改裝,1:64模型車改裝,模型車改裝教學,壓鑄模型車,Tomica改裝,Mini GT,模型車收藏,Diecast Custom Garage">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="Diecast Custom Garage">
+<meta property="og:title" content="Diecast Custom Garage｜1:64 模型車改裝與收藏交流">
+<meta property="og:description" content="探索 1:64 壓鑄模型車改裝、收藏展示、入門教學與最新模型車情報。">
+<meta property="og:url" content="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/">
+<title>小車改裝與 1:64 模型車收藏交流｜Diecast Custom Garage</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#1c1c1c;--gold:#c5a45e;--gold2:#d6b66b;--text:#f5f5f5;--muted:#aaa;--line:#49433a}
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#211e18;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:24px;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}
-.card{width:min(100%,390px);padding:30px;background:var(--panel);border:1px solid #b99548;border-radius:14px;text-align:center;box-shadow:0 14px 45px #0008}
-h1{color:var(--gold2);font-size:23px;margin:0 0 8px}
-.subtitle{color:var(--muted);margin:0 0 24px;font-size:14px}
-h2{font-size:19px;font-weight:600;margin:0 0 14px}
-input,button{width:100%;padding:13px;margin:7px 0;border-radius:7px;font-size:15px}
-input{background:#292929;color:white;border:1px solid #555}
-input:focus{outline:2px solid var(--gold);outline-offset:1px}
-button{border:0;background:var(--gold);color:#111;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.55;cursor:wait}
-.google{background:#fff;color:#222}
-.secondary{background:transparent;color:var(--gold2);border:1px solid #62543a}
-.helper{font-size:12px;color:#aaa;line-height:1.6;text-align:left}
-#message{min-height:44px;font-size:13px;color:#e5c879;line-height:1.6;overflow-wrap:anywhere}
-a{color:var(--gold2)}
-.divider{border:0;border-top:1px solid #38332b;margin:18px 0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--gold2)}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:5;background:#101010ed;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{font-size:15px;font-weight:800;letter-spacing:2px;color:var(--gold2)}
+.navlinks{display:flex;align-items:center;gap:24px;font-size:13px;color:#d0cbc1}
+.nav .login{padding:9px 16px;border:1px solid var(--gold);color:var(--gold2)}
+.hero{padding:100px 0 86px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 15%,#49391d55,transparent 42%),linear-gradient(135deg,#151515,#101010 65%)}
+.eyebrow{font-size:12px;letter-spacing:4px;color:var(--gold2);font-weight:700}
+h1{max-width:800px;font-size:clamp(34px,6vw,62px);line-height:1.25;letter-spacing:1px;margin:18px 0}
+.hero p{max-width:720px;color:#c2bdb3;font-size:16px;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px}
+.btn{display:inline-block;padding:12px 22px;background:var(--gold);color:#14110b;font-size:14px;font-weight:700;border:1px solid var(--gold)}
+.btn:hover{background:var(--gold2);color:#14110b}
+.btn.outline{background:transparent;color:var(--gold2)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+.section-tag{font-size:11px;letter-spacing:3px;color:var(--gold);font-weight:700}
+h2{font-size:clamp(25px,4vw,36px);line-height:1.35;margin:8px 0 14px}
+.lead{max-width:760px;color:var(--muted);margin:0 0 30px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:24px;background:linear-gradient(145deg,var(--panel),#141414);border:1px solid var(--line);min-height:190px}
+.card .num{color:var(--gold);font-size:12px;letter-spacing:2px}
+.card h3{font-size:19px;margin:12px 0 8px}
+.card p{color:var(--muted);font-size:14px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+.step{border-left:2px solid var(--gold);padding:4px 0 4px 18px}
+.step h3{font-size:17px;margin:0 0 7px}.step p{font-size:14px;color:var(--muted);margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{padding:7px 13px;border:1px solid #5a4c32;color:#d9c18c;font-size:13px}
+.newsbox{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px;background:var(--panel2);border:1px solid #594a2e}
+.newsbox p{margin:5px 0 0;color:var(--muted);font-size:14px}
+.faq{max-width:850px}.faq details{padding:17px 0;border-bottom:1px solid var(--line)}.faq summary{cursor:pointer;color:#e8dfcd;font-weight:600}.faq details p{color:var(--muted);font-size:14px;margin:10px 0 0}
+footer{padding:32px 0;color:#89847b;font-size:12px}
+.footerrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.nav{padding:14px 0;align-items:flex-start;flex-direction:column;gap:12px}.navlinks{gap:15px;flex-wrap:wrap}.hero{padding:70px 0}.grid,.steps{grid-template-columns:1fr}.newsbox{align-items:flex-start;flex-direction:column}section{padding:54px 0}}
 </style>
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "name":"Diecast Custom Garage",
+ "alternateName":"壓鑄定制車庫",
+ "url":"https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/",
+ "inLanguage":"zh-Hant-TW",
+ "description":"1:64 壓鑄模型車改裝、收藏與交流平台。"
+}
+</script>
 </head>
 <body>
-<main class="card">
-  <h1>Diecast Custom Garage</h1>
-  <p class="subtitle">1:64 Diecast Custom &amp; Collection</p>
-  <h2>會員登入／註冊</h2>
-  <form id="authForm" novalidate>
-    <label class="helper" for="email">電子郵件</label>
-    <input id="email" type="email" autocomplete="email" placeholder="請輸入電子郵件" maxlength="254" required>
-    <label class="helper" for="password">密碼</label>
-    <input id="password" type="password" autocomplete="current-password" placeholder="請輸入密碼" minlength="8" required>
-    <p class="helper">註冊密碼需至少 8 個字元，並包含英文大寫、小寫、數字及特殊符號。</p>
-    <button id="loginButton" type="submit">電子郵件登入</button>
-    <button id="signupButton" type="button" class="secondary">註冊新會員</button>
-  </form>
-  <button id="googleButton" type="button" class="google">使用 Google 登入</button>
-  <button id="resetButton" type="button" class="secondary">忘記密碼</button>
-  <hr class="divider">
-  <p id="message" role="status" aria-live="polite">歡迎加入 Diecast Custom Garage。</p>
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="./" aria-label="Diecast Custom Garage 首頁">DIECAST CUSTOM GARAGE</a>
+  <nav class="navlinks" aria-label="主要導覽">
+   <a href="#about">關於 DCG</a><a href="#custom">改裝入門</a><a href="#collection">模型收藏</a><a href="news.html">模型車情報</a><a href="https://diecastcustomgarage.freeflarum.com/" target="_blank" rel="noopener noreferrer">交流論壇</a><a class="login" href="login.html">會員登入</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero" id="about">
+  <div class="wrap">
+   <div class="eyebrow">1:64 DIECAST CUSTOM &amp; COLLECTION</div>
+   <h1>小車改裝，不只是收藏。<br>讓每一台模型都有自己的風格。</h1>
+   <p>Diecast Custom Garage（DCG／壓鑄定制車庫）是一個專為 1:64 模型車玩家打造的改裝、收藏與交流空間。從入門工具、拆解技巧到作品分享，和更多同好一起探索模型車的樂趣。</p>
+   <div class="actions"><a class="btn" href="#custom">開始探索改裝</a><a class="btn outline" href="news.html">瀏覽最新模型車情報</a></div>
+  </div>
+ </section>
+ <section id="custom">
+  <div class="wrap">
+   <div class="section-tag">CUSTOMIZATION</div>
+   <h2>1:64 模型車改裝入門</h2>
+   <p class="lead">從安全、細心的基礎工序開始，逐步認識壓鑄模型車的拆解與改裝。改裝前先確認模型結構，並使用適合微型零件的工具。</p>
+   <div class="grid">
+    <article class="card"><div class="num">01 / TOOLS</div><h3>工具與材料</h3><p>認識迷你電動起子、微型鑽頭、螺絲、鑷子與黏著材料，了解各種工具的用途與適用情境。</p></article>
+    <article class="card"><div class="num">02 / DISASSEMBLY</div><h3>拆解與底盤處理</h3><p>了解模型底部鉚釘結構、拆解前的檢查，以及如何降低刮傷車殼和損壞零件的風險。</p></article>
+    <article class="card"><div class="num">03 / DETAILING</div><h3>細節與個性化</h3><p>從輪圈、輪胎、車身細節到重新組裝，規劃符合模型比例與原車風格的改裝方向。</p></article>
+   </div>
+   <p class="lead" style="margin-top:22px">改裝小提醒：微型鑽孔與切削可能造成零件飛散，請固定模型、配戴護目鏡，並由熟悉工具的成人協助操作。</p>
+  </div>
+ </section>
+ <section id="collection">
+  <div class="wrap">
+   <div class="section-tag">COLLECTION</div>
+   <h2>認識 1:64 模型車收藏</h2>
+   <p class="lead">從日常街車、性能跑車到豪華房車，1:64 比例讓不同車款能以精巧尺寸呈現。DCG 關注 Tomica、Mini GT、AR Box 等品牌，也歡迎玩家分享自己的收藏與心得。</p>
+   <div class="chips"><span class="chip">Tomica</span><span class="chip">Mini GT</span><span class="chip">AR Box</span><span class="chip">Tarmac Works</span><span class="chip">INNO64</span><span class="chip">POP RACE</span><span class="chip">更多 1:64 品牌</span></div>
+  </div>
+ </section>
+ <section id="community">
+  <div class="wrap">
+   <div class="section-tag">COMMUNITY</div>
+   <h2>分享作品，交流收藏心得</h2>
+   <p class="lead">不論是剛開始接觸模型車，或已經累積許多收藏，都歡迎加入 Diecast Custom Garage。分享改裝成果、討論工具材料、交流新車消息，讓更多模型車玩家彼此認識。</p>
+   <div class="actions"><a class="btn" href="https://diecastcustomgarage.freeflarum.com/" target="_blank" rel="noopener noreferrer">前往車友交流論壇</a><a class="btn outline" href="login.html">加入 DCG 會員</a></div>
+  </div>
+ </section>
+ <section id="news">
+  <div class="wrap">
+   <div class="section-tag">LATEST UPDATES</div>
+   <div class="newsbox"><div><h2 style="margin:0">模型車最新情報</h2><p>追蹤 1:64 模型車新品、預購發售、品牌公告與相關消息。</p></div><a class="btn" href="news.html">查看模型車情報</a></div>
+  </div>
+ </section>
+ <section id="faq">
+  <div class="wrap faq">
+   <div class="section-tag">FAQ</div><h2>常見問題</h2>
+   <details><summary>DCG 是什麼網站？</summary><p>DCG 是 Diecast Custom Garage 的縮寫，提供 1:64 壓鑄模型車改裝、收藏資訊與玩家交流內容。</p></details>
+   <details><summary>這裡主要討論哪些模型車？</summary><p>以 1:64 比例模型車為主，包含 Tomica、Mini GT、AR Box，以及其他模型車品牌。</p></details>
+   <details><summary>新手可以加入交流嗎？</summary><p>歡迎新手與資深玩家加入，分享收藏、詢問工具材料，並交流模型車改裝經驗。</p></details>
+  </div>
+ </section>
 </main>
-<script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-
-const SUPABASE_URL = 'https://fevdtmokwtvgqhwrnotu.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
-// GitHub Pages 專案網站必須保留 /diecast-custom-garage/ 路徑。
-const SITE_URL = 'https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
-const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const $ = id => document.getElementById(id);
-const message = $('message');
-const buttons = [$('loginButton'), $('signupButton'), $('googleButton'), $('resetButton')];
-
-function setBusy(busy, text) {
-  buttons.forEach(button => button.disabled = busy);
-  if (text) message.textContent = text;
-}
-function friendlyError(error, action) {
-  const raw = (error?.message || '').toLowerCase();
-  if (raw.includes('invalid login credentials') || raw.includes('invalid email or password')) return '電子郵件或密碼不正確，請重新確認。';
-  if (raw.includes('email not confirmed')) return '電子郵件尚未完成驗證，請先到信箱收取驗證信。';
-  if (raw.includes('already registered') || raw.includes('user already')) return '如果此信箱已註冊，請直接登入或使用忘記密碼功能。';
-  if (raw.includes('password') && (raw.includes('weak') || raw.includes('least'))) return '密碼強度不足，請使用大小寫英文字母、數字及特殊符號。';
-  if (raw.includes('rate limit') || raw.includes('too many')) return '操作太頻繁，請稍等一段時間再試。';
-  if (raw.includes('network') || raw.includes('fetch')) return '網路連線不穩定，請確認網路後再試。';
-  return action + '目前無法完成，請稍後再試。';
-}
-function credentials() {
-  const email = $('email').value.trim();
-  const password = $('password').value;
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    message.textContent = '請輸入有效的電子郵件地址。'; return null;
-  }
-  if (!password) { message.textContent = '請輸入密碼。'; return null; }
-  return {email,password};
-}
-
-try {
-  const {data,error} = await supabase.auth.getSession();
-  if (error) throw error;
-  if (data.session) window.location.replace(SITE_URL + 'member.html');
-} catch (error) {
-  message.textContent = '目前無法確認登入狀態，請重新整理頁面後再試。';
-}
-
-$('authForm').addEventListener('submit', async event => {
-  event.preventDefault();
-  const values = credentials(); if (!values) return;
-  setBusy(true, '正在登入，請稍候……');
-  try {
-    const {error} = await supabase.auth.signInWithPassword(values);
-    if (error) throw error;
-    message.textContent = '登入成功，正在前往會員專區……';
-    window.location.replace(SITE_URL + 'member.html');
-  } catch(error) {
-    message.textContent = friendlyError(error, '登入');
-    setBusy(false);
-  }
-});
-
-$('signupButton').addEventListener('click', async () => {
-  const values = credentials(); if (!values) return;
-  const strongPassword = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/;
-  if (!strongPassword.test(values.password)) {
-    message.textContent = '密碼至少 8 個字元，並包含大寫、小寫、數字及特殊符號。'; return;
-  }
-  setBusy(true, '正在建立會員資料……');
-  try {
-    const {data,error} = await supabase.auth.signUp({
-      email: values.email,
-      password: values.password,
-      options: { emailRedirectTo: SITE_URL + 'member.html' }
-    });
-    if (error) throw error;
-    message.textContent = data.session
-      ? '註冊成功，正在進入會員專區……'
-      : '註冊申請已送出！請開啟電子郵件中的驗證信完成註冊，再回到本網站登入。';
-    if (data.session) window.location.replace(SITE_URL + 'member.html');
-    else setBusy(false);
-  } catch(error) {
-    message.textContent = friendlyError(error, '註冊');
-    setBusy(false);
-  }
-});
-
-$('googleButton').addEventListener('click', async () => {
-  setBusy(true, '正在連接 Google……');
-  try {
-    const {error} = await supabase.auth.signInWithOAuth({
-      provider: 'google',
-      options: {redirectTo: SITE_URL}
-    });
-    if (error) throw error;
-  } catch(error) {
-    message.textContent = friendlyError(error, 'Google 登入');
-    setBusy(false);
-  }
-});
-
-$('resetButton').addEventListener('click', async () => {
-  const email = $('email').value.trim();
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    message.textContent = '請先在電子郵件欄位輸入有效的信箱，再按忘記密碼。'; return;
-  }
-  setBusy(true, '正在寄送密碼重設信……');
-  try {
-    const {error} = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: SITE_URL + 'update-password.html'
-    });
-    if (error) throw error;
-    message.textContent = '如果此信箱已註冊，系統會寄出密碼重設信，請查看收件匣及垃圾郵件匣。';
-  } catch(error) {
-    message.textContent = friendlyError(error, '寄送重設信');
-  }
-  setBusy(false);
-});
-</script>
+<footer><div class="wrap footerrow"><span>© Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</span><span><a href="login.html">會員登入</a>　·　<a href="news.html">模型車情報</a>　·　<a href="https://diecastcustomgarage.freeflarum.com/" target="_blank" rel="noopener noreferrer">交流論壇</a></span></div></footer>
 </body>
 </html>
