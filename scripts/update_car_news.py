@@ -64,6 +64,35 @@ def brand(text):
             return name
     return "綜合／其他"
 
+VEHICLE_TERMS = [
+    "car", "vehicle", "automobile", "suv", "sedan", "coupe", "crossover",
+    "pickup", "truck", "van", "sports car", "supercar", "hypercar",
+    "motorcycle", "motorbike", "汽車", "新車", "車款", "車型", "車輛",
+    "休旅", "房車", "轎車", "跑車", "電動車", "概念車", "機車", "重機"
+]
+NEWS_TERMS = [
+    "new ", "all-new", "unveil", "reveal", "launch", "announce", "debut",
+    "facelift", "refresh", "redesign", "2027 model", "2028 model",
+    "concept", "prototype", "preorder", "pre-order", "on sale",
+    "start production", "production begins", "發表", "首發", "全球首發",
+    "亮相", "揭曉", "新車", "改款", "小改款", "大改款", "上市",
+    "預售", "預購", "量產", "發售", "新世代", "換代"
+]
+NOISE_TERMS = [
+    "earnings call", "reliability ranking", "most reliable", "comparison results",
+    "travel bag", "luggage collection", "fashion collection", "collaboration bag",
+    "聯名包", "包款", "旅行包", "可靠汽車品牌", "車款比較結果",
+    "市場盤點", "銷量盤點", "市場分析", "投票拿", "金car獎"
+]
+
+def is_relevant(title, summary):
+    t = (title or "").lower()
+    if any(term in t for term in NOISE_TERMS):
+        return False
+    has_vehicle = any(term in t for term in VEHICLE_TERMS)
+    has_news = any(term in t for term in NEWS_TERMS)
+    return has_vehicle and has_news
+
 def main():
     items, links, titles = [], set(), set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
@@ -86,7 +115,7 @@ def main():
             summary = clean(node.findtext("description"))
             source_node = node.find("source")
             source = clean(source_node.text if source_node is not None else "")
-            if not title or not link or link in links:
+            if not title or not link or link in links or not is_relevant(title, summary):
                 continue
             try:
                 dt = parsedate_to_datetime(node.findtext("pubDate") or "")
