@@ -163,7 +163,7 @@ def resolve_google_news_url(link):
         )
         with urllib.request.urlopen(post_req, timeout=20) as response:
             raw = response.read().decode("utf-8", errors="ignore")
-        payload = raw.split("\\n\\n", 1)[-1]
+        payload = raw.split("\n\n", 1)[-1]
         rows = json.loads(payload)
         for row in rows:
             if isinstance(row, list) and len(row) > 2 and row[2]:
