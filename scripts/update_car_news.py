@@ -124,7 +124,6 @@ def page_image(link):
             r"<meta[^>]+name=['\"]twitter:image(?::src)?['\"][^>]+content=['\"]([^'\"]+)['\"]",
             r"<meta[^>]+content=['\"]([^'\"]+)['\"][^>]+name=['\"]twitter:image(?::src)?['\"]"
         ]
-        ]
         for pattern in patterns:
             match = re.search(pattern, page, flags=re.I)
             if match:
