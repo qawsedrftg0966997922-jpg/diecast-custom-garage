@@ -1,6 +1,10 @@
 name: Update Global New Car News
 
 on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'data/car-news.json'
   schedule:
     # 06:00, 12:00, 18:00 and 22:00 Taiwan time (UTC)
     - cron: "0 22,4,10,14 * * *"
