@@ -103,8 +103,8 @@ def main():
             links.add(link); titles.add(key)
             full = title + " " + summary
             # Treat publisher RSS items as reporting unless clearly published by a manufacturer's own newsroom.
-            official_markers = ["media.mercedes-benz", "press.bmwgroup", "global.toyota", "newsroom.hyundai", "media.stellantis", "ford.com/news"]
-            status = "官方新聞稿" if any(x in link.lower() or x in source.lower() for x in official_markers) else "媒體報導"
+            official_publishers = ["mercedes-benz media", "bmw group press", "toyota newsroom", "hyundai motor group", "hyundai newsroom", "ford media center", "volkswagen newsroom", "stellantis media"]
+            status = "車廠官方來源" if any(x in source.lower() for x in official_publishers) else "媒體報導／待官方核實"
             items.append({
                 "title": title,
                 "summary": summary[:420],
