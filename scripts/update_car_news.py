@@ -119,10 +119,11 @@ def page_image(link):
         with urllib.request.urlopen(req, timeout=8) as response:
             page = response.read(900_000).decode("utf-8", errors="ignore")
         patterns = [
-            r'<meta[^>]+property=["\\']og:image(?::secure_url)?["\\'][^>]+content=["\\']([^"\\']+)["\\']',
-            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image(?::secure_url)?["\\']',
-            r'<meta[^>]+name=["\\']twitter:image(?::src)?["\\'][^>]+content=["\\']([^"\\']+)["\\']',
-            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+name=["\\']twitter:image(?::src)?["\\']'
+            r"<meta[^>]+property=['\"]og:image(?::secure_url)?['\"][^>]+content=['\"]([^'\"]+)['\"]",
+            r"<meta[^>]+content=['\"]([^'\"]+)['\"][^>]+property=['\"]og:image(?::secure_url)?['\"]",
+            r"<meta[^>]+name=['\"]twitter:image(?::src)?['\"][^>]+content=['\"]([^'\"]+)['\"]",
+            r"<meta[^>]+content=['\"]([^'\"]+)['\"][^>]+name=['\"]twitter:image(?::src)?['\"]"
+        ]
         ]
         for pattern in patterns:
             match = re.search(pattern, page, flags=re.I)
