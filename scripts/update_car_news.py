@@ -93,6 +93,24 @@ def is_relevant(title, summary):
     has_news = any(term in t for term in NEWS_TERMS)
     return has_vehicle and has_news
 
+def extract_image(node):
+    # Prefer image URLs explicitly supplied by the publisher's RSS feed.
+    candidates = []
+    for child in list(node):
+        tag = child.tag.lower()
+        if tag.endswith("}content") or tag.endswith("}thumbnail") or tag.endswith("}image") or tag == "enclosure":
+            url = child.attrib.get("url") or child.attrib.get("href")
+            if url:
+                candidates.append(url.strip())
+    description = node.findtext("description") or ""
+    candidates.extend(re.findall(r'<img[^>]+src=["\\']([^"\\']+)["\\']', description, flags=re.I))
+    for candidate in candidates:
+        candidate = html.unescape(candidate)
+        parsed = urllib.parse.urlparse(candidate)
+        if parsed.scheme in ("http", "https") and parsed.netloc:
+            return candidate
+    return ""
+
 def main():
     items, links, titles = [], set(), set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
@@ -142,7 +160,9 @@ def main():
                 "date": date,
                 "brand": brand(full),
                 "type": category(full),
-                "status": status
+                "status": status,
+                "image": extract_image(node),
+                "image_source": "新聞來源 RSS" if extract_image(node) else ""
             })
     items.sort(key=lambda x: x["date"], reverse=True)
     output = {
