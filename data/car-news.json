@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09 19:46（台灣時間）",
+  "updated": "2026-12-09 19:53（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -10,7 +10,9 @@
       "date": "2026-12-08 11:15",
       "brand": "Honda",
       "type": "改款／更新",
-      "status": "媒體報導／待官方核實"
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Mercedes-Benz新「C-Class」房車德國發表 全長4766mm、PHEV系統最高395馬力 - 車訊網",
@@ -20,7 +22,9 @@
       "date": "2026-12-08 06:06",
       "brand": "Mercedes-Benz",
       "type": "新車發表",
-      "status": "媒體報導／待官方核實"
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Mercedes-AMG＇s New Electric Coupe Terrified Me—In a Good Way－By Dan Neil,WSJ - 經濟一週",
@@ -30,7 +34,9 @@
       "date": "2026-12-04 19:50",
       "brand": "綜合／其他",
       "type": "電動車",
-      "status": "媒體報導／待官方核實"
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Toyota Crown Crossover日本小改款：Z與G換第5代Hybrid、加換檔撥片，與台灣新年式對照| 一手企劃 - www.carnews.com",
@@ -40,7 +46,9 @@
       "date": "2026-12-04 12:05",
       "brand": "Toyota",
       "type": "改款／更新",
-      "status": "媒體報導／待官方核實"
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Honda新世代Hybrid 3排座SUV「Avancier」全球首發！車名睽違23年重返日本，2027年起亞洲陸續上市 - 車訊網",
@@ -50,7 +58,9 @@
       "date": "2026-12-04 11:50",
       "brand": "Honda",
       "type": "SUV／跨界",
-      "status": "媒體報導／待官方核實"
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "全面革新世代—Mercedes-Benz GLB試駕 - U-CAR試車",
@@ -60,7 +70,9 @@
       "date": "2026-12-03 16:09",
       "brand": "Mercedes-Benz",
       "type": "新車發表",
-      "status": "媒體報導／待官方核實"
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     }
   ]
 }
