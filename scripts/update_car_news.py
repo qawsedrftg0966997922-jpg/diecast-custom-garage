@@ -1,0 +1,130 @@
+import json
+import re
+import html
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+TW = timezone(timedelta(hours=8))
+DAYS = 7
+MAX_ITEMS = 120
+QUERIES = [
+    '"new car" OR "all-new car" OR "new model" launch reveal 2026',
+    '"2027 model" car unveiled OR announced OR launched',
+    'automaker official newsroom new vehicle launch 2026',
+    'Mercedes-Benz OR Mercedes-AMG OR Maybach new model 2026',
+    'BMW OR Rolls-Royce new model 2026 reveal',
+    'Audi OR Porsche OR Bentley new model 2026',
+    'Toyota OR Lexus OR Honda OR Nissan new model 2026',
+    'Ferrari OR Lamborghini OR Bugatti OR McLaren new car 2026',
+    'China car launch BYD Yangwang Zeekr Nio Li Auto Aito 2026',
+    'electric vehicle new model launch 2026 SUV sedan MPV',
+    'Taiwan new car launch price 2026 automotive',
+    'pickup truck van commercial vehicle new model 2026',
+    'concept car prototype production announcement 2026',
+]
+
+def clean(value):
+    value = re.sub(r"<[^>]+>", " ", value or "")
+    return re.sub(r"\s+", " ", html.unescape(value)).strip()
+
+def category(text):
+    t = text.lower()
+    if any(x in t for x in ["concept", "prototype", "show car", "概念車", "原型車"]):
+        return "概念車／原型車"
+    if any(x in t for x in ["electric", " ev ", "battery", "電動", "純電"]):
+        return "電動車"
+    if any(x in t for x in ["facelift", "refresh", "改款", "小改款", "中期改款"]):
+        return "改款／更新"
+    if any(x in t for x in ["supercar", "hypercar", "amg", "m performance", "性能", "跑車"]):
+        return "性能／跑車"
+    if any(x in t for x in ["suv", "crossover", "休旅"]):
+        return "SUV／跨界"
+    if any(x in t for x in ["price", "pricing", "on sale", "order", "上市", "售價", "預售"]):
+        return "上市／價格"
+    return "新車發表"
+
+def brand(text):
+    names = [
+        "Mercedes-Maybach","Mercedes-Benz","Rolls-Royce","Aston Martin","Land Rover",
+        "Volkswagen","Hyundai","Genesis","Lamborghini","Ferrari","McLaren","Porsche",
+        "Bentley","Bugatti","Maserati","BMW","MINI","Audi","Toyota","Lexus","Honda",
+        "Nissan","Mazda","Subaru","Suzuki","Mitsubishi","BYD","Yangwang","仰望",
+        "Zeekr","Nio","蔚來","Li Auto","理想","Aito","問界","Xpeng","小鵬",
+        "Geely","吉利","Chery","奇瑞","Ford","Chevrolet","Cadillac","Tesla",
+        "Lucid","Rivian","Volvo","Polestar","Kia","Renault","Peugeot","Fiat",
+        "Dodge","Jeep","Ram","GMC","Isuzu","Ford"
+    ]
+    low = text.lower()
+    for name in names:
+        if name.lower() in low:
+            return name
+    return "綜合／其他"
+
+def main():
+    items, links, titles = [], set(), set()
+    cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
+    for query in QUERIES:
+        params = urllib.parse.urlencode({
+            "q": query + f" when:{DAYS}d",
+            "hl": "zh-TW", "gl": "TW", "ceid": "TW:zh-Hant"
+        })
+        url = "https://news.google.com/rss/search?" + params
+        req = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0 (compatible; DCG-AutoNews/1.0)"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as response:
+                root = ET.fromstring(response.read())
+        except Exception as exc:
+            print(f"RSS query failed: {query}: {exc}")
+            continue
+        for node in root.findall("./channel/item"):
+            title = clean(node.findtext("title"))
+            link = (node.findtext("link") or "").strip()
+            summary = clean(node.findtext("description"))
+            source_node = node.find("source")
+            source = clean(source_node.text if source_node is not None else "")
+            if not title or not link or link in links:
+                continue
+            try:
+                dt = parsedate_to_datetime(node.findtext("pubDate") or "")
+                if dt.tzinfo is None:
+                    dt = dt.replace(tzinfo=timezone.utc)
+                if dt < cutoff:
+                    continue
+                date = dt.astimezone(TW).strftime("%Y-%m-%d %H:%M")
+            except Exception:
+                continue
+            key = re.sub(r"[^a-z0-9\u4e00-\u9fff]+", "", title.lower())
+            if key in titles:
+                continue
+            links.add(link); titles.add(key)
+            full = title + " " + summary
+            # Treat publisher RSS items as reporting unless clearly published by a manufacturer's own newsroom.
+            official_markers = ["media.mercedes-benz", "press.bmwgroup", "global.toyota", "newsroom.hyundai", "media.stellantis", "ford.com/news"]
+            status = "官方新聞稿" if any(x in link.lower() or x in source.lower() for x in official_markers) else "媒體報導"
+            items.append({
+                "title": title,
+                "summary": summary[:420],
+                "link": link,
+                "source": source or "Google News RSS",
+                "date": date,
+                "brand": brand(full),
+                "type": category(full),
+                "status": status
+            })
+    items.sort(key=lambda x: x["date"], reverse=True)
+    output = {
+        "updated": datetime.now(TW).strftime("%Y-%m-%d %H:%M（台灣時間）"),
+        "coverage_days": DAYS,
+        "items": items[:MAX_ITEMS]
+    }
+    target = Path("data/car-news.json")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"Saved {len(output['items'])} car news items from {len(QUERIES)} RSS searches.")
+
+if __name__ == "__main__":
+    main()
