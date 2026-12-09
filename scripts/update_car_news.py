@@ -3,6 +3,7 @@ import re
 import html
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from email.utils import parsedate_to_datetime
@@ -111,6 +112,29 @@ def extract_image(node):
             return candidate
     return ""
 
+def page_image(link):
+    # If RSS has no image, try the publisher article's Open Graph / Twitter image.
+    try:
+        req = urllib.request.Request(link, headers={"User-Agent":"Mozilla/5.0 (compatible; DCG-AutoNews/1.0)"})
+        with urllib.request.urlopen(req, timeout=8) as response:
+            page = response.read(900_000).decode("utf-8", errors="ignore")
+        patterns = [
+            r'<meta[^>]+property=["\\']og:image(?::secure_url)?["\\'][^>]+content=["\\']([^"\\']+)["\\']',
+            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+property=["\\']og:image(?::secure_url)?["\\']',
+            r'<meta[^>]+name=["\\']twitter:image(?::src)?["\\'][^>]+content=["\\']([^"\\']+)["\\']',
+            r'<meta[^>]+content=["\\']([^"\\']+)["\\'][^>]+name=["\\']twitter:image(?::src)?["\\']'
+        ]
+        for pattern in patterns:
+            match = re.search(pattern, page, flags=re.I)
+            if match:
+                candidate = html.unescape(match.group(1)).strip()
+                parsed = urllib.parse.urlparse(candidate)
+                if parsed.scheme in ("http", "https") and parsed.netloc:
+                    return candidate
+    except Exception:
+        pass
+    return ""
+
 def main():
     items, links, titles = [], set(), set()
     cutoff = datetime.now(timezone.utc) - timedelta(days=DAYS)
@@ -165,6 +189,13 @@ def main():
                 "image_source": "新聞來源 RSS" if extract_image(node) else ""
             })
     items.sort(key=lambda x: x["date"], reverse=True)
+    # Resolve missing images from publisher pages concurrently to keep the update practical.
+    missing = [item for item in items if not item.get("image")]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for item, image_url in zip(missing, pool.map(lambda row: page_image(row["link"]), missing)):
+            if image_url:
+                item["image"] = image_url
+                item["image_source"] = "新聞原文頁面圖片"
     output = {
         "updated": datetime.now(TW).strftime("%Y-%m-%d %H:%M（台灣時間）"),
         "coverage_days": DAYS,
