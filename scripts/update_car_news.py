@@ -94,6 +94,17 @@ def is_relevant(title, summary):
     has_news = any(term in t for term in NEWS_TERMS)
     return has_vehicle and has_news
 
+def valid_image_url(candidate):
+    candidate = html.unescape((candidate or "").strip())
+    parsed = urllib.parse.urlparse(candidate)
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme not in ("http", "https") or not host:
+        return False
+    # Google News RSS may expose one generic preview image for unrelated stories.
+    if host.endswith("googleusercontent.com") or host.endswith("gstatic.com"):
+        return False
+    return True
+
 def extract_image(node):
     # Prefer image URLs explicitly supplied by the publisher's RSS feed.
     candidates = []
@@ -107,9 +118,63 @@ def extract_image(node):
     candidates.extend(re.findall(r"<img[^>]+src=['\"]([^'\"]+)['\"]", description, flags=re.I))
     for candidate in candidates:
         candidate = html.unescape(candidate)
-        parsed = urllib.parse.urlparse(candidate)
-        if parsed.scheme in ("http", "https") and parsed.netloc:
+        if valid_image_url(candidate):
             return candidate
+    return ""
+
+def resolve_google_news_url(link):
+    # Google News RSS links are opaque redirects. Resolve them through the
+    # same batchexecute endpoint used by Google News, then fetch the publisher.
+    parsed = urllib.parse.urlparse(link)
+    if parsed.hostname not in ("news.google.com", "www.news.google.com"):
+        return link
+    try:
+        article_id = parsed.path.rstrip("/").split("/")[-1]
+        if not article_id:
+            return ""
+        headers = {
+            "User-Agent": "Mozilla/5.0 (compatible; DCG-AutoNews/1.0)",
+            "Cookie": "CONSENT=YES+cb; SOCS=CAI",
+        }
+        page_req = urllib.request.Request(
+            f"https://news.google.com/rss/articles/{article_id}",
+            headers=headers,
+        )
+        with urllib.request.urlopen(page_req, timeout=20) as response:
+            page = response.read().decode("utf-8", errors="ignore")
+        sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+        ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+        if not sg or not ts:
+            return ""
+        inner = (
+            '["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,'
+            'null,null,null,null,null,0,1],"X","X",1,[1,1,1],1,1,null,0,0,null,0],'
+            f'"{article_id}",{ts.group(1)},"{sg.group(1)}"]'
+        )
+        body = urllib.parse.urlencode({
+            "f.req": json.dumps([[["Fbv4je", inner, None, "generic"]]])
+        }).encode()
+        post_headers = dict(headers)
+        post_headers["Content-Type"] = "application/x-www-form-urlencoded;charset=UTF-8"
+        post_req = urllib.request.Request(
+            "https://news.google.com/_/DotsSplashUi/data/batchexecute?rpcids=Fbv4je",
+            data=body,
+            headers=post_headers,
+        )
+        with urllib.request.urlopen(post_req, timeout=20) as response:
+            raw = response.read().decode("utf-8", errors="ignore")
+        payload = raw.split("\\n\\n", 1)[-1]
+        rows = json.loads(payload)
+        for row in rows:
+            if isinstance(row, list) and len(row) > 2 and row[2]:
+                result = json.loads(row[2])
+                if isinstance(result, list) and len(result) > 1:
+                    target = result[1]
+                    target_parsed = urllib.parse.urlparse(target)
+                    if target_parsed.scheme == "https" and target_parsed.netloc:
+                        return target
+    except Exception as exc:
+        print(f"Google News URL resolve failed: {exc}")
     return ""
 
 def page_image(link):
@@ -133,8 +198,7 @@ def page_image(link):
             match = re.search(pattern, page, flags=re.I)
             if match:
                 candidate = html.unescape(match.group(1)).strip()
-                parsed = urllib.parse.urlparse(candidate)
-                if parsed.scheme in ("http", "https") and parsed.netloc:
+                if valid_image_url(candidate):
                     return candidate
     except Exception:
         pass
@@ -194,10 +258,18 @@ def main():
                 "image_source": "新聞來源 RSS" if extract_image(node) else ""
             })
     items.sort(key=lambda x: x["date"], reverse=True)
-    # Resolve missing images from publisher pages concurrently to keep the update practical.
+    # Resolve Google News redirects for items without a trustworthy RSS image.
+    # Keep concurrency low because this uses an undocumented Google endpoint.
     missing = [item for item in items if not item.get("image")]
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        for item, image_url in zip(missing, pool.map(lambda row: page_image(row["link"]), missing)):
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        resolved = list(pool.map(lambda row: resolve_google_news_url(row["link"]), missing))
+    for item, publisher_url in zip(missing, resolved):
+        if publisher_url:
+            item["link"] = publisher_url
+            item["source"] = urllib.parse.urlparse(publisher_url).hostname or item["source"]
+    # Fetch Open Graph / Twitter images from the actual publisher pages.
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        for item, image_url in zip(missing, pool.map(lambda row: page_image(row["link"]) if not row["link"].startswith("https://news.google.") else "", missing)):
             if image_url:
                 item["image"] = image_url
                 item["image_source"] = "新聞原文頁面圖片"
