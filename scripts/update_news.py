@@ -1,6 +1,7 @@
 import json
 import re
 import html
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -10,9 +11,12 @@ from pathlib import Path
 
 TZ_TW = timezone(timedelta(hours=8))
 NEWS_DAY_START_HOUR = 6  # Taiwan time: hold 00:00–05:59 articles until 06:00
-DAYS = 30
+DAYS = 14
 MAX_ITEMS = 100
-PREVIOUS_DAY_KEEP = 2
+RECENT_KEEP_DAYS = 7
+MAX_TRANSLATIONS_PER_RUN = 12
+_translation_count = 0
+_translation_disabled = False
 
 BRANDS = [
     ("Tomica Limited Vintage", ["tomica limited vintage", "tomica limited vintage neo", "tlv"]),
@@ -27,6 +31,11 @@ BRANDS = [
     ("LCD Models", ["lcd models", "lcd model"]),
     ("AR Box", ["ar box", "arbox"]),
     ("Bburago", ["bburago"]),
+    ("Era Car", ["era car", "eracar"]),
+    ("Time Micro", ["time micro", "timemicro"]),
+    ("GCD", ["gcd", "global64"]),
+    ("Street Weapon", ["street weapon"]),
+    ("M2 Machines", ["m2 machines", "m2 diecast"]),
 ]
 
 FEEDS = []
@@ -83,18 +92,32 @@ def is_relevant(title, summary):
     return has_scale_context and has_news_context
 
 def translate_zh(text):
+    global _translation_count, _translation_disabled
     if not text:
         return ""
+    # Chinese source text is already readable; do not send it to Google Translate.
+    if re.search(r"[\\u3400-\\u9fff]", text):
+        return text
+    if _translation_disabled or _translation_count >= MAX_TRANSLATIONS_PER_RUN:
+        return text
     params = urllib.parse.urlencode({"client":"gtx","sl":"auto","tl":"zh-TW","dt":"t","q":text[:4500]})
     url = "https://translate.googleapis.com/translate_a/single?" + params
     request = urllib.request.Request(url, headers={"User-Agent":"Mozilla/5.0"})
     try:
+        # Space requests out to reduce rate limiting.
+        if _translation_count:
+            time.sleep(1.2)
+        _translation_count += 1
         with urllib.request.urlopen(request, timeout=12) as response:
             payload = json.loads(response.read().decode("utf-8"))
         translated = "".join(part[0] for part in payload[0] if part and part[0])
         return translated.strip() or text
     except Exception as exc:
-        print(f"Translation unavailable; retaining source text: {exc}")
+        if "429" in str(exc):
+            _translation_disabled = True
+            print("Translation rate-limited (HTTP 429); skipping remaining translations this run.")
+        else:
+            print(f"Translation unavailable; retaining source text: {exc}")
         return text
 
 def classify(text):
@@ -174,34 +197,35 @@ def main():
                 "type": classify(combined)
             })
 
-    # Keep up to two articles from yesterday only while there are no fresh
-    # articles dated today. As soon as today's news appears on a later run,
-    # the carryovers disappear from the published list automatically.
+    # Keep a short rolling window from the previous successful run. This avoids
+    # dropping still-relevant releases just because one RSS poll has no new items.
     today = datetime.now(TZ_TW).strftime("%Y-%m-%d")
-    yesterday = (datetime.now(TZ_TW) - timedelta(days=1)).strftime("%Y-%m-%d")
     today_count = sum(1 for item in items if item.get("date", "").startswith(today))
-    if today_count == 0:
-        target = Path("data/news.json")
-        try:
-            previous_output = json.loads(target.read_text(encoding="utf-8"))
-            previous_items = previous_output.get("items", [])
-        except (OSError, json.JSONDecodeError):
-            previous_items = []
+    target = Path("data/news.json")
+    try:
+        previous_output = json.loads(target.read_text(encoding="utf-8"))
+        previous_items = previous_output.get("items", [])
+    except (OSError, json.JSONDecodeError):
+        previous_items = []
 
-        carryovers = [item for item in previous_items
-                      if item.get("date", "").startswith(yesterday)]
-        carryovers.sort(key=lambda item: item.get("date", ""), reverse=True)
-        for old_item in carryovers[:PREVIOUS_DAY_KEEP]:
-            existing = next((item for item in items if item.get("link") == old_item.get("link")), None)
-            if existing is not None:
-                existing["carryover"] = True
-                existing["type"] = "昨日補充"
-            else:
-                carried = dict(old_item)
-                carried["carryover"] = True
-                carried["type"] = "昨日補充"
-                items.append(carried)
-        print(f"No fresh news dated today; kept up to {PREVIOUS_DAY_KEEP} article(s) from yesterday.")
+    recent_cutoff = datetime.now(TZ_TW) - timedelta(days=RECENT_KEEP_DAYS)
+    retained = 0
+    for old_item in previous_items:
+        try:
+            old_date = datetime.strptime(old_item.get("date", "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TZ_TW)
+        except (TypeError, ValueError):
+            continue
+        if old_date < recent_cutoff:
+            continue
+        if any(item.get("link") == old_item.get("link") for item in items):
+            continue
+        carried = dict(old_item)
+        carried["carryover"] = True
+        items.append(carried)
+        retained += 1
+
+    if today_count == 0:
+        print(f"No fresh news dated today; retained {retained} recent item(s) from the previous run.")
 
     items.sort(key=lambda item: item["date"], reverse=True)
     for item in items[:MAX_ITEMS]:
