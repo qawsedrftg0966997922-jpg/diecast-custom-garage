@@ -103,7 +103,7 @@ def extract_image(node):
             if url:
                 candidates.append(url.strip())
     description = node.findtext("description") or ""
-    candidates.extend(re.findall(r'<img[^>]+src=["\\']([^"\\']+)["\\']', description, flags=re.I))
+    candidates.extend(re.findall(r"<img[^>]+src=['\"]([^'\"]+)['\"]", description, flags=re.I))
     for candidate in candidates:
         candidate = html.unescape(candidate)
         parsed = urllib.parse.urlparse(candidate)
