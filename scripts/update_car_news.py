@@ -117,6 +117,11 @@ def page_image(link):
     try:
         req = urllib.request.Request(link, headers={"User-Agent":"Mozilla/5.0 (compatible; DCG-AutoNews/1.0)"})
         with urllib.request.urlopen(req, timeout=8) as response:
+            final_url = response.geturl()
+            final_host = (urllib.parse.urlparse(final_url).hostname or "").lower()
+            # Google News' generic preview image is not a publisher vehicle photo.
+            if "news.google." in final_host or final_host.endswith("google.com"):
+                return ""
             page = response.read(900_000).decode("utf-8", errors="ignore")
         patterns = [
             r"<meta[^>]+property=['\"]og:image(?::secure_url)?['\"][^>]+content=['\"]([^'\"]+)['\"]",
@@ -196,6 +201,16 @@ def main():
             if image_url:
                 item["image"] = image_url
                 item["image_source"] = "新聞原文頁面圖片"
+    # Never reuse one thumbnail for multiple unrelated articles.
+    image_counts = {}
+    for item in items:
+        url = item.get("image", "")
+        if url:
+            image_counts[url] = image_counts.get(url, 0) + 1
+    for item in items:
+        if item.get("image") and image_counts.get(item["image"], 0) > 1:
+            item["image"] = ""
+            item["image_source"] = ""
     output = {
         "updated": datetime.now(TW).strftime("%Y-%m-%d %H:%M（台灣時間）"),
         "coverage_days": DAYS,
