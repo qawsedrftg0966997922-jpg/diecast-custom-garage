@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DCG 全球新車速報，追蹤世界各地新車發表、改款、豪華車、性能車、電動車與概念車消息。">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/car-news.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW">
+<meta property="og:site_name" content="Diecast Custom Garage">
+<meta property="og:title" content="全球新車速報｜Diecast Custom Garage">
+<meta property="og:description" content="每日同步全球新車發表、改款、豪華車、性能車與電動車資訊。">
+<title>全球新車速報｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#39342b;--gold:#c5a45e;--text:#f1eee7;--muted:#aaa49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.75}
+a{color:inherit;text-decoration:none}a:hover{color:#e0c27b}
+header{border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;gap:15px;align-items:center}
+.logo{color:var(--gold);font-size:13px;letter-spacing:2px;font-weight:800}header a:last-child{font-size:13px;color:#bbb}
+main{max-width:1100px;margin:auto;padding:48px 22px 70px}.kicker{color:var(--gold);font-size:12px;letter-spacing:3px}
+h1{font-size:clamp(30px,5vw,46px);margin:7px 0 5px}.intro{color:var(--muted);font-size:14px;margin:0 0 22px}
+.update{font-size:12px;color:#b9a77e;border-block:1px solid var(--line);padding:12px 0;margin:22px 0}
+.filters{display:grid;grid-template-columns:1fr 190px 170px auto;gap:10px;margin:20px 0}
+input,select,button{font:inherit;background:#191919;color:var(--text);border:1px solid #49433a;padding:11px 12px;min-width:0}
+button{color:var(--gold);cursor:pointer;border-color:#62543a}
+.count{font-size:12px;color:var(--muted);margin:12px 0}
+.item{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:145px minmax(0,1fr);gap:20px}
+.date{font-size:12px;color:var(--muted)}.meta{font-size:11px;color:var(--gold);letter-spacing:.5px}
+h2{font-size:19px;font-weight:600;line-height:1.5;margin:5px 0 8px}
+.summary{font-size:14px;color:#bcb8b0;margin:0 0 10px}
+.foot{font-size:12px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.status{border:1px solid #51452e;padding:2px 7px;color:#d6bd82}
+.empty{padding:30px 0;color:var(--muted)}
+.sources{margin-top:42px;border-top:1px solid var(--line);padding-top:20px;font-size:13px;color:var(--muted)}
+.sources a{color:var(--gold);text-decoration:underline;margin-right:15px}
+footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#777;font-size:12px}
+@media(max-width:720px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+@media(max-width:580px){.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.item{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./">DIECAST CUSTOM GARAGE</a><a href="./">返回 DCG 首頁</a></header>
+<main>
+<div class="kicker">DCG / AUTOMOTIVE NEWS</div>
+<h1>全球新車速報</h1>
+<p class="intro">同步追蹤全球各品牌新車發表、全新世代、改款、豪華車、性能車、電動車、概念車與上市資訊。每則保留發布時間與原始報導來源。</p>
+<div class="update" id="updated">正在讀取最新資料…</div>
+<div class="filters">
+<input id="search" type="search" placeholder="搜尋品牌、車款或關鍵字" aria-label="搜尋新車新聞">
+<select id="brand" aria-label="依品牌篩選"><option value="">全部品牌</option></select>
+<select id="type" aria-label="依新聞類型篩選"><option value="">全部類型</option></select>
+<button id="reset" type="button">清除篩選</button>
+</div>
+<div class="count" id="count"></div>
+<section id="news" aria-live="polite"><div class="empty">資料讀取中…</div></section>
+<section class="sources"><strong>新聞來源說明</strong><p>資料由公開新聞 RSS 搜尋彙整。除明確標示「官方新聞稿」外，其餘列為媒體報導；重大消息仍建議點入原文核對車廠公告。新聞時間以台灣時間顯示。</p>
+<a href="https://media.mercedes-benz.com/" target="_blank" rel="noopener">Mercedes-Benz Media</a>
+<a href="https://www.press.bmwgroup.com/" target="_blank" rel="noopener">BMW Group Press</a>
+<a href="https://global.toyota/en/newsroom/" target="_blank" rel="noopener">Toyota Newsroom</a>
+<a href="https://www.hyundai.com/worldwide/en/newsroom" target="_blank" rel="noopener">Hyundai Newsroom</a>
+</section>
+</main>
+<footer>Diecast Custom Garage｜全球新車速報</footer>
+<script>
+let items=[];
+const el=id=>document.getElementById(id);
+function safeLink(value){try{const u=new URL(value);return u.protocol==="https:"?u.href:"#"}catch{return "#"}}
+function add(parent,tag,text,cls){const n=document.createElement(tag);if(cls)n.className=cls;n.textContent=text||"";parent.appendChild(n);return n}
+function fillFilters(){
+ const brands=[...new Set(items.map(x=>x.brand).filter(Boolean))].sort();
+ const types=[...new Set(items.map(x=>x.type).filter(Boolean))].sort();
+ brands.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;el("brand").appendChild(o)});
+ types.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;el("type").appendChild(o)});
+}
+function render(){
+ const q=el("search").value.trim().toLocaleLowerCase(),b=el("brand").value,t=el("type").value;
+ const rows=items.filter(x=>(!b||x.brand===b)&&(!t||x.type===t)&&(!q||[x.title,x.summary,x.brand,x.source].join(" ").toLocaleLowerCase().includes(q)));
+ const root=el("news");root.replaceChildren();el("count").textContent="顯示 "+rows.length+" 則新聞";
+ if(!rows.length){add(root,"div",items.length?"沒有符合條件的新聞，請調整篩選。":"目前尚無可顯示的新車新聞；可稍後重新整理。","empty");return}
+ rows.forEach(x=>{
+  const card=document.createElement("article");card.className="item";
+  add(card,"div",x.date||"","date");
+  const body=document.createElement("div");
+  add(body,"div",(x.brand||"綜合／其他")+"　／　"+(x.type||"新車發表"),"meta");
+  const h=add(body,"h2","");const a=add(h,"a",x.title||"未命名新聞");a.href=safeLink(x.link);a.target="_blank";a.rel="noopener noreferrer";
+  if(x.summary)add(body,"p",x.summary,"summary");
+  const foot=add(body,"div","","foot");add(foot,"span","來源："+(x.source||"新聞 RSS"));
+  add(foot,"span",x.status||"媒體報導","status");
+  const link=add(foot,"a","閱讀原始報導 ↗");link.href=safeLink(x.link);link.target="_blank";link.rel="noopener noreferrer";
+  card.appendChild(body);root.appendChild(card);
+ });
+}
+["search","brand","type"].forEach(id=>el(id).addEventListener(id==="search"?"input":"change",render));
+el("reset").addEventListener("click",()=>{el("search").value="";el("brand").value="";el("type").value="";render()});
+fetch("data/car-news.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("fetch failed");return r.json()}).then(data=>{
+ items=Array.isArray(data.items)?data.items:[];el("updated").textContent="最後更新："+(data.updated||"尚無紀錄")+"｜追蹤近 "+(data.coverage_days||7)+" 天新聞";
+ fillFilters();render();
+}).catch(()=>{el("updated").textContent="目前無法讀取新聞資料，請稍後重新整理。";el("count").textContent="";el("news").textContent="資料載入失敗。"});
+</script>
+</body>
+</html>
