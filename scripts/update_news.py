@@ -96,7 +96,7 @@ def translate_zh(text):
     if not text:
         return ""
     # Chinese source text is already readable; do not send it to Google Translate.
-    if re.search(r"[\\u3400-\\u9fff]", text):
+    if re.search(r"[\u3400-\u9fff]", text):
         return text
     if _translation_disabled or _translation_count >= MAX_TRANSLATIONS_PER_RUN:
         return text
