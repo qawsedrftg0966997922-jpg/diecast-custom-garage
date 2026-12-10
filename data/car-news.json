@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 14:39（台灣時間）",
+  "updated": "2026-12-10 19:29（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -24,6 +24,18 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261130_Ccass_YG_2.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "Lexus LF-SA概念車回顧：全長僅3450mm、2＋2座椅配置的迷你豪華車，2015年日內瓦車展首度亮相 - 車訊網",
+      "summary": "Lexus LF-SA概念車回顧：全長僅3450mm、2＋2座椅配置的迷你豪華車，2015年日內瓦車展首度亮相 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/929548",
+      "source": "www.carnews.com",
+      "date": "2026-12-05 10:50",
+      "brand": "Lexus",
+      "type": "概念車／原型車",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20251117_lexus_lfsa_007.jpg",
       "image_source": "新聞原文頁面圖片"
     },
     {
@@ -60,18 +72,6 @@
       "type": "SUV／跨界",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/A36_7393.jpg",
-      "image_source": "新聞原文頁面圖片"
-    },
-    {
-      "title": "全面革新世代—Mercedes-Benz GLB試駕 - U-CAR試車",
-      "summary": "全面革新世代—Mercedes-Benz GLB試駕 U-CAR試車",
-      "link": "https://roadtest.u-car.com.tw/roadtest/article/90395",
-      "source": "roadtest.u-car.com.tw",
-      "date": "2026-12-03 16:09",
-      "brand": "Mercedes-Benz",
-      "type": "新車發表",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/cartitleimage_90395.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
