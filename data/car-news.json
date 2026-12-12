@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 22:54（台灣時間）",
+  "updated": "2026-12-13 06:52（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -24,6 +24,18 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261130_Ccass_YG_2.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "Honda「ADV125」於EICMA 2026發表！WMTC油耗47.6km/L、座墊下29L可收全罩安全帽、航程385km - CARNEWS - 車訊網",
+      "summary": "Honda「ADV125」於EICMA 2026發表！WMTC油耗47.6km/L、座墊下29L可收全罩安全帽、航程385km - CARNEWS 車訊網",
+      "link": "https://www.carnews.com/motorcycle/932343",
+      "source": "www.carnews.com",
+      "date": "2026-12-07 06:02",
+      "brand": "Honda",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261103_aadv125_01.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
