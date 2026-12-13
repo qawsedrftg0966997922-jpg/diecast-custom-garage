@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13 19:06（台灣時間）",
+  "updated": "2026-12-13 22:56（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -12,6 +12,18 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://img.webike-cdn.net/@news/wp-content/uploads/2026/12/627609_eyecatch.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "Mercedes-Benz新「C-Class」房車德國發表 全長4766mm、PHEV系統最高395馬力 - 車訊網",
+      "summary": "Mercedes-Benz新「C-Class」房車德國發表 全長4766mm、PHEV系統最高395馬力 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/934000",
+      "source": "www.carnews.com",
+      "date": "2026-12-08 06:06",
+      "brand": "Mercedes-Benz",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261130_Ccass_YG_2.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
