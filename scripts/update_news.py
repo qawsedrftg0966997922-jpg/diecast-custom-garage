@@ -96,17 +96,17 @@ def title_key(title, source=""):
     value = clean_text(title).lower()
     source_name = clean_text(source).lower()
     if source_name:
-        value = re.sub(r"\\s*[-–—|｜:]\\s*" + re.escape(source_name) + r"\\s*$", "", value, flags=re.I)
+        value = re.sub(r"\s*[-–—|｜:]\s*" + re.escape(source_name) + r"\s*$", "", value, flags=re.I)
     # Google News appends the publisher name to many RSS headlines.
     value = re.sub(
-        r"\\s*[-–—|｜:]\\s*(businessfocus|經濟日報|聯合新聞網|udn|yahoo(?:新聞|汽車)?|"
+        r"\s*[-–—|｜:]\s*(businessfocus|經濟日報|聯合新聞網|udn|yahoo(?:新聞|汽車)?|"
         r"車訊網|u-car新聞|自由時報|蘋果新聞網|汽車之家|新浪汽車|網易汽車|"
-        r"carnews|motor1|carscoops|autocar|motortrend|car and driver)\\s*$",
+        r"carnews|motor1|carscoops|autocar|motortrend|car and driver)\s*$",
         "",
         value,
         flags=re.I,
     )
-    return re.sub(r"[^a-z0-9\\u3400-\\u9fff]+", "", value)
+    return re.sub(r"[^a-z0-9\u3400-\u9fff]+", "", value)
 
 def translate_zh(text):
     global _translation_count, _translation_disabled
