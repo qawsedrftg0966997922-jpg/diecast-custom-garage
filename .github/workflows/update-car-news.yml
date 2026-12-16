@@ -42,12 +42,12 @@ jobs:
           git commit -m "Update global new car news"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
-            git rebase origin/main
+            git rebase -X theirs origin/main
             if git push origin HEAD:main; then
               exit 0
             fi
             echo "Push raced with another DCG workflow; retrying ($attempt/5)."
-            sleep 3
+            sleep 5
           done
           echo "Could not push news update after 5 attempts."
           exit 1
