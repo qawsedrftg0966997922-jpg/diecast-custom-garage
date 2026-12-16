@@ -27,7 +27,7 @@ button,.btn{display:inline-block;padding:10px 15px;border:1px solid var(--gold);
 <div class="summary">
 <div class="stat"><small>目前項目數</small><strong id="itemsCount">0</strong></div>
 <div class="stat"><small>材料與零件總額</small><strong id="grandTotal">NT$ 0</strong></div>
-<div class="stat"><small>每台模型平均成本</small><strong id="average">NT$ 0</strong></div>
+<div class="stat"><small>平均單項成本</small><strong id="average">NT$ 0</strong></div>
 </div>
 <section class="panel">
 <h2>01｜改裝專案資料</h2>
@@ -50,7 +50,7 @@ button,.btn{display:inline-block;padding:10px 15px;border:1px solid var(--gold);
 <section class="panel">
 <h2>03｜費用明細</h2>
 <div class="tablewrap"><table><thead><tr><th>品項</th><th>分類</th><th class="num">數量</th><th class="num">單價</th><th class="num">小計</th><th>操作</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">尚未新增項目</td></tr></tbody></table></div>
-<div class="actions"><button id="export">匯出 CSV 明細</button><button id="backup" class="secondary">備份專案 JSON</button><button id="clear" class="danger">清空明細</button></div>
+<div class="actions"><button id="export">匯出 CSV 明細</button><button id="backup" class="secondary">匯出 JSON 備份</button><button id="import" class="secondary">匯入 JSON 備份</button><input id="importFile" type="file" accept=".json,application/json" hidden><button id="clear" class="danger">清空明細</button></div>
 <p class="status" id="status" role="status" aria-live="polite">資料會自動儲存在目前裝置的瀏覽器。</p>
 </section>
 <div class="note">計算方式：每項小計＝數量 × 單價；總額為所有項目小計加總。此工具只作個人預算紀錄，不代表商品市價。資料保存在目前瀏覽器，不會自動上傳或跨裝置同步；建議定期匯出備份。</div>
@@ -86,10 +86,27 @@ $('add').addEventListener('click',()=>{
  $('itemName').value='';$('quantity').value='1';$('unitPrice').value='';$('formStatus').textContent='已加入項目。';save();render();
 });
 ['projectName','projectBrand'].forEach(id=>$(id).addEventListener('change',()=>{state.name=$('projectName').value.trim();state.brand=$('projectBrand').value.trim();save()}));
+$('import').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async event=>{
+ const file=event.target.files&&event.target.files[0];if(!file)return;
+ try{
+  if(file.size>1024*1024)throw new Error('檔案超過 1 MB，請選擇較小的備份。');
+  const parsed=JSON.parse(await file.text());
+  if(!parsed||!Array.isArray(parsed.items)||parsed.items.length>1000)throw new Error('備份格式不正確或項目數量過多。');
+  const items=parsed.items.map(x=>{
+   const qty=Number(x.qty),price=Number(x.price),name=String(x.name||'').trim();
+   if(!name||name.length>80||!Number.isInteger(qty)||qty<1||qty>9999||!Number.isFinite(price)||price<0||price>9999999)throw new Error('備份中有不正確的品項、數量或單價。');
+   return {name,category:String(x.category||'其他').slice(0,30),qty,price};
+  });
+  state={name:String(parsed.name||'').slice(0,80),brand:String(parsed.brand||'').slice(0,60),items};
+  save();render();$('status').textContent='備份匯入成功，共 '+items.length+' 個項目。';
+ }catch(error){$('status').textContent='匯入失敗：'+error.message;}
+ event.target.value='';
+});
 $('clear').addEventListener('click',()=>{if(!confirm('確定清空這個專案的所有費用明細？'))return;state.items=[];save();render()});
 $('backup').addEventListener('click',()=>download('dcg-budget-backup.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),'application/json'));
 $('export').addEventListener('click',()=>{
- const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const esc=v=>{let s=String(v??'');if(/^[=+@\\-\\t\\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  const lines=[['模型車款',state.name],['品牌／比例',state.brand],[],['品項','分類','數量','單價(NT$)','小計(NT$)'],...state.items.map(x=>[x.name,x.category,x.qty,x.price,x.qty*x.price]),['','','','總計',state.items.reduce((s,x)=>s+x.qty*x.price,0)]];
  download('dcg-budget.csv','\uFEFF'+lines.map(row=>row.map(esc).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 });
