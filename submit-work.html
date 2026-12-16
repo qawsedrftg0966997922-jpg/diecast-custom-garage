@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Diecast Custom Garage 改裝作品投稿工具，整理 1:64 模型車品牌、改裝項目、工具材料與作品說明，分享至 DCG 車友論壇。">
+<meta name="theme-color" content="#101010">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/submit-work.html">
+<title>改裝作品投稿｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.7}a{color:inherit;text-decoration:none}a:hover{color:var(--gold2)}
+header{border-bottom:1px solid var(--line);padding:16px 22px}.top,main{max-width:980px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:13px;letter-spacing:2px;color:var(--gold2);font-weight:800}
+main{padding:38px 22px 70px}.tag{font-size:12px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(28px,5vw,40px);margin:8px 0}.muted{color:var(--muted);font-size:14px}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin-top:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}label{font-size:12px;color:#d1c8b8}
+input,select,textarea{width:100%;padding:11px 12px;background:#111;color:var(--text);border:1px solid #49433a;border-radius:2px;font:inherit}textarea{min-height:110px;resize:vertical}input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+button,.btn{display:inline-block;padding:10px 15px;background:var(--gold);border:1px solid var(--gold);color:#17130b;font-weight:700;cursor:pointer;font:inherit;text-decoration:none}.secondary{background:transparent;color:var(--gold2)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.preview img{width:125px;height:95px;object-fit:cover;border:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111;border:1px solid var(--line);padding:14px;color:#e8dfcd;font:13px/1.7 ui-monospace,monospace;min-height:120px}
+.notice{font-size:12px;color:#c9b88e;margin-top:10px}footer{text-align:center;padding:22px;border-top:1px solid var(--line);font-size:12px;color:#888}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.full{grid-column:auto}main{padding-top:28px}}
+</style></head>
+<body>
+<header><div class="top"><a class="logo" href="./">DIECAST CUSTOM GARAGE</a><a href="./">返回首頁</a></div></header>
+<main>
+<div class="tag">DCG / SHARE YOUR BUILD</div><h1>改裝作品投稿</h1>
+<p class="muted">把作品資料整理成一篇完整投稿，再前往 DCG 車友論壇發布。你可以先選照片預覽，投稿時仍需在論壇貼文編輯器中自行附上照片。</p>
+<section class="panel">
+<form id="workForm">
+<div class="grid">
+<div class="field"><label for="nickname">投稿暱稱</label><input id="nickname" maxlength="40" placeholder="例如：DCG 車友"></div>
+<div class="field"><label for="car">模型車款 *</label><input id="car" maxlength="100" required placeholder="例如：Nissan Skyline GT-R"></div>
+<div class="field"><label for="brand">模型品牌</label><select id="brand"><option>Tomica</option><option>Tomica Limited Vintage</option><option>Mini GT</option><option>AR Box</option><option>Tarmac Works</option><option>INNO64</option><option>POP RACE</option><option>Para64</option><option>Hobby Japan</option><option>Kyosho</option><option>LCD Models</option><option>其他</option></select></div>
+<div class="field"><label for="scale">比例</label><select id="scale"><option>1:64</option><option>1:43</option><option>1:24</option><option>1:18</option><option>其他</option></select></div>
+<div class="field"><label for="type">改裝類型</label><select id="type"><option>輪圈／輪胎</option><option>車身烤漆／塗裝</option><option>底盤／車高</option><option>內裝細節</option><option>燈具／透明件</option><option>全車改裝</option><option>其他</option></select></div>
+<div class="field"><label for="tools">使用工具／材料</label><input id="tools" maxlength="200" placeholder="例如：鑷子、模型漆、輪圈套件"></div>
+<div class="field full"><label for="description">作品介紹 *</label><textarea id="description" maxlength="1500" required placeholder="分享改裝靈感、施工過程、遇到的問題與完成後的特色。"></textarea></div>
+<div class="field full"><label for="photos">作品照片（本機預覽）</label><input id="photos" type="file" accept="image/*" multiple><div id="preview" class="preview"></div><p class="notice">照片只在目前裝置預覽，不會自動上傳或儲存到網站。請在論壇發布時重新附加照片。</p></div>
+</div>
+<div class="actions"><button type="submit">產生投稿內容</button><button type="button" class="secondary" id="saveDraft">儲存本機草稿</button><button type="button" class="secondary" id="clear">清除表單</button></div>
+</form>
+</section>
+<section class="panel"><h2 style="font-size:19px;margin-top:0">投稿內容預覽</h2><pre id="output">填寫上方資料後，按「產生投稿內容」。</pre><div class="actions"><button id="copy" type="button">複製投稿內容</button><a class="btn secondary" href="https://diecastcustomgarage.freeflarum.com/" target="_blank" rel="noopener noreferrer">前往 DCG 車友論壇</a></div><p id="status" class="notice" role="status" aria-live="polite"></p></section>
+</main><footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
+<script>
+const $=id=>document.getElementById(id),ids=["nickname","car","brand","scale","type","tools","description"];
+function build(){const v=Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));if(!v.car||!v.description){$("status").textContent="請先填寫模型車款與作品介紹。";return ""}return [
+"# "+v.car+"｜DCG 改裝作品分享","",
+"**投稿暱稱：** "+(v.nickname||"DCG 車友"),
+"**模型品牌：** "+v.brand,
+"**比例：** "+v.scale,
+"**改裝類型：** "+v.type,
+"**使用工具／材料：** "+(v.tools||"未填寫"),"",
+"## 作品介紹","",v.description,"",
+"## 照片","請於論壇貼文時附上作品照片。","",
+"— Diecast Custom Garage"
+].join("\n")}
+$("workForm").addEventListener("submit",e=>{e.preventDefault();const result=build();if(result){$("output").textContent=result;$("status").textContent="投稿內容已產生，請複製後到論壇發布。"}});
+$("copy").addEventListener("click",async()=>{const text=$("output").textContent;if(text.startsWith("填寫上方")){$("status").textContent="請先產生投稿內容。";return}try{await navigator.clipboard.writeText(text);$("status").textContent="已複製投稿內容。"}catch{$("status").textContent="無法自動複製，請長按預覽文字自行複製。"}});
+$("saveDraft").addEventListener("click",()=>{const data=Object.fromEntries(ids.map(id=>[id,$(id).value]));localStorage.setItem("dcg_work_draft",JSON.stringify(data));$("status").textContent="草稿已儲存在這台裝置的瀏覽器。"});
+function restore(){try{const d=JSON.parse(localStorage.getItem("dcg_work_draft")||"{}");ids.forEach(id=>{if(d[id])$(id).value=d[id]})}catch{}}
+$("clear").addEventListener("click",()=>{if(!confirm("確定清除表單與本機草稿？"))return;$("workForm").reset();localStorage.removeItem("dcg_work_draft");$("preview").replaceChildren();$("output").textContent="填寫上方資料後，按「產生投稿內容」。";$("status").textContent="已清除。"});
+$("photos").addEventListener("change",e=>{const root=$("preview");root.replaceChildren();[...e.target.files].slice(0,8).forEach(file=>{if(!file.type.startsWith("image/"))return;const img=document.createElement("img");img.alt="作品照片預覽";img.src=URL.createObjectURL(file);root.appendChild(img)})});
+restore();
+</script></body></html>
