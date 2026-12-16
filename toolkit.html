@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DCG 1:64 模型車改裝工具清單，整理拆解、底盤處理、輪圈更換、塗裝與細節工具，支援勾選進度及本機保存。">
+<meta name="theme-color" content="#101010">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/toolkit.html">
+<title>1:64 模型車改裝工具清單｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.75}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);padding:18px 22px}.top{max-width:980px;margin:auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:13px;letter-spacing:2px;font-weight:800;color:var(--gold2)}
+main{max-width:980px;margin:auto;padding:42px 22px 70px}.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.intro{color:var(--muted);max-width:720px}
+.progress{margin:25px 0;padding:18px;background:#1b1915;border:1px solid #594a2e}.progressrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.track{height:9px;background:#35312a;margin-top:12px;overflow:hidden}.bar{height:100%;width:0;background:var(--gold);transition:width .2s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.group{border:1px solid var(--line);background:var(--panel);padding:20px}.group h2{font-size:18px;color:var(--gold2);margin:0 0 12px}.item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-top:1px solid #302d28;font-size:14px}.item input{accent-color:var(--gold);width:18px;height:18px;margin-top:3px;flex:0 0 auto}.item small{display:block;color:var(--muted);font-size:12px}.item.done span{text-decoration:line-through;color:#888}
+.note{margin:20px 0;padding:15px 17px;border-left:3px solid var(--gold);background:#1a1814;color:#c9c1b2;font-size:13px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}.btn{padding:10px 15px;border:1px solid var(--gold);background:var(--gold);color:#15120b;font-weight:700;cursor:pointer}.btn.secondary{background:transparent;color:var(--gold2)}.status{font-size:12px;color:var(--muted);min-height:22px}
+@media(max-width:650px){main{padding-top:30px}.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="brand" href="./">DIECAST CUSTOM GARAGE</a><a href="./">返回 DCG 首頁</a></div></header>
+<main>
+<div class="eyebrow">DCG ／ WORKSHOP</div>
+<h1>1:64 模型車改裝工具清單</h1>
+<p class="intro">依照改裝階段整理常用工具。勾選你已經準備好的項目，系統會在目前裝置自動保存進度，方便下次採購或整理工作桌。</p>
+<section class="progress" aria-label="準備進度">
+ <div class="progressrow"><strong>我的工具準備進度</strong><span id="count">0 / 0 項</span></div>
+ <div class="track"><div class="bar" id="bar"></div></div>
+</section>
+<div class="grid" id="groups">
+<section class="group"><h2>01｜基礎拆解與固定</h2>
+<label class="item"><input type="checkbox" data-key="tweezers"><span>精密鑷子<small>夾取小零件、貼紙與細部配件</small></span></label>
+<label class="item"><input type="checkbox" data-key="screwdriver"><span>微型螺絲起子組<small>依模型螺絲規格選擇合適批頭</small></span></label>
+<label class="item"><input type="checkbox" data-key="mat"><span>防滑工作墊<small>避免零件滾落，保護車漆與桌面</small></span></label>
+<label class="item"><input type="checkbox" data-key="tray"><span>零件收納盤<small>拆解時分類保存螺絲與小零件</small></span></label>
+</section>
+<section class="group"><h2>02｜鑽孔與底盤處理</h2>
+<label class="item"><input type="checkbox" data-key="pinvise"><span>手動微型鑽孔器<small>較容易控制力度，適合精細作業</small></span></label>
+<label class="item"><input type="checkbox" data-key="bits"><span>微型鑽頭組<small>先確認尺寸，避免鑽頭過大</small></span></label>
+<label class="item"><input type="checkbox" data-key="clamp"><span>模型固定夾具<small>固定車身，避免加工時滑動</small></span></label>
+<label class="item"><input type="checkbox" data-key="file"><span>細目模型銼刀<small>修整毛邊，少量多次處理</small></span></label>
+</section>
+<section class="group"><h2>03｜塗裝與表面整理</h2>
+<label class="item"><input type="checkbox" data-key="brush"><span>細節筆刷<small>適合小面積補色與細節上色</small></span></label>
+<label class="item"><input type="checkbox" data-key="paint"><span>模型專用顏料<small>先在不明顯處測試相容性</small></span></label>
+<label class="item"><input type="checkbox" data-key="mask"><span>模型遮蓋膠帶<small>保護不需上色的區域</small></span></label>
+<label class="item"><input type="checkbox" data-key="sandpaper"><span>細目砂紙／海綿砂<small>由較細目數開始，避免磨穿漆面</small></span></label>
+</section>
+<section class="group"><h2>04｜輪圈、細節與安全</h2>
+<label class="item"><input type="checkbox" data-key="wheels"><span>替換輪圈與輪軸<small>確認比例、軸距與輪拱空間</small></span></label>
+<label class="item"><input type="checkbox" data-key="glue"><span>模型用膠／黏著劑<small>依材質選用，避免白化或腐蝕</small></span></label>
+<label class="item"><input type="checkbox" data-key="glasses"><span>護目鏡<small>鑽孔、切削時保護眼睛</small></span></label>
+<label class="item"><input type="checkbox" data-key="masking"><span>防塵口罩與通風設備<small>噴塗或打磨時依材料安全指示防護</small></span></label>
+</section>
+</div>
+<div class="note">安全提醒：鑽孔、切削及噴塗可能造成碎屑、粉塵或化學氣體。請在通風環境操作、固定模型並配戴適當防護具；不熟悉電動工具時，先使用手動工具並請有經驗的成人協助。</div>
+<div class="actions"><button class="btn" id="export">匯出清單備份</button><button class="btn secondary" id="reset">清除勾選</button><a class="btn secondary" href="submit-work.html">前往作品投稿</a></div>
+<p class="status" id="status" role="status" aria-live="polite">勾選狀態只保存在目前瀏覽器，不會自動同步到其他裝置。</p>
+</main>
+<script>
+const boxes=[...document.querySelectorAll('input[type="checkbox"]')],storageKey='dcg_toolkit_v1';
+function update(save=true){const done=boxes.filter(x=>x.checked).length;document.getElementById('count').textContent=done+' / '+boxes.length+' 項';document.getElementById('bar').style.width=(done/boxes.length*100)+'%';boxes.forEach(x=>x.closest('.item').classList.toggle('done',x.checked));if(save){try{localStorage.setItem(storageKey,JSON.stringify(boxes.filter(x=>x.checked).map(x=>x.dataset.key)));document.getElementById('status').textContent='已自動保存於目前裝置。';}catch{document.getElementById('status').textContent='瀏覽器不允許本機保存，請使用匯出備份。';}}}
+try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');boxes.forEach(x=>x.checked=saved.includes(x.dataset.key));}catch{}
+boxes.forEach(x=>x.addEventListener('change',()=>update()));
+document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);update();});
+document.getElementById('export').addEventListener('click',()=>{const data={site:'Diecast Custom Garage',exportedAt:new Date().toISOString(),checked:boxes.filter(x=>x.checked).map(x=>x.dataset.key)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dcg-toolkit-backup.json';a.click();URL.revokeObjectURL(url);document.getElementById('status').textContent='已匯出工具清單備份。';});
+update(false);
+</script>
+</body>
+</html>
