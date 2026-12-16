@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DCG 1:64 模型車改裝預算計算器，記錄模型車、輪圈、輪胎、塗料與工具材料費用，自動統計總成本並匯出紀錄。">
+<meta name="theme-color" content="#101010"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/budget.html">
+<title>1:64 模型車改裝預算計算器｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.75}a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--line);padding:17px 22px}.top,main{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:13px;letter-spacing:2px;font-weight:800}
+main{padding:40px 22px 75px}.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(30px,5vw,44px);margin:8px 0}.intro{color:var(--muted);max-width:760px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.stat{background:#1b1915;border:1px solid #594a2e;padding:17px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:25px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:17px 0}.panel h2{font-size:18px;color:var(--gold2);margin:0 0 14px}
+label{display:block;font-size:13px;color:#d8d1c4}input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;background:#111;border:1px solid #514936;color:var(--text);border-radius:0;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.formgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,.btn{display:inline-block;padding:10px 15px;border:1px solid var(--gold);background:var(--gold);color:#15120b;font-weight:700;cursor:pointer;font-size:13px}.secondary{background:transparent;color:var(--gold2)}.danger{border-color:#85534a;color:#f1b6aa;background:transparent}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #38332a}th{color:var(--gold2);font-weight:600}td{color:#d4cec2}.num{text-align:right;font-variant-numeric:tabular-nums}.empty{text-align:center;color:var(--muted);padding:25px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.note{padding:13px 16px;border-left:3px solid var(--gold);background:#1a1814;color:#c9c1b2;font-size:12px}.status{min-height:22px;color:var(--muted);font-size:12px}
+@media(max-width:700px){main{padding-top:28px}.summary{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.formgrid label:first-child{grid-column:1/-1}}
+@media(max-width:430px){.formgrid,.twocol{grid-template-columns:1fr}.formgrid label:first-child{grid-column:auto}}
+</style></head><body>
+<header><div class="top"><a class="logo" href="./">DIECAST CUSTOM GARAGE</a><a href="./">返回 DCG 首頁</a></div></header>
+<main>
+<div class="eyebrow">DCG / BUILD COST PLANNER</div><h1>1:64 改裝預算計算器</h1>
+<p class="intro">建立每台模型車的改裝成本清單。輸入零件、材料與工具費用，系統會自動計算小計及總額，方便規劃預算與回顧每次改裝支出。</p>
+<div class="summary">
+<div class="stat"><small>目前項目數</small><strong id="itemsCount">0</strong></div>
+<div class="stat"><small>材料與零件總額</small><strong id="grandTotal">NT$ 0</strong></div>
+<div class="stat"><small>每台模型平均成本</small><strong id="average">NT$ 0</strong></div>
+</div>
+<section class="panel">
+<h2>01｜改裝專案資料</h2>
+<div class="twocol">
+<label>模型車款名稱<input id="projectName" maxlength="80" placeholder="例如：Tomica Nissan GT-R"></label>
+<label>品牌／比例<input id="projectBrand" maxlength="60" placeholder="例如：Tomica／1:64"></label>
+</div>
+</section>
+<section class="panel">
+<h2>02｜新增材料與零件</h2>
+<div class="formgrid">
+<label>品項名稱<input id="itemName" maxlength="80" placeholder="例如：改裝輪圈"></label>
+<label>分類<select id="category"><option>模型車本體</option><option>輪圈／輪胎</option><option>塗料／耗材</option><option>工具</option><option>配件／零件</option><option>運費</option><option>其他</option></select></label>
+<label>數量<input id="quantity" type="number" min="1" max="9999" step="1" value="1"></label>
+<label>單價（NT$）<input id="unitPrice" type="number" min="0" max="9999999" step="1" placeholder="0"></label>
+</div>
+<div class="actions"><button id="add">＋ 加入項目</button></div>
+<p class="status" id="formStatus" role="status" aria-live="polite"></p>
+</section>
+<section class="panel">
+<h2>03｜費用明細</h2>
+<div class="tablewrap"><table><thead><tr><th>品項</th><th>分類</th><th class="num">數量</th><th class="num">單價</th><th class="num">小計</th><th>操作</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">尚未新增項目</td></tr></tbody></table></div>
+<div class="actions"><button id="export">匯出 CSV 明細</button><button id="backup" class="secondary">備份專案 JSON</button><button id="clear" class="danger">清空明細</button></div>
+<p class="status" id="status" role="status" aria-live="polite">資料會自動儲存在目前裝置的瀏覽器。</p>
+</section>
+<div class="note">計算方式：每項小計＝數量 × 單價；總額為所有項目小計加總。此工具只作個人預算紀錄，不代表商品市價。資料保存在目前瀏覽器，不會自動上傳或跨裝置同步；建議定期匯出備份。</div>
+<div class="actions"><a class="btn secondary" href="collection.html">我的模型車收藏</a><a class="btn secondary" href="toolkit.html">改裝工具清單</a><a class="btn secondary" href="guides.html">改裝教學</a></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),key='dcg_budget_projects_v1';
+let state={name:'',brand:'',items:[]};
+const money=n=>'NT$ '+Number(n||0).toLocaleString('zh-TW',{maximumFractionDigits:0});
+function save(){try{localStorage.setItem(key,JSON.stringify(state));$('status').textContent='已自動保存於目前裝置。'}catch{$('status').textContent='無法自動保存，請使用 JSON 備份。'}}
+function render(){
+ $('projectName').value=state.name;$('projectBrand').value=state.brand;
+ $('itemsCount').textContent=state.items.length;
+ const total=state.items.reduce((s,x)=>s+x.qty*x.price,0);
+ $('grandTotal').textContent=money(total);
+ $('average').textContent=money(state.items.length?total/state.items.length:0);
+ $('rows').innerHTML='';
+ if(!state.items.length){$('rows').innerHTML='<tr><td colspan="6" class="empty">尚未新增項目</td></tr>';return;}
+ state.items.forEach((x,i)=>{
+  const tr=document.createElement('tr');
+  const vals=[x.name,x.category,String(x.qty),money(x.price),money(x.qty*x.price)];
+  vals.forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j>=2)td.className='num';tr.appendChild(td)});
+  const td=document.createElement('td'),btn=document.createElement('button');btn.className='danger';btn.textContent='刪除';btn.addEventListener('click',()=>{state.items.splice(i,1);save();render()});td.appendChild(btn);tr.appendChild(td);$('rows').appendChild(tr);
+ });
+}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('add').addEventListener('click',()=>{
+ const name=$('itemName').value.trim(),qty=Number($('quantity').value),price=Number($('unitPrice').value);
+ if(!name){$('formStatus').textContent='請先輸入品項名稱。';$('itemName').focus();return;}
+ if(!Number.isInteger(qty)||qty<1||qty>9999||!Number.isFinite(price)||price<0||price>9999999){$('formStatus').textContent='請確認數量及單價，數量至少為 1，金額不可為負數。';return;}
+ state.name=$('projectName').value.trim();state.brand=$('projectBrand').value.trim();
+ state.items.push({name,category:$('category').value,qty,price});
+ $('itemName').value='';$('quantity').value='1';$('unitPrice').value='';$('formStatus').textContent='已加入項目。';save();render();
+});
+['projectName','projectBrand'].forEach(id=>$(id).addEventListener('change',()=>{state.name=$('projectName').value.trim();state.brand=$('projectBrand').value.trim();save()}));
+$('clear').addEventListener('click',()=>{if(!confirm('確定清空這個專案的所有費用明細？'))return;state.items=[];save();render()});
+$('backup').addEventListener('click',()=>download('dcg-budget-backup.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),'application/json'));
+$('export').addEventListener('click',()=>{
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const lines=[['模型車款',state.name],['品牌／比例',state.brand],[],['品項','分類','數量','單價(NT$)','小計(NT$)'],...state.items.map(x=>[x.name,x.category,x.qty,x.price,x.qty*x.price]),['','','','總計',state.items.reduce((s,x)=>s+x.qty*x.price,0)]];
+ download('dcg-budget.csv','\uFEFF'+lines.map(row=>row.map(esc).join(',')).join('\r\n'),'text/csv;charset=utf-8');
+});
+try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.items))state={name:String(parsed.name||''),brand:String(parsed.brand||''),items:parsed.items.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))&&Number.isFinite(Number(x.price))).map(x=>({name:x.name,category:String(x.category||'其他'),qty:Number(x.qty),price:Number(x.price)}))}}}catch{}
+render();
+</script></body></html>
