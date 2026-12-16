@@ -34,6 +34,11 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
  <div class="stat"><strong id="owned">0</strong><span>已入手</span></div>
  <div class="stat"><strong id="budget">$0</strong><span>已記錄購入金額</span></div>
 </div>
+<section class="panel" style="margin:18px 0" aria-labelledby="brandStatsTitle">
+<h2 id="brandStatsTitle">品牌收藏統計</h2>
+<p class="small">依照目前收藏清單統計各品牌數量；新增、編輯或刪除資料後會即時更新。</p>
+<div id="brandStats"><p class="empty">新增模型車後，即可查看品牌分布。</p></div>
+</section>
 <section class="panel" aria-labelledby="formTitle">
 <h2 id="formTitle">新增收藏</h2>
 <form id="carForm">
@@ -93,6 +98,18 @@ function render(){
  if(sort==="price")rows.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
  if(sort==="new")rows.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
  $("total").textContent=cars.length;$("owned").textContent=cars.filter(c=>c.status==="已入手").length;$("budget").textContent="$"+money(cars.filter(c=>c.status==="已入手").reduce((s,c)=>s+Number(c.price||0),0));$("resultCount").textContent="顯示 "+rows.length+" / "+cars.length+" 筆";
+ const brandRoot=$("brandStats");brandRoot.replaceChildren();
+ const brandCounts={};cars.forEach(c=>{const b=String(c.brand||"其他");brandCounts[b]=(brandCounts[b]||0)+1});
+ const brandEntries=Object.entries(brandCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"zh-Hant"));
+ if(!brandEntries.length){const p=document.createElement("p");p.className="empty";p.textContent="新增模型車後，即可查看品牌分布。";brandRoot.appendChild(p)}
+ else brandEntries.forEach(([brand,count])=>{
+  const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:minmax(100px,1fr) 3fr auto;gap:12px;align-items:center;margin:12px 0";
+  const name=document.createElement("span");name.textContent=brand;name.style.cssText="font-size:13px;color:#d8d1c4;overflow-wrap:anywhere";
+  const track=document.createElement("div");track.style.cssText="height:9px;background:#34302a;overflow:hidden";
+  const bar=document.createElement("div");bar.style.cssText="height:100%;background:linear-gradient(90deg,#9b7a3d,#e0c27b);width:"+Math.round(count/cars.length*100)+"%";track.appendChild(bar);
+  const amount=document.createElement("strong");amount.textContent=count+" 台";amount.style.cssText="font-size:12px;color:#e0c27b;white-space:nowrap";
+  row.append(name,track,amount);brandRoot.appendChild(row);
+ });
  const root=$("list");root.replaceChildren();
  if(!rows.length){const e=document.createElement("div");e.className="empty";e.textContent=cars.length?"沒有符合條件的收藏。":"目前還沒有收藏，先新增第一台模型車吧！";root.appendChild(e);return}
  rows.forEach(c=>{
