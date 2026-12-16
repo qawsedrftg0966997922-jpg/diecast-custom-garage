@@ -106,7 +106,7 @@ $('importFile').addEventListener('change',async event=>{
 $('clear').addEventListener('click',()=>{if(!confirm('確定清空這個專案的所有費用明細？'))return;state.items=[];save();render()});
 $('backup').addEventListener('click',()=>download('dcg-budget-backup.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),'application/json'));
 $('export').addEventListener('click',()=>{
- const esc=v=>{let s=String(v??'');if(/^[=+@\\-\\t\\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
+ const esc=v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
  const lines=[['模型車款',state.name],['品牌／比例',state.brand],[],['品項','分類','數量','單價(NT$)','小計(NT$)'],...state.items.map(x=>[x.name,x.category,x.qty,x.price,x.qty*x.price]),['','','','總計',state.items.reduce((s,x)=>s+x.qty*x.price,0)]];
  download('dcg-budget.csv','\uFEFF'+lines.map(row=>row.map(esc).join(',')).join('\r\n'),'text/csv;charset=utf-8');
 });
