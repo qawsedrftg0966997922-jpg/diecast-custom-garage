@@ -91,6 +91,23 @@ def is_relevant(title, summary):
         return True
     return has_scale_context and has_news_context
 
+def title_key(title, source=""):
+    """Normalize syndicated headlines so the same story is not shown twice."""
+    value = clean_text(title).lower()
+    source_name = clean_text(source).lower()
+    if source_name:
+        value = re.sub(r"\\s*[-–—|｜:]\\s*" + re.escape(source_name) + r"\\s*$", "", value, flags=re.I)
+    # Google News appends the publisher name to many RSS headlines.
+    value = re.sub(
+        r"\\s*[-–—|｜:]\\s*(businessfocus|經濟日報|聯合新聞網|udn|yahoo(?:新聞|汽車)?|"
+        r"車訊網|u-car新聞|自由時報|蘋果新聞網|汽車之家|新浪汽車|網易汽車|"
+        r"carnews|motor1|carscoops|autocar|motortrend|car and driver)\\s*$",
+        "",
+        value,
+        flags=re.I,
+    )
+    return re.sub(r"[^a-z0-9\\u3400-\\u9fff]+", "", value)
+
 def translate_zh(text):
     global _translation_count, _translation_disabled
     if not text:
@@ -210,22 +227,29 @@ def main():
 
     recent_cutoff = datetime.now(TZ_TW) - timedelta(days=RECENT_KEEP_DAYS)
     retained = 0
+    # Keep at most two recent carryovers, and compare normalized headlines
+    # rather than RSS URLs so syndicated copies of one story collapse to one item.
+    existing_keys = {title_key(item.get("title_zh") or item.get("title", ""), item.get("source", "")) for item in items}
     for old_item in previous_items:
+        if retained >= 2:
+            break
         try:
             old_date = datetime.strptime(old_item.get("date", "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TZ_TW)
         except (TypeError, ValueError):
             continue
         if old_date < recent_cutoff:
             continue
-        if any(item.get("link") == old_item.get("link") for item in items):
+        old_key = title_key(old_item.get("title_zh") or old_item.get("title", ""), old_item.get("source", ""))
+        if not old_key or old_key in existing_keys:
             continue
         carried = dict(old_item)
         carried["carryover"] = True
         items.append(carried)
+        existing_keys.add(old_key)
         retained += 1
 
     if today_count == 0:
-        print(f"No fresh news dated today; retained {retained} recent item(s) from the previous run.")
+        print(f"No fresh news dated today; retained {retained} unique recent item(s) from the previous run.")
 
     items.sort(key=lambda item: item["date"], reverse=True)
     for item in items[:MAX_ITEMS]:
