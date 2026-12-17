@@ -28,7 +28,7 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <main>
 <div class="kicker">DCG / MY COLLECTION</div>
 <h1>我的模型車收藏</h1>
-<p class="intro">建立自己的 1:64 收藏清單，記錄品牌、車款、購入價格與收藏狀態。資料保存在目前使用的瀏覽器中。</p>
+<p class="intro">建立自己的 1:64 收藏清單，資料會同步儲存於 DCG 雲端。每筆收藏可自行選擇私人或公開。</p>
 <div class="stats">
  <div class="stat"><strong id="total">0</strong><span>收藏總數</span></div>
  <div class="stat"><strong id="owned">0</strong><span>已入手</span></div>
@@ -50,6 +50,7 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
  <div class="field"><label for="price">購入價格（NT$，選填）</label><input id="price" type="number" min="0" step="1" placeholder="例如：350"></div>
  <div class="field"><label for="date">購入日期（選填）</label><input id="date" type="date"></div>
  <div class="field full"><label for="notes">備註（選填）</label><textarea id="notes" maxlength="500" placeholder="版本、顏色、盒況、購買地點等"></textarea></div>
+ <div class="field full"><label><input id="isPublic" type="checkbox" style="width:auto;margin-right:8px">公開這筆收藏（其他人可透過分享連結查看）</label><p class="small">預設不公開；只有你勾選的收藏會出現在公開清單。</p></div>
 </div>
 <div class="actions"><button id="saveBtn" type="submit">加入收藏清單</button><button id="cancelEdit" class="secondary" type="button" hidden>取消編輯</button></div>
 <p class="notice" id="formMessage" role="status" aria-live="polite"></p>
@@ -69,66 +70,83 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <h2>資料備份與還原</h2>
 <p class="small">可將收藏清單匯出成 JSON 備份，日後在同一頁面匯入還原；也可匯出 CSV，使用試算表整理。</p>
 <div class="actions"><button type="button" id="exportJson">匯出 JSON 備份</button><button type="button" class="secondary" id="exportCsv">匯出 CSV</button><label class="button secondary" for="importFile">匯入 JSON 備份</label><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-<p class="notice" id="backupMessage" role="status" aria-live="polite">提醒：資料只存在這台裝置、這個瀏覽器，不會自動同步到其他手機或電腦。請定期下載備份。</p>
+<p class="notice" id="backupMessage" role="status" aria-live="polite">收藏資料已改為雲端儲存，登入同一個 DCG 會員帳號即可跨裝置同步。</p>
+<p class="small" id="shareArea"></p>
+<div class="actions"><button type="button" class="secondary" id="importLocal">匯入這台裝置的舊收藏</button><a class="button secondary" href="member.html">會員專區</a></div>
 </section>
 </main>
 <footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
-<script>
-const KEY="dcg_collection_v1";
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://fevdtmokwtvgqhwrnotu.supabase.co';
+const SUPABASE_KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
+const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let cars=[],editingId=null;
-function load(){try{const value=JSON.parse(localStorage.getItem(KEY)||"[]");cars=Array.isArray(value)?value:[]}catch{cars=[]}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(cars));render()}
-function escapeText(value){return String(value??"")}
-function money(value){return Number(value||0).toLocaleString("zh-TW")}
-function resetForm(){editingId=null;$("carForm").reset();$("formTitle").textContent="新增收藏";$("saveBtn").textContent="加入收藏清單";$("cancelEdit").hidden=true;$("formMessage").textContent=""}
-$("carForm").addEventListener("submit",event=>{
- event.preventDefault();const name=$("name").value.trim();if(!name){$("formMessage").textContent="請填寫車款名稱。";return}
- const record={id:editingId||("dcg-"+Date.now()+"-"+Math.random().toString(36).slice(2,7)),name,brand:$("brand").value,scale:$("scale").value,status:$("status").value,price:$("price").value===""?"":Number($("price").value),date:$("date").value,notes:$("notes").value.trim(),createdAt:editingId?(cars.find(x=>x.id===editingId)?.createdAt||Date.now()):Date.now()};
- if(editingId)cars=cars.map(x=>x.id===editingId?record:x);else cars.unshift(record);
- persist();resetForm();$("formMessage").textContent="收藏資料已儲存於目前瀏覽器。";
-});
-$("cancelEdit").addEventListener("click",resetForm);
-function editCar(id){const c=cars.find(x=>x.id===id);if(!c)return;editingId=id;$("name").value=c.name;$("brand").value=c.brand;$("scale").value=c.scale;$("status").value=c.status;$("price").value=c.price;$("date").value=c.date;$("notes").value=c.notes;$("formTitle").textContent="編輯收藏";$("saveBtn").textContent="儲存修改";$("cancelEdit").hidden=false;window.scrollTo({top:0,behavior:"smooth"})}
-function deleteCar(id){if(!confirm("確定要刪除這筆收藏資料嗎？"))return;cars=cars.filter(x=>x.id!==id);persist();if(editingId===id)resetForm()}
-function render(){
- const q=$("search").value.trim().toLocaleLowerCase(),status=$("filterStatus").value,sort=$("sort").value;
- const rows=cars.filter(c=>(!status||c.status===status)&&(!q||[c.name,c.brand,c.scale,c.status,c.notes].join(" ").toLocaleLowerCase().includes(q)));
- if(sort==="name")rows.sort((a,b)=>a.name.localeCompare(b.name,"zh-Hant"));
- if(sort==="price")rows.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
- if(sort==="new")rows.sort((a,b)=>Number(b.createdAt||0)-Number(a.createdAt||0));
- $("total").textContent=cars.length;$("owned").textContent=cars.filter(c=>c.status==="已入手").length;$("budget").textContent="$"+money(cars.filter(c=>c.status==="已入手").reduce((s,c)=>s+Number(c.price||0),0));$("resultCount").textContent="顯示 "+rows.length+" / "+cars.length+" 筆";
- const brandRoot=$("brandStats");brandRoot.replaceChildren();
- const brandCounts={};cars.forEach(c=>{const b=String(c.brand||"其他");brandCounts[b]=(brandCounts[b]||0)+1});
- const brandEntries=Object.entries(brandCounts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],"zh-Hant"));
- if(!brandEntries.length){const p=document.createElement("p");p.className="empty";p.textContent="新增模型車後，即可查看品牌分布。";brandRoot.appendChild(p)}
- else brandEntries.forEach(([brand,count])=>{
-  const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:minmax(100px,1fr) 3fr auto;gap:12px;align-items:center;margin:12px 0";
-  const name=document.createElement("span");name.textContent=brand;name.style.cssText="font-size:13px;color:#d8d1c4;overflow-wrap:anywhere";
-  const track=document.createElement("div");track.style.cssText="height:9px;background:#34302a;overflow:hidden";
-  const bar=document.createElement("div");bar.style.cssText="height:100%;background:linear-gradient(90deg,#9b7a3d,#e0c27b);width:"+Math.round(count/cars.length*100)+"%";track.appendChild(bar);
-  const amount=document.createElement("strong");amount.textContent=count+" 台";amount.style.cssText="font-size:12px;color:#e0c27b;white-space:nowrap";
-  row.append(name,track,amount);brandRoot.appendChild(row);
- });
- const root=$("list");root.replaceChildren();
- if(!rows.length){const e=document.createElement("div");e.className="empty";e.textContent=cars.length?"沒有符合條件的收藏。":"目前還沒有收藏，先新增第一台模型車吧！";root.appendChild(e);return}
- rows.forEach(c=>{
-  const item=document.createElement("article");item.className="item";const info=document.createElement("div");
-  const h=document.createElement("h3");h.textContent=c.name;info.appendChild(h);
-  const meta=document.createElement("div");meta.className="meta";meta.textContent=[c.brand,c.scale,c.status,c.price!==""?"NT$ "+money(c.price):"",c.date].filter(Boolean).join("　／　");info.appendChild(meta);
-  if(c.notes){const n=document.createElement("p");n.className="notes";n.textContent=c.notes;info.appendChild(n)}
-  const actions=document.createElement("div");actions.className="item-actions";
-  const edit=document.createElement("button");edit.className="secondary";edit.textContent="編輯";edit.addEventListener("click",()=>editCar(c.id));
-  const del=document.createElement("button");del.className="danger";del.textContent="刪除";del.addEventListener("click",()=>deleteCar(c.id));
-  actions.append(edit,del);item.append(info,actions);root.appendChild(item);
- });
+const LOCAL_KEY='dcg_collection_v1';
+let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null;
+function setMessage(text){$('backupMessage').textContent=text}
+function money(value){return Number(value||0).toLocaleString('zh-TW')}
+function escapeText(value){return String(value??'')}
+function resetForm(){editingId=null;$('carForm').reset();$('formTitle').textContent='新增收藏';$('saveBtn').textContent='加入收藏清單';$('cancelEdit').hidden=true;$('formMessage').textContent=''}
+function normalize(row){return {id:row.id,name:row.name,brand:row.brand||'其他',scale:row.scale||'1:64',status:row.status||'已入手',price:row.price??'',date:row.purchase_date||row.date||'',notes:row.notes||'',is_public:!!row.is_public,createdAt:row.created_at?new Date(row.created_at).getTime():Number(row.createdAt||Date.now())}}
+async function loadCloud(){
+ const params=new URLSearchParams(location.search);ownerId=params.get('member');
+ const {data:{user},error:userError}=await supabase.auth.getUser();
+ if(userError) throw userError;
+ currentUser=user;
+ publicMode=!!ownerId && (!currentUser||ownerId!==currentUser.id);
+ if(!ownerId&&!currentUser){$('formTitle').textContent='請先登入 DCG 會員';$('carForm').hidden=true;$('list').textContent='登入後即可管理自己的收藏。';$('backupMessage').textContent='請先登入會員，再使用雲端收藏功能。';const a=document.createElement('a');a.className='button';a.href=SITE_URL+'login.html';a.textContent='前往會員登入';$('list').appendChild(a);$('importLocal').disabled=true;return}
+ if(publicMode){$('carForm').hidden=true;$('backupMessage').textContent='這是會員分享的公開收藏清單。';$('importLocal').hidden=true;$('exportJson').hidden=true;$('exportCsv').hidden=true;$('importFile').parentElement.hidden=true;$('shareArea').textContent='公開收藏檢視模式';}
+ const target=ownerId||currentUser.id;
+ const {data,error}=await supabase.from('dcg_collections').select('*').eq('user_id',target).order('created_at',{ascending:false});
+ if(error) throw error;
+ cars=(data||[]).map(normalize);
+ if(!publicMode){$('shareArea').textContent='你的公開收藏分享連結：'+SITE_URL+'collection.html?member='+currentUser.id;const share=document.createElement('button');share.type='button';share.className='secondary';share.textContent='複製公開收藏連結';share.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE_URL+'collection.html?member='+currentUser.id);setMessage('公開收藏連結已複製。')}catch{setMessage('無法自動複製，請手動複製上方連結。')}});$('shareArea').appendChild(document.createTextNode('　'));$('shareArea').appendChild(share);}
+ render();
 }
-["search","filterStatus","sort"].forEach(id=>$(id).addEventListener(id==="search"?"input":"change",render));
-function download(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
-$("exportJson").addEventListener("click",()=>{download("dcg-collection-backup.json",JSON.stringify({version:1,exportedAt:new Date().toISOString(),items:cars},null,2),"application/json;charset=utf-8");$("backupMessage").textContent="JSON 備份已開始下載。"});
-$("exportCsv").addEventListener("click",()=>{const headers=["車款名稱","品牌","比例","收藏狀態","購入價格(NT$)","購入日期","備註"];const rows=cars.map(c=>[c.name,c.brand,c.scale,c.status,c.price,c.date,c.notes]);const cell=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const csv="\uFEFF"+[headers,...rows].map(r=>r.map(cell).join(",")).join("\r\n");download("dcg-collection.csv",csv,"text/csv;charset=utf-8");$("backupMessage").textContent="CSV 檔案已開始下載。"});
-$("importFile").addEventListener("change",async event=>{const file=event.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const incoming=Array.isArray(parsed)?parsed:parsed.items;if(!Array.isArray(incoming)||incoming.some(x=>!x||typeof x.name!=="string"))throw Error("format");if(!confirm("匯入將以備份內容取代目前收藏清單，確定繼續嗎？"))return;cars=incoming.map((x,i)=>({...x,id:String(x.id||("import-"+Date.now()+"-"+i)),createdAt:Number(x.createdAt||Date.now())}));persist();$("backupMessage").textContent="備份匯入成功。";}catch{$("backupMessage").textContent="匯入失敗：檔案格式不正確或無法讀取。";}finally{event.target.value=""}});
-load();render();
+async function saveRecord(record){
+ const payload={user_id:currentUser.id,name:record.name,brand:record.brand,scale:record.scale,status:record.status,price:record.price===''?null:Number(record.price),purchase_date:record.date||null,notes:record.notes,is_public:record.is_public};
+ let result;
+ if(editingId) result=await supabase.from('dcg_collections').update(payload).eq('id',editingId).eq('user_id',currentUser.id);
+ else result=await supabase.from('dcg_collections').insert(payload);
+ if(result.error) throw result.error;
+ await loadCloud();
+}
+$('carForm').addEventListener('submit',async event=>{
+ event.preventDefault();if(!currentUser)return;
+ const name=$('name').value.trim();if(!name){$('formMessage').textContent='請填寫車款名稱。';return}
+ const record={name,brand:$('brand').value,scale:$('scale').value,status:$('status').value,price:$('price').value,date:$('date').value,notes:$('notes').value.trim(),is_public:$('isPublic').checked};
+ $('saveBtn').disabled=true;$('formMessage').textContent='正在儲存至 DCG 雲端……';
+ try{await saveRecord(record);resetForm();$('formMessage').textContent='收藏已成功儲存並同步。'}
+ catch(error){$('formMessage').textContent='儲存失敗：'+(error.message||'請稍後再試。')}
+ finally{$('saveBtn').disabled=false}
+});
+$('cancelEdit').addEventListener('click',resetForm);
+function editCar(id){const c=cars.find(x=>x.id===id);if(!c||publicMode)return;editingId=id;$('name').value=c.name;$('brand').value=c.brand;$('scale').value=c.scale;$('status').value=c.status;$('price').value=c.price;$('date').value=c.date;$('notes').value=c.notes;$('isPublic').checked=c.is_public;$('formTitle').textContent='編輯收藏';$('saveBtn').textContent='儲存修改';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
+async function deleteCar(id){if(publicMode||!confirm('確定要刪除這筆收藏資料嗎？'))return;const {error}=await supabase.from('dcg_collections').delete().eq('id',id).eq('user_id',currentUser.id);if(error){setMessage('刪除失敗：'+error.message);return}await loadCloud();if(editingId===id)resetForm()}
+function render(){
+ const q=$('search').value.trim().toLocaleLowerCase(),status=$('filterStatus').value,sort=$('sort').value;
+ const rows=cars.filter(c=>(!status||c.status===status)&&(!q||[c.name,c.brand,c.scale,c.status,c.notes].join(' ').toLocaleLowerCase().includes(q)));
+ if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
+ if(sort==='price')rows.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
+ if(sort==='new')rows.sort((a,b)=>b.createdAt-a.createdAt);
+ $('total').textContent=cars.length;$('owned').textContent=cars.filter(c=>c.status==='已入手').length;$('budget').textContent='NT$'+money(cars.filter(c=>c.status==='已入手').reduce((s,c)=>s+Number(c.price||0),0));$('resultCount').textContent='顯示 '+rows.length+' / '+cars.length+' 筆';
+ const brandRoot=$('brandStats');brandRoot.replaceChildren();const counts={};cars.forEach(c=>counts[c.brand]=(counts[c.brand]||0)+1);
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
+ if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='目前沒有收藏紀錄。';brandRoot.appendChild(p)}
+ entries.forEach(([brand,count])=>{const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:minmax(100px,1fr) 3fr auto;gap:12px;align-items:center;margin:12px 0';const name=document.createElement('span');name.textContent=brand;name.style.cssText='font-size:13px;color:#d8d1c4';const track=document.createElement('div');track.style.cssText='height:9px;background:#34302a';const bar=document.createElement('div');bar.style.cssText='height:100%;background:linear-gradient(90deg,#9b7a3d,#e0c27b);width:'+Math.round(count/cars.length*100)+'%';track.appendChild(bar);const amount=document.createElement('strong');amount.textContent=count+' 台';amount.style.cssText='font-size:12px;color:#e0c27b';row.append(name,track,amount);brandRoot.appendChild(row)});
+ const root=$('list');root.replaceChildren();
+ if(!rows.length){const e=document.createElement('div');e.className='empty';e.textContent=cars.length?'沒有符合條件的收藏。':'目前還沒有收藏紀錄。';root.appendChild(e);return}
+ rows.forEach(c=>{const item=document.createElement('article');item.className='item';const info=document.createElement('div');const h=document.createElement('h3');h.textContent=c.name;info.appendChild(h);const meta=document.createElement('div');meta.className='meta';meta.textContent=[c.brand,c.scale,c.status,c.price!==''&&c.price!==null?'NT$ '+money(c.price):'',c.date,c.is_public?'公開收藏':'私人收藏'].filter(Boolean).join('　／　');info.appendChild(meta);if(c.notes){const n=document.createElement('p');n.className='notes';n.textContent=c.notes;info.appendChild(n)}const actions=document.createElement('div');actions.className='item-actions';if(!publicMode){const edit=document.createElement('button');edit.className='secondary';edit.textContent='編輯';edit.addEventListener('click',()=>editCar(c.id));const del=document.createElement('button');del.className='danger';del.textContent='刪除';del.addEventListener('click',()=>deleteCar(c.id));actions.append(edit,del)}item.append(info,actions);root.appendChild(item)});
+}
+['search','filterStatus','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+function download(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportJson').addEventListener('click',()=>{download('dcg-collection-backup.json',JSON.stringify({version:2,exportedAt:new Date().toISOString(),items:cars},null,2),'application/json;charset=utf-8');setMessage('JSON 備份已開始下載。')});
+$('exportCsv').addEventListener('click',()=>{const headers=['車款名稱','品牌','比例','收藏狀態','購入價格(NT$)','購入日期','是否公開','備註'];const rows=cars.map(c=>[c.name,c.brand,c.scale,c.status,c.price,c.date,c.is_public?'公開':'私人',c.notes]);const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('dcg-collection.csv','\uFEFF'+[headers,...rows].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');setMessage('CSV 檔案已開始下載。')});
+$('importFile').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const incoming=Array.isArray(parsed)?parsed:parsed.items;if(!Array.isArray(incoming)||incoming.some(x=>!x||typeof x.name!=='string'))throw Error('format');if(!confirm('匯入備份將新增至目前雲端收藏，不會刪除現有資料。確定繼續？'))return;const payload=incoming.map(x=>({user_id:currentUser.id,name:x.name,brand:x.brand||'其他',scale:x.scale||'1:64',status:x.status||'已入手',price:x.price===''||x.price==null?null:Number(x.price),purchase_date:x.date||x.purchase_date||null,notes:x.notes||'',is_public:!!x.is_public}));const {error}=await supabase.from('dcg_collections').insert(payload);if(error)throw error;await loadCloud();setMessage('備份資料已匯入雲端。')}catch(error){setMessage('匯入失敗：'+(error.message||'檔案格式不正確。'))}finally{event.target.value=''}});
+$('importLocal').addEventListener('click',async()=>{if(!currentUser)return;let old=[];try{old=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]')}catch{}if(!Array.isArray(old)||!old.length){setMessage('這台裝置沒有找到舊版收藏資料。');return}if(!confirm('找到 '+old.length+' 筆舊收藏，將匯入雲端；不會刪除舊資料。確定繼續？'))return;const payload=old.filter(x=>x&&typeof x.name==='string').map(x=>({user_id:currentUser.id,name:x.name,brand:x.brand||'其他',scale:x.scale||'1:64',status:x.status||'已入手',price:x.price===''||x.price==null?null:Number(x.price),purchase_date:x.date||null,notes:x.notes||'',is_public:false}));const {error}=await supabase.from('dcg_collections').insert(payload);if(error){setMessage('匯入失敗：'+error.message);return}await loadCloud();setMessage('已匯入 '+payload.length+' 筆舊收藏。')});
+try{await loadCloud()}catch(error){$('list').textContent='無法載入雲端收藏資料。請確認資料庫設定已完成。';setMessage('載入失敗：'+(error.message||'請稍後再試。'))}
 </script>
 </body>
 </html>
