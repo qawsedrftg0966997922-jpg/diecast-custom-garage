@@ -47,8 +47,17 @@ main{padding:38px 22px 70px}.kicker{color:var(--gold);font-size:12px;letter-spac
 </div><div class="actions"><button type="submit">加入新品追蹤</button></div></form><div id="releaseList"></div>
 </section>
 <section class="panel" id="ai" hidden>
-<h2>🔍 免費模型車照片文字辨識</h2>
-<p class="muted">零 API 費用方案：使用瀏覽器端 OCR 讀取包裝、底盤或說明卡上的文字，再協助比對品牌與編號。</p>
+<h2>🔍 免費模型車照片辨識</h2>
+<p class="muted">新增免費外觀辨識測試版：使用開源 CLIP 模型在瀏覽器本機比較圖片與候選車種描述；另外保留 OCR 讀取包裝、底盤編號的功能。</p>
+<div class="panel" style="margin:12px 0;padding:14px;background:#121212">
+<h3 style="margin:0 0 6px;color:var(--gold2)">① AI 外觀初步辨識（測試版）</h3>
+<p class="muted">不需付費 API。第一次使用需從 Hugging Face 下載模型檔（約數百 MB），請使用穩定網路並保持頁面開啟；模型會在你的瀏覽器執行，照片不會上傳到 DCG。</p>
+<div class="actions"><button id="runVisual" type="button" disabled>開始免費外觀辨識</button></div>
+<div id="visualStatus" class="notice" aria-live="polite">請先選擇照片。此功能先判斷整張照片中的品牌／車種方向，不保證能認出單一車款或產品編號。</div>
+<div id="visualResults"></div>
+</div>
+<h3 style="margin:18px 0 6px;color:var(--gold2)">② 包裝／底盤文字辨識（OCR）</h3>
+<p class="muted">讀取包裝、底盤或說明卡上的文字，再協助比對品牌與編號。</p>
 <div class="field"><label for="aiPhoto">選擇模型車照片</label><input id="aiPhoto" type="file" accept="image/*"></div>
 <img id="aiPreview" class="preview" alt="待辨識模型照片預覽" hidden>
 <div class="actions"><button id="runOcr" type="button" disabled>開始免費文字辨識</button></div>
@@ -90,10 +99,48 @@ async function loadPrices(){const {data,error}=await supabase.from('dcg_price_re
 $('priceForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const row={user_id:user.id,car_name:$('pname').value.trim(),brand:$('pbrand').value.trim()||'其他',model_number:$('pnumber').value.trim(),price:Number($('pprice').value),source:$('psource').value.trim(),recorded_on:$('pdate').value||dateNow(),notes:$('pnotes').value.trim()};const {error}=await supabase.from('dcg_price_records').insert(row);if(error){say('價格紀錄儲存失敗：'+error.message);return}$('priceForm').reset();say('價格紀錄已儲存。');await loadPrices()});
 async function loadReleases(){const {data,error}=await supabase.from('dcg_release_watchlist').select('*').eq('user_id',user.id).order('expected_date',{ascending:true});if(error)throw error;const root=$('releaseList');root.replaceChildren();if(!data.length)return empty(root,'目前沒有追蹤中的新品。');data.forEach(x=>card(root,x.car_name,[x.brand,x.model_number?'編號 '+x.model_number:'',x.expected_date||'日期未定',x.status].filter(Boolean).join(' ／ '),x.source_url||x.notes))}
 $('releaseForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const row={user_id:user.id,car_name:$('rname').value.trim(),brand:$('rbrand').value.trim()||'其他',model_number:$('rnumber').value.trim(),expected_date:$('rdate').value||null,status:$('rstatus').value,source_url:$('rurl').value.trim(),notes:$('rnotes').value.trim()};const {error}=await supabase.from('dcg_release_watchlist').insert(row);if(error){say('新品追蹤儲存失敗：'+error.message);return}$('releaseForm').reset();say('已加入新品追蹤清單。');await loadReleases()});
+let visualClassifier=null,visualPipelinePromise=null;
+async function loadVisualClassifier(){
+ if(visualClassifier)return visualClassifier;
+ if(!visualPipelinePromise)visualPipelinePromise=(async()=>{
+  $('visualStatus').textContent='正在載入免費視覺辨識程式……';
+  const mod=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2');
+  $('visualStatus').textContent='正在下載並載入外觀辨識模型（首次可能需要較長時間）……';
+  visualClassifier=await mod.pipeline('zero-shot-image-classification','Xenova/clip-vit-base-patch32',{dtype:'q8'});
+  return visualClassifier;
+ })();
+ return visualPipelinePromise;
+}
+$('runVisual').addEventListener('click',async()=>{
+ if(!aiFile){$('visualStatus').textContent='請先選擇照片。';return;}
+ const btn=$('runVisual');btn.disabled=true;$('visualResults').replaceChildren();
+ try{
+  const classifier=await loadVisualClassifier();
+  $('visualStatus').textContent='正在分析整張照片並比較候選車種……';
+  const labels=[
+   'a photo of Ferrari sports cars','a photo of Lamborghini sports cars','a photo of Porsche sports cars',
+   'a photo of McLaren sports cars','a photo of Mercedes-Benz cars','a photo of BMW cars',
+   'a photo of Nissan sports cars','a photo of Toyota sports cars','a photo of Honda cars',
+   'a photo of Ford cars','a photo of Chevrolet cars','a photo of Bugatti sports cars',
+   'a photo of red diecast miniature cars','a photo of 1:64 scale toy model cars',
+   'a photo of racing cars','a photo of classic supercars'
+  ];
+  const results=await classifier($('aiPreview'),labels,{top_k:6});
+  const root=$('visualResults');root.replaceChildren();
+  results.slice(0,6).forEach((item,i)=>{
+   const div=document.createElement('div');div.className='item';
+   const left=document.createElement('strong');left.textContent=(i+1)+'. '+item.label;
+   const right=document.createElement('span');right.textContent=(Number(item.score)*100).toFixed(1)+'% 相對匹配分數';
+   div.append(left,right);root.append(div);
+  });
+  $('visualStatus').textContent='初步分析完成。分數只代表這組候選描述中的相對相似程度，不是辨識正確率；多台車同框時尤其可能只反映整張照片的主要特徵。';
+ }catch(err){console.error('DCG visual AI error:',err);$('visualStatus').textContent='外觀辨識啟動失敗：'+(err?.message||String(err))+'。請確認網路可連線至 jsDelivr 與 Hugging Face，並重新整理後再試。';}
+ finally{btn.disabled=false;}
+});
 let aiFile=null,ocrWorker=null,ocrScriptPromise=null;
 function getTesseractApi(){const candidates=[window.Tesseract,window.Tesseract?.default,window.Tesseract?.Tesseract,window.createWorker?{createWorker:window.createWorker}:null];return candidates.find(api=>typeof api?.createWorker==='function')||null;}
 function loadTesseract(){const existing=getTesseractApi();if(existing)return Promise.resolve(existing);if(!ocrScriptPromise){ocrScriptPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';script.async=true;script.onload=()=>{const api=getTesseractApi();if(api)resolve(api);else reject(new Error('OCR 程式已下載，但函式介面不相容（找不到可用的 createWorker）。請重新整理後再試。'));};script.onerror=()=>reject(new Error('無法載入免費 OCR 程式，請檢查網路是否阻擋 jsDelivr。'));document.head.appendChild(script);});}return ocrScriptPromise;}
-$('aiPhoto').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){say('請選擇圖片檔案。');return}aiFile=file;const url=URL.createObjectURL(file);$('aiPreview').src=url;$('aiPreview').hidden=false;$('runOcr').disabled=false;$('ocrStatus').textContent='照片已載入。按「開始免費文字辨識」後，請留意這裡的載入進度。';$('ocrText').value='';$('ocrMatches').replaceChildren();});
+$('aiPhoto').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){say('請選擇圖片檔案。');return}aiFile=file;const url=URL.createObjectURL(file);$('aiPreview').src=url;$('aiPreview').hidden=false;$('runOcr').disabled=false;$('runVisual').disabled=false;$('ocrStatus').textContent='照片已載入。按「開始免費文字辨識」後，請留意這裡的載入進度。';$('ocrText').value='';$('ocrMatches').replaceChildren();});
 $('runOcr').addEventListener('click',async()=>{if(!aiFile){$('ocrStatus').textContent='請先選擇照片。';return}const btn=$('runOcr');btn.disabled=true;$('ocrText').value='';$('ocrStatus').textContent='步驟 1/3：正在載入免費辨識引擎……首次使用可能需要下載資料，請保持頁面開啟。';try{const Tesseract=await loadTesseract();if(!ocrWorker){$('ocrStatus').textContent='步驟 2/3：正在啟動繁體中文與英文辨識資料……';ocrWorker=await Tesseract.createWorker('chi_tra+eng',1,{logger:m=>{if(m.status==='loading language traineddata')$('ocrStatus').textContent='正在下載語言資料：'+Math.round((m.progress||0)*100)+'%';else if(m.status==='recognizing text')$('ocrStatus').textContent='步驟 3/3：正在辨識照片文字：'+Math.round((m.progress||0)*100)+'%';}});}const result=await ocrWorker.recognize(aiFile);const recognized=(result.data.text||'').trim();$('ocrText').value=recognized;$('ocrStatus').textContent=recognized?'辨識完成！文字已填入下方欄位，請檢查後再比對收藏。':'辨識程序已完成，但照片中沒有讀取到文字。若照片只有模型車外觀，OCR 本來就不會辨識車款；請改拍包裝、底盤或說明卡上的品牌與編號。';}catch(err){console.error('DCG OCR error:',err);$('ocrStatus').textContent='辨識啟動失敗：'+(err?.message||String(err))+'。請重新整理後再試；若仍失敗，請把完整錯誤貼給 DCG 管理員。';}finally{btn.disabled=false;}});
 $('matchOcr').addEventListener('click',async()=>{if(!user)return;const textValue=$('ocrText').value.trim().toLowerCase();if(!textValue){$('ocrStatus').textContent='請先辨識或輸入文字。';return;}const {data,error}=await supabase.from('dcg_collections').select('name,model_number,brand,scale,status').eq('user_id',user.id);if(error){$('ocrStatus').textContent='讀取收藏資料失敗：'+error.message;return;}const terms=textValue.split(/[\\s,，。:：;；/|]+/).filter(x=>x.length>=3);const matches=(data||[]).map(x=>({...x,score:terms.reduce((n,t)=>n+([x.name,x.model_number,x.brand].some(v=>String(v||'').toLowerCase().includes(t))?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score);const root=$('ocrMatches');root.replaceChildren();if(!matches.length){empty(root,'沒有在你的個人收藏清單中找到相符資料。可以手動核對辨識文字。');return;}matches.slice(0,10).forEach(x=>card(root,x.name,[x.brand,x.model_number,x.scale,x.status].filter(Boolean).join(' ／ '),'與辨識文字相符'));$('ocrStatus').textContent='已完成個人收藏資料比對。請自行確認候選車款。'});
 async function loadMarket(){const {data,error}=await supabase.from('dcg_marketplace_listings').select('*').eq('status','刊登中').order('created_at',{ascending:false});if(error)throw error;const root=$('marketList');root.replaceChildren();if(!data.length)return empty(root,'目前還沒有車友刊登資料。');data.forEach(x=>card(root,x.car_name,[x.listing_type,x.brand,x.model_number?'編號 '+x.model_number:'',x.asking_price!=null?'NT$ '+Number(x.asking_price).toLocaleString('zh-TW'):'價格面議'].filter(Boolean).join(' ／ '),[x.condition_note,x.description,'聯絡：'+x.contact_method].filter(Boolean).join('｜')))}
