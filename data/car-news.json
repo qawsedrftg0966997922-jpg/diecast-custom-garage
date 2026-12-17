@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17 22:37（台灣時間）",
+  "updated": "2026-12-18 06:23（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -12,6 +12,18 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://image.u-car.com.tw/articlethumb_97_90519.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "日產新一代Skyline 將於2026年12月亮相！睽違約13年換代，開發期縮短至約26個月｜CARNEWS - 車訊網",
+      "summary": "日產新一代Skyline 將於2026年12月亮相！睽違約13年換代，開發期縮短至約26個月｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/942337",
+      "source": "www.carnews.com",
+      "date": "2026-12-14 10:48",
+      "brand": "綜合／其他",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/b01185c8eeb481dda9b25be281015203-4.jpg",
       "image_source": "新聞原文頁面圖片"
     },
     {
@@ -48,6 +60,18 @@
       "type": "改款／更新",
       "status": "媒體報導／待官方核實",
       "image": "https://s.yimg.com/lo/mysterio/api/AEFBC8F50E11FE4C90D6A9AB5B9C915E00EDB9B8D3083D90870A2B6B7F88CF24/subgraphmysterio/resizefit_w2400_h1350;quality_80;format_webp/https:%2F%2Fmedia.zenfs.com%2Fen%2Ftwautos.carnews.com%2Fedebe82a0bd2640d814c93b7b1acd76d.jpg_up.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "日規Honda Vezel小改款登場！新增後座出風口與USB-C，日本售價約新台幣58.3萬元起、頂規PLaY反而降價｜CARNEWS - 車訊網",
+      "summary": "日規Honda Vezel小改款登場！新增後座出風口與USB-C，日本售價約新台幣58.3萬元起、頂規PLaY反而降價｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/941532",
+      "source": "www.carnews.com",
+      "date": "2026-12-13 05:40",
+      "brand": "Honda",
+      "type": "改款／更新",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/pic_styling_ehev_z-e1793850098556.jpg",
       "image_source": "新聞原文頁面圖片"
     },
     {
