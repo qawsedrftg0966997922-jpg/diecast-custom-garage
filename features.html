@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<meta name="description" content="DCG 模型車進階工具：價格紀錄、新品追蹤、AI 辨識入口、車友交換交易與收藏排行榜。">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/features.html">
+<title>DCG 進階收藏功能｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.7}a{color:var(--gold2)}header{border-bottom:1px solid var(--line);padding:16px 22px}.top,main{max-width:1080px;margin:auto}.top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.logo{color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:2px;text-decoration:none}
+main{padding:38px 22px 70px}.kicker{color:var(--gold);font-size:12px;letter-spacing:3px}h1{font-size:clamp(28px,5vw,42px);margin:6px 0}.intro,.muted,.hint{color:var(--muted);font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}.tabs button{background:transparent;color:var(--gold2);border:1px solid #62543a;padding:9px 13px;cursor:pointer}.tabs button.active{background:var(--gold);color:#15120b}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:16px 0}.panel[hidden]{display:none}h2{font-size:20px;margin:0 0 6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.full{grid-column:1/-1}label{font-size:12px;color:#c9c1b2}input,select,textarea{width:100%;padding:11px 12px;background:#111;color:var(--text);border:1px solid #49433a;border-radius:2px;font:inherit}textarea{min-height:78px}button,.btn{font:inherit;cursor:pointer;padding:9px 14px;border:1px solid var(--gold);background:var(--gold);color:#15120b;font-weight:700;text-decoration:none;display:inline-block}.secondary{background:transparent;color:var(--gold2)}.danger{background:transparent;color:#e8b2a8;border-color:#78504a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.item{padding:13px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}.item strong{color:var(--gold2)}.item small{display:block;color:var(--muted)}.empty{padding:18px 0;border-top:1px solid var(--line);color:var(--muted)}.notice{font-size:12px;color:#c9b88e;margin-top:10px}#status{color:var(--gold2);min-height:24px}.preview{max-width:220px;max-height:180px;object-fit:contain;border:1px solid var(--line);display:block;margin-top:10px}footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#777;font-size:12px}
+@media(max-width:650px){main{padding-top:26px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.item{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="./">DIECAST CUSTOM GARAGE</a><a href="member.html">返回會員專區</a></div></header>
+<main>
+<div class="kicker">DCG / COLLECTOR TOOLS</div><h1>進階收藏功能</h1>
+<p class="intro">價格紀錄、新品追蹤、模型辨識入口、車友交流與收藏排行，持續擴充 DCG 收藏工具。</p>
+<div id="status" role="status" aria-live="polite">正在確認會員登入狀態……</div>
+<nav class="tabs" aria-label="功能分類">
+<button class="active" data-tab="prices">價格紀錄</button><button data-tab="releases">新品追蹤</button><button data-tab="ai">AI 車款辨識</button><button data-tab="market">交換／交易</button><button data-tab="rank">收藏排行榜</button>
+</nav>
+<section class="panel" id="prices">
+<h2>💰 模型車市場價格紀錄</h2><p class="muted">記錄你查到或實際成交的價格，方便日後比較。此版本是車友自行輸入的價格紀錄，尚非即時全網行情。</p>
+<form id="priceForm"><div class="grid">
+<div class="field"><label for="pname">車款名稱 *</label><input id="pname" required maxlength="120"></div>
+<div class="field"><label for="pbrand">品牌</label><input id="pbrand" maxlength="60" placeholder="Mini GT、Tomica…"></div>
+<div class="field"><label for="pnumber">產品編號</label><input id="pnumber" maxlength="80"></div>
+<div class="field"><label for="pprice">價格（NT$）*</label><input id="pprice" type="number" min="0" step="1" required></div>
+<div class="field"><label for="psource">價格來源／店家</label><input id="psource" maxlength="150" placeholder="店家、拍賣平台或成交來源"></div>
+<div class="field"><label for="pdate">紀錄日期</label><input id="pdate" type="date"></div>
+<div class="field full"><label for="pnotes">備註</label><textarea id="pnotes" maxlength="500"></textarea></div>
+</div><div class="actions"><button type="submit">儲存價格紀錄</button></div></form><div id="priceList"></div>
+</section>
+<section class="panel" id="releases" hidden>
+<h2>🔔 新品發售與到貨追蹤</h2><p class="muted">新增你關注的新品與預計日期；登入後可在此查看追蹤清單。本版先提供站內追蹤，尚未啟用推播或自動寄信。</p>
+<form id="releaseForm"><div class="grid">
+<div class="field"><label for="rname">新品車款 *</label><input id="rname" required maxlength="120"></div>
+<div class="field"><label for="rbrand">品牌</label><input id="rbrand" maxlength="60"></div>
+<div class="field"><label for="rnumber">產品編號</label><input id="rnumber" maxlength="80"></div>
+<div class="field"><label for="rdate">預計發售／到貨日期</label><input id="rdate" type="date"></div>
+<div class="field"><label for="rstatus">追蹤狀態</label><select id="rstatus"><option>關注中</option><option>已開放預購</option><option>已到貨</option><option>已取消</option></select></div>
+<div class="field"><label for="rurl">官方／商品資訊網址</label><input id="rurl" type="url" maxlength="500" placeholder="https://…"></div>
+<div class="field full"><label for="rnotes">備註</label><textarea id="rnotes" maxlength="500"></textarea></div>
+</div><div class="actions"><button type="submit">加入新品追蹤</button></div></form><div id="releaseList"></div>
+</section>
+<section class="panel" id="ai" hidden>
+<h2>🔍 AI 模型車照片辨識</h2><p class="muted">先上傳照片並預覽，方便準備辨識資料。</p>
+<div class="field"><label for="aiPhoto">選擇模型車照片</label><input id="aiPhoto" type="file" accept="image/*"></div><img id="aiPreview" class="preview" alt="待辨識模型照片預覽" hidden>
+<div class="notice">目前提供照片選取與預覽介面；尚未連接 AI 視覺辨識服務，因此不會假裝已辨識出品牌或編號。若要啟用真正辨識，需再接上有額度／費用規則的 AI API，並由安全的伺服器端處理金鑰。</div>
+</section>
+<section class="panel" id="market" hidden>
+<h2>🤝 車友模型交換與二手交易</h2><p class="muted">刊登前請確認車況、價格與交易方式；請勿公開身分證、住址或其他敏感個資。</p>
+<form id="marketForm"><div class="grid">
+<div class="field"><label for="mtype">刊登類型</label><select id="mtype"><option>出售</option><option>交換</option></select></div>
+<div class="field"><label for="mname">車款名稱 *</label><input id="mname" required maxlength="120"></div>
+<div class="field"><label for="mbrand">品牌</label><input id="mbrand" maxlength="60"></div>
+<div class="field"><label for="mnumber">產品編號</label><input id="mnumber" maxlength="80"></div>
+<div class="field"><label for="mprice">出售價格（NT$，交換可留空）</label><input id="mprice" type="number" min="0" step="1"></div>
+<div class="field"><label for="mcontact">聯絡方式 *</label><input id="mcontact" required maxlength="180" placeholder="建議使用社團私訊或公開平台帳號"></div>
+<div class="field full"><label for="mcondition">車況／盒況</label><input id="mcondition" maxlength="300"></div>
+<div class="field full"><label for="mdesc">說明／希望交換車款</label><textarea id="mdesc" maxlength="1000"></textarea></div>
+</div><div class="actions"><button type="submit">刊登資訊</button></div></form><div id="marketList"></div>
+</section>
+<section class="panel" id="rank" hidden>
+<h2>🏆 DCG 收藏排行榜</h2><p class="muted">依會員公開且標記為「已入手」的收藏筆數統計。私人收藏不會計入或公開。</p><div id="leaderboard"><div class="empty">正在載入排行榜……</div></div>
+</section>
+</main><footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const $=id=>document.getElementById(id);let user=null;
+const say=t=>$('status').textContent=t;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateNow=()=>new Date().toISOString().slice(0,10);
+function card(root,title,meta,extra=''){const d=document.createElement('div');d.className='item';const left=document.createElement('div');left.innerHTML='<strong>'+esc(title)+'</strong><small>'+esc(meta)+'</small>'+(extra?'<small>'+esc(extra)+'</small>':'');d.appendChild(left);root.appendChild(d)}
+function empty(root,msg){root.innerHTML='<div class="empty">'+esc(msg)+'</div>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main>.panel').forEach(p=>p.hidden=p.id!==b.dataset.tab)}));
+async function requireUser(){const {data,error}=await supabase.auth.getUser();if(error)throw error;user=data.user;if(!user){say('請先登入 DCG 會員，才能使用及儲存這些功能。');const a=document.createElement('a');a.href='login.html';a.className='btn';a.textContent='前往會員登入';$('status').appendChild(document.createTextNode(' '));$('status').appendChild(a);document.querySelectorAll('form').forEach(f=>f.hidden=true);return false}say('已登入：'+(user.email||'DCG 會員'));const display=(user.user_metadata?.full_name||user.email?.split('@')[0]||'DCG 車友').slice(0,60);const {error:profileError}=await supabase.from('dcg_profiles').upsert({user_id:user.id,display_name:display},{onConflict:'user_id'});if(profileError)console.warn('profile sync',profileError);return true}
+async function loadPrices(){const {data,error}=await supabase.from('dcg_price_records').select('*').eq('user_id',user.id).order('recorded_on',{ascending:false});if(error)throw error;const root=$('priceList');root.replaceChildren();if(!data.length)return empty(root,'目前沒有價格紀錄。');data.forEach(x=>card(root,x.car_name,[x.brand,x.model_number?'編號 '+x.model_number:'','NT$ '+Number(x.price).toLocaleString('zh-TW'),x.recorded_on].filter(Boolean).join(' ／ '),[x.source,x.notes].filter(Boolean).join('｜')))}
+$('priceForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const row={user_id:user.id,car_name:$('pname').value.trim(),brand:$('pbrand').value.trim()||'其他',model_number:$('pnumber').value.trim(),price:Number($('pprice').value),source:$('psource').value.trim(),recorded_on:$('pdate').value||dateNow(),notes:$('pnotes').value.trim()};const {error}=await supabase.from('dcg_price_records').insert(row);if(error){say('價格紀錄儲存失敗：'+error.message);return}$('priceForm').reset();say('價格紀錄已儲存。');await loadPrices()});
+async function loadReleases(){const {data,error}=await supabase.from('dcg_release_watchlist').select('*').eq('user_id',user.id).order('expected_date',{ascending:true});if(error)throw error;const root=$('releaseList');root.replaceChildren();if(!data.length)return empty(root,'目前沒有追蹤中的新品。');data.forEach(x=>card(root,x.car_name,[x.brand,x.model_number?'編號 '+x.model_number:'',x.expected_date||'日期未定',x.status].filter(Boolean).join(' ／ '),x.source_url||x.notes))}
+$('releaseForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const row={user_id:user.id,car_name:$('rname').value.trim(),brand:$('rbrand').value.trim()||'其他',model_number:$('rnumber').value.trim(),expected_date:$('rdate').value||null,status:$('rstatus').value,source_url:$('rurl').value.trim(),notes:$('rnotes').value.trim()};const {error}=await supabase.from('dcg_release_watchlist').insert(row);if(error){say('新品追蹤儲存失敗：'+error.message);return}$('releaseForm').reset();say('已加入新品追蹤清單。');await loadReleases()});
+$('aiPhoto').addEventListener('change',e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){say('請選擇圖片檔案。');return}const url=URL.createObjectURL(file);$('aiPreview').src=url;$('aiPreview').hidden=false;say('照片已載入預覽；AI 自動辨識服務尚未連接。')});
+async function loadMarket(){const {data,error}=await supabase.from('dcg_marketplace_listings').select('*').eq('status','刊登中').order('created_at',{ascending:false});if(error)throw error;const root=$('marketList');root.replaceChildren();if(!data.length)return empty(root,'目前還沒有車友刊登資料。');data.forEach(x=>card(root,x.car_name,[x.listing_type,x.brand,x.model_number?'編號 '+x.model_number:'',x.asking_price!=null?'NT$ '+Number(x.asking_price).toLocaleString('zh-TW'):'價格面議'].filter(Boolean).join(' ／ '),[x.condition_note,x.description,'聯絡：'+x.contact_method].filter(Boolean).join('｜')))}
+$('marketForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const row={user_id:user.id,listing_type:$('mtype').value,car_name:$('mname').value.trim(),brand:$('mbrand').value.trim()||'其他',model_number:$('mnumber').value.trim(),asking_price:$('mprice').value===''?null:Number($('mprice').value),condition_note:$('mcondition').value.trim(),description:$('mdesc').value.trim(),contact_method:$('mcontact').value.trim()};const {error}=await supabase.from('dcg_marketplace_listings').insert(row);if(error){say('刊登失敗：'+error.message);return}$('marketForm').reset();say('刊登成功。請留意公開的聯絡方式內容。');await loadMarket()});
+async function loadRank(){const {data,error}=await supabase.from('dcg_collection_leaderboard').select('*').order('public_collection_count',{ascending:false}).limit(50);if(error)throw error;const root=$('leaderboard');root.replaceChildren();if(!data.length)return empty(root,'尚無公開收藏排行。會員公開收藏後就會出現在這裡。');data.forEach((x,i)=>card(root,(i+1)+'. '+x.display_name,x.public_collection_count+' 台公開收藏',i===0?'DCG 收藏領先者':''))}
+try{if(await requireUser()){await Promise.all([loadPrices(),loadReleases(),loadMarket(),loadRank()])}}catch(error){say('載入功能時發生問題：'+(error.message||'請稍後重新整理。'))}
+</script>
+</body></html>
