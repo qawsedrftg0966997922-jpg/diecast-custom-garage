@@ -97,7 +97,7 @@ async function loadCloud(){
  currentUser=user;
  publicMode=!!ownerId && (!currentUser||ownerId!==currentUser.id);
  if(!ownerId&&!currentUser){$('formTitle').textContent='請先登入 DCG 會員';$('carForm').hidden=true;$('list').textContent='登入後即可管理自己的收藏。';$('backupMessage').textContent='請先登入會員，再使用雲端收藏功能。';const a=document.createElement('a');a.className='button';a.href=SITE_URL+'login.html';a.textContent='前往會員登入';$('list').appendChild(a);$('importLocal').disabled=true;return}
- if(publicMode){$('carForm').hidden=true;$('backupMessage').textContent='這是會員分享的公開收藏清單。';$('importLocal').hidden=true;$('exportJson').hidden=true;$('exportCsv').hidden=true;$('importFile').parentElement.hidden=true;$('shareArea').textContent='公開收藏檢視模式';}
+ if(publicMode){$('carForm').hidden=true;$('importLocal').hidden=true;$('backupMessage').textContent='這是會員分享的公開收藏清單。';$('importLocal').hidden=true;$('exportJson').hidden=true;$('exportCsv').hidden=true;$('importFile').parentElement.hidden=true;$('shareArea').textContent='公開收藏檢視模式';}
  const target=ownerId||currentUser.id;
  const {data,error}=await supabase.from('dcg_collections').select('*').eq('user_id',target).order('created_at',{ascending:false});
  if(error) throw error;
