@@ -50,7 +50,7 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <form id="carForm">
 <div class="formgrid">
  <div class="field"><label for="name">車款名稱 *</label><input id="name" maxlength="100" placeholder="例如：Mercedes-Maybach S680" required></div>
- <div class="field"><label for="modelNumber">產品編號／車號</label><input id="modelNumber" maxlength="80" placeholder="例如：HKS 001、No. 120"></div>
+ <div class="field"><label for="modelNumber">產品編號／車號</label><input id="modelNumber" maxlength="80" placeholder="例如：HKS 001、No. 120"><span class="small">儲存時會檢查相同品牌與編號；沒有編號時會比對車款名稱。重複收藏仍可確認新增。</span></div>
  <div class="field full"><label for="catalogSearch">從 DCG 車款資料庫快速帶入資料</label><div class="catalog-search-row"><input id="catalogSearch" type="search" maxlength="100" placeholder="輸入車款名稱或產品編號"><button class="secondary" id="searchCatalog" type="button">搜尋資料庫</button></div><div id="catalogResults" class="catalog-results" aria-live="polite"></div><p class="small">找到資料後可一鍵填入品牌、車名、編號、比例及系列，不會覆蓋你已填寫的其他欄位。</p></div>
 <div class="field"><label for="brand">品牌</label><select id="brand"><option>Tomica</option><option>Tomica Limited Vintage</option><option>Mini GT</option><option>AR Box</option><option>Tarmac Works</option><option>INNO64</option><option>POP RACE</option><option>Para64</option><option>Hobby Japan</option><option>Kyosho</option><option>LCD Models</option><option>Bburago</option><option>其他</option></select></div>
  <div class="field"><label for="scale">比例</label><select id="scale"><option>1:64</option><option>1:43</option><option>1:24</option><option>1:18</option><option>依車款而異</option><option>其他</option></select></div>
@@ -183,7 +183,19 @@ $('carForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!currentUser)return;
  const name=$('name').value.trim();if(!name){$('formMessage').textContent='請填寫車款名稱。';return}
  const record={name,model_number:$('modelNumber').value.trim(),brand:$('brand').value,scale:$('scale').value,status:$('status').value,price:$('price').value,date:$('date').value,series:$('series').value.trim(),color_version:$('colorVersion').value.trim(),market_price:$('marketPrice').value,rating:$('rating').value,duplicate_count:Math.max(1,Number($('duplicateCount').value||1)),purchase_store:$('purchaseStore').value.trim(),condition_note:$('conditionNote').value.trim(),box_condition:$('boxCondition').value.trim(),is_limited:$('isLimited').checked,notes:$('notes').value.trim(),is_public:$('isPublic').checked};
- if(!editingId&&record.model_number&&cars.some(c=>c.brand===record.brand&&c.model_number.toLowerCase()===record.model_number.toLowerCase())){if(!confirm('收藏清單中已有相同品牌與產品編號的車款。仍要新增嗎？你也可以取消後改為編輯持有數量。'))return;}
+ const normalizeKey=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]/gu,'');
+ const duplicate=cars.find(c=>{
+  if(editingId&&String(c.id)===String(editingId))return false;
+  if(c.brand!==record.brand)return false;
+  const existingNumber=normalizeKey(c.model_number),newNumber=normalizeKey(record.model_number);
+  if(existingNumber&&newNumber)return existingNumber===newNumber;
+  if(!existingNumber&&!newNumber)return normalizeKey(c.name)===normalizeKey(record.name);
+  return false;
+ });
+ if(!editingId&&duplicate){
+  const key=record.model_number?'相同品牌與產品編號':'相同品牌與車款名稱';
+  if(!confirm('收藏清單中可能已有'+key+'的紀錄：'+duplicate.name+'。\\n\\n若是同一台車，建議取消並編輯原紀錄的「持有數量」；若是不同版本或刻意分開記錄，可以選擇確定繼續新增。'))return;
+ }
  $('saveBtn').disabled=true;$('formMessage').textContent='正在儲存至 DCG 雲端……';
  try{await saveRecord(record);resetForm();$('formMessage').textContent='收藏已成功儲存並同步。'}
  catch(error){$('formMessage').textContent='儲存失敗：'+(error.message||'請稍後再試。')}
