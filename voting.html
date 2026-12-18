@@ -37,7 +37,7 @@ button.primary,.button{border:1px solid #7897b7;background:#7897b7;color:#101820
   <div id="loginPrompt" class="message">登入 DCG 會員後即可建立投票及參與投票。 <a href="login.html" style="text-decoration:underline">前往會員登入</a></div>
   <form id="createForm" class="hidden">
    <div class="formgrid">
-    <div class="field"><label for="category">投票類型</label><select id="category"><option value="模型人氣">模型人氣票選</option><option value="收藏作品">收藏作品評選</option><option value="車友主題">車友主題投票</option><option value="功能提案">網站功能提案</option></select></div>
+    <div class="field"><label for="category">投票類型</label><select id="category"><option value="模型人氣">模型人氣票選</option><option value="收藏作品">收藏作品評選</option><option value="車友主題">車友主題投票</option><option value="功能提案">網站功能提案</option><option value="新品期待">新品期待度調查</option><option value="品牌人氣">品牌人氣票選</option><option value="新品上市">新品上市票選</option><option value="活動票選">社群活動票選</option></select></div>
     <div class="field"><label for="pollMode">活動形式</label><select id="pollMode"><option value="standard">一般投票</option><option value="pk">一對一 PK（2 個選項）</option><option value="tournament">淘汰賽單輪（每輪建立一場）</option><option value="ranking">排名投票（需排列全部選項）</option></select></div>
     <div class="field"><label for="pollType">作答方式</label><select id="pollType"><option value="single">單選</option><option value="multiple">複選</option></select></div>
     <div class="field" id="maxChoicesField"><label for="maxChoices">最多可選幾項</label><select id="maxChoices"><option value="2">2 項</option><option value="3">3 項</option><option value="4">4 項</option><option value="5">5 項</option><option value="6">6 項</option><option value="7">7 項</option><option value="8">8 項</option></select></div>
@@ -52,7 +52,7 @@ button.primary,.button{border:1px solid #7897b7;background:#7897b7;color:#101820
    <button class="primary" id="createButton" type="submit">建立並發布投票</button><div class="message" id="createMessage" role="status" aria-live="polite"></div>
   </form>
  </section>
- <div class="toolbar" id="filters"><button class="filter active" data-filter="全部">全部</button><button class="filter" data-filter="模型人氣">模型人氣</button><button class="filter" data-filter="收藏作品">收藏作品</button><button class="filter" data-filter="車友主題">車友主題</button><button class="filter" data-filter="功能提案">功能提案</button></div>
+ <div class="toolbar" id="filters"><button class="filter active" data-filter="全部">全部</button><button class="filter" data-filter="模型人氣">模型人氣</button><button class="filter" data-filter="收藏作品">收藏作品</button><button class="filter" data-filter="車友主題">車友主題</button><button class="filter" data-filter="功能提案">功能提案</button><button class="filter" data-filter="新品期待">新品期待</button><button class="filter" data-filter="品牌人氣">品牌人氣</button><button class="filter" data-filter="新品上市">新品上市</button><button class="filter" data-filter="活動票選">活動票選</button></div>
  <div class="poll-list" id="pollList"><div class="empty">正在載入投票資料……</div></div>
  <div class="message" id="pageMessage" role="status" aria-live="polite"></div>
  <p class="footer-note">投票規則：每位會員每場投票只能提交一次；投票送出後無法自行更改。PK 與淘汰賽以每場投票作為一輪；排名投票需為全部選項指定名次。請勿發布違規或與模型車社群無關的內容。</p>
