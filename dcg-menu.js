@@ -3,7 +3,7 @@
   const groups = [
     { title: '網站總覽', links: [['首頁', './'], ['63 項功能總覽', 'feature-center.html']] },
     { title: '一、基本收藏管理', links: [['收藏清單與新增編輯', 'collection.html#carForm'], ['搜尋、篩選與排序', 'collection.html#listTitle'], ['收藏統計與品牌統計', 'collection.html#brandStatsTitle']] },
-    { title: '二、品牌與系列資料庫', links: [['品牌分類與車款紀錄', 'collection.html#brand'], ['系列／車系資料', 'collection.html#series']] },
+    { title: '二、品牌與系列資料庫', links: [['品牌車款與產品編號資料庫', 'brand-catalog.html'], ['品牌分類與車款紀錄', 'collection.html#brand'], ['系列／車系資料', 'collection.html#series']] },
     { title: '三、收藏詳細資訊', links: [['購買價格、日期與市場參考價', 'collection.html#carForm'], ['車色、版本、車況與盒況', 'collection.html#carForm'], ['收藏照片與備註', 'collection.html#carForm']] },
     { title: '四、進階收藏功能', links: [['價格紀錄、新品追蹤、AI 工具', 'features.html'], ['收藏完成度與排行榜', 'features.html#rank'], ['收藏匯出、備份與還原', 'collection.html#exportJson']] },
     { title: '五、車友交流功能', links: [['公開收藏與分享連結', 'collection.html#shareArea'], ['車友個人收藏展示頁', 'showcase.html'], ['交換／二手交易', 'features.html#market'], ['改裝作品投稿', 'submit-work.html'], ['車友交流論壇', 'https://diecastcustomgarage.freeflarum.com/']] },
