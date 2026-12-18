@@ -19,7 +19,7 @@ input,select,textarea{width:100%;padding:11px 12px;background:#111;color:var(--t
 button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b;padding:10px 15px;font-weight:700;cursor:pointer;display:inline-block}button.secondary,.button.secondary{background:transparent;color:var(--gold2)}button.danger{border-color:#78504a;color:#e8b2a8;background:transparent}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar input{flex:1;min-width:190px}.toolbar select{width:auto;min-width:150px}
 .item{border-top:1px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.item h3{margin:0;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-top:4px}.notes{font-size:13px;color:#c8c1b6;margin:6px 0 0;white-space:pre-wrap}.item-actions{display:flex;gap:7px;flex-shrink:0}.item-actions button{font-size:12px;padding:7px 10px}.empty{padding:24px 0;color:var(--muted);border-top:1px solid var(--line)}
-.notice{font-size:12px;color:#b9ad96;margin-top:14px}.small{font-size:12px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#777;font-size:12px}
+.notice{font-size:12px;color:#b9ad96;margin-top:14px}.small{font-size:12px;color:var(--muted)}.backup-panel{margin-top:26px;border:1px solid #806a3e;background:linear-gradient(145deg,#211d15,#191919);padding:22px}.backup-intro{color:#d8d0c0;margin:0 0 18px}.backup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.backup-action{border:1px solid #51452f;background:#121212;padding:16px;min-width:0}.backup-action h3{font-size:15px;color:var(--gold2);margin:0 0 6px}.backup-action p{font-size:12px;color:var(--muted);margin:0 0 12px;min-height:38px}.backup-action button,.backup-action label{width:100%;text-align:center}.backup-warning{border-left:3px solid #c5a45e;background:#15130f;padding:12px 14px;margin:16px 0;color:#e1d4b6;font-size:13px}.backup-status{padding:12px 14px;border:1px solid #51452f;background:#111;color:#e0c27b;font-size:13px;margin:14px 0}.backup-secondary{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}@media(max-width:640px){.backup-grid{grid-template-columns:1fr}.backup-panel{padding:16px}.backup-action p{min-height:0}}footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:#777;font-size:12px}
 @media(max-width:640px){main{padding-top:30px}.stats{grid-template-columns:repeat(2,1fr);gap:7px}.stat{padding:12px}.stat strong{font-size:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.item{flex-direction:column}.item-actions{width:100%}.item-actions button{flex:1}.toolbar{display:grid;grid-template-columns:1fr}.toolbar input,.toolbar select{width:100%}}
 </style>
 </head>
@@ -89,14 +89,36 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <div class="small" id="resultCount">0 筆資料</div>
 <div id="list"><div class="empty">目前還沒有收藏，先新增第一台模型車吧！</div></div>
 </section>
-<section class="panel" style="margin-top:26px">
-<h2>資料備份與還原</h2>
-<p class="small">可將收藏清單匯出成 JSON 備份，日後在同一頁面匯入還原；也可匯出 CSV，使用試算表整理。</p>
-<p class="small">照片會存放在私人雲端空間，只有登入該帳號的本人可查看；目前 JSON 備份不包含照片檔案。</p>
-<div class="actions"><button type="button" id="exportJson">匯出 JSON 備份</button><button type="button" class="secondary" id="exportCsv">匯出 CSV</button><label class="button secondary" for="importFile">匯入 JSON 備份</label><input id="importFile" type="file" accept="application/json,.json" hidden></div>
-<p class="notice" id="backupMessage" role="status" aria-live="polite">收藏資料已改為雲端儲存，登入同一個 DCG 會員帳號即可跨裝置同步。</p>
+<section class="backup-panel" aria-labelledby="backupTitle">
+<h2 id="backupTitle">收藏資料中心｜備份與還原</h2>
+<p class="backup-intro">建議定期下載備份，換電腦或資料需要復原時，就能把收藏紀錄帶回來。</p>
+<div class="backup-grid">
+ <div class="backup-action">
+  <h3>① 下載收藏備份</h3>
+  <p>把車款名稱、品牌、編號、價格與收藏狀態存成備份檔，日後可用來還原。</p>
+  <button type="button" id="exportJson">下載收藏備份</button>
+ </div>
+ <div class="backup-action">
+  <h3>② 匯出 Excel 表格</h3>
+  <p>下載可用 Excel 開啟的表格，方便排序、統計或自行整理收藏。</p>
+  <button type="button" class="secondary" id="exportCsv">匯出 Excel 表格</button>
+ </div>
+ <div class="backup-action">
+  <h3>③ 還原以前的備份</h3>
+  <p>選擇之前下載的 JSON 備份檔，將裡面的收藏資料匯入目前帳號。</p>
+  <label class="button secondary" for="importFile">選擇備份檔並還原</label>
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+ </div>
+ <div class="backup-action">
+  <h3>④ 搬移這台電腦的舊收藏</h3>
+  <p>將以前只存在這台裝置瀏覽器的舊收藏，匯入目前登入的雲端帳號。</p>
+  <button type="button" class="secondary" id="importLocal">搬移舊收藏到雲端</button>
+ </div>
+</div>
+<div class="backup-warning"><strong>照片備份提醒：</strong>目前下載的收藏備份與 Excel 表格都不包含照片檔案。照片仍存放在 DCG 私人雲端空間，只有登入本人帳號才能查看。</div>
+<p class="backup-status" id="backupMessage" role="status" aria-live="polite">收藏資料已儲存在雲端；登入同一個 DCG 會員帳號，即可在不同裝置同步查看。</p>
 <p class="small" id="shareArea"></p>
-<div class="actions"><button type="button" class="secondary" id="importLocal">匯入這台裝置的舊收藏</button><a class="button secondary" href="member.html">會員專區</a></div>
+<div class="backup-secondary"><a class="button secondary" href="member.html">前往會員專區</a></div>
 </section>
 </main>
 <footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
