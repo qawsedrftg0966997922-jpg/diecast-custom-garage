@@ -54,6 +54,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = 'https://fevdtmokwtvgqhwrnotu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
 const SITE_URL = 'https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
+const NEXT_PAGE = new URLSearchParams(window.location.search).get('next') === 'admin.html' ? 'admin.html' : 'member.html';
+const NEXT_URL = SITE_URL + NEXT_PAGE;
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
 const message = $('message');
@@ -78,12 +80,12 @@ function credentials() {
 try {
   const {data,error}=await supabase.auth.getSession();
   if(error) throw error;
-  if(data.session) window.location.replace(SITE_URL+'member.html');
+  if(data.session) window.location.replace(NEXT_URL);
 } catch(error) { message.textContent='目前無法確認登入狀態，請重新整理頁面後再試。'; }
 $('authForm').addEventListener('submit',async event=>{
   event.preventDefault(); const values=credentials(); if(!values)return;
   setBusy(true,'正在登入，請稍候……');
-  try { const {error}=await supabase.auth.signInWithPassword(values); if(error)throw error; message.textContent='登入成功，正在前往會員專區……'; window.location.replace(SITE_URL+'member.html'); }
+  try { const {error}=await supabase.auth.signInWithPassword(values); if(error)throw error; message.textContent='登入成功，正在前往會員專區……'; window.location.replace(NEXT_URL); }
   catch(error){message.textContent=friendlyError(error,'登入');setBusy(false);}
 });
 $('signupButton').addEventListener('click',async()=>{
@@ -100,7 +102,7 @@ $('signupButton').addEventListener('click',async()=>{
 });
 $('googleButton').addEventListener('click',async()=>{
   setBusy(true,'正在連接 Google……');
-  try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:SITE_URL+'member.html'}});if(error)throw error;}
+  try{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:NEXT_URL}});if(error)throw error;}
   catch(error){message.textContent=friendlyError(error,'Google 登入');setBusy(false);}
 });
 $('resetButton').addEventListener('click',async()=>{
