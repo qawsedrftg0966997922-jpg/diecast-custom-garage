@@ -149,5 +149,5 @@ $('importFile').addEventListener('change',async event=>{const file=event.target.
 $('importLocal').addEventListener('click',async()=>{if(!currentUser)return;let old=[];try{old=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]')}catch{}if(!Array.isArray(old)||!old.length){setMessage('這台裝置沒有找到舊版收藏資料。');return}if(!confirm('找到 '+old.length+' 筆舊收藏，將匯入雲端；不會刪除舊資料。確定繼續？'))return;const payload=old.filter(x=>x&&typeof x.name==='string').map(x=>({user_id:currentUser.id,name:x.name,model_number:x.model_number||'',brand:x.brand||'其他',scale:x.scale||'1:64',status:x.status||'已入手',price:x.price===''||x.price==null?null:Number(x.price),purchase_date:x.date||null,notes:x.notes||'',is_public:false}));const {error}=await supabase.from('dcg_collections').insert(payload);if(error){setMessage('匯入失敗：'+error.message);return}await loadCloud();setMessage('已匯入 '+payload.length+' 筆舊收藏。')});
 try{await loadCloud()}catch(error){$('list').textContent='無法載入雲端收藏資料。請確認資料庫設定已完成。';setMessage('載入失敗：'+(error.message||'請稍後再試。'))}
 </script>
-</body>
+\n<script src="./dcg-menu.js" defer></script>\n</body>
 </html>
