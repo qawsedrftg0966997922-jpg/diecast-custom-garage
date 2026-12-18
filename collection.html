@@ -85,7 +85,8 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 </section>
 <section class="panel" style="margin-top:26px">
 <h2>資料備份與還原</h2>
-<p class="small">可將收藏清單匯出成 JSON 備份，日後在同一頁面匯入還原；也可匯出 CSV，使用試算表整理。</p>\n<p class="small">照片會存放在私人雲端空間，只有登入該帳號的本人可查看；目前 JSON 備份不包含照片檔案。</p>
+<p class="small">可將收藏清單匯出成 JSON 備份，日後在同一頁面匯入還原；也可匯出 CSV，使用試算表整理。</p>
+<p class="small">照片會存放在私人雲端空間，只有登入該帳號的本人可查看；目前 JSON 備份不包含照片檔案。</p>
 <div class="actions"><button type="button" id="exportJson">匯出 JSON 備份</button><button type="button" class="secondary" id="exportCsv">匯出 CSV</button><label class="button secondary" for="importFile">匯入 JSON 備份</label><input id="importFile" type="file" accept="application/json,.json" hidden></div>
 <p class="notice" id="backupMessage" role="status" aria-live="polite">收藏資料已改為雲端儲存，登入同一個 DCG 會員帳號即可跨裝置同步。</p>
 <p class="small" id="shareArea"></p>
