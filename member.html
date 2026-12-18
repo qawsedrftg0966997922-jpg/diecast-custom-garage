@@ -1,80 +1,35 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Diecast Custom Garage 會員專區。">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>會員專區｜Diecast Custom Garage</title>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010"><meta name="description" content="DCG 會員專區與個人收藏展示設定。"><title>會員專區｜Diecast Custom Garage</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#101010;color:#f5f5f5;font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;justify-content:center;align-items:center;padding:24px}
-.card{width:min(100%,720px);background:#1c1c1c;border:1px solid #b99548;border-radius:16px;padding:32px;text-align:center}
-h1{color:#d6b66b;margin-top:0}p{color:#ccc;line-height:1.7}
-.email{color:#e5c879;overflow-wrap:anywhere}
-.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:24px}
-a,button{display:inline-block;padding:12px 18px;border:0;border-radius:7px;background:#c5a45e;color:#111;text-decoration:none;font-weight:bold;cursor:pointer}
-.secondary{background:#333;color:#f5f5f5;border:1px solid #777}
-button:disabled{opacity:.6;cursor:wait}
-#message{color:#e5c879}
-</style>
-</head>
-<body>
-<main class="card">
-<h1>Diecast Custom Garage</h1>
-<p>1:64 Diecast Custom &amp; Collection</p>
-<h2>會員專區</h2>
-<p>登入帳號：<span class="email" id="memberEmail">正在確認登入狀態……</span></p>
-<p id="message" role="status" aria-live="polite">歡迎回到壓鑄定制車庫。</p>
-<div class="links">
-<a href="news.html">模型車最新情報</a>
-<a href="collection.html">我的模型車收藏</a>
-<a href="features.html">進階收藏功能</a>
-<a href="submit-work.html">作品投稿</a>
-<a href="guides.html">改裝教學</a>
-<a href="toolkit.html">改裝工具清單</a>
-<a class="secondary" href="https://diecastcustomgarage.freeflarum.com/">車友交流論壇</a>
-<button id="logoutButton" type="button" disabled>登出</button>
-</div>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--gold:#c5a45e;--gold2:#e0c27b;--line:#40382b;--muted:#aaa49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e8;font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;padding:24px}
+main{width:min(100%,820px);margin:30px auto}.card{background:var(--panel);border:1px solid var(--line);padding:24px;margin:16px 0}.brand{color:var(--gold2);letter-spacing:2px;font-weight:800;font-size:13px}h1,h2{color:var(--gold2)}h1{font-size:30px;margin:5px 0}h2{font-size:19px;margin:0 0 12px}p{color:#c9c2b5}.muted{font-size:13px;color:var(--muted)}
+label{display:block;font-size:13px;color:#c9c2b5;margin:12px 0 5px}input,textarea{width:100%;background:#111;color:#f5f1e8;border:1px solid #514735;padding:12px;font:inherit}textarea{min-height:110px;resize:vertical}
+button,.btn{display:inline-block;background:var(--gold);color:#15120b;border:1px solid var(--gold);padding:11px 16px;font-weight:700;text-decoration:none;cursor:pointer}.secondary{background:transparent;color:var(--gold2)}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.switch{display:flex;gap:10px;align-items:center}.switch input{width:auto}.message{color:var(--gold2);min-height:24px}.email{overflow-wrap:anywhere;color:#e0c27b}
+@media(max-width:600px){body{padding:12px}main{margin:12px auto}.card{padding:17px}}
+</style></head><body><main>
+<div class="brand">DIECAST CUSTOM GARAGE</div><h1>會員專區</h1><p class="muted">管理你的 DCG 個人展示資料與收藏入口。</p>
+<section class="card"><h2>會員帳號</h2><p>登入帳號：<span class="email" id="memberEmail">正在確認登入狀態……</span></p><p class="message" id="status" role="status" aria-live="polite">歡迎回到壓鑄定制車庫。</p><div class="actions"><a class="btn" href="collection.html">我的模型車收藏</a><a class="btn secondary" href="feature-center.html">63 項功能總覽</a><a class="btn secondary" href="showcase.html">查看我的展示頁</a><a class="btn secondary" href="news.html">模型車最新情報</a></div></section>
+<section class="card"><h2>個人展示資料</h2><p class="muted">設定後，其他車友可透過你的展示頁連結查看名稱、介紹與你設為公開的收藏。電子郵件不會顯示在展示頁。</p>
+<label for="displayName">展示名稱</label><input id="displayName" maxlength="40" placeholder="例如：DCG 車友">
+<label for="avatarUrl">頭像圖片網址（選填，需為 HTTPS）</label><input id="avatarUrl" type="url" maxlength="500" placeholder="https://...">
+<label for="bio">個人介紹</label><textarea id="bio" maxlength="300" placeholder="分享你的收藏方向、喜歡的品牌或改裝風格。最多 300 字。"></textarea>
+<label class="switch"><input id="profilePublic" type="checkbox" checked>公開我的個人展示頁</label>
+<div class="actions"><button id="saveProfile" type="button">儲存展示資料</button><button id="copyLink" class="secondary" type="button">複製展示頁連結</button><button id="logoutButton" class="secondary" type="button">登出</button></div><p id="profileMessage" class="message" role="status" aria-live="polite"></p>
+</section>
 </main>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
-const emailEl=document.getElementById('memberEmail');
-const message=document.getElementById('message');
-const logoutButton=document.getElementById('logoutButton');
-let redirecting=false;
-function requireLogin(){
-  if(redirecting)return;
-  redirecting=true;
-  message.textContent='尚未登入，正在返回登入頁面……';
-  window.location.replace(SITE_URL);
-}
-try{
-  const {data,error}=await supabase.auth.getSession();
-  if(error||!data.session){requireLogin();}
-  else{
-    emailEl.textContent=data.session.user.email||'已登入會員';
-    logoutButton.disabled=false;
-  }
-}catch(error){requireLogin();}
-supabase.auth.onAuthStateChange((event,session)=>{
-  if(event==='SIGNED_OUT'||!session) requireLogin();
-});
-logoutButton.addEventListener('click',async()=>{
-  logoutButton.disabled=true;
-  message.textContent='正在安全登出……';
-  const {error}=await supabase.auth.signOut();
-  if(error){
-    message.textContent='登出暫時失敗，請確認網路後再試。';
-    logoutButton.disabled=false;
-    return;
-  }
-  requireLogin();
-});
-</script>
-
-<script src="./dcg-menu.js" defer></script>
-</body>
-</html>
+const $=id=>document.getElementById(id);const status=$('status');let user=null;
+const {data,error}=await supabase.auth.getUser();if(error||!data.user){location.replace('login.html');}else{user=data.user;$('memberEmail').textContent=user.email||'已登入會員';}
+const link=()=>new URL('showcase.html?member='+encodeURIComponent(user.id),location.href).href;
+async function loadProfile(){const {data,error}=await supabase.from('dcg_profiles').select('display_name,avatar_url,bio,is_public').eq('user_id',user.id).maybeSingle();if(error){$('profileMessage').textContent='讀取展示資料失敗：'+error.message;return;}if(data){$('displayName').value=data.display_name||'';$('avatarUrl').value=data.avatar_url||'';$('bio').value=data.bio||'';$('profilePublic').checked=data.is_public!==false;}}
+if(user)await loadProfile();
+$('saveProfile').addEventListener('click',async()=>{if(!user)return;const name=$('displayName').value.trim(),avatar=$('avatarUrl').value.trim(),bio=$('bio').value.trim();if(!name){$('profileMessage').textContent='請先填寫展示名稱。';return;}if(avatar){try{const u=new URL(avatar);if(u.protocol!=='https:')throw new Error();}catch{$('profileMessage').textContent='頭像網址必須是有效的 HTTPS 網址。';return;}}
+$('saveProfile').textContent='儲存中…';$('saveProfile').disabled=true;
+const {error}=await supabase.from('dcg_profiles').upsert({user_id:user.id,display_name:name,avatar_url:avatar||null,bio,is_public:$('profilePublic').checked,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+$('saveProfile').disabled=false;$('saveProfile').textContent='儲存展示資料';$('profileMessage').textContent=error?'儲存失敗：'+error.message:'展示資料已儲存。';});
+$('copyLink').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(link());$('profileMessage').textContent='展示頁連結已複製。';}catch{$('profileMessage').textContent='複製失敗，請手動複製：'+link();}});
+$('logoutButton').addEventListener('click',async()=>{const {error}=await supabase.auth.signOut();if(error){status.textContent='登出失敗，請稍後再試。';return;}location.replace('login.html');});
+</script><script src="./dcg-menu.js" defer></script></body></html>
