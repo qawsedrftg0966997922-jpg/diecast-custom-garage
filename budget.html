@@ -112,4 +112,4 @@ $('export').addEventListener('click',()=>{
 });
 try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.items))state={name:String(parsed.name||''),brand:String(parsed.brand||''),items:parsed.items.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))&&Number.isFinite(Number(x.price))).map(x=>({name:x.name,category:String(x.category||'其他'),qty:Number(x.qty),price:Number(x.price)}))}}}catch{}
 render();
-</script></body></html>
+</script>\n<script src="./dcg-menu.js" defer></script>\n</body></html>
