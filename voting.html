@@ -118,7 +118,7 @@ function renderPolls(){
    return choice+result;
   }).join('');
   const desc=p.description?'<p class="poll-desc">'+escapeHtml(p.description)+'</p>':'';
-  const info='<div class="meta"><span class="tag">'+escapeHtml(p.category)+'</span><span class="tag">'+modeLabel(p)+'</span><span class="tag '+cls+'">'+status+'</span><span>'+(p.poll_mode==='ranking'?'排列全部 '+opts.length+' 項':p.poll_type==='single'?'單選':'最多選 '+p.max_choices+' 項')+'</span></div>';
+  const info='<div class="meta"><span class="tag">'+escapeHtml(p.category)+'</span><span class="tag">'+modeLabel(p)+'</span><span class="tag '+cls+'">'+status+'</span><span>'+(p.poll_mode==='ranking'?'排列全部 '+opts.length+' 項':p.poll_type==='single'?'單選':'最多選 '+p.max_choices+' 項')+'</span>'+(p.ends_at&&!ended?'<span data-countdown="'+escapeHtml(p.ends_at)+'">計算截止時間……</span>':'')+'</div>';
   let note='';
   if(!started&&!ended)note='<div class="muted-note">投票尚未開始：'+new Date(p.starts_at).toLocaleString('zh-TW')+'</div>';
   else if(ended)note='<div class="muted-note">投票已結束'+(p.ends_at?'：'+new Date(p.ends_at).toLocaleString('zh-TW'):'')+'。</div>';
@@ -139,6 +139,7 @@ function renderPolls(){
   root.appendChild(card);
  });
 }
+function updateCountdowns(){document.querySelectorAll('[data-countdown]').forEach(el=>{const left=new Date(el.dataset.countdown).getTime()-Date.now();if(left<=0){el.textContent='投票已截止';return}const d=Math.floor(left/86400000),h=Math.floor(left%86400000/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);el.textContent='剩餘 '+(d?d+'天 ':'')+h+'時 '+m+'分 '+s+'秒';})}
 function syncMode(){
  const mode=$('pollMode').value,type=$('pollType');
  if(mode==='pk'||mode==='tournament'){type.value='single';type.disabled=true;$('maxChoicesField').classList.add('hidden')}
@@ -232,7 +233,7 @@ $('pollList').addEventListener('submit',async event=>{
  if(error)setMessage('pageMessage','留言失敗：'+error.message);else{setMessage('pageMessage','留言已發布。');await loadData()}
  button.disabled=false;
 });
-try{await loadData();syncMode()}catch(error){$('pollList').innerHTML='<div class="empty">目前無法載入投票資料。請重新整理頁面，或稍後再試。</div>';setMessage('pageMessage','載入失敗：'+(error.message||'請確認網路連線。'))}
+setInterval(updateCountdowns,1000);try{await loadData();syncMode();updateCountdowns()}catch(error){$('pollList').innerHTML='<div class="empty">目前無法載入投票資料。請重新整理頁面，或稍後再試。</div>';setMessage('pageMessage','載入失敗：'+(error.message||'請確認網路連線。'))}
 </script>
 <script src="./dcg-menu.js" defer></script>
 </body></html>
