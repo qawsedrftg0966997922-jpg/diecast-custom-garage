@@ -90,6 +90,7 @@ async function loadData(){
  $('activePolls').textContent=allPolls.filter(p=>p.status==='active'&&!isEnded(p)&&!isNotStarted(p)).length;
  $('myVotes').textContent=myBallots.length;
  renderPolls();
+ const focusId=new URLSearchParams(location.search).get('poll');if(focusId){const target=document.getElementById('poll-'+focusId);if(target)setTimeout(()=>target.scrollIntoView({behavior:'smooth',block:'center'}),120)}
 }
 function renderPolls(){
  const root=$('pollList');root.replaceChildren();
@@ -98,13 +99,13 @@ function renderPolls(){
  polls.forEach(p=>{
   const opts=allOptions.filter(o=>o.poll_id===p.id),counts=allCounts.filter(c=>c.poll_id===p.id),voted=hasVoted(p),ended=isEnded(p),started=!isNotStarted(p),canVote=!!currentUser&&p.status==='active'&&!ended&&started&&!voted;
   const resultsVisible=p.show_results||voted||ended||p.status==='closed';
-  const total=counts.reduce((sum,c)=>sum+Number(c.vote_count||0),0),[status,cls]=statusLabel(p);
-  const card=document.createElement('article');card.className='poll';
+  const total=counts.reduce((sum,c)=>sum+Number(p.poll_mode==='ranking'?(c.rank_points||0):(c.vote_count||0)),0),[status,cls]=statusLabel(p);
+  const card=document.createElement('article');card.className='poll';card.id='poll-'+p.id;
   const cover=safeImage(p.cover_image_url);const coverHtml=cover?'<img class="poll-cover" src="'+escapeHtml(cover)+'" alt="投票封面" loading="lazy">':'';
   const optionMarkup=opts.map(o=>{
-   const count=counts.find(c=>c.option_id===o.id)?.vote_count||0,percent=total?Math.round(Number(count)/total*100):0,img=safeImage(o.image_url);
+   const row=counts.find(c=>c.option_id===o.id),count=Number(row?.vote_count||0),metric=p.poll_mode==='ranking'?Number(row?.rank_points||0):count,percent=total?Math.round(metric/total*100):0,img=safeImage(o.image_url);
    const imgHtml=img?'<img class="option-img" src="'+escapeHtml(img)+'" alt="" loading="lazy">':'';
-   const result=resultsVisible?'<div class="option-result"><div class="result-head"><span>'+escapeHtml(o.option_text)+'</span><span>'+count+' 票 · '+percent+'%</span></div><div class="bar"><i style="width:'+percent+'%"></i></div></div>':'';
+   const result=resultsVisible?'<div class="option-result"><div class="result-head"><span>'+escapeHtml(o.option_text)+'</span><span>'+(p.poll_mode==='ranking'?metric+' 積分':count+' 票')+' · '+percent+'%</span></div><div class="bar"><i style="width:'+percent+'%"></i></div></div>':'';
    let choice='';
    if(canVote&&p.poll_mode==='ranking'){
     const options=opts.map((x,i)=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
