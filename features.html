@@ -161,7 +161,7 @@ const totals={};(brands.data||[]).forEach(x=>totals[x.brand]=(totals[x.brand]||0
 $('modelLeaderboard').replaceChildren();if(!models.data?.length)empty($('modelLeaderboard'),'目前尚無人氣車款資料。');else models.data.forEach((x,i)=>card($('modelLeaderboard'),(i+1)+'. '+x.name,[x.brand,x.model_number,x.scale].filter(Boolean).join(' ／ '),x.owned_count+' 台 · '+x.collector_count+' 位車友'));
 $('workLeaderboard').replaceChildren();if(!works.data?.length)empty($('workLeaderboard'),'目前尚無改裝作品人氣資料。');else works.data.forEach((x,i)=>card($('workLeaderboard'),(i+1)+'. '+x.title,x.display_name+' · '+x.brand,x.like_count+' 個讚'));
 const monthNow=new Date().toISOString().slice(0,7);const monthRows=(months.data||[]).filter(x=>String(x.month).slice(0,7)===monthNow).sort((a,b)=>b.added_count-a.added_count);$('monthlyLeaderboard').replaceChildren();if(!monthRows.length)empty($('monthlyLeaderboard'),'本月尚無公開收藏新增紀錄。');else monthRows.forEach((x,i)=>card($('monthlyLeaderboard'),(i+1)+'. '+x.display_name,x.added_count+' 台 · '+String(x.month).slice(0,7)));
-$('levelLeaderboard').replaceChildren();if(!levels.data?.length)empty($('levelLeaderboard'),'尚無會員等級資料。');else levels.data.forEach((x,i)=>card($('levelLeaderboard'),(i+1)+'. '+x.display_name,'積分 '+x.achievement_points+' · 收藏 '+x.collection_count+' 台','作品 '+x.work_count+' 件 · 貼文 '+x.post_count+' 篇'));
+$('levelLeaderboard').replaceChildren();if(!levels.data?.length)empty($('levelLeaderboard'),'尚無會員等級資料。');else levels.data.forEach((x,i)=>card($('levelLeaderboard'),(i+1)+'. '+x.display_name,x.level_name+' · 積分 '+x.achievement_points+' · 收藏 '+x.collection_count+' 台','作品 '+x.work_count+' 件 · 貼文 '+x.post_count+' 篇'));
 }
 async function initPage(){
  try{
