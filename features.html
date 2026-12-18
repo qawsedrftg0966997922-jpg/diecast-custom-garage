@@ -146,6 +146,25 @@ $('matchOcr').addEventListener('click',async()=>{if(!user)return;const textValue
 async function loadMarket(){const {data,error}=await supabase.from('dcg_marketplace_listings').select('*').eq('status','刊登中').order('created_at',{ascending:false});if(error)throw error;const root=$('marketList');root.replaceChildren();if(!data.length)return empty(root,'目前還沒有車友刊登資料。');data.forEach(x=>card(root,x.car_name,[x.listing_type,x.brand,x.model_number?'編號 '+x.model_number:'',x.asking_price!=null?'NT$ '+Number(x.asking_price).toLocaleString('zh-TW'):'價格面議'].filter(Boolean).join(' ／ '),[x.condition_note,x.description,'聯絡：'+x.contact_method].filter(Boolean).join('｜')))}
 $('marketForm').addEventListener('submit',async e=>{e.preventDefault();if(!user)return;const row={user_id:user.id,listing_type:$('mtype').value,car_name:$('mname').value.trim(),brand:$('mbrand').value.trim()||'其他',model_number:$('mnumber').value.trim(),asking_price:$('mprice').value===''?null:Number($('mprice').value),condition_note:$('mcondition').value.trim(),description:$('mdesc').value.trim(),contact_method:$('mcontact').value.trim()};const {error}=await supabase.from('dcg_marketplace_listings').insert(row);if(error){say('刊登失敗：'+error.message);return}$('marketForm').reset();say('刊登成功。請留意公開的聯絡方式內容。');await loadMarket()});
 async function loadRank(){const {data,error}=await supabase.from('dcg_collection_leaderboard').select('*').order('public_collection_count',{ascending:false}).limit(50);if(error)throw error;const root=$('leaderboard');root.replaceChildren();if(!data.length)return empty(root,'尚無公開收藏排行。會員公開收藏後就會出現在這裡。');data.forEach((x,i)=>card(root,(i+1)+'. '+x.display_name,x.public_collection_count+' 台公開收藏',i===0?'DCG 收藏領先者':''))}
-try{if(await requireUser()){await Promise.all([loadPrices(),loadReleases(),loadMarket(),loadRank()])}}catch(error){say('載入功能時發生問題：'+(error.message||'請稍後重新整理。'))}
+async function initPage(){
+ try{
+  await loadRank();
+ }catch(error){
+  console.error('DCG leaderboard load error:',error);
+  empty($('leaderboard'),'排行榜載入失敗：'+(error.message||'請稍後重新整理。'));
+ }
+ try{
+  if(await requireUser()){
+   await Promise.all([loadPrices(),loadReleases(),loadMarket()]);
+  }else{
+   empty($('priceList'),'登入會員後即可查看價格紀錄。');
+   empty($('releaseList'),'登入會員後即可查看新品追蹤。');
+   empty($('marketList'),'登入會員後即可查看交易資訊。');
+  }
+ }catch(error){
+  say('載入會員功能時發生問題：'+(error.message||'請稍後重新整理。'));
+ }
+}
+initPage();
 </script>
 </body></html>
