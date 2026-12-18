@@ -71,5 +71,5 @@ document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>
 document.getElementById('export').addEventListener('click',()=>{const data={site:'Diecast Custom Garage',exportedAt:new Date().toISOString(),checked:boxes.filter(x=>x.checked).map(x=>x.dataset.key)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dcg-toolkit-backup.json';a.click();URL.revokeObjectURL(url);document.getElementById('status').textContent='已匯出工具清單備份。';});
 update(false);
 </script>
-</body>
+\n<script src="./dcg-menu.js" defer></script>\n</body>
 </html>
