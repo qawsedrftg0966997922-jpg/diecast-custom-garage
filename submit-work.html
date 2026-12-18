@@ -61,4 +61,4 @@ function restore(){try{const d=JSON.parse(localStorage.getItem("dcg_work_draft")
 $("clear").addEventListener("click",()=>{if(!confirm("確定清除表單與本機草稿？"))return;$("workForm").reset();localStorage.removeItem("dcg_work_draft");$("preview").replaceChildren();$("output").textContent="填寫上方資料後，按「產生投稿內容」。";$("status").textContent="已清除。"});
 $("photos").addEventListener("change",e=>{const root=$("preview");root.replaceChildren();[...e.target.files].slice(0,8).forEach(file=>{if(!file.type.startsWith("image/"))return;const img=document.createElement("img");img.alt="作品照片預覽";img.src=URL.createObjectURL(file);root.appendChild(img)})});
 restore();
-</script></body></html>
+</script>\n<script src="./dcg-menu.js" defer></script>\n</body></html>
