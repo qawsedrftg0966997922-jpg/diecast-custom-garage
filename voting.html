@@ -44,6 +44,7 @@ button.primary,.button{border:1px solid var(--gold);background:var(--gold);color
     <div class="field"><label for="category">投票類型</label><select id="category"><option value="功能提案">網站功能提案</option><option value="模型人氣">模型人氣票選</option><option value="收藏作品">收藏作品評選</option><option value="車友主題">車友主題投票</option></select></div>
     <div class="field"><label for="pollType">投票方式</label><select id="pollType"><option value="single">單選（只能選一項）</option><option value="multiple">多選（可選多項）</option></select></div>
     <div class="field hidden" id="maxChoicesField"><label for="maxChoices">最多可選幾項</label><select id="maxChoices"><option value="2">2 項</option><option value="3">3 項</option><option value="4">4 項</option><option value="5">5 項</option><option value="6">6 項</option><option value="7">7 項</option><option value="8">8 項</option></select></div>
+    <div class="field"><label for="startsAt">開始時間（選填，預設立即開始）</label><input id="startsAt" type="datetime-local"></div>
     <div class="field"><label for="endsAt">截止時間（選填）</label><input id="endsAt" type="datetime-local"></div>
     <div class="field full"><label for="title">投票標題 *</label><input id="title" type="text" maxlength="120" minlength="3" placeholder="例如：DCG 下一個優先開發的網站功能？" required></div>
     <div class="field full"><label for="description">投票說明（選填）</label><textarea id="description" maxlength="1200" placeholder="補充投票背景、規則或車款資訊"></textarea></div>
@@ -134,12 +135,13 @@ $('createForm').addEventListener('submit',async event=>{
  if(title.length<3){setMessage('createMessage','投票標題至少需要 3 個字。');return}
  if(options.length<2||options.length>8){setMessage('createMessage','請提供 2 至 8 個不同的投票選項。');return}
  const maxChoices=pollType==='single'?1:Number($('maxChoices').value);
+ const startsValue=$('startsAt').value,startsAt=startsValue?new Date(startsValue).toISOString():new Date().toISOString();
  const endsValue=$('endsAt').value,endsAt=endsValue?new Date(endsValue).toISOString():null;
- if(endsAt&&new Date(endsAt)<=new Date()){setMessage('createMessage','截止時間必須晚於現在。');return}
+ if(endsAt&&new Date(endsAt)<=new Date(startsAt)){setMessage('createMessage','截止時間必須晚於開始時間。');return}
  const button=$('createButton');button.disabled=true;setMessage('createMessage','正在建立投票……');
  let pollId=null;
  try{
-  const {data:poll,error}=await supabase.from('dcg_polls').insert({title,description,category,poll_type:pollType,max_choices:maxChoices,status:'draft',show_results:$('showResults').checked,starts_at:new Date().toISOString(),ends_at:endsAt,created_by:currentUser.id}).select('id').single();
+  const {data:poll,error}=await supabase.from('dcg_polls').insert({title,description,category,poll_type:pollType,max_choices:maxChoices,status:'draft',show_results:$('showResults').checked,starts_at:startsAt,ends_at:endsAt,created_by:currentUser.id}).select('id').single();
   if(error)throw error;pollId=poll.id;
   const rows=options.map((option_text,index)=>({poll_id:pollId,option_text,sort_order:index}));
   const {error:optionError}=await supabase.from('dcg_poll_options').insert(rows);if(optionError)throw optionError;
