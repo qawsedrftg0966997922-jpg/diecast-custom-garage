@@ -13,7 +13,7 @@
 a{color:inherit;text-decoration:none}a:hover{color:var(--gold2)}button,input,select,textarea{font:inherit}
 header{border-bottom:1px solid var(--line);padding:16px 22px}.top{max-width:1080px;margin:auto;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.logo{color:var(--gold2);font-weight:800;letter-spacing:2px;font-size:13px}
 main{max-width:1080px;margin:auto;padding:42px 22px 70px}.kicker{color:var(--gold);font-size:12px;letter-spacing:3px}h1{font-size:clamp(28px,5vw,42px);margin:6px 0}.intro{color:var(--muted);font-size:14px;margin:0 0 24px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);padding:18px}.stat strong{display:block;color:var(--gold2);font-size:25px}.stat span{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);padding:18px}.stat strong{display:block;color:var(--gold2);font-size:25px}.stat span{font-size:12px;color:var(--muted)}.photo-preview{max-width:180px;max-height:130px;object-fit:contain;border:1px solid var(--line);margin-top:8px}.item-photo{width:88px;height:68px;object-fit:contain;background:#111;border:1px solid var(--line);flex-shrink:0}
 h2{font-size:18px;margin:0 0 14px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}label{font-size:12px;color:#c9c1b2}
 input,select,textarea{width:100%;padding:11px 12px;background:#111;color:var(--text);border:1px solid #49433a;border-radius:2px}textarea{min-height:76px;resize:vertical}
 button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b;padding:10px 15px;font-weight:700;cursor:pointer;display:inline-block}button.secondary,.button.secondary{background:transparent;color:var(--gold2)}button.danger{border-color:#78504a;color:#e8b2a8;background:transparent}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
@@ -33,6 +33,7 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
  <div class="stat"><strong id="total">0</strong><span>收藏總數</span></div>
  <div class="stat"><strong id="owned">0</strong><span>已入手</span></div>
  <div class="stat"><strong id="budget">$0</strong><span>已記錄購入金額</span></div>
+ <div class="stat"><strong id="completion">0%</strong><span>收藏完成度</span></div>
 </div>
 <section class="panel" style="margin:18px 0" aria-labelledby="brandStatsTitle">
 <h2 id="brandStatsTitle">品牌收藏統計</h2>
@@ -50,7 +51,17 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
  <div class="field"><label for="status">收藏狀態</label><select id="status"><option>已入手</option><option>想收</option><option>預購中</option><option>已出清</option></select></div>
  <div class="field"><label for="price">購入價格（NT$，選填）</label><input id="price" type="number" min="0" step="1" placeholder="例如：350"></div>
  <div class="field"><label for="date">購入日期（選填）</label><input id="date" type="date"></div>
- <div class="field full"><label for="notes">備註（選填）</label><textarea id="notes" maxlength="500" placeholder="版本、顏色、盒況、購買地點等"></textarea></div>
+ <div class="field"><label for="series">系列／車系</label><input id="series" maxlength="100" placeholder="例如：LBWK、Racing、Vintage"></div>
+ <div class="field"><label for="colorVersion">車色／版本</label><input id="colorVersion" maxlength="120" placeholder="例如：黑色、限定塗裝、特別版"></div>
+ <div class="field"><label for="marketPrice">市場參考價格（NT$）</label><input id="marketPrice" type="number" min="0" step="1" placeholder="自行查證後填寫"></div>
+ <div class="field"><label for="rating">個人評價</label><select id="rating"><option value="">尚未評分</option><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select></div>
+ <div class="field"><label for="duplicateCount">持有數量（含重複）</label><input id="duplicateCount" type="number" min="1" max="999" step="1" value="1"></div>
+ <div class="field"><label for="purchaseStore">購買店家</label><input id="purchaseStore" maxlength="120" placeholder="店家／平台名稱"></div>
+ <div class="field"><label for="conditionNote">車況</label><input id="conditionNote" maxlength="160" placeholder="全新、展示品、二手等"></div>
+ <div class="field"><label for="boxCondition">包裝盒狀態</label><input id="boxCondition" maxlength="120" placeholder="完整、盒損、無盒等"></div>
+ <div class="field"><label><input id="isLimited" type="checkbox" style="width:auto;margin-right:8px">限量版／特殊版</label></div>
+ <div class="field full"><label for="photo">車款照片（JPG／PNG／WebP，最大 5MB）</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="收藏照片預覽" hidden></div>
+ <div class="field full"><label for="notes">備註與收藏心得</label><textarea id="notes" maxlength="1000" placeholder="收藏故事、版本細節、心得等"></textarea></div>
  <div class="field full"><label><input id="isPublic" type="checkbox" style="width:auto;margin-right:8px">公開這筆收藏（其他人可透過分享連結查看）</label><p class="small">預設不公開；只有你勾選的收藏會出現在公開清單。</p></div>
 </div>
 <div class="actions"><button id="saveBtn" type="submit">加入收藏清單</button><button id="cancelEdit" class="secondary" type="button" hidden>取消編輯</button></div>
@@ -85,12 +96,13 @@ const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const LOCAL_KEY='dcg_collection_v1';
-let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null;
+let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null,editingPhotoPath='',selectedPhoto=null;
 function setMessage(text){$('backupMessage').textContent=text}
+$('photo').addEventListener('change',event=>{selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;return}if(selectedPhoto.size>5*1024*1024){selectedPhoto=null;event.target.value='';$('formMessage').textContent='照片超過 5MB，請選擇較小的圖片。';$('photoPreview').hidden=true;return}const url=URL.createObjectURL(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
 function money(value){return Number(value||0).toLocaleString('zh-TW')}
 function escapeText(value){return String(value??'')}
-function resetForm(){editingId=null;$('carForm').reset();$('formTitle').textContent='新增收藏';$('saveBtn').textContent='加入收藏清單';$('cancelEdit').hidden=true;$('formMessage').textContent=''}
-function normalize(row){return {id:row.id,name:row.name,model_number:row.model_number||'',brand:row.brand||'其他',scale:row.scale||'1:64',status:row.status||'已入手',price:row.price??'',date:row.purchase_date||row.date||'',notes:row.notes||'',is_public:!!row.is_public,createdAt:row.created_at?new Date(row.created_at).getTime():Number(row.createdAt||Date.now())}}
+function resetForm(){editingId=null;editingPhotoPath='';selectedPhoto=null;$('carForm').reset();$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');$('formTitle').textContent='新增收藏';$('saveBtn').textContent='加入收藏清單';$('cancelEdit').hidden=true;$('formMessage').textContent=''}
+function normalize(row){return {id:row.id,name:row.name,model_number:row.model_number||'',brand:row.brand||'其他',scale:row.scale||'1:64',status:row.status||'已入手',price:row.price??'',date:row.purchase_date||row.date||'',notes:row.notes||'',is_public:!!row.is_public,series:row.series||'',color_version:row.color_version||'',market_price:row.market_price??'',personal_rating:row.personal_rating??'',duplicate_count:Number(row.duplicate_count||1),purchase_store:row.purchase_store||'',condition_note:row.condition_note||'',box_condition:row.box_condition||'',is_limited:!!row.is_limited,photo_path:row.photo_path||'',photo_url:'',createdAt:row.created_at?new Date(row.created_at).getTime():Number(row.createdAt||Date.now())}}
 async function loadCloud(){
  const params=new URLSearchParams(location.search);ownerId=params.get('member');
  const {data:{user},error:userError}=await supabase.auth.getUser();
@@ -103,11 +115,14 @@ async function loadCloud(){
  const {data,error}=await supabase.from('dcg_collections').select('*').eq('user_id',target).order('created_at',{ascending:false});
  if(error) throw error;
  cars=(data||[]).map(normalize);
- if(!publicMode){$('shareArea').textContent='你的公開收藏分享連結：'+SITE_URL+'collection.html?member='+currentUser.id;const share=document.createElement('button');share.type='button';share.className='secondary';share.textContent='複製公開收藏連結';share.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE_URL+'collection.html?member='+currentUser.id);setMessage('公開收藏連結已複製。')}catch{setMessage('無法自動複製，請手動複製上方連結。')}});$('shareArea').appendChild(document.createTextNode('　'));$('shareArea').appendChild(share);}
+ if(!publicMode){
+  await Promise.all(cars.filter(x=>x.photo_path).map(async x=>{const {data:signed}=await supabase.storage.from('dcg-collection-photos').createSignedUrl(x.photo_path,3600);x.photo_url=signed?.signedUrl||'';}));$('shareArea').textContent='你的公開收藏分享連結：'+SITE_URL+'collection.html?member='+currentUser.id;const share=document.createElement('button');share.type='button';share.className='secondary';share.textContent='複製公開收藏連結';share.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE_URL+'collection.html?member='+currentUser.id);setMessage('公開收藏連結已複製。')}catch{setMessage('無法自動複製，請手動複製上方連結。')}});$('shareArea').appendChild(document.createTextNode('　'));$('shareArea').appendChild(share);}
  render();
 }
 async function saveRecord(record){
- const payload={user_id:currentUser.id,name:record.name,model_number:record.model_number,brand:record.brand,scale:record.scale,status:record.status,price:record.price===''?null:Number(record.price),purchase_date:record.date||null,notes:record.notes,is_public:record.is_public};
+ let photoPath=editingPhotoPath;
+ if(selectedPhoto){const ext=selectedPhoto.name.split('.').pop().toLowerCase();const path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;const {error:uploadError}=await supabase.storage.from('dcg-collection-photos').upload(path,selectedPhoto,{cacheControl:'3600',contentType:selectedPhoto.type,upsert:false});if(uploadError)throw uploadError;photoPath=path;}
+ const payload={user_id:currentUser.id,name:record.name,model_number:record.model_number,brand:record.brand,scale:record.scale,status:record.status,price:record.price===''?null:Number(record.price),purchase_date:record.date||null,notes:record.notes,is_public:record.is_public,series:record.series,color_version:record.color_version,market_price:record.market_price===''?null:Number(record.market_price),personal_rating:record.rating===''?null:Number(record.rating),duplicate_count:record.duplicate_count,purchase_store:record.purchase_store,condition_note:record.condition_note,box_condition:record.box_condition,is_limited:record.is_limited,photo_path:photoPath};
  let result;
  if(editingId) result=await supabase.from('dcg_collections').update(payload).eq('id',editingId).eq('user_id',currentUser.id);
  else result=await supabase.from('dcg_collections').insert(payload);
@@ -117,14 +132,14 @@ async function saveRecord(record){
 $('carForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!currentUser)return;
  const name=$('name').value.trim();if(!name){$('formMessage').textContent='請填寫車款名稱。';return}
- const record={name,model_number:$('modelNumber').value.trim(),brand:$('brand').value,scale:$('scale').value,status:$('status').value,price:$('price').value,date:$('date').value,notes:$('notes').value.trim(),is_public:$('isPublic').checked};
+ const record={name,model_number:$('modelNumber').value.trim(),brand:$('brand').value,scale:$('scale').value,status:$('status').value,price:$('price').value,date:$('date').value,series:$('series').value.trim(),color_version:$('colorVersion').value.trim(),market_price:$('marketPrice').value,rating:$('rating').value,duplicate_count:Math.max(1,Number($('duplicateCount').value||1)),purchase_store:$('purchaseStore').value.trim(),condition_note:$('conditionNote').value.trim(),box_condition:$('boxCondition').value.trim(),is_limited:$('isLimited').checked,notes:$('notes').value.trim(),is_public:$('isPublic').checked};
  $('saveBtn').disabled=true;$('formMessage').textContent='正在儲存至 DCG 雲端……';
  try{await saveRecord(record);resetForm();$('formMessage').textContent='收藏已成功儲存並同步。'}
  catch(error){$('formMessage').textContent='儲存失敗：'+(error.message||'請稍後再試。')}
  finally{$('saveBtn').disabled=false}
 });
 $('cancelEdit').addEventListener('click',resetForm);
-function editCar(id){const c=cars.find(x=>x.id===id);if(!c||publicMode)return;editingId=id;$('name').value=c.name;$('modelNumber').value=c.model_number||'';$('brand').value=c.brand;$('scale').value=c.scale;$('status').value=c.status;$('price').value=c.price;$('date').value=c.date;$('notes').value=c.notes;$('isPublic').checked=c.is_public;$('formTitle').textContent='編輯收藏';$('saveBtn').textContent='儲存修改';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
+function editCar(id){const c=cars.find(x=>x.id===id);if(!c||publicMode)return;editingId=id;editingPhotoPath=c.photo_path||'';selectedPhoto=null;$('name').value=c.name;$('modelNumber').value=c.model_number||'';$('brand').value=c.brand;$('scale').value=c.scale;$('status').value=c.status;$('price').value=c.price;$('date').value=c.date;$('series').value=c.series;$('colorVersion').value=c.color_version;$('marketPrice').value=c.market_price;$('rating').value=c.personal_rating;$('duplicateCount').value=c.duplicate_count;$('purchaseStore').value=c.purchase_store;$('conditionNote').value=c.condition_note;$('boxCondition').value=c.box_condition;$('isLimited').checked=c.is_limited;$('notes').value=c.notes;$('isPublic').checked=c.is_public;$('photoPreview').src=c.photo_url||'';$('photoPreview').hidden=!c.photo_url;$('formTitle').textContent='編輯收藏';$('saveBtn').textContent='儲存修改';$('cancelEdit').hidden=false;window.scrollTo({top:0,behavior:'smooth'})}
 async function deleteCar(id){if(publicMode||!confirm('確定要刪除這筆收藏資料嗎？'))return;const {error}=await supabase.from('dcg_collections').delete().eq('id',id).eq('user_id',currentUser.id);if(error){setMessage('刪除失敗：'+error.message);return}await loadCloud();if(editingId===id)resetForm()}
 function render(){
  const q=$('search').value.trim().toLocaleLowerCase(),status=$('filterStatus').value,sort=$('sort').value;
@@ -132,7 +147,25 @@ function render(){
  if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
  if(sort==='price')rows.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
  if(sort==='new')rows.sort((a,b)=>b.createdAt-a.createdAt);
- $('total').textContent=cars.length;$('owned').textContent=cars.filter(c=>c.status==='已入手').length;$('budget').textContent='NT$'+money(cars.filter(c=>c.status==='已入手').reduce((s,c)=>s+Number(c.price||0),0));$('resultCount').textContent='顯示 '+rows.length+' / '+cars.length+' 筆';
+ const units=cars.reduce((sum,c)=>sum+c.duplicate_count,0),ownedUnits=cars.filter(c=>c.status==='已入手').reduce((sum,c)=>sum+c.duplicate_count,0),plannedUnits=cars.filter(c=>c.status==='想收'||c.status==='預購中').reduce((sum,c)=>sum+c.duplicate_count,0);$('total').textContent=units;$('owned').textContent=ownedUnits;$('completion').textContent=(units?Math.round(ownedUnits/Math.max(1,ownedUnits+plannedUnits)*100):0)+'%';$('budget').textContent='NT
+ const brandRoot=$('brandStats');brandRoot.replaceChildren();const counts={};cars.forEach(c=>counts[c.brand]=(counts[c.brand]||0)+c.duplicate_count);
+ const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
+ if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='目前沒有收藏紀錄。';brandRoot.appendChild(p)}
+ entries.forEach(([brand,count])=>{const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:minmax(100px,1fr) 3fr auto;gap:12px;align-items:center;margin:12px 0';const name=document.createElement('span');name.textContent=brand;name.style.cssText='font-size:13px;color:#d8d1c4';const track=document.createElement('div');track.style.cssText='height:9px;background:#34302a';const bar=document.createElement('div');bar.style.cssText='height:100%;background:linear-gradient(90deg,#9b7a3d,#e0c27b);width:'+Math.round(count/cars.length*100)+'%';track.appendChild(bar);const amount=document.createElement('strong');amount.textContent=count+' 台';amount.style.cssText='font-size:12px;color:#e0c27b';row.append(name,track,amount);brandRoot.appendChild(row)});
+ const root=$('list');root.replaceChildren();
+ if(!rows.length){const e=document.createElement('div');e.className='empty';e.textContent=cars.length?'沒有符合條件的收藏。':'目前還沒有收藏紀錄。';root.appendChild(e);return}
+ rows.forEach(c=>{const item=document.createElement('article');item.className='item';if(c.photo_url){const photo=document.createElement('img');photo.className='item-photo';photo.src=c.photo_url;photo.alt=c.name+' 收藏照片';item.appendChild(photo)}const info=document.createElement('div');info.style.flex='1';const h=document.createElement('h3');h.textContent=c.name;info.appendChild(h);const meta=document.createElement('div');meta.className='meta';meta.textContent=[c.brand,c.model_number?'編號 '+c.model_number:'',c.series,c.scale,c.status,'持有 '+c.duplicate_count+' 台',c.price!==''&&c.price!==null?'購入 NT$ '+money(c.price):'',c.market_price!==''&&c.market_price!==null?'參考 NT$ '+money(c.market_price):'',c.date,c.color_version,c.is_limited?'限量／特殊版':'',c.condition_note,c.box_condition,c.purchase_store,c.personal_rating?'評價 '+c.personal_rating+'/5':'',c.is_public?'公開收藏':'私人收藏'].filter(Boolean).join('　／　');info.appendChild(meta);if(c.notes){const n=document.createElement('p');n.className='notes';n.textContent=c.notes;info.appendChild(n)}const actions=document.createElement('div');actions.className='item-actions';if(!publicMode){const edit=document.createElement('button');edit.className='secondary';edit.textContent='編輯';edit.addEventListener('click',()=>editCar(c.id));const del=document.createElement('button');del.className='danger';del.textContent='刪除';del.addEventListener('click',()=>deleteCar(c.id));actions.append(edit,del)}item.append(info,actions);root.appendChild(item)});
+}
+['search','filterStatus','sort'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
+function download(filename,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportJson').addEventListener('click',()=>{download('dcg-collection-backup.json',JSON.stringify({version:3,exportedAt:new Date().toISOString(),items:cars},null,2),'application/json;charset=utf-8');setMessage('JSON 備份已開始下載。')});
+$('exportCsv').addEventListener('click',()=>{const headers=['車款名稱','產品編號','品牌','比例','收藏狀態','購入價格(NT$)','購入日期','是否公開','備註'];const rows=cars.map(c=>[c.name,c.model_number,c.brand,c.scale,c.status,c.price,c.date,c.is_public?'公開':'私人',c.notes]);const cell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('dcg-collection.csv','\uFEFF'+[headers,...rows].map(r=>r.map(cell).join(',')).join('\r\n'),'text/csv;charset=utf-8');setMessage('CSV 檔案已開始下載。')});
+$('importFile').addEventListener('change',async event=>{const file=event.target.files?.[0];if(!file)return;try{const parsed=JSON.parse(await file.text());const incoming=Array.isArray(parsed)?parsed:parsed.items;if(!Array.isArray(incoming)||incoming.some(x=>!x||typeof x.name!=='string'))throw Error('format');if(!confirm('匯入備份將新增至目前雲端收藏，不會刪除現有資料。確定繼續？'))return;const payload=incoming.map(x=>({user_id:currentUser.id,name:x.name,model_number:x.model_number||'',brand:x.brand||'其他',scale:x.scale||'1:64',status:x.status||'已入手',price:x.price===''||x.price==null?null:Number(x.price),purchase_date:x.date||x.purchase_date||null,notes:x.notes||'',is_public:!!x.is_public}));const {error}=await supabase.from('dcg_collections').insert(payload);if(error)throw error;await loadCloud();setMessage('備份資料已匯入雲端。')}catch(error){setMessage('匯入失敗：'+(error.message||'檔案格式不正確。'))}finally{event.target.value=''}});
+$('importLocal').addEventListener('click',async()=>{if(!currentUser)return;let old=[];try{old=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]')}catch{}if(!Array.isArray(old)||!old.length){setMessage('這台裝置沒有找到舊版收藏資料。');return}if(!confirm('找到 '+old.length+' 筆舊收藏，將匯入雲端；不會刪除舊資料。確定繼續？'))return;const payload=old.filter(x=>x&&typeof x.name==='string').map(x=>({user_id:currentUser.id,name:x.name,model_number:x.model_number||'',brand:x.brand||'其他',scale:x.scale||'1:64',status:x.status||'已入手',price:x.price===''||x.price==null?null:Number(x.price),purchase_date:x.date||null,notes:x.notes||'',is_public:false}));const {error}=await supabase.from('dcg_collections').insert(payload);if(error){setMessage('匯入失敗：'+error.message);return}await loadCloud();setMessage('已匯入 '+payload.length+' 筆舊收藏。')});
+try{await loadCloud()}catch(error){$('list').textContent='無法載入雲端收藏資料。請確認資料庫設定已完成。';setMessage('載入失敗：'+(error.message||'請稍後再試。'))}
+</script>
+\n<script src="./dcg-menu.js" defer></script>\n</body>
+</html>+money(cars.filter(c=>c.status==='已入手').reduce((s,c)=>s+Number(c.price||0)*c.duplicate_count,0));$('resultCount').textContent='顯示 '+rows.length+' / '+cars.length+' 筆';
  const brandRoot=$('brandStats');brandRoot.replaceChildren();const counts={};cars.forEach(c=>counts[c.brand]=(counts[c.brand]||0)+1);
  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
  if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='目前沒有收藏紀錄。';brandRoot.appendChild(p)}
