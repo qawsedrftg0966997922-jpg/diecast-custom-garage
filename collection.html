@@ -40,6 +40,11 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <p class="small">依照目前收藏清單統計各品牌數量；新增、編輯或刪除資料後會即時更新。</p>
 <div id="brandStats"><p class="empty">新增模型車後，即可查看品牌分布。</p></div>
 </section>
+<section class="panel" style="margin:18px 0" aria-labelledby="seriesStatsTitle">
+<h2 id="seriesStatsTitle">系列收藏進度</h2>
+<p class="small">依品牌與系列名稱統計目前已入手與想收／預購中的數量。</p>
+<div id="seriesStats"><p class="empty">填寫系列／車系後，即可查看系列進度。</p></div>
+</section>
 <section class="panel" aria-labelledby="formTitle">
 <h2 id="formTitle">新增收藏</h2>
 <form id="carForm">
@@ -136,6 +141,7 @@ $('carForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!currentUser)return;
  const name=$('name').value.trim();if(!name){$('formMessage').textContent='請填寫車款名稱。';return}
  const record={name,model_number:$('modelNumber').value.trim(),brand:$('brand').value,scale:$('scale').value,status:$('status').value,price:$('price').value,date:$('date').value,series:$('series').value.trim(),color_version:$('colorVersion').value.trim(),market_price:$('marketPrice').value,rating:$('rating').value,duplicate_count:Math.max(1,Number($('duplicateCount').value||1)),purchase_store:$('purchaseStore').value.trim(),condition_note:$('conditionNote').value.trim(),box_condition:$('boxCondition').value.trim(),is_limited:$('isLimited').checked,notes:$('notes').value.trim(),is_public:$('isPublic').checked};
+ if(!editingId&&record.model_number&&cars.some(c=>c.brand===record.brand&&c.model_number.toLowerCase()===record.model_number.toLowerCase())){if(!confirm('收藏清單中已有相同品牌與產品編號的車款。仍要新增嗎？你也可以取消後改為編輯持有數量。'))return;}
  $('saveBtn').disabled=true;$('formMessage').textContent='正在儲存至 DCG 雲端……';
  try{await saveRecord(record);resetForm();$('formMessage').textContent='收藏已成功儲存並同步。'}
  catch(error){$('formMessage').textContent='儲存失敗：'+(error.message||'請稍後再試。')}
@@ -155,6 +161,7 @@ function render(){
  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
  if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='目前沒有收藏紀錄。';brandRoot.appendChild(p)}
  entries.forEach(([brand,count])=>{const row=document.createElement('div');row.style.cssText='display:grid;grid-template-columns:minmax(100px,1fr) 3fr auto;gap:12px;align-items:center;margin:12px 0';const name=document.createElement('span');name.textContent=brand;name.style.cssText='font-size:13px;color:#d8d1c4';const track=document.createElement('div');track.style.cssText='height:9px;background:#34302a';const bar=document.createElement('div');bar.style.cssText='height:100%;background:linear-gradient(90deg,#9b7a3d,#e0c27b);width:'+Math.round(count/cars.length*100)+'%';track.appendChild(bar);const amount=document.createElement('strong');amount.textContent=count+' 台';amount.style.cssText='font-size:12px;color:#e0c27b';row.append(name,track,amount);brandRoot.appendChild(row)});
+ const seriesRoot=$('seriesStats');seriesRoot.replaceChildren();const seriesCounts={};cars.filter(c=>c.series).forEach(c=>{const key=c.brand+'｜'+c.series;if(!seriesCounts[key])seriesCounts[key]={owned:0,planned:0};if(c.status==='已入手')seriesCounts[key].owned+=c.duplicate_count;else if(c.status==='想收'||c.status==='預購中')seriesCounts[key].planned+=c.duplicate_count;});const seriesEntries=Object.entries(seriesCounts).sort((a,b)=>(b[1].owned+b[1].planned)-(a[1].owned+a[1].planned));if(!seriesEntries.length){const p=document.createElement('p');p.className='empty';p.textContent='尚未填寫系列名稱。';seriesRoot.appendChild(p)}seriesEntries.forEach(([label,v])=>{const row=document.createElement('div');row.className='meta';row.style.padding='8px 0';row.style.borderTop='1px solid var(--line)';row.textContent=label+'　｜　已入手 '+v.owned+' 台　／　想收與預購 '+v.planned+' 台';seriesRoot.appendChild(row)});
  const root=$('list');root.replaceChildren();
  if(!rows.length){const e=document.createElement('div');e.className='empty';e.textContent=cars.length?'沒有符合條件的收藏。':'目前還沒有收藏紀錄。';root.appendChild(e);return}
  rows.forEach(c=>{const item=document.createElement('article');item.className='item';if(c.photo_url){const photo=document.createElement('img');photo.className='item-photo';photo.src=c.photo_url;photo.alt=c.name+' 收藏照片';item.appendChild(photo)}const info=document.createElement('div');info.style.flex='1';const h=document.createElement('h3');h.textContent=c.name;info.appendChild(h);const meta=document.createElement('div');meta.className='meta';meta.textContent=[c.brand,c.model_number?'編號 '+c.model_number:'',c.series,c.scale,c.status,'持有 '+c.duplicate_count+' 台',c.price!==''&&c.price!==null?'購入 NT$ '+money(c.price):'',c.market_price!==''&&c.market_price!==null?'參考 NT$ '+money(c.market_price):'',c.date,c.color_version,c.is_limited?'限量／特殊版':'',c.condition_note,c.box_condition,c.purchase_store,c.personal_rating?'評價 '+c.personal_rating+'/5':'',c.is_public?'公開收藏':'私人收藏'].filter(Boolean).join('　／　');info.appendChild(meta);if(c.notes){const n=document.createElement('p');n.className='notes';n.textContent=c.notes;info.appendChild(n)}const actions=document.createElement('div');actions.className='item-actions';if(!publicMode){const edit=document.createElement('button');edit.className='secondary';edit.textContent='編輯';edit.addEventListener('click',()=>editCar(c.id));const del=document.createElement('button');del.className='danger';del.textContent='刪除';del.addEventListener('click',()=>deleteCar(c.id));actions.append(edit,del)}item.append(info,actions);root.appendChild(item)});
