@@ -1,0 +1,2 @@
+drop policy if exists "DCG catalog approved rows are public" on public.dcg_model_catalog;
+create policy "DCG catalog rows are visible" on public.dcg_model_catalog for select to anon, authenticated using (status in ('approved','pending') or (select auth.uid()) = submitted_by);
