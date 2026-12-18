@@ -157,7 +157,7 @@ function render(){
  if(sort==='name')rows.sort((a,b)=>a.name.localeCompare(b.name,'zh-Hant'));
  if(sort==='price')rows.sort((a,b)=>Number(b.price||0)-Number(a.price||0));
  if(sort==='new')rows.sort((a,b)=>b.createdAt-a.createdAt);
- const units=cars.reduce((sum,c)=>sum+c.duplicate_count,0),ownedUnits=cars.filter(c=>c.status==='已入手').reduce((sum,c)=>sum+c.duplicate_count,0),plannedUnits=cars.filter(c=>c.status==='想收'||c.status==='預購中').reduce((sum,c)=>sum+c.duplicate_count,0);$('total').textContent=units;$('owned').textContent=ownedUnits;$('completion').textContent=(units?Math.round(ownedUnits/Math.max(1,ownedUnits+plannedUnits)*100):0)+'%';$('budget').textContent='NT
+ const units=cars.reduce((sum,c)=>sum+c.duplicate_count,0),ownedUnits=cars.filter(c=>c.status==='已入手').reduce((sum,c)=>sum+c.duplicate_count,0),plannedUnits=cars.filter(c=>c.status==='想收'||c.status==='預購中').reduce((sum,c)=>sum+c.duplicate_count,0);$('total').textContent=units;$('owned').textContent=ownedUnits;$('completion').textContent=(units?Math.round(ownedUnits/Math.max(1,ownedUnits+plannedUnits)*100):0)+'%';$('budget').textContent='NT$'+money(cars.filter(c=>c.status==='已入手').reduce((s,c)=>s+Number(c.price||0)*c.duplicate_count,0));$('resultCount').textContent='顯示 '+rows.length+' / '+cars.length+' 筆';
  const brandRoot=$('brandStats');brandRoot.replaceChildren();const counts={};cars.forEach(c=>counts[c.brand]=(counts[c.brand]||0)+c.duplicate_count);
  const entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
  if(!entries.length){const p=document.createElement('p');p.className='empty';p.textContent='目前沒有收藏紀錄。';brandRoot.appendChild(p)}
