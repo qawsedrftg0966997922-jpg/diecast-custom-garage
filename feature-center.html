@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010"><meta name="description" content="DCG 63 項模型車收藏與交流功能總覽。">
+<title>DCG 63 項功能總覽｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",Arial,sans-serif}
+header{border-bottom:1px solid var(--line);padding:18px 22px}.top,main{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.logo{color:var(--gold2);font-size:13px;font-weight:800;letter-spacing:2px;text-decoration:none}
+main{padding:34px 22px 70px}.kicker{color:var(--gold);font-size:11px;letter-spacing:3px}h1{font-size:clamp(28px,5vw,42px);margin:5px 0}.intro,.muted{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}.stat,.group{background:var(--panel);border:1px solid var(--line);padding:16px}.stat strong{display:block;color:var(--gold2);font-size:24px}.stat span{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.filters input,.filters select{background:#111;color:var(--text);border:1px solid #49433a;padding:11px;min-width:180px}.filters input{flex:1}
+.group{margin:14px 0;scroll-margin-top:20px}.group h2{margin:0 0 8px;color:var(--gold2);font-size:19px}.group p{margin:0 0 12px;color:var(--muted);font-size:12px}
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;background:#121212;border:1px solid #302b22;font-size:13px}
+li[hidden],.group[hidden]{display:none}.name{min-width:0}.number{color:#8e8677;font-variant-numeric:tabular-nums;margin-right:7px}
+.status{white-space:nowrap;border:1px solid #4a4438;border-radius:99px;padding:2px 8px;font-size:10px;color:#cfc5b1}.status.done{border-color:#56714f;color:#a9d39b}.status.partial{border-color:#806b3d;color:#e0c27b}.status.todo{border-color:#634743;color:#d6a49a}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin:24px 0}.btn{display:inline-block;border:1px solid var(--gold);padding:10px 14px;color:var(--gold2);text-decoration:none;font-size:13px}.btn.primary{background:var(--gold);color:#15120b;font-weight:700}
+.note{border-left:2px solid var(--gold);padding:10px 14px;color:var(--muted);font-size:12px;margin-top:22px}
+@media(max-width:650px){main{padding:25px 14px 55px}.stats{grid-template-columns:repeat(3,1fr);gap:6px}.stat{padding:10px}.stat strong{font-size:20px}ul{grid-template-columns:1fr}li{align-items:flex-start}.filters{display:grid;grid-template-columns:1fr}.filters input,.filters select{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="top"><a class="logo" href="./">DIECAST CUSTOM GARAGE</a><a href="collection.html">前往我的收藏</a></div></header>
+<main>
+<div class="kicker">DCG / 63 FEATURE ROADMAP</div>
+<h1>63 項功能總覽</h1>
+<p class="intro">依照你提供的完整清單整理。可搜尋功能名稱，並查看目前網站實際完成狀態。</p>
+<div class="stats">
+ <div class="stat"><strong id="doneCount">0</strong><span>已具備</span></div>
+ <div class="stat"><strong id="partialCount">0</strong><span>部分具備</span></div>
+ <div class="stat"><strong id="todoCount">0</strong><span>待開發</span></div>
+</div>
+<div class="filters"><input id="searchFeatures" type="search" placeholder="搜尋功能名稱或編號…" aria-label="搜尋功能"><select id="statusFilter" aria-label="依狀態篩選"><option value="">全部狀態</option><option value="done">已具備</option><option value="partial">部分具備</option><option value="todo">待開發</option></select></div>
+<div id="featureGroups">
+<section class="group" id="basic"><h2>一、基本收藏管理</h2><p>收藏資料建立、編輯、搜尋與統計</p><ul>
+<li data-status="done"><span class="name"><span class="number">01</span>收藏車款新增與刪除</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">02</span>收藏車款編號管理</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">03</span>品牌分類管理</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">04</span>車款名稱與型號紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">05</span>車款照片上傳（私人雲端）</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">06</span>收藏總數統計（含重複數量）</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">07</span>已收藏／未收藏狀態</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">08</span>重複收藏數量管理</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">09</span>收藏清單搜尋</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">10</span>收藏清單排序</span><span class="status done">已具備</span></li>
+</ul></section>
+<section class="group" id="brands"><h2>二、品牌與系列資料庫</h2><p>目前可選品牌分類；各品牌完整車款目錄仍需逐步建立及校對</p><ul>
+<li data-status="partial"><span class="name"><span class="number">11</span>Tomica 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">12</span>Mini GT 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">13</span>Tarmac Works 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">14</span>INNO64 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">15</span>POP RACE 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">16</span>TLV／Tomica Limited Vintage 資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">17</span>Hobby Japan 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">18</span>Kyosho 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">19</span>LCD Models 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">20</span>AR Box 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">21</span>Para64 車款資料庫</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">22</span>其他模型品牌資料庫</span><span class="status partial">部分具備</span></li>
+</ul></section>
+<section class="group" id="details"><h2>三、收藏詳細資訊</h2><p>收藏編輯表單已擴充；市場參考價需由會員自行查證填寫</p><ul>
+<li data-status="done"><span class="name"><span class="number">23</span>購買日期紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">24</span>購買價格紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">25</span>目前市場參考價格（手動紀錄）</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">26</span>車款比例紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">27</span>車色與版本紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">28</span>限量版與特殊版標記</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">29</span>車況紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">30</span>包裝盒保存狀態</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">31</span>購買店家紀錄</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">32</span>備註與個人評價</span><span class="status done">已具備</span></li>
+</ul></section>
+<section class="group" id="advanced"><h2>四、進階收藏功能</h2><p>清單管理、統計、備份與辨識工具</p><ul>
+<li data-status="done"><span class="name"><span class="number">33</span>想收清單（Wishlist）</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">34</span>已收集與未收集清單</span><span class="status done">已具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">35</span>重複車款提醒</span><span class="status partial">部分具備</span></li>
+<li data-status="done"><span class="name"><span class="number">36</span>收藏完成度統計</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">37</span>品牌收藏數量統計</span><span class="status done">已具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">38</span>系列收藏進度統計</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">39</span>自動辨識車款資訊</span><span class="status partial">部分具備</span></li>
+<li data-status="todo"><span class="name"><span class="number">40</span>透過編號快速查詢車款</span><span class="status todo">待開發</span></li>
+<li data-status="partial"><span class="name"><span class="number">41</span>透過照片辨識模型</span><span class="status partial">部分具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">42</span>新品發售日期提醒</span><span class="status partial">部分具備</span></li>
+<li data-status="todo"><span class="name"><span class="number">43</span>新車款上市通知</span><span class="status todo">待開發</span></li>
+<li data-status="done"><span class="name"><span class="number">44</span>收藏資料匯出</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">45</span>收藏資料備份與還原</span><span class="status done">已具備</span></li>
+</ul></section>
+<section class="group" id="community"><h2>五、車友交流功能</h2><p>公開收藏、交易、作品投稿與論壇互動</p><ul>
+<li data-status="done"><span class="name"><span class="number">46</span>公開自己的收藏清單</span><span class="status done">已具備</span></li>
+<li data-status="todo"><span class="name"><span class="number">47</span>收藏展示個人頁面</span><span class="status todo">待開發</span></li>
+<li data-status="done"><span class="name"><span class="number">48</span>車友互相查看收藏</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">49</span>模型交換資訊</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">50</span>二手交易資訊</span><span class="status done">已具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">51</span>收藏心得分享</span><span class="status partial">部分具備</span></li>
+<li data-status="done"><span class="name"><span class="number">52</span>改裝作品展示</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">53</span>收藏清單分享連結</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">54</span>車友收藏排行榜</span><span class="status done">已具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">55</span>社群留言與互動</span><span class="status partial">部分具備</span></li>
+</ul></section>
+<section class="group" id="account"><h2>六、帳號與使用體驗</h2><p>登入、雲端資料、隱私與介面體驗</p><ul>
+<li data-status="partial"><span class="name"><span class="number">56</span>Google 帳號登入</span><span class="status partial">部分具備</span></li>
+<li data-status="done"><span class="name"><span class="number">57</span>手機與電腦同步</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">58</span>個人收藏資料雲端保存</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">59</span>多裝置使用</span><span class="status done">已具備</span></li>
+<li data-status="partial"><span class="name"><span class="number">60</span>個人資料隱私設定</span><span class="status partial">部分具備</span></li>
+<li data-status="done"><span class="name"><span class="number">61</span>深色／黑金介面</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">62</span>中文介面</span><span class="status done">已具備</span></li>
+<li data-status="done"><span class="name"><span class="number">63</span>操作簡單、容易上手</span><span class="status done">已具備</span></li>
+</ul></section>
+</div>
+<div class="actions"><a class="btn primary" href="collection.html">開啟我的收藏管理</a><a class="btn" href="features.html">開啟進階收藏工具</a><a class="btn" href="member.html">會員專區</a></div>
+<div class="note">狀態說明：已具備＝目前頁面已有可用操作或資料欄位；部分具備＝已有基礎入口，但還缺少完整資料、提醒或整合；待開發＝尚未提供完整功能。模型品牌資料庫、AI 自動辨識與主動通知不會用空白頁面或假資料冒充已完成。</div>
+</main>
+<script>
+const items=[...document.querySelectorAll('#featureGroups li')];
+const counts={done:0,partial:0,todo:0};items.forEach(x=>counts[x.dataset.status]++);
+document.getElementById('doneCount').textContent=counts.done;
+document.getElementById('partialCount').textContent=counts.partial;
+document.getElementById('todoCount').textContent=counts.todo;
+function filter(){const q=document.getElementById('searchFeatures').value.trim().toLowerCase(),s=document.getElementById('statusFilter').value;document.querySelectorAll('.group').forEach(g=>{let visible=0;g.querySelectorAll('li').forEach(li=>{const ok=(!s||li.dataset.status===s)&&(!q||li.textContent.toLowerCase().includes(q));li.hidden=!ok;if(ok)visible++;});g.hidden=!visible;});}
+document.getElementById('searchFeatures').addEventListener('input',filter);
+document.getElementById('statusFilter').addEventListener('change',filter);
+</script>
+<script src="./dcg-menu.js" defer></script>
+</body></html>
