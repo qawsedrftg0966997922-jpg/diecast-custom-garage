@@ -1,0 +1,1 @@
+create index if not exists dcg_model_catalog_submitted_by_idx on public.dcg_model_catalog (submitted_by);
