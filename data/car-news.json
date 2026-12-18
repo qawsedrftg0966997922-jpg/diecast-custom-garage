@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18 06:23（台灣時間）",
+  "updated": "2026-12-18 12:35（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -24,6 +24,18 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/b01185c8eeb481dda9b25be281015203-4.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "Honda Freed 小改款開賣！CROSSTAR e:HEV 4WD 五人座油耗每公升21.3km，日本售價約新台幣80.8萬元｜CARNEWS - 車訊網",
+      "summary": "Honda Freed 小改款開賣！CROSSTAR e:HEV 4WD 五人座油耗每公升21.3km，日本售價約新台幣80.8萬元｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/943049",
+      "source": "www.carnews.com",
+      "date": "2026-12-14 06:31",
+      "brand": "Honda",
+      "type": "改款／更新",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/img_interior_crosstar.jpg",
       "image_source": "新聞原文頁面圖片"
     },
     {
@@ -75,15 +87,27 @@
       "image_source": "新聞原文頁面圖片"
     },
     {
-      "title": "Honda「\"全新\"咖啡賽車改裝車」全球首度公開！！以日本國產車廠身分首度參展的「Yokohama Hot Rod Custom Show 2026」中亮相 - CARNEWS - www.carnews.com",
-      "summary": "Honda「\"全新\"咖啡賽車改裝車」全球首度公開！！以日本國產車廠身分首度參展的「Yokohama Hot Rod Custom Show 2026」中亮相 - CARNEWS www.carnews.com",
-      "link": "https://www.carnews.com/motorcycle/945318",
+      "title": "Nissan首度公開“全新”「Skyline」！睽違13年“全面改款”「MT」復活！？全新第14代會是什麼樣的車款？ - CARNEWS - 車訊網",
+      "summary": "Nissan首度公開“全新”「Skyline」！睽違13年“全面改款”「MT」復活！？全新第14代會是什麼樣的車款？ - CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/946373",
       "source": "www.carnews.com",
-      "date": "2026-12-11 11:07",
-      "brand": "Honda",
-      "type": "新車發表",
+      "date": "2026-12-12 20:51",
+      "brand": "Nissan",
+      "type": "改款／更新",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261208_honda_hcs_01.jpg",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/893c6392a8dc873e9ae039d578f1fac9.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "Lexus NX大幅改款日本開賣！車尾LEXUS標誌會發光，NX350h每公升23.4公里、日本售價約147萬元起｜CARNEWS - 車訊網",
+      "summary": "Lexus NX大幅改款日本開賣！車尾LEXUS標誌會發光，NX350h每公升23.4公里、日本售價約147萬元起｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/945024",
+      "source": "www.carnews.com",
+      "date": "2026-12-11 16:31",
+      "brand": "Lexus",
+      "type": "改款／更新",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261204_lexus_nx_001.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
