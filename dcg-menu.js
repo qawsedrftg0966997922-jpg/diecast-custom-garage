@@ -1,12 +1,14 @@
 (() => {
   if (document.getElementById('dcgMenuToggle')) return;
   const groups = [
-    { title: '網站首頁', links: [['首頁', './']] },
-    { title: '收藏管理', links: [['我的收藏', 'collection.html'], ['進階收藏功能', 'features.html']] },
-    { title: '改裝專區', links: [['改裝教學', 'guides.html'], ['改裝工具清單', 'toolkit.html'], ['改裝預算計算器', 'budget.html'], ['作品投稿', 'submit-work.html']] },
-    { title: '最新資訊', links: [['1:64 模型車情報', 'news.html'], ['全球新車速報', 'car-news.html']] },
-    { title: '會員中心', links: [['會員專區', 'member.html'], ['會員登入／註冊', 'login.html']] },
-    { title: '車友交流', links: [['DCG 車友交流論壇', 'https://diecastcustomgarage.freeflarum.com/']] }
+    { title: '網站總覽', links: [['首頁', './'], ['63 項功能總覽', 'feature-center.html']] },
+    { title: '一、基本收藏管理', links: [['收藏清單與新增編輯', 'collection.html#carForm'], ['搜尋、篩選與排序', 'collection.html#listTitle'], ['收藏統計與品牌統計', 'collection.html#brandStatsTitle']] },
+    { title: '二、品牌與系列資料庫', links: [['品牌分類與車款紀錄', 'collection.html#brand'], ['系列／車系資料', 'collection.html#series']] },
+    { title: '三、收藏詳細資訊', links: [['購買價格、日期與市場參考價', 'collection.html#carForm'], ['車色、版本、車況與盒況', 'collection.html#carForm'], ['收藏照片與備註', 'collection.html#carForm']] },
+    { title: '四、進階收藏功能', links: [['價格紀錄、新品追蹤、AI 工具', 'features.html'], ['收藏完成度與排行榜', 'features.html#rank'], ['收藏匯出、備份與還原', 'collection.html#exportJson']] },
+    { title: '五、車友交流功能', links: [['公開收藏與分享連結', 'collection.html#shareArea'], ['交換／二手交易', 'features.html#market'], ['改裝作品投稿', 'submit-work.html'], ['車友交流論壇', 'https://diecastcustomgarage.freeflarum.com/']] },
+    { title: '六、帳號與使用體驗', links: [['會員專區', 'member.html'], ['登入／註冊（含 Google 登入入口）', 'login.html'], ['隱私與公開設定', 'collection.html#isPublic']] },
+    { title: 'DCG 內容專區', links: [['改裝教學', 'guides.html'], ['改裝工具清單', 'toolkit.html'], ['改裝預算計算器', 'budget.html'], ['1:64 模型車情報', 'news.html'], ['全球新車速報', 'car-news.html']] }
   ];
   const style = document.createElement('style');
   style.textContent = `
