@@ -29,6 +29,7 @@
     #dcgMenuPanel a{display:block;padding:9px 10px;color:#eee8dc;text-decoration:none;font-size:14px;border-left:2px solid transparent}
     #dcgMenuPanel a:hover,#dcgMenuPanel a:focus-visible{background:#2a2419;border-left-color:#d4b36b;color:#f2d99b;outline:none}
     #dcgMenuPanel .dcg-menu-foot{font-size:11px;color:#8f887b;padding:18px 8px 0;line-height:1.7}
+    header .top,header .nav{padding-left:60px}
     @media(prefers-reduced-motion:reduce){#dcgMenuToggle span,#dcgMenuShade,#dcgMenuPanel{transition:none}}
     @media(max-width:600px){#dcgMenuToggle{left:12px;top:10px}}
   `;
