@@ -161,9 +161,10 @@ async function uploadCover(file){
 $('createForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!currentUser){setMessage('createMessage','請先登入 DCG 會員。');return}
  const title=$('title').value.trim(),description=$('description').value.trim(),category=$('category').value,mode=$('pollMode').value;
- const options=[...new Set($('optionsText').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
+ const parsedOptions=$('optionsText').value.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{
   const parts=line.split('|');return {option_text:(parts[0]||'').trim(),image_url:safeImage((parts[1]||'').trim())};
- }).filter(x=>x.option_text))];
+ }).filter(x=>x.option_text);
+ const options=[...new Map(parsedOptions.map(x=>[x.option_text.toLocaleLowerCase(),x])).values()];
  if(title.length<3){setMessage('createMessage','投票標題至少需要 3 個字。');return}
  if(options.length<2||options.length>8){setMessage('createMessage','請提供 2 至 8 個不同的投票選項。');return}
  if((mode==='pk'||mode==='tournament')&&options.length!==2){setMessage('createMessage','PK 與淘汰賽單輪必須剛好提供 2 個選項。');return}
