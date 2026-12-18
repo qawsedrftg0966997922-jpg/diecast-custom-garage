@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#101010"><meta name="description" content="DCG 車友個人收藏展示頁。"><title>車友收藏展示｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1b1b1b;--gold:#c5a45e;--gold2:#e0c27b;--line:#40382b;--muted:#aaa49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f1e8;font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",Arial,sans-serif}header{border-bottom:1px solid var(--line);padding:18px 22px}.top,main{max-width:1050px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.brand{color:var(--gold2);font-weight:800;letter-spacing:2px;font-size:13px}main{padding:34px 22px 70px}.hero,.stat,.car{background:var(--panel);border:1px solid var(--line)}.hero{padding:25px;display:flex;gap:22px;align-items:center}.avatar{width:104px;height:104px;flex:0 0 104px;border:1px solid var(--gold);border-radius:50%;object-fit:cover;background:#111}.avatarFallback{display:grid;place-items:center;color:var(--gold2);font-size:36px}.muted{color:var(--muted);font-size:13px}h1{color:var(--gold2);margin:0;font-size:30px}h2{color:var(--gold2);font-size:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.stat{padding:15px}.stat strong{display:block;color:var(--gold2);font-size:25px}.stat span{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.car{padding:16px}.car h3{margin:0 0 5px;font-size:17px}.tag{display:inline-block;border:1px solid #6c5935;color:var(--gold2);font-size:11px;padding:2px 7px;margin:4px 5px 0 0}.empty,.error{padding:22px;background:var(--panel);border:1px solid var(--line);color:var(--muted)}a{color:var(--gold2)}@media(max-width:640px){main{padding:22px 14px}.hero{align-items:flex-start;flex-direction:column}.stats{gap:6px}.stat{padding:10px}.grid{grid-template-columns:1fr}}
+</style></head><body><header><div class="top"><a class="brand" href="./">DIECAST CUSTOM GARAGE</a><a href="collection.html">管理我的收藏</a></div></header>
+<main><p class="muted">DCG / MEMBER SHOWCASE</p><section class="hero" id="profile"><div class="avatar avatarFallback" id="avatar">DCG</div><div><h1 id="name">正在載入車友展示頁…</h1><p id="bio" class="muted"></p><p class="muted" id="joined"></p></div></section>
+<div class="stats"><div class="stat"><strong id="total">—</strong><span>公開收藏筆數</span></div><div class="stat"><strong id="owned">—</strong><span>已入手數量</span></div><div class="stat"><strong id="brands">—</strong><span>收藏品牌數</span></div></div>
+<h2>公開收藏清單</h2><div id="list" class="grid"><div class="empty">正在讀取公開收藏…</div></div><p class="muted" style="margin-top:24px">此頁僅顯示會員主動公開的資料，不會顯示登入電子郵件或私人收藏。</p></main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search),id=params.get('member');
+function showError(message){$('name').textContent='無法顯示此展示頁';$('list').className='error';$('list').textContent=message;}
+if(!id||!/^[0-9a-f-]{36}$/i.test(id)){showError('展示頁連結格式不正確。');}
+else{
+const {data:profile,error:profileError}=await supabase.from('dcg_profiles').select('display_name,avatar_url,bio,is_public,created_at').eq('user_id',id).maybeSingle();
+if(profileError||!profile||profile.is_public===false){showError('此會員尚未建立公開展示頁，或已關閉展示。');}
+else{
+$('name').textContent=profile.display_name||'DCG 車友';$('bio').textContent=profile.bio||'這位車友尚未填寫個人介紹。';$('joined').textContent='加入 DCG 車友收藏展示';document.title=($('name').textContent)+'｜DCG 收藏展示';
+if(profile.avatar_url&&/^https:\/\//i.test(profile.avatar_url)){$('avatar').outerHTML='<img class="avatar" id="avatar" alt="會員頭像">';$('avatar').src=profile.avatar_url;}
+const {data:cars,error}=await supabase.from('dcg_collections').select('name,brand,model_number,scale,status,series,color_version,is_limited,duplicate_count,personal_rating,notes').eq('user_id',id).eq('is_public',true).order('created_at',{ascending:false}).limit(200);
+if(error){showError('讀取公開收藏失敗，請稍後再試。');}
+else{
+const rows=cars||[],owned=rows.filter(x=>x.status==='已入手'),brands=new Set(rows.map(x=>x.brand).filter(Boolean));$('total').textContent=rows.length;$('owned').textContent=owned.reduce((n,x)=>n+Math.max(1,Number(x.duplicate_count||1)),0);$('brands').textContent=brands.size;
+$('list').innerHTML='';if(!rows.length){$('list').className='empty';$('list').textContent='這位車友目前尚未公開收藏。';}
+else rows.forEach(car=>{const card=document.createElement('article');card.className='car';const title=document.createElement('h3');title.textContent=car.name||'未命名車款';card.appendChild(title);const detail=[car.brand,car.model_number,car.scale,car.series,car.color_version].filter(Boolean).join(' ・ ');const p=document.createElement('p');p.className='muted';p.textContent=detail;card.appendChild(p);const status=document.createElement('span');status.className='tag';status.textContent=car.status||'收藏';card.appendChild(status);if(car.is_limited){const t=document.createElement('span');t.className='tag';t.textContent='限量／特殊版';card.appendChild(t);}if(car.personal_rating){const t=document.createElement('span');t.className='tag';t.textContent='個人評價 '+car.personal_rating+'/5';card.appendChild(t);}if(car.notes){const note=document.createElement('p');note.className='muted';note.textContent=car.notes;card.appendChild(note);}$('list').appendChild(card);});
+}
+}
+}
+</script><script src="./dcg-menu.js" defer></script></body></html>
