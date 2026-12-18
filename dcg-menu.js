@@ -1,7 +1,7 @@
 (() => {
   if (document.getElementById('dcgMenuToggle')) return;
   const groups = [
-    { title: '網站總覽', links: [['首頁', './'], ['63 項功能總覽', 'feature-center.html']] },
+    { title: '網站總覽', links: [['首頁', './']] },
     { title: '一、基本收藏管理', links: [['收藏清單與新增編輯', 'collection.html#carForm'], ['搜尋、篩選與排序', 'collection.html#listTitle'], ['收藏統計與品牌統計', 'collection.html#brandStatsTitle']] },
     { title: '二、品牌與系列資料庫', links: [['品牌車款與產品編號資料庫', 'brand-catalog.html'], ['品牌分類與車款紀錄', 'collection.html#brand'], ['系列／車系資料', 'collection.html#series']] },
     { title: '三、收藏詳細資訊', links: [['購買價格、日期與市場參考價', 'collection.html#carForm'], ['車色、版本、車況與盒況', 'collection.html#carForm'], ['收藏照片與備註', 'collection.html#carForm']] },
