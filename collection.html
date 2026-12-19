@@ -234,10 +234,10 @@ async function saveRecord(record){
  if(selectedPhoto){const ext=selectedPhoto.type==='image/png'?'png':selectedPhoto.type==='image/webp'?'webp':'jpg';const path=currentUser.id+'/'+crypto.randomUUID()+'.'+ext;const {error:uploadError}=await supabase.storage.from('dcg-collection-photos').upload(path,selectedPhoto,{cacheControl:'3600',contentType:selectedPhoto.type,upsert:false});if(uploadError)throw uploadError;photoPath=path;}
  const payload={user_id:currentUser.id,name:record.name,model_number:record.model_number,brand:record.brand,scale:record.scale,status:record.status,price:record.price===''?null:Number(record.price),purchase_date:record.date||null,notes:record.notes,is_public:record.is_public,series:record.series,color_version:record.color_version,market_price:record.market_price===''?null:Number(record.market_price),personal_rating:record.rating===''?null:Number(record.rating),duplicate_count:record.duplicate_count,purchase_store:record.purchase_store,condition_note:record.condition_note,box_condition:record.box_condition,is_limited:record.is_limited,photo_path:photoPath};
  let result,collectionId=editingId;
- if(editingId)result=await supabase.from('dcg_collections').update(payload).eq('id',editingId).eq('user_id',currentUser.id);
- else result=await supabase.from('dcg_collections').insert(payload).select('id').single();
- if(result.error){if(selectedPhoto&&photoPath!==editingPhotoPath)await supabase.storage.from('dcg-collection-photos').remove([photoPath]);throw result.error;}
- if(!editingId)collectionId=result.data.id;
+ if(editingId)result=await supabase.from('dcg_collections').update(payload).eq('id',editingId).eq('user_id',currentUser.id).select('id').maybeSingle();
+  else result=await supabase.from('dcg_collections').insert(payload).select('id').single();
+  if(result.error||!result.data?.id){if(selectedPhoto&&photoPath!==editingPhotoPath)await supabase.storage.from('dcg-collection-photos').remove([photoPath]);throw result.error||new Error('找不到這筆收藏，可能已刪除或目前帳號沒有編輯權限。');}
+  if(!editingId)collectionId=result.data.id;
  if(editingPhotoPath&&photoPath!==editingPhotoPath)await supabase.storage.from('dcg-collection-photos').remove([editingPhotoPath]);
  if(selectedAlbumPhotos.length){
   const uploaded=[];const rows=[];
