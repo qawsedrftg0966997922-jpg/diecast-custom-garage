@@ -168,7 +168,7 @@ function applyOCRText(){
  const brands=[['TOMICA','Tomica'],['TOMYTEC','Tomica Limited Vintage'],['MINI GT','Mini GT'],['TARMAC WORKS','Tarmac Works'],['INNO64','INNO64'],['POP RACE','POP RACE'],['PARA64','Para64'],['HOBBY JAPAN','Hobby Japan'],['KYOSHO','Kyosho'],['LCD MODELS','LCD Models'],['AR BOX','AR Box'],['BBURAGO','Bburago']];
  const brand=brands.find(([key])=>upper.includes(key));
  if(brand){if(![...$('brand').options].some(o=>o.value===brand[1]))$('brand').add(new Option(brand[1],brand[1]));if(!$('brand').value||$('brand').value==='其他')$('brand').value=brand[1];}
- const numberPatterns=[/\b(?:NO\\.?\\s*)?[A-Z]{1,5}[- ]?\\d{2,6}[A-Z]?\b/i,/\b\\d{3,6}\b/];
+ const numberPatterns=[/\b(?:NO\.?\s*)?[A-Z]{1,5}[- ]?\\d{2,6}[A-Z]?\b/i,/\b\\d{3,6}\b/];
  let productNumber='';for(const pattern of numberPatterns){const match=text.match(pattern);if(match){productNumber=match[0].trim();break}}
  if(productNumber&&!$('modelNumber').value.trim())$('modelNumber').value=productNumber;
  const modelLine=lines.find(line=>/[A-Za-z]/.test(line)&&line.length>=5&&!/^(TOMICA|MINI GT|TARMAC WORKS|INNO64|POP RACE|PARA64|KYOSHO)$/i.test(line));
