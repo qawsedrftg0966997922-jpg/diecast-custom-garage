@@ -73,6 +73,7 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
   <div class="actions"><button type="button" class="secondary" id="runImageOCR">辨識照片文字</button><span id="ocrStatus" class="small" role="status" aria-live="polite">選擇上方車款照片後即可使用。</span></div>
   <pre id="ocrText" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd8ce;background:#101010;padding:10px;max-height:180px;overflow:auto;display:none"></pre>
   <button type="button" class="secondary" id="applyOCR" hidden>將辨識結果帶入空白欄位</button>
+  <button type="button" class="secondary" id="matchOCRCatalog" hidden>用辨識文字比對 DCG 車款資料庫</button>
  </div>\n <div class="field full"><label for="photoAlbum">收藏相簿（可一次新增最多 5 張照片，每張 5MB）</label><input id="photoAlbum" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="albumPreview" class="album-preview" aria-live="polite"></div><p class="small">可為同一台模型車保存多張角度照、盒裝照及細節照；公開收藏的相簿也會一起展示。</p></div>
  <div class="field full"><label for="notes">備註與收藏心得</label><textarea id="notes" maxlength="1000" placeholder="收藏故事、版本細節、心得等"></textarea></div>
  <div class="field full"><label><input id="isPublic" type="checkbox" style="width:auto;margin-right:8px">公開這筆收藏（其他人可透過分享連結查看）</label><p class="small">預設不公開；只有你勾選的收藏會出現在公開清單。</p></div>
@@ -158,29 +159,54 @@ async function runImageOCR(){
   $('ocrText').hidden=false;
   $('ocrStatus').textContent='辨識完成（信心參考值 '+Math.round(result.data.confidence||0)+'%）。請核對結果，勿直接視為正確資料。';
   $('applyOCR').hidden=!ocrRawText;
+  $('matchOCRCatalog').hidden=!ocrRawText;
  }catch(error){$('ocrStatus').textContent='辨識暫時失敗：'+(error.message||'請稍後再試。')+'；可檢查網路後重試。'}
  finally{if(worker)await worker.terminate();button.disabled=false}
 }
 function applyOCRText(){
  const text=ocrRawText;if(!text)return;
- const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(x=>x.length>=2);
  const upper=text.toUpperCase();
- const brands=[['TOMICA','Tomica'],['TOMYTEC','Tomica Limited Vintage'],['MINI GT','Mini GT'],['TARMAC WORKS','Tarmac Works'],['INNO64','INNO64'],['POP RACE','POP RACE'],['PARA64','Para64'],['HOBBY JAPAN','Hobby Japan'],['KYOSHO','Kyosho'],['LCD MODELS','LCD Models'],['AR BOX','AR Box'],['BBURAGO','Bburago']];
+ const brands=[['TOMYTEC','Tomica Limited Vintage'],['TOMICA','Tomica'],['MINI GT','Mini GT'],['TARMAC WORKS','Tarmac Works'],['INNO64','INNO64'],['POP RACE','POP RACE'],['PARA64','Para64'],['HOBBY JAPAN','Hobby Japan'],['KYOSHO','Kyosho'],['LCD MODELS','LCD Models'],['AR BOX','AR Box'],['BBURAGO','Bburago']];
  const brand=brands.find(([key])=>upper.includes(key));
- if(brand){if(![...$('brand').options].some(o=>o.value===brand[1]))$('brand').add(new Option(brand[1],brand[1]));if(!$('brand').value||$('brand').value==='其他')$('brand').value=brand[1];}
+ if(brand){
+  if(![...$('brand').options].some(o=>o.value===brand[1]))$('brand').add(new Option(brand[1],brand[1]));
+  if($('brand').value==='其他'||$('brand').value==='Tomica')$('brand').value=brand[1];
+ }
  const numberPatterns=[/\b(?:NO\.?\s*)?[A-Z]{1,5}[- ]?\d{2,6}[A-Z]?\b/i,/\b\d{3,6}\b/];
  let productNumber='';for(const pattern of numberPatterns){const match=text.match(pattern);if(match){productNumber=match[0].trim();break}}
  if(productNumber&&!$('modelNumber').value.trim())$('modelNumber').value=productNumber;
- const modelLine=lines.find(line=>/[A-Za-z]/.test(line)&&line.length>=5&&!/^(TOMICA|MINI GT|TARMAC WORKS|INNO64|POP RACE|PARA64|KYOSHO)$/i.test(line));
- if(modelLine&&!$('name').value.trim())$('name').value=modelLine.slice(0,100);
- $('formMessage').textContent='已將可辨識的品牌／編號／文字候選帶入空白欄位。請逐項核對，辨識結果不保證正確。';
+ $('formMessage').textContent='已帶入可辨識的品牌／編號候選；車款名稱不會由 OCR 猜測填入。可再按「用辨識文字比對 DCG 車款資料庫」尋找已核准車款，請核對後再儲存。';
 }
 $('runImageOCR').addEventListener('click',runImageOCR);
 $('applyOCR').addEventListener('click',applyOCRText);
+$('matchOCRCatalog').addEventListener('click',matchOCRCatalog);
 $('photoAlbum').addEventListener('change',event=>{const files=Array.from(event.target.files||[]);const preview=$('albumPreview');preview.replaceChildren();if(files.length>5){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='一次最多新增 5 張相簿照片。';return}if(files.some(f=>f.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='相簿照片需為 JPG、PNG 或 WebP，且每張不可超過 5MB。';return}selectedAlbumPhotos=files;files.forEach(file=>{const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='本次新增照片預覽';preview.appendChild(img)});$('formMessage').textContent=files.length?'本次選取 '+files.length+' 張相簿照片，儲存收藏時會一併上傳。':'';});
 
 
 const catalogMatches=new Map();
+async function matchOCRCatalog(){
+ const root=$('catalogResults');root.replaceChildren();
+ if(!ocrRawText){root.textContent='請先完成照片文字辨識。';return}
+ const upper=ocrRawText.toUpperCase();
+ const brandKeys=['TOMYTEC','TOMICA','MINI GT','TARMAC WORKS','INNO64','POP RACE','PARA64','HOBBY JAPAN','KYOSHO','LCD MODELS','AR BOX','BBURAGO'];
+ const brandKey=brandKeys.find(x=>upper.includes(x));
+ const patterns=[/\b[A-Z]{1,5}[- ]?\d{2,6}[A-Z]?\b/gi,/\b\d{3,6}\b/g];
+ const terms=[];for(const re of patterns){for(const m of ocrRawText.matchAll(re)){const v=m[0].trim();if(!terms.includes(v))terms.push(v);}}
+ const lines=ocrRawText.split(/\r?\n/).map(x=>x.trim()).filter(x=>/[A-Za-z]/.test(x)&&x.length>=5&&x.length<=70&&!brandKeys.some(k=>x.toUpperCase()===k));
+ const queries=[];
+ if(terms[0])queries.push(supabase.from('dcg_model_catalog').select('id,brand,product_name,product_number,series,scale,color_version').eq('status','approved').ilike('product_number','%'+terms[0].replace(/[%_,]/g,' ')+'%').limit(6));
+ if(lines[0])queries.push(supabase.from('dcg_model_catalog').select('id,brand,product_name,product_number,series,scale,color_version').eq('status','approved').ilike('product_name','%'+lines[0].slice(0,35).replace(/[%_,]/g,' ')+'%').limit(6));
+ if(brandKey){const brandMap={'TOMYTEC':'Tomica Limited Vintage','TOMICA':'Tomica','MINI GT':'Mini GT','TARMAC WORKS':'Tarmac Works','INNO64':'INNO64','POP RACE':'POP RACE','PARA64':'Para64','HOBBY JAPAN':'Hobby Japan','KYOSHO':'Kyosho','LCD MODELS':'LCD Models','AR BOX':'AR Box','BBURAGO':'Bburago'};queries.push(supabase.from('dcg_model_catalog').select('id,brand,product_name,product_number,series,scale,color_version').eq('status','approved').eq('brand',brandMap[brandKey]).limit(6));}
+ if(!queries.length){root.textContent='沒有抓到可用的編號或品牌線索。你可以將 OCR 文字複製到上方資料庫搜尋欄。';return}
+ root.textContent='正在比對已核准的 DCG 車款資料……';
+ const results=await Promise.all(queries);
+ const error=results.find(x=>x.error)?.error;if(error){root.textContent='資料庫比對失敗：'+error.message;return}
+ const rows=results.flatMap(x=>x.data||[]).filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).slice(0,8);
+ root.replaceChildren();
+ if(!rows.length){root.textContent='目前 48 筆已核准資料中沒有找到相符候選。可手動搜尋或提交新車款；這不代表照片辨識錯誤。';return}
+ const note=document.createElement('p');note.className='small';note.textContent='以下是依 OCR 文字線索找到的資料庫候選，不是 AI 外觀辨識結果；請自行確認。';root.appendChild(note);
+ rows.forEach(row=>{catalogMatches.set(row.id,row);const button=document.createElement('button');button.type='button';button.dataset.catalogId=row.id;button.textContent=[row.brand,row.product_name,row.product_number?'編號 '+row.product_number:'',row.scale].filter(Boolean).join('　｜　');root.appendChild(button)});
+}
 async function searchCatalog(){const q=$('catalogSearch').value.trim();const root=$('catalogResults');root.replaceChildren();if(q.length<2){root.textContent='請輸入至少 2 個字或編號。';return}root.textContent='正在搜尋 DCG 車款資料庫……';const term='%'+q.replace(/[%,]/g,' ').trim()+'%';const [byName,byNumber]=await Promise.all([supabase.from('dcg_model_catalog').select('id,brand,product_name,product_number,series,scale,color_version').eq('status','approved').ilike('product_name',term).limit(8),supabase.from('dcg_model_catalog').select('id,brand,product_name,product_number,series,scale,color_version').eq('status','approved').ilike('product_number',term).limit(8)]);if(byName.error||byNumber.error){root.textContent='資料庫搜尋暫時無法使用：'+(byName.error||byNumber.error).message;return}const rows=[...(byName.data||[]),...(byNumber.data||[])].filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).slice(0,10);catalogMatches.clear();if(!rows.length){root.textContent='沒有找到符合資料。你可以到車款資料庫提交新車款。';const link=document.createElement('a');link.href='brand-catalog.html';link.textContent='前往車款資料庫';root.appendChild(link);return}rows.forEach(row=>{catalogMatches.set(row.id,row);const button=document.createElement('button');button.type='button';button.dataset.catalogId=row.id;button.textContent=[row.brand,row.product_name,row.product_number?'編號 '+row.product_number:'',row.scale].filter(Boolean).join('　｜　');root.appendChild(button)})}
 $('searchCatalog').addEventListener('click',searchCatalog);$('catalogSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();searchCatalog()}});
 $('catalogResults').addEventListener('click',e=>{const b=e.target.closest('[data-catalog-id]');if(!b)return;const row=catalogMatches.get(b.dataset.catalogId);if(!row)return;$('name').value=row.product_name||'';$('modelNumber').value=row.product_number||'';if(row.brand&&!Array.from($('brand').options).some(o=>o.value===row.brand))$('brand').add(new Option(row.brand,row.brand));if(row.brand)$('brand').value=row.brand;if(row.scale&&Array.from($('scale').options).some(o=>o.value===row.scale))$('scale').value=row.scale;if(row.series)$('series').value=row.series;if(row.color_version)$('colorVersion').value=row.color_version;$('formMessage').textContent='已帶入車款資料，請確認後儲存收藏。';});
