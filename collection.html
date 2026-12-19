@@ -66,7 +66,14 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
  <div class="field"><label for="conditionNote">車況</label><input id="conditionNote" maxlength="160" placeholder="全新、展示品、二手等"></div>
  <div class="field"><label for="boxCondition">包裝盒狀態</label><input id="boxCondition" maxlength="120" placeholder="完整、盒損、無盒等"></div>
  <div class="field"><label><input id="isLimited" type="checkbox" style="width:auto;margin-right:8px">限量版／特殊版</label></div>
- <div class="field full"><label for="photo">車款照片（JPG／PNG／WebP，最大 5MB）</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="收藏照片預覽" hidden></div>\n <div class="field full"><label for="photoAlbum">收藏相簿（可一次新增最多 5 張照片，每張 5MB）</label><input id="photoAlbum" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="albumPreview" class="album-preview" aria-live="polite"></div><p class="small">可為同一台模型車保存多張角度照、盒裝照及細節照；公開收藏的相簿也會一起展示。</p></div>
+ <div class="field full"><label for="photo">車款照片（JPG／PNG／WebP，最大 5MB）</label><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"><img id="photoPreview" class="photo-preview" alt="收藏照片預覽" hidden></div>
+ <div class="field full" style="border:1px solid #51452f;background:#15130f;padding:14px">
+  <strong style="color:var(--gold2)">DCG 免費圖片文字辨識（OCR）</strong>
+  <p class="small">可讀取模型盒、底盤或標籤上清楚可見的英文／繁體中文文字，協助找出品牌與產品編號。辨識在你的瀏覽器執行，不會把照片上傳到 AI 服務；小字、反光或模糊照片可能辨識錯誤，請自行核對。此功能目前是文字辨識，不是車款外觀／品牌的視覺辨識。</p>
+  <div class="actions"><button type="button" class="secondary" id="runImageOCR">辨識照片文字</button><span id="ocrStatus" class="small" role="status" aria-live="polite">選擇上方車款照片後即可使用。</span></div>
+  <pre id="ocrText" style="white-space:pre-wrap;overflow-wrap:anywhere;color:#ddd8ce;background:#101010;padding:10px;max-height:180px;overflow:auto;display:none"></pre>
+  <button type="button" class="secondary" id="applyOCR" hidden>將辨識結果帶入空白欄位</button>
+ </div>\n <div class="field full"><label for="photoAlbum">收藏相簿（可一次新增最多 5 張照片，每張 5MB）</label><input id="photoAlbum" type="file" accept="image/jpeg,image/png,image/webp" multiple><div id="albumPreview" class="album-preview" aria-live="polite"></div><p class="small">可為同一台模型車保存多張角度照、盒裝照及細節照；公開收藏的相簿也會一起展示。</p></div>
  <div class="field full"><label for="notes">備註與收藏心得</label><textarea id="notes" maxlength="1000" placeholder="收藏故事、版本細節、心得等"></textarea></div>
  <div class="field full"><label><input id="isPublic" type="checkbox" style="width:auto;margin-right:8px">公開這筆收藏（其他人可透過分享連結查看）</label><p class="small">預設不公開；只有你勾選的收藏會出現在公開清單。</p></div>
 </div>
@@ -125,6 +132,7 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import { createWorker } from 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js';
 const SUPABASE_URL='https://fevdtmokwtvgqhwrnotu.supabase.co';
 const SUPABASE_KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
 const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
@@ -132,8 +140,43 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const LOCAL_KEY='dcg_collection_v1';
 let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null,editingPhotoPath='',selectedPhoto=null,selectedAlbumPhotos=[];
+let ocrRawText='';
 function setMessage(text){$('backupMessage').textContent=text}
 $('photo').addEventListener('change',event=>{selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;return}if(selectedPhoto.size>5*1024*1024){selectedPhoto=null;event.target.value='';$('formMessage').textContent='照片超過 5MB，請選擇較小的圖片。';$('photoPreview').hidden=true;return}const url=URL.createObjectURL(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
+
+async function runImageOCR(){
+ const file=selectedPhoto||$('photo').files?.[0];
+ if(!file){$('ocrStatus').textContent='請先選擇上方車款照片。';return}
+ if(!['image/jpeg','image/png','image/webp'].includes(file.type)){ $('ocrStatus').textContent='僅支援 JPG、PNG、WebP。';return}
+ const button=$('runImageOCR');button.disabled=true;$('applyOCR').hidden=true;$('ocrText').hidden=true;$('ocrStatus').textContent='正在載入免費辨識模型，首次使用可能需要較久時間……';
+ let worker;
+ try{
+  worker=await createWorker('eng+chi_tra',1,{logger:m=>{if(m.status==='recognizing text')$('ocrStatus').textContent='正在辨識文字：'+Math.round((m.progress||0)*100)+'%';}});
+  const result=await worker.recognize(file);
+  ocrRawText=String(result.data.text||'').trim();
+  $('ocrText').textContent=ocrRawText||'沒有辨識到清楚文字。請改用盒裝標籤或底盤編號的近拍照片。';
+  $('ocrText').hidden=false;
+  $('ocrStatus').textContent='辨識完成（信心參考值 '+Math.round(result.data.confidence||0)+'%）。請核對結果，勿直接視為正確資料。';
+  $('applyOCR').hidden=!ocrRawText;
+ }catch(error){$('ocrStatus').textContent='辨識暫時失敗：'+(error.message||'請稍後再試。')+'；可檢查網路後重試。'}
+ finally{if(worker)await worker.terminate();button.disabled=false}
+}
+function applyOCRText(){
+ const text=ocrRawText;if(!text)return;
+ const lines=text.split(/\\r?\\n/).map(x=>x.trim()).filter(x=>x.length>=2);
+ const upper=text.toUpperCase();
+ const brands=[['TOMICA','Tomica'],['TOMYTEC','Tomica Limited Vintage'],['MINI GT','Mini GT'],['TARMAC WORKS','Tarmac Works'],['INNO64','INNO64'],['POP RACE','POP RACE'],['PARA64','Para64'],['HOBBY JAPAN','Hobby Japan'],['KYOSHO','Kyosho'],['LCD MODELS','LCD Models'],['AR BOX','AR Box'],['BBURAGO','Bburago']];
+ const brand=brands.find(([key])=>upper.includes(key));
+ if(brand){if(![...$('brand').options].some(o=>o.value===brand[1]))$('brand').add(new Option(brand[1],brand[1]));if(!$('brand').value||$('brand').value==='其他')$('brand').value=brand[1];}
+ const numberPatterns=[/\\b(?:NO\\.?\\s*)?[A-Z]{1,5}[- ]?\\d{2,6}[A-Z]?\\b/i,/\\b\\d{3,6}\\b/];
+ let productNumber='';for(const pattern of numberPatterns){const match=text.match(pattern);if(match){productNumber=match[0].trim();break}}
+ if(productNumber&&!$('modelNumber').value.trim())$('modelNumber').value=productNumber;
+ const modelLine=lines.find(line=>/[A-Za-z]/.test(line)&&line.length>=5&&!/^(TOMICA|MINI GT|TARMAC WORKS|INNO64|POP RACE|PARA64|KYOSHO)$/i.test(line));
+ if(modelLine&&!$('name').value.trim())$('name').value=modelLine.slice(0,100);
+ $('formMessage').textContent='已將可辨識的品牌／編號／文字候選帶入空白欄位。請逐項核對，辨識結果不保證正確。';
+}
+$('runImageOCR').addEventListener('click',runImageOCR);
+$('applyOCR').addEventListener('click',applyOCRText);
 $('photoAlbum').addEventListener('change',event=>{const files=Array.from(event.target.files||[]);const preview=$('albumPreview');preview.replaceChildren();if(files.length>5){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='一次最多新增 5 張相簿照片。';return}if(files.some(f=>f.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='相簿照片需為 JPG、PNG 或 WebP，且每張不可超過 5MB。';return}selectedAlbumPhotos=files;files.forEach(file=>{const img=document.createElement('img');img.src=URL.createObjectURL(file);img.alt='本次新增照片預覽';preview.appendChild(img)});$('formMessage').textContent=files.length?'本次選取 '+files.length+' 張相簿照片，儲存收藏時會一併上傳。':'';});
 
 
