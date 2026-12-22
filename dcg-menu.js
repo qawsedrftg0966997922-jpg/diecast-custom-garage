@@ -9,7 +9,7 @@
     { title: '五、車友交流功能', links: [['車友交流中心（動態／私訊／通知）', 'community.html'], ['改裝作品工坊（前後對比／排行榜）', 'workshop.html'], ['DCG 多元投票中心', 'voting.html'], ['公開收藏與分享連結', 'collection.html#shareArea'], ['車友個人收藏展示頁', 'showcase.html'], ['交換／二手交易', 'features.html#market'], ['改裝作品投稿', 'workshop.html'], ['車友交流論壇', 'https://diecastcustomgarage.freeflarum.com/']] },
     { title: '六、帳號與使用體驗', links: [['會員專區與展示資料設定', 'member.html'], ['我的個人展示頁', 'showcase.html'], ['登入／註冊（含 Google 登入入口）', 'login.html'], ['隱私與公開設定', 'collection.html#isPublic']] },
     { title: '網站管理', links: [['管理員後台', 'admin.html']] },
-    { title: 'DCG 內容專區', links: [['改裝教學', 'guides.html'], ['改裝工具清單', 'toolkit.html'], ['改裝預算計算器', 'budget.html'], ['1:64 模型車情報', 'news.html'], ['全球新車速報', 'car-news.html']] }
+    { title: 'DCG 內容專區', links: [['改裝教學', 'guides.html'], ['改裝工具清單', 'toolkit.html'], ['改裝預算計算器', 'budget.html'], ['1:64 模型車情報', 'news.html'], ['全球新車速報', 'car-news.html'], ['台灣現行車型資料庫', 'car-spec.html']] }
   ];
   const style = document.createElement('style');
   style.textContent = `
