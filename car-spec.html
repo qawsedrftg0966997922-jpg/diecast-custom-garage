@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DCG 台灣現行新車車型資料庫，整理品牌、車型編成、售價、動力、尺寸與配備，提供搜尋及規格比較。">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/car-spec.html">
+<title>台灣現行車型資料庫｜DCG</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#39342b;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.7}a{color:var(--gold2)}header{border-bottom:1px solid var(--line);padding:18px max(20px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:12px;align-items:center}.logo{font-weight:800;letter-spacing:2px;color:var(--gold2);text-decoration:none;font-size:13px}header a:last-child{font-size:13px}main{max-width:1120px;margin:auto;padding:46px 22px 72px}.tag{font-size:12px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(30px,5vw,46px);margin:8px 0}.intro{color:var(--muted);max-width:850px;margin:0 0 24px}.notice{padding:14px 16px;border:1px solid #665432;background:#211e18;color:#d8c69e;font-size:13px;margin:20px 0}.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin:22px 0}input,select,button{font:inherit;background:#191919;color:var(--text);border:1px solid #49433a;padding:11px 12px;min-width:0}button{cursor:pointer;color:var(--gold2);border-color:#806638}.count{font-size:12px;color:var(--muted);margin:12px 0}.table-wrap{overflow:auto;border:1px solid var(--line)}table{width:100%;border-collapse:collapse;min-width:850px;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold2);background:#1b1915;white-space:nowrap}td{color:#ddd7cb}.muted{color:var(--muted)}.empty{padding:28px 18px;border:1px dashed #51452e;color:var(--muted);text-align:center}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.compare{margin-top:30px;padding:20px;background:var(--panel);border:1px solid var(--line)}.compare h2{font-size:19px;margin:0 0 10px}.compare table{min-width:500px}.small{font-size:12px;color:var(--muted)}footer{text-align:center;border-top:1px solid var(--line);padding:22px;color:#777;font-size:12px}@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}@media(max-width:480px){.filters{grid-template-columns:1fr}.filters input{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="./">DIECAST CUSTOM GARAGE</a><a href="./">返回 DCG 首頁</a></header>
+<main>
+<div class="tag">DCG / TAIWAN VEHICLE DATABASE</div>
+<h1>台灣現行車型資料庫</h1>
+<p class="intro">以《一手車訊》雜誌末尾的新車售價／規格總表為概念，建立可搜尋、篩選及比較的台灣新車資料庫。按品牌、車系與車型編成整理，不把海外規格直接當成台灣販售規格。</p>
+<div class="notice">資料原則：優先採用台灣總代理／原廠公開規格與售價；每筆資料保留來源及最後核對日期。尚未核實的規格不會自行填值。此專區為 DCG 自行整理的查詢工具，並非《一手車訊》官方資料庫。</div>
+<div class="filters">
+<input id="q" type="search" placeholder="搜尋品牌、車系、車型或關鍵字" aria-label="搜尋車型">
+<select id="brand" aria-label="品牌篩選"><option value="">全部品牌</option></select>
+<select id="fuel" aria-label="動力篩選"><option value="">全部動力</option><option>汽油</option><option>柴油</option><option>油電</option><option>插電式油電</option><option>純電</option><option>其他</option></select>
+<button id="reset" type="button">清除篩選</button>
+</div>
+<div class="count" id="count">資料載入中…</div>
+<div class="table-wrap"><table><thead><tr><th>比較</th><th>品牌／車系</th><th>車型編成</th><th>售價</th><th>動力</th><th>排氣量／馬達</th><th>馬力</th><th>扭力</th><th>車身尺寸</th><th>驅動</th><th>資料來源</th></tr></thead><tbody id="rows"><tr><td colspan="11" class="muted">正在讀取資料…</td></tr></tbody></table></div>
+<div class="actions"><button id="compareBtn" type="button">比較已選車型</button><span class="small">最多選擇 4 款；手機可左右滑動表格。</span></div>
+<section class="compare" id="compare"><h2>車型規格比較</h2><div class="small">勾選上方車型後，按「比較已選車型」。</div></section>
+<p class="small" style="margin-top:22px">資料更新方式：先依品牌逐一核對台灣官方規格，再更新資料檔。售價、編成與配備可能變動，實際資訊以各品牌台灣官方公告及展示中心為準。</p>
+</main>
+<footer>Diecast Custom Garage｜台灣現行車型資料庫</footer>
+<script>
+const $=id=>document.getElementById(id);let cars=[];
+const safeUrl=v=>{try{const u=new URL(v);return u.protocol==="https:"?u.href:"#"}catch{return "#"}};
+function cell(v){return v===undefined||v===null||v===""?"—":String(v)}
+function render(){
+ const q=$("q").value.trim().toLocaleLowerCase(),b=$("brand").value,f=$("fuel").value;
+ const list=cars.filter(x=>(!b||x.brand===b)&&(!f||x.fuel===f)&&(!q||[x.brand,x.model,x.trim,x.fuel,x.engine,x.drive].join(" ").toLocaleLowerCase().includes(q)));
+ $("count").textContent="共 "+list.length+" 款車型資料（資料庫總數 "+cars.length+"）";
+ const body=$("rows");body.replaceChildren();
+ if(!list.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=11;td.className="muted";td.textContent=cars.length?"找不到符合條件的車型。":"車型資料正在分品牌建置中。介面已完成；待逐筆核對台灣官方售價與規格後，就會在此顯示，避免放入過期或未確認的數據。";tr.append(td);body.append(tr);return}
+ list.forEach(x=>{const tr=document.createElement("tr");const check=document.createElement("input");check.type="checkbox";check.className="pick";check.dataset.id=x.id;check.setAttribute("aria-label","選擇比較 "+x.brand+" "+x.model+" "+x.trim);const td=document.createElement("td");td.append(check);tr.append(td);
+ [x.brand+" "+x.model,x.trim,cell(x.price),cell(x.fuel),cell(x.engine),cell(x.power),cell(x.torque),cell(x.dimensions),cell(x.drive)].forEach(v=>{const c=document.createElement("td");c.textContent=v;tr.append(c)});
+ const src=document.createElement("td"),a=document.createElement("a");a.href=safeUrl(x.source);a.target="_blank";a.rel="noopener noreferrer";a.textContent="官方來源 ↗";src.append(a);tr.append(src);body.append(tr)});
+}
+function compare(){const ids=[...document.querySelectorAll(".pick:checked")].map(x=>x.dataset.id);const root=$("compare");root.replaceChildren();const h=document.createElement("h2");h.textContent="車型規格比較";root.append(h);if(ids.length<2){const p=document.createElement("p");p.className="small";p.textContent="請至少勾選 2 款，最多 4 款車型。";root.append(p);return}if(ids.length>4){const p=document.createElement("p");p.className="small";p.textContent="一次最多比較 4 款，請減少選取數量。";root.append(p);return}const chosen=ids.map(id=>cars.find(x=>x.id===id));const table=document.createElement("table");const fields=[["品牌／車系",x=>x.brand+" "+x.model],["車型編成",x=>x.trim],["售價",x=>cell(x.price)],["動力",x=>cell(x.fuel)],["排氣量／馬達",x=>cell(x.engine)],["馬力",x=>cell(x.power)],["扭力",x=>cell(x.torque)],["車身尺寸",x=>cell(x.dimensions)],["驅動",x=>cell(x.drive)]];fields.forEach(([label,get])=>{const tr=document.createElement("tr"),th=document.createElement("th");th.textContent=label;tr.append(th);chosen.forEach(x=>{const td=document.createElement("td");td.textContent=get(x);tr.append(td)});table.append(tr)});root.append(table)}
+["q","brand","fuel"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",render));$("reset").addEventListener("click",()=>{$("q").value="";$("brand").value="";$("fuel").value="";render()});$("compareBtn").addEventListener("click",compare);
+fetch("./data/car-specs.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("load");return r.json()}).then(d=>{cars=Array.isArray(d.items)?d.items:[];[...new Set(cars.map(x=>x.brand).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("brand").append(o)});render()}).catch(()=>{$("count").textContent="資料載入失敗，請稍後重新整理。";$("rows").textContent="無法讀取車型資料檔。"});
+</script>
+<script src="./dcg-menu.js" defer></script>
+</body></html>
