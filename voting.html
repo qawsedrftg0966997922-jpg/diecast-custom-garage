@@ -195,7 +195,9 @@ $('pollList').addEventListener('click',async event=>{
  const fb=event.target.closest('[data-fb]');if(fb){window.open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(fb.dataset.fb),'_blank','noopener,noreferrer');return}
  const vote=event.target.closest('[data-vote]');if(vote){
   if(!currentUser){location.href='login.html';return}
+  if(vote.disabled)return;
   const pollId=vote.dataset.vote,poll=allPolls.find(p=>p.id===pollId);if(!poll)return;
+  if(poll.status!=='active'||isEnded(poll)||isNotStarted(poll)||hasVoted(poll)){setMessage('pageMessage','這場投票目前不可投票，請重新整理確認最新狀態。');await loadData();return}
   let selected=[];
   if(poll.poll_mode==='ranking'){
    const ranks=[...document.querySelectorAll('[data-rank]')].filter(x=>x.closest('.poll')===vote.closest('.poll'));
@@ -228,10 +230,13 @@ $('pollList').addEventListener('submit',async event=>{
  const form=event.target.closest('[data-comment-form]');if(!form)return;event.preventDefault();
  if(!currentUser){location.href='login.html';return}
  const pollId=form.dataset.commentForm,content=new FormData(form).get('comment')?.toString().trim();if(!content)return;
- const button=form.querySelector('button');button.disabled=true;
- const {error}=await supabase.from('dcg_poll_comments').insert({poll_id:pollId,user_id:currentUser.id,content});
- if(error)setMessage('pageMessage','留言失敗：'+error.message);else{setMessage('pageMessage','留言已發布。');await loadData()}
- button.disabled=false;
+ const button=form.querySelector('button');if(button.disabled)return;button.disabled=true;
+ try{
+  const {error}=await supabase.from('dcg_poll_comments').insert({poll_id:pollId,user_id:currentUser.id,content});
+  if(error)throw error;
+  setMessage('pageMessage','留言已發布。');form.reset();await loadData();
+ }catch(error){setMessage('pageMessage','留言失敗：'+(error.message||'請稍後再試。'))}
+ finally{button.disabled=false}
 });
 setInterval(updateCountdowns,1000);try{await loadData();syncMode();updateCountdowns()}catch(error){$('pollList').innerHTML='<div class="empty">目前無法載入投票資料。請重新整理頁面，或稍後再試。</div>';setMessage('pageMessage','載入失敗：'+(error.message||'請確認網路連線。'))}
 </script>
