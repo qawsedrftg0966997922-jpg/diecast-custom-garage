@@ -68,7 +68,7 @@ function update(save=true){const done=boxes.filter(x=>x.checked).length;document
 try{const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');boxes.forEach(x=>x.checked=saved.includes(x.dataset.key));}catch{}
 boxes.forEach(x=>x.addEventListener('change',()=>update()));
 document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);update();});
-document.getElementById('export').addEventListener('click',()=>{const data={site:'Diecast Custom Garage',exportedAt:new Date().toISOString(),checked:boxes.filter(x=>x.checked).map(x=>x.dataset.key)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dcg-toolkit-backup.json';a.click();URL.revokeObjectURL(url);document.getElementById('status').textContent='已匯出工具清單備份。';});
+document.getElementById('export').addEventListener('click',()=>{const data={site:'Diecast Custom Garage',exportedAt:new Date().toISOString(),checked:boxes.filter(x=>x.checked).map(x=>x.dataset.key)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dcg-toolkit-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='已匯出工具清單備份。';});
 update(false);
 </script>
 \n<script src="./dcg-menu.js" defer></script>\n</body>
