@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -125,6 +126,23 @@ def main() -> int:
                 errors.append(f"{js_file.relative_to(ROOT)}: syntax error: " + (detail[-1] if detail else "unknown error"))
         finally:
             temp_path.unlink(missing_ok=True)
+
+    # Compile every Python automation without executing network collection jobs.
+    for python_file in sorted((ROOT / "scripts").glob("*.py")):
+        try:
+            compile(python_file.read_text(encoding="utf-8"), str(python_file), "exec")
+        except (OSError, SyntaxError) as exc:
+            errors.append(f"{python_file.relative_to(ROOT)}: Python syntax error: {exc}")
+
+    # A static Pages site must never contain server-side Supabase secrets.
+    for source_file in sorted(set(html_files) | local_js):
+        try:
+            source = source_file.read_text(encoding="utf-8")
+        except OSError as exc:
+            errors.append(f"{source_file.relative_to(ROOT)}: cannot read source: {exc}")
+            continue
+        if re.search(r"sb_secret_[A-Za-z0-9_-]+|service_role\\s*[:=]\\s*['\\\"]", source, re.I):
+            errors.append(f"{source_file.relative_to(ROOT)}: possible Supabase server secret in public source")
 
     for data_file in (ROOT / "data/news.json", ROOT / "data/car-news.json"):
         if not data_file.exists():
