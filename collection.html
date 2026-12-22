@@ -236,7 +236,7 @@ async function saveRecord(record){
  let result,collectionId=editingId;
  if(editingId)result=await supabase.from('dcg_collections').update(payload).eq('id',editingId).eq('user_id',currentUser.id).select('id').maybeSingle();
   else result=await supabase.from('dcg_collections').insert(payload).select('id').single();
-  if(result.error||!result.data?.id){if(selectedPhoto&&photoPath!==editingPhotoPath)await supabase.storage.from('dcg-collection-photos').remove([photoPath]);throw result.error||new Error('找不到這筆收藏，可能已刪除或目前帳號沒有編輯權限。');}
+  if(result.error||!result.data?.id){let cleanupMessage='';if(selectedPhoto&&photoPath!==editingPhotoPath){const cleanup=await supabase.storage.from('dcg-collection-photos').remove([photoPath]);if(cleanup.error)cleanupMessage=' 新上傳照片清理失敗，可能留下孤兒檔案；請聯絡管理員並提供路徑：'+photoPath+'。';}const failure=new Error((result.error?.message||'找不到這筆收藏，可能已刪除或目前帳號沒有編輯權限。')+cleanupMessage);throw failure;}
   if(!editingId)collectionId=result.data.id;
  let oldPhotoCleanupWarning='';
  if(editingPhotoPath&&photoPath!==editingPhotoPath){const cleanup=await supabase.storage.from('dcg-collection-photos').remove([editingPhotoPath]);if(cleanup.error)oldPhotoCleanupWarning=' 新照片已儲存，但舊照片清理失敗；請稍後聯絡管理員處理。';}
