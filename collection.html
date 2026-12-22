@@ -262,8 +262,8 @@ $('carForm').addEventListener('submit',async event=>{
  if(!validAmount(record.price)||!validAmount(record.market_price)){$('formMessage').textContent='購入價格與市場參考價必須是大於或等於 0 的有效數字。';return;}
  if(record.rating!==''&&(!Number.isInteger(Number(record.rating))||Number(record.rating)<1||Number(record.rating)>5)){$('formMessage').textContent='個人評價必須是 1 至 5 的整數。';return;}
  if(!Number.isInteger(record.duplicate_count)||record.duplicate_count<1||record.duplicate_count>9999){$('formMessage').textContent='持有數量必須是 1 至 9,999 的整數。';return;}
- if(record.date){const d=new Date(record.date+'T00:00:00Z');if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(record.date)||Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==record.date){$('formMessage').textContent='購入日期無效，請使用正確的 YYYY-MM-DD 日期。';return;}}
- const normalizeKey=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[\\s\\p{P}\\p{S}]/gu,'');
+ if(record.date){const d=new Date(record.date+'T00:00:00Z');if(!/^\d{4}-\d{2}-\d{2}$/.test(record.date)||Number.isNaN(d.getTime())||d.toISOString().slice(0,10)!==record.date){$('formMessage').textContent='購入日期無效，請使用正確的 YYYY-MM-DD 日期。';return;}}
+ const normalizeKey=value=>String(value||'').normalize('NFKC').toLocaleLowerCase().replace(/[\s\p{P}\p{S}]/gu,'');
  const duplicate=cars.find(c=>{
   if(editingId&&String(c.id)===String(editingId))return false;
   if(c.brand!==record.brand)return false;
