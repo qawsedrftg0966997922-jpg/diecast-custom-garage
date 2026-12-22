@@ -19,7 +19,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-crown-sport",
@@ -38,7 +39,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-hilux",
@@ -57,7 +59,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-rav4",
@@ -76,7 +79,8 @@
       "dimensions": "4,600–4,645 × 1,855–1,880 × 1,680–1,730 mm",
       "wheelbase": "2,690 mm",
       "checked": "2026-12-22",
-      "source": "https://hotaicdn.azureedge.net/toyotaweb/CAR_2026111717285357265637.pdf"
+      "source": "https://hotaicdn.azureedge.net/toyotaweb/CAR_2026111717285357265637.pdf",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-rav4-adventure",
@@ -95,7 +99,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-rav4-gr-sport",
@@ -114,7 +119,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-urban-cruiser",
@@ -133,7 +139,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-bz4x",
@@ -152,7 +159,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-land-cruiser",
@@ -171,7 +179,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-yaris-cross",
@@ -190,7 +199,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-prius-phev",
@@ -209,7 +219,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-town-ace-van",
@@ -228,7 +239,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-town-ace-truck",
@@ -247,7 +259,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-vios",
@@ -266,7 +279,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-altis",
@@ -285,7 +299,8 @@
       "dimensions": "4,630 × 1,780 × 1,435 mm（一般車型）",
       "wheelbase": "2,700 mm",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/showroom/ALTIS"
+      "source": "https://www.toyota.com.tw/showroom/ALTIS",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-altis-gr-sport",
@@ -304,7 +319,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-corolla-cross",
@@ -323,7 +339,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-corolla-cross-gr-sport",
@@ -342,7 +359,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "國產（台灣組裝）"
     },
     {
       "id": "toyota-corolla-sport",
@@ -361,7 +379,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-camry",
@@ -380,7 +399,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-gr86",
@@ -399,7 +419,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-gr-yaris",
@@ -418,7 +439,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-sienna",
@@ -437,7 +459,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "toyota-alphard",
@@ -456,7 +479,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/"
+      "source": "https://www.toyota.com.tw/",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-es",
@@ -475,7 +499,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-is",
@@ -494,7 +519,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-ls",
@@ -513,7 +539,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-rx",
@@ -532,7 +559,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-nx",
@@ -551,7 +579,8 @@
       "dimensions": "4,660 × 1,865 × 1,670 mm",
       "wheelbase": "2,690 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/showroom/NX"
+      "source": "https://www.lexus.com.tw/showroom/NX",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-ux",
@@ -570,7 +599,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-lbx",
@@ -589,7 +619,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-lm",
@@ -608,7 +639,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "lexus-rz",
@@ -627,7 +659,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx"
+      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-cla",
@@ -646,7 +679,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html"
+      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-c-class",
@@ -665,7 +699,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html"
+      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-eqe",
@@ -684,7 +719,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html"
+      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-e-class",
@@ -703,7 +739,8 @@
       "dimensions": "4,949 × 1,880 × 1,468 mm",
       "wheelbase": "2,961 mm",
       "checked": "2026-12-22",
-      "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/mercedes-benz-the-new-e-class-20231207.html"
+      "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/mercedes-benz-the-new-e-class-20231207.html",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-s-class",
@@ -722,7 +759,8 @@
       "dimensions": "5,203–5,304 × 1,921 × 1,503 mm",
       "wheelbase": "3,106–3,216 mm",
       "checked": "2026-12-22",
-      "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/s-class-fl-20260911.html"
+      "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/s-class-fl-20260911.html",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "maybach-s-class",
@@ -741,7 +779,8 @@
       "dimensions": "—",
       "wheelbase": "—",
       "checked": "2026-12-22",
-      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html"
+      "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-ix3-40-excellence",
@@ -761,7 +800,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/bmw/marketTW/bmw_com_tw/zh/news/press/2026/20261002-bmw-ix3.html",
-      "sourceType": "台灣總代理新聞稿"
+      "sourceType": "台灣總代理新聞稿",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-ix3-40-m-sport",
@@ -781,7 +821,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/bmw/marketTW/bmw_com_tw/zh/news/press/2026/20261002-bmw-ix3.html",
-      "sourceType": "台灣總代理新聞稿"
+      "sourceType": "台灣總代理新聞稿",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-ix3-50-xdrive",
@@ -801,7 +842,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/bmw/marketTW/bmw_com_tw/zh/news/press/2026/20261002-bmw-ix3.html",
-      "sourceType": "台灣總代理新聞稿"
+      "sourceType": "台灣總代理新聞稿",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "rr-phantom-2026",
@@ -821,7 +863,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/newcar/search?bodytype=0&displacement=0&size=0",
-      "sourceType": "台灣新車資料庫；售價未公布"
+      "sourceType": "台灣新車資料庫；售價未公布",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "rr-ghost-series-ii",
@@ -841,7 +884,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/segment/18/%E8%B6%85%E8%B1%AA%E8%8F%AF%E8%BB%8A",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "rr-cullinan-2026",
@@ -861,7 +905,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/newcar/search?bodytype=0&displacement=0&size=0",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "rr-spectre-series-ii",
@@ -881,7 +926,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://autos.udn.com/autos/story/124115/9941777",
-      "sourceType": "台灣總代理發表資訊轉載"
+      "sourceType": "台灣總代理發表資訊轉載",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bentley-continental-gt",
@@ -901,7 +947,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gt/7064/overall?from=search",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "ferrari-12cilindri",
@@ -921,7 +968,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/newcar/search?bodytype=0&displacement=0&size=0",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mazda-cx-30-2026",
@@ -941,7 +989,8 @@
       "wheelbase": "2,655 mm",
       "checked": "2026-12-22",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-30/pdf/2026/0302/2026_mazda_cx-30_spec_202603.pdf",
-      "sourceType": "Mazda Taiwan 官方規格表"
+      "sourceType": "Mazda Taiwan 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mazda-mx-5-2026",
@@ -961,7 +1010,8 @@
       "wheelbase": "2,310 mm",
       "checked": "2026-12-22",
       "source": "https://mazda.com.tw/globalassets/cars/mx-5/pdf/2026_mazda-mx-5_spec_12.pdf",
-      "sourceType": "Mazda Taiwan 官方規格表"
+      "sourceType": "Mazda Taiwan 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "volvo-xc60-b5-awd-my26",
@@ -981,7 +1031,8 @@
       "wheelbase": "2,865 mm",
       "checked": "2026-12-22",
       "source": "https://www.volvocars.com/tw/cars/xc60/specifications/",
-      "sourceType": "Volvo Cars Taiwan 官方規格頁；售價未填"
+      "sourceType": "Volvo Cars Taiwan 官方規格頁；售價未填",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "volvo-xc60-t8-awd-my26",
@@ -1001,7 +1052,8 @@
       "wheelbase": "2,865 mm",
       "checked": "2026-12-22",
       "source": "https://www.volvocars.com/tw/cars/xc60-hybrid/specifications/",
-      "sourceType": "Volvo Cars Taiwan 官方規格頁；售價未填"
+      "sourceType": "Volvo Cars Taiwan 官方規格頁；售價未填",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "volvo-xc90-b5-awd-my26",
@@ -1021,7 +1073,8 @@
       "wheelbase": "2,984 mm",
       "checked": "2026-12-22",
       "source": "https://www.volvocartw.com/pdf/carsp/XC90.pdf",
-      "sourceType": "Volvo Cars Taiwan MY26 官方規格表"
+      "sourceType": "Volvo Cars Taiwan MY26 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "volvo-xc90-t8-awd-my26",
@@ -1041,7 +1094,8 @@
       "wheelbase": "2,984 mm",
       "checked": "2026-12-22",
       "source": "https://www.volvocartw.com/pdf/carsp/XC90.pdf",
-      "sourceType": "Volvo Cars Taiwan MY26 官方規格表"
+      "sourceType": "Volvo Cars Taiwan MY26 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "brand": "BMW",
@@ -1061,7 +1115,8 @@
       "priceValue": 485,
       "power": "286 PS（48V 額外 18 PS）",
       "torque": "400 Nm",
-      "drive": "待確認"
+      "drive": "待確認",
+      "origin": "進口（海外生產）"
     },
     {
       "brand": "BMW",
@@ -1081,7 +1136,8 @@
       "priceValue": 609,
       "power": "400 PS（48V 額外 18 PS）",
       "torque": "540 Nm",
-      "drive": "待確認"
+      "drive": "待確認",
+      "origin": "進口（海外生產）"
     },
     {
       "brand": "BMW",
@@ -1101,7 +1157,8 @@
       "priceValue": 649,
       "power": "400 PS（48V 額外 18 PS）",
       "torque": "540 Nm",
-      "drive": "待確認"
+      "drive": "待確認",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-a3-sportback-my26",
@@ -1121,7 +1178,8 @@
       "wheelbase": "2,624 mm",
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a3/a3-sportback/my2025/spec-sheet/MY25_Audi_A3_Sportback_SpecSheet_0212.pdf",
-      "sourceType": "Audi Taiwan 官方規格表；售價參考台灣新車資料庫"
+      "sourceType": "Audi Taiwan 官方規格表；售價參考台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-a5-sedan-my26",
@@ -1141,7 +1199,8 @@
       "wheelbase": "2,897 mm",
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a5/a5-sedan/spec-sheet/MY25_Audi_A5_Sedan_SpecSheet_0822.pdf",
-      "sourceType": "Audi Taiwan 官方規格表；售價參考台灣新車資料庫"
+      "sourceType": "Audi Taiwan 官方規格表；售價參考台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-a5-avant-my26",
@@ -1161,7 +1220,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/",
-      "sourceType": "Audi Taiwan 車型清單；售價參考台灣新車資料庫"
+      "sourceType": "Audi Taiwan 車型清單；售價參考台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-a6-sedan-my26",
@@ -1181,7 +1241,8 @@
       "wheelbase": "2,923 mm",
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a6/spec-sheet/MY2026_Audi_A6_Sedan_Avant_SpecSheet.pdf",
-      "sourceType": "Audi Taiwan MY2026 官方規格表"
+      "sourceType": "Audi Taiwan MY2026 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-a6-avant-my26",
@@ -1201,7 +1262,8 @@
       "wheelbase": "2,923 mm",
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a6/spec-sheet/MY2026_Audi_A6_Sedan_Avant_SpecSheet.pdf",
-      "sourceType": "Audi Taiwan MY2026 官方規格表"
+      "sourceType": "Audi Taiwan MY2026 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q2-my26",
@@ -1221,7 +1283,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/4",
-      "sourceType": "台灣新車資料庫；官方車型清單交叉核對"
+      "sourceType": "台灣新車資料庫；官方車型清單交叉核對",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q3-my26",
@@ -1241,7 +1304,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/list/audi",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q3-sportback-my26",
@@ -1261,7 +1325,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/list/audi",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q4-etron-45-advanced",
@@ -1281,7 +1346,8 @@
       "wheelbase": "2,764 mm",
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q4-e-tron/q4-e-tron/my2025/spec-sheet/MY25_Audi_Q4_e-tron_SpecSheet_0204.pdf",
-      "sourceType": "Audi Taiwan 官方規格表"
+      "sourceType": "Audi Taiwan 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q4-etron-55-quattro",
@@ -1301,7 +1367,8 @@
       "wheelbase": "2,764 mm",
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q4-e-tron/q4-e-tron/my2025/spec-sheet/MY25_Audi_Q4_e-tron_SpecSheet_0204.pdf",
-      "sourceType": "Audi Taiwan 官方規格表"
+      "sourceType": "Audi Taiwan 官方規格表",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q5-my26",
@@ -1321,7 +1388,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/list/audi",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q5-sportback-my26",
@@ -1341,7 +1409,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/list/audi",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q6-etron-my26",
@@ -1361,7 +1430,8 @@
       "wheelbase": "2,899 mm",
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/q6-e-tron/q6-e-tron/",
-      "sourceType": "Audi Taiwan 官方車型頁；價格參考台灣新車資料庫"
+      "sourceType": "Audi Taiwan 官方車型頁；價格參考台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q6-sportback-etron-my26",
@@ -1381,7 +1451,8 @@
       "wheelbase": "2,899 mm",
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/q6-e-tron/q6-sportback-e-tron/",
-      "sourceType": "Audi Taiwan 官方車型頁；價格參考台灣新車資料庫"
+      "sourceType": "Audi Taiwan 官方車型頁；價格參考台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-a8-my26",
@@ -1401,7 +1472,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/4",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-q8-my26",
@@ -1421,7 +1493,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/4",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-rs3-my26",
@@ -1441,7 +1514,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/4",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-rs5-my26",
@@ -1461,7 +1535,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/4",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-sq5-my26",
@@ -1481,7 +1556,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://cars.tvbs.com.tw/local-news/332434",
-      "sourceType": "台灣新車年式售價資訊；待逐編成補官方規格"
+      "sourceType": "台灣新車年式售價資訊；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-sq6-etron-my26",
@@ -1501,7 +1577,8 @@
       "wheelbase": "2,899 mm",
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/q6-e-tron/q6-e-tron/",
-      "sourceType": "Audi Taiwan 車型頁；售價待核實"
+      "sourceType": "Audi Taiwan 車型頁；售價待核實",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "audi-rsq8-my26",
@@ -1521,7 +1598,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/4",
-      "sourceType": "台灣新車資料庫；待逐編成補官方規格"
+      "sourceType": "台灣新車資料庫；待逐編成補官方規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x1-sdrive18i-my26",
@@ -1541,7 +1619,8 @@
       "wheelbase": "2,692 mm",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/news/press/2025/20251106-bmw-x1-m-sport-edition-launch.html",
-      "sourceType": "BMW Taiwan 總代理新聞稿及官方技術資料"
+      "sourceType": "BMW Taiwan 總代理新聞稿及官方技術資料",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x1-sdrive20i-my26",
@@ -1561,7 +1640,8 @@
       "wheelbase": "2,692 mm",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/261029-bmw-x1-u11-ix1-u11e-technical-data.pdf.asset.1793610615263.pdf",
-      "sourceType": "BMW Taiwan 官方技術規格"
+      "sourceType": "BMW Taiwan 官方技術規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x2-sdrive20i-my26",
@@ -1581,7 +1661,8 @@
       "wheelbase": "2,692 mm",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/261029-bmw-x-series-x2-ix2-u10-technical-data.pdf.asset.1793610615286.pdf",
-      "sourceType": "BMW Taiwan 官方技術規格"
+      "sourceType": "BMW Taiwan 官方技術規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x2-m35i-my26",
@@ -1601,7 +1682,8 @@
       "wheelbase": "2,692 mm",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/261029-bmw-x-series-x2-ix2-u10-technical-data.pdf.asset.1793610615286.pdf",
-      "sourceType": "BMW Taiwan 官方技術規格"
+      "sourceType": "BMW Taiwan 官方技術規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x3-20-xdrive-my26",
@@ -1621,7 +1703,8 @@
       "wheelbase": "2,865 mm",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/x-series/20260112%20-bmw-x3-g45-x3m50-technical-data.pdf",
-      "sourceType": "BMW Taiwan 官方技術規格"
+      "sourceType": "BMW Taiwan 官方技術規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x3-m50-xdrive-my26",
@@ -1641,7 +1724,8 @@
       "wheelbase": "2,865 mm",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/x-series/20260112%20-bmw-x3-g45-x3m50-technical-data.pdf",
-      "sourceType": "BMW Taiwan 官方技術規格"
+      "sourceType": "BMW Taiwan 官方技術規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x5-my26",
@@ -1661,7 +1745,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/260324-bmw-x5-g05-technical-data.pdf.asset.1779358282817.pdf",
-      "sourceType": "BMW Taiwan 官方技術規格"
+      "sourceType": "BMW Taiwan 官方技術規格",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x6-my26",
@@ -1681,7 +1766,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/news/press.html",
-      "sourceType": "BMW Taiwan 總代理新車資訊；規格待補"
+      "sourceType": "BMW Taiwan 總代理新車資訊；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-x7-my26",
@@ -1701,7 +1787,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/newcar/search?bodytype=0&displacement=0&size=0",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-m2-coupe-my26",
@@ -1721,7 +1808,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/6",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-m3-sedan-my26",
@@ -1741,7 +1829,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/6",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-m3-touring-my26",
@@ -1761,7 +1850,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/6",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-m4-coupe-my26",
@@ -1781,7 +1871,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/6",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-m5-sedan-my26",
@@ -1801,7 +1892,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/6",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-m5-touring-my26",
@@ -1821,7 +1913,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.8891.com.tw/m/kind/6",
-      "sourceType": "台灣新車資料庫；規格待補"
+      "sourceType": "台灣新車資料庫；規格待補",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "bmw-xm-my26",
@@ -1841,7 +1934,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/newcar/search?bodytype=0&displacement=0&size=0",
-      "sourceType": "台灣新車資料庫"
+      "sourceType": "台灣新車資料庫",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-eqb",
@@ -1861,7 +1955,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-eqe-suv",
@@ -1881,7 +1976,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-gla",
@@ -1901,7 +1997,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-glb-ev",
@@ -1921,7 +2018,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-glb-gas",
@@ -1941,7 +2039,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-glc-electric",
@@ -1961,7 +2060,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-glc-gas",
@@ -1981,7 +2081,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-glc-coupe",
@@ -2001,7 +2102,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-gle",
@@ -2021,7 +2123,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-gle-coupe",
@@ -2041,7 +2144,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-gls",
@@ -2061,7 +2165,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-g-class-electric",
@@ -2081,7 +2186,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "mercedes-g-class",
@@ -2101,7 +2207,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "maybach-gls",
@@ -2121,7 +2228,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     },
     {
       "id": "maybach-sl",
@@ -2141,7 +2249,8 @@
       "wheelbase": "待確認",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價"
+      "sourceType": "台灣賓士官方車型頁；僅登錄官網起價",
+      "origin": "進口（海外生產）"
     }
   ]
 }
