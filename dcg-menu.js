@@ -87,5 +87,17 @@
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
   shade.addEventListener('click', () => setOpen(false));
   panel.addEventListener('click', event => { if (event.target.closest('a')) setOpen(false); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') setOpen(false); });
+  document.addEventListener('keydown', event => {
+    if (button.getAttribute('aria-expanded') !== 'true') return;
+    if (event.key === 'Escape') { setOpen(false); return; }
+    if (event.key !== 'Tab') return;
+    const focusable = [...panel.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')];
+    if (!focusable.length) { event.preventDefault(); button.focus(); return; }
+    const first = focusable[0], last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+      event.preventDefault(); last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault(); first.focus();
+    }
+  });
 })();
