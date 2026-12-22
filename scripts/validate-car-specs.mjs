@@ -22,7 +22,7 @@ for (const [index, item] of (data.items || []).entries()) {
   if (item.priceValue !== null && item.priceValue !== undefined && !Number.isFinite(Number(item.priceValue))) {
     errors.push(`${label}: priceValue 必須是數字或 null`);
   }
-  if (item.checked && !/^\\d{4}-\\d{2}-\\d{2}$/.test(item.checked)) errors.push(`${label}: checked 必須使用 YYYY-MM-DD 日期`);
+  if (item.checked && !/^\d{4}-\d{2}-\d{2}$/.test(item.checked)) errors.push(`${label}: checked 必須使用 YYYY-MM-DD 日期`);
   if (item.origin && !/(國產|進口)/.test(item.origin)) errors.push(`${label}: origin 必須標示國產或進口`);
 }
 if (errors.length) {
