@@ -64,7 +64,7 @@ function update(save=true){const n=boxes.filter(x=>x.checked).length;document.ge
 try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach(x=>x.checked=saved.includes(x.dataset.k))}catch{}
 boxes.forEach(x=>x.addEventListener('change',()=>update()));
 document.getElementById('reset').addEventListener('click',()=>{boxes.forEach(x=>x.checked=false);update()});
-document.getElementById('export').addEventListener('click',()=>{const data={site:'Diecast Custom Garage',exportedAt:new Date().toISOString(),completed:boxes.filter(x=>x.checked).map(x=>x.dataset.k)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dcg-build-checklist.json';a.click();URL.revokeObjectURL(url);document.getElementById('status').textContent='施工紀錄備份已匯出。'});
+document.getElementById('export').addEventListener('click',()=>{const data={site:'Diecast Custom Garage',exportedAt:new Date().toISOString(),completed:boxes.filter(x=>x.checked).map(x=>x.dataset.k)};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='dcg-build-checklist.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.getElementById('status').textContent='施工紀錄備份已匯出。'});
 update(false);
 </script>
 \n<script src="./dcg-menu.js" defer></script>\n</body></html>
