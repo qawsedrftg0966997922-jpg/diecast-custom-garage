@@ -3,6 +3,7 @@ import re
 import html
 import urllib.parse
 import urllib.request
+import time
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
@@ -56,6 +57,8 @@ def translate_zh(text):
         headers={"User-Agent":"Mozilla/5.0 (compatible; DCG-AutoNews/1.0)"}
     )
     try:
+        if _translation_count:
+            time.sleep(1.2)
         _translation_count += 1
         with urllib.request.urlopen(request, timeout=10) as response:
             payload = json.loads(response.read().decode("utf-8"))
