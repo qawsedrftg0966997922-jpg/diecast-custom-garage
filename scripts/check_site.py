@@ -200,7 +200,7 @@ def main() -> int:
                     price_value = item.get("priceValue")
                     if price_value is not None and not isinstance(price_value, (int, float)):
                         errors.append(f"data/car-specs.json: item {index} has a non-numeric priceValue")
-                    if item.get("checked") and not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", str(item["checked"])):
+                    if item.get("checked") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(item["checked"])):
                         errors.append(f"data/car-specs.json: item {index} has an invalid checked date")
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"data/car-specs.json: invalid JSON: {exc}")
