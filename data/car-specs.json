@@ -5230,6 +5230,27 @@
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/tucson-l",
       "sourceType": "Hyundai Taiwan TUCSON L 官方車型規格；售價以台灣官網汽油與 Premium 編成起價",
       "origin": "進口（海外生產）"
+    },
+    {
+      "id": "landrover-discovery-2027",
+      "brand": "Land Rover",
+      "model": "Discovery",
+      "trim": "D250 Landmark／D250 Tempest（2027年式）",
+      "price": "375–403",
+      "priceValue": 375,
+      "body": "大型 SUV",
+      "fuel": "柴油／48V 輕油電",
+      "engine": "2,997 c.c. Ingenium 直列六缸渦輪柴油＋MHEV",
+      "power": "249 PS",
+      "torque": "58.1 kg-m（570 Nm）",
+      "gearbox": "ZF 8 速手自排（CommandShift）",
+      "drive": "四輪驅動",
+      "dimensions": "4,956 × 2,073（後視鏡收折）／2,220（展開） × 1,888 mm",
+      "wheelbase": "2,923 mm",
+      "checked": "2026-12-22",
+      "source": "https://www.landrover.tw/content/dam/lrdx/pdfs/Taiwan/27MY_Discovery_Spec_Brochure.pdf",
+      "origin": "進口（英國品牌，海外生產）",
+      "sourceType": "Land Rover Taiwan 2027 年式官方規格型錄"
     }
   ]
 }
