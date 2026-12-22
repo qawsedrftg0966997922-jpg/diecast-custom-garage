@@ -18,8 +18,20 @@ export function parseBackupCsv(source) {
       } else {
         field += ch;
       }
-    } else if (closedQuote && ![',', '\\n', '\\r'].includes(ch)) {
-      throw new Error('CSV 備份的引號格式不完整。');
+    } else if (closedQuote) {
+      if (ch === ',') {
+        row.push(field);
+        field = '';
+        closedQuote = false;
+      } else if (ch === '\n') {
+        row.push(field);
+        if (row.some(value => value !== '')) rows.push(row);
+        row = [];
+        field = '';
+        closedQuote = false;
+      } else if (ch !== '\r') {
+        throw new Error('CSV 備份的引號格式不完整。');
+      }
     } else if (ch === '"' && field === '') {
       quoted = true;
     } else if (ch === ',') {
@@ -64,8 +76,8 @@ export function parseBackupCsv(source) {
   };
   const headers = rows[0].map(value => String(value).trim());
   const mapped = headers.map(header => keys[header] || header);
-  if (!mapped.includes('name')) throw new Error('CSV 欄位不正確，找不到「車款名稱」欄。');
   if (new Set(mapped).size !== mapped.length) throw new Error('CSV 欄位名稱重複，請先整理表頭。');
+  if (!mapped.includes('name')) throw new Error('CSV 欄位不正確，找不到「車款名稱」欄。');
 
   return rows.slice(1).map((values, index) => {
     if (values.length > mapped.length) throw new Error('CSV 第 ' + (index + 2) + ' 列的欄位數量不一致。');
