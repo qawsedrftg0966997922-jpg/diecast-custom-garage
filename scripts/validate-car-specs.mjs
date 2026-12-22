@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const file = resolve(root, 'data/car-specs.json');
 const data = JSON.parse(readFileSync(file, 'utf8'));
-const required = ['id','brand','model','trim','price','body','fuel','engine','power','torque','gearbox','drive','dimensions','wheelbase','source','origin'];
+const required = ['id','brand','model','trim','price','body','fuel','engine','power','torque','gearbox','drive','dimensions','wheelbase','checked','source','sourceType','origin'];
 const errors = [];
 const seen = new Set();
 if (!Array.isArray(data.items) || data.items.length === 0) errors.push('items 必須是非空陣列');
@@ -22,6 +22,7 @@ for (const [index, item] of (data.items || []).entries()) {
   if (item.priceValue !== null && item.priceValue !== undefined && !Number.isFinite(Number(item.priceValue))) {
     errors.push(`${label}: priceValue 必須是數字或 null`);
   }
+  if (item.checked && !/^\\d{4}-\\d{2}-\\d{2}$/.test(item.checked)) errors.push(`${label}: checked 必須使用 YYYY-MM-DD 日期`);
   if (item.origin && !/(國產|進口)/.test(item.origin)) errors.push(`${label}: origin 必須標示國產或進口`);
 }
 if (errors.length) {
