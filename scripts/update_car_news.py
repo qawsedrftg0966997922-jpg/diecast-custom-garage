@@ -12,6 +12,10 @@ from pathlib import Path
 TW = timezone(timedelta(hours=8))
 DAYS = 7
 MAX_ITEMS = 120
+MAX_TRANSLATIONS_PER_RUN = 16
+RECENT_KEEP_DAYS = 5
+_translation_count = 0
+_translation_disabled = False
 QUERIES = [
     '"new car" OR "all-new car" OR "new model" launch reveal 2026',
     '"2027 model" car unveiled OR announced OR launched',
@@ -31,6 +35,39 @@ QUERIES = [
 def clean(value):
     value = re.sub(r"<[^>]+>", " ", value or "")
     return re.sub(r"\s+", " ", html.unescape(value)).strip()
+
+
+def title_key(title, source=""):
+    value = clean(title).lower()
+    source_name = clean(source).lower()
+    if source_name:
+        value = re.sub(r"\s*[-–—|｜:]\s*" + re.escape(source_name) + r"\s*$", "", value, flags=re.I)
+    return re.sub(r"[^a-z0-9\u3400-\u9fff]+", "", value)
+
+def translate_zh(text):
+    global _translation_count, _translation_disabled
+    if not text or re.search(r"[\u3400-\u9fff]", text):
+        return text
+    if _translation_disabled or _translation_count >= MAX_TRANSLATIONS_PER_RUN:
+        return text
+    params = urllib.parse.urlencode({"client":"gtx","sl":"auto","tl":"zh-TW","dt":"t","q":text[:3500]})
+    request = urllib.request.Request(
+        "https://translate.googleapis.com/translate_a/single?" + params,
+        headers={"User-Agent":"Mozilla/5.0 (compatible; DCG-AutoNews/1.0)"}
+    )
+    try:
+        _translation_count += 1
+        with urllib.request.urlopen(request, timeout=10) as response:
+            payload = json.loads(response.read().decode("utf-8"))
+        translated = "".join(part[0] for part in payload[0] if part and part[0]).strip()
+        return translated or text
+    except Exception as exc:
+        if "429" in str(exc):
+            _translation_disabled = True
+            print("Translation rate-limited; retaining source-language headlines.")
+        else:
+            print(f"Translation unavailable; retaining source text: {exc}")
+        return text
 
 def category(text):
     t = text.lower()
@@ -90,15 +127,16 @@ def is_relevant(title, summary):
     t = (title or "").lower()
     if any(term in t for term in NOISE_TERMS):
         return False
-    has_vehicle = any(term in t for term in VEHICLE_TERMS)
-    has_news = any(term in t for term in NEWS_TERMS)
+    combined = t + " " + (summary or "").lower()
+    has_vehicle = any(term in combined for term in VEHICLE_TERMS)
+    has_news = any(term in combined for term in NEWS_TERMS)
     return has_vehicle and has_news
 
 def valid_image_url(candidate):
     candidate = html.unescape((candidate or "").strip())
     parsed = urllib.parse.urlparse(candidate)
     host = (parsed.hostname or "").lower()
-    if parsed.scheme not in ("http", "https") or not host:
+    if parsed.scheme != "https" or not host:
         return False
     # Google News RSS may expose one generic preview image for unrelated stories.
     if host.endswith("googleusercontent.com") or host.endswith("gstatic.com"):
@@ -245,18 +283,49 @@ def main():
             # Treat publisher RSS items as reporting unless clearly published by a manufacturer's own newsroom.
             official_publishers = ["mercedes-benz media", "bmw group press", "toyota newsroom", "hyundai motor group", "hyundai newsroom", "ford media center", "volkswagen newsroom", "stellantis media"]
             status = "車廠官方來源" if any(x in source.lower() for x in official_publishers) else "媒體報導／待官方核實"
+            image_url = extract_image(node)
             items.append({
                 "title": title,
+                "title_zh": "",
                 "summary": summary[:420],
+                "summary_zh": "",
                 "link": link,
                 "source": source or "Google News RSS",
                 "date": date,
                 "brand": brand(full),
                 "type": category(full),
                 "status": status,
-                "image": extract_image(node),
-                "image_source": "新聞來源 RSS" if extract_image(node) else ""
+                "image": image_url,
+                "image_source": "新聞來源 RSS" if image_url else ""
             })
+
+    # Keep up to two recent unique previous headlines when a poll returns few
+    # new stories, so the news page remains useful on quiet news days.
+    target = Path("data/car-news.json")
+    try:
+        previous = json.loads(target.read_text(encoding="utf-8"))
+        previous_items = previous.get("items", [])
+    except (OSError, json.JSONDecodeError):
+        previous_items = []
+    recent_cutoff = datetime.now(TW) - timedelta(days=RECENT_KEEP_DAYS)
+    known = {title_key(x.get("title", ""), x.get("source", "")) for x in items}
+    carried = 0
+    for old in previous_items:
+        if len(items) >= 3 or carried >= 2:
+            break
+        try:
+            old_date = datetime.strptime(old.get("date", "")[:16], "%Y-%m-%d %H:%M").replace(tzinfo=TW)
+        except (TypeError, ValueError):
+            continue
+        key = title_key(old.get("title", ""), old.get("source", ""))
+        if old_date < recent_cutoff or not key or key in known:
+            continue
+        saved = dict(old)
+        saved["carryover"] = True
+        items.append(saved)
+        known.add(key)
+        carried += 1
+
     items.sort(key=lambda x: x["date"], reverse=True)
     # Resolve Google News redirects for items without a trustworthy RSS image.
     # Keep concurrency low because this uses an undocumented Google endpoint.
@@ -283,6 +352,12 @@ def main():
         if item.get("image") and image_counts.get(item["image"], 0) > 1:
             item["image"] = ""
             item["image_source"] = ""
+    # Translate a bounded number of headlines and summaries per run. Chinese
+    # originals remain unchanged; translation rate limits never fail collection.
+    for item in items[:MAX_ITEMS]:
+        item["title_zh"] = item.get("title_zh") or translate_zh(item.get("title", ""))
+        item["summary_zh"] = item.get("summary_zh") or translate_zh(item.get("summary", "")[:160])
+
     output = {
         "updated": datetime.now(TW).strftime("%Y-%m-%d %H:%M（台灣時間）"),
         "coverage_days": DAYS,
