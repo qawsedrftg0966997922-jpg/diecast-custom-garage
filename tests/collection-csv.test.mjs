@@ -24,11 +24,11 @@ test('移除匯出時用來防止試算表公式執行的前綴', () => {
 });
 
 test('拒絕未結束的引號與不一致欄位', () => {
-  assert.throws(() => parseBackupCsv('車款名稱,備註\n"S680,"x'), /引號格式不完整/);
+  assert.throws(() => parseBackupCsv('車款名稱,備註\n"S680,x'), /引號格式不完整/);
   assert.throws(() => parseBackupCsv('車款名稱,備註\n"S680","x",多餘欄'), /欄位數量不一致/);
 });
 
 test('拒絕缺少車款名稱欄或重複欄位', () => {
-  assert.throws(() => parseBackupCsv('品牌,品牌\n"Tomica","Mini GT"'), /欄位名稱重複/);
+  assert.throws(() => parseBackupCsv('車款名稱,車款名稱\n"Tomica","Mini GT"'), /欄位名稱重複/);
   assert.throws(() => parseBackupCsv('品牌,編號\n"Tomica","001"'), /找不到「車款名稱」欄/);
 });
