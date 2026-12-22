@@ -24,12 +24,29 @@ const val=v=>v===undefined||v===null||v===""?"—":String(v);
 const money=v=>v===undefined||v===null||v===""?"—":v;
 function sourceLink(v){try{const u=new URL(v);return u.protocol==="https:"?u.href:"#"}catch{return "#"}}
 function render(){
- const q=$("q").value.trim().toLocaleLowerCase(),b=$("brand").value,body=$("body").value,f=$("fuel").value,o=$("origin").value;
- let list=cars.filter(x=>(!b||x.brand===b)&&(!body||x.body===body)&&(!f||x.fuel===f)&&(!o||x.origin===o)&&(!q||[x.brand,x.model,x.trim,x.body,x.fuel,x.engine].join(" ").toLocaleLowerCase().includes(q)));
+ const q=$("q").value.trim().toLocaleLowerCase(),b=$("brand").value,body=$("body").value,f=$("fuel").value,o=$("origin").value,priceRange=$("priceRange").value;
+ let list=cars.filter(x=>{
+  if(b&&x.brand!==b)return false;
+  if(body&&x.body!==body)return false;
+  if(f&&x.fuel!==f)return false;
+  if(o&&x.origin!==o)return false;
+  if(q&&![x.brand,x.model,x.trim,x.body,x.fuel,x.engine].join(" ").toLocaleLowerCase().includes(q))return false;
+  if(priceRange){
+   const price=Number(x.priceValue);
+   if(priceRange==="unknown")return x.priceValue===null||x.priceValue===undefined||x.priceValue===""||!Number.isFinite(price);
+   if(!Number.isFinite(price))return false;
+   if(priceRange==="0-100"&&!(price>=0&&price<100))return false;
+   if(priceRange==="100-200"&&!(price>=100&&price<200))return false;
+   if(priceRange==="200-500"&&!(price>=200&&price<500))return false;
+   if(priceRange==="500-1000"&&!(price>=500&&price<1000))return false;
+   if(priceRange==="1000+"&&price<1000)return false;
+  }
+  return true;
+ });
  const groupBy=$("groupBy").value;const groupLabel=x=>{if(groupBy==="brand")return x.brand||"其他品牌";if(groupBy==="origin")return x.origin||"產地待確認";if(groupBy==="body"){const v=(x.body||"").toLowerCase();if(v.includes("suv")||v.includes("越野"))return "SUV／越野車";if(v.includes("mpv")||v.includes("廂型"))return "MPV／廂型車";if(v.includes("跑車")||v.includes("敞篷"))return "跑車／敞篷車";if(v.includes("旅行"))return "旅行車";if(v.includes("掀背"))return "掀背車";if(v.includes("商用"))return "商用車";if(v.includes("房車")||v.includes("轎車"))return "房車／轎車";return x.body||"其他車身類型"}const v=(x.fuel||"").toLowerCase();if(v.includes("純電"))return "純電動（BEV）";if(v.includes("氫"))return "氫燃料電池（FCEV）";if(v.includes("插電")||v.includes("phev"))return "插電式油電（PHEV）";if(v.includes("油電")||v.includes("hev")||v.includes("48v")||v.includes("輕油電"))return "油電混合／輕油電（HEV／MHEV）";if(v.includes("柴油"))return "柴油";if(v.includes("汽油"))return "汽油";return x.fuel||"其他動力"};list.sort((a,b)=>groupLabel(a).localeCompare(groupLabel(b),"zh-Hant")||((typeof a[sortKey]==="number"&&typeof b[sortKey]==="number"?a[sortKey]-b[sortKey]:String(a[sortKey]??"").localeCompare(String(b[sortKey]??""),"zh-Hant"))*sortDir));
  $("count").textContent="顯示 "+list.length+" 款／資料庫共 "+cars.length+" 款";
  const root=$("rows");root.replaceChildren();
- if(!list.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=16;td.className="empty";td.textContent=cars.length?"沒有符合條件的車型。":"目前資料檔尚無車型資料。";tr.append(td);root.append(tr);return}
+ if(!list.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=17;td.className="empty";td.textContent=cars.length?"沒有符合條件的車型。":"目前資料檔尚無車型資料。";tr.append(td);root.append(tr);return}
  let last="";
  list.forEach(x=>{const group=groupLabel(x);if(group!==last){last=group;const g=document.createElement("tr"),c=document.createElement("td");c.colSpan=17;c.className="brand-row";c.textContent=(groupBy==="brand"?"品牌｜":groupBy==="origin"?"產地｜":groupBy==="body"?"車身類型｜":"動力類型｜")+group;g.append(c);root.append(g)}
  const tr=document.createElement("tr"),pick=document.createElement("input");pick.type="checkbox";pick.className="pick";pick.dataset.id=x.id;pick.setAttribute("aria-label","選擇 "+x.brand+" "+x.model+" 比較");const td=document.createElement("td");td.append(pick);tr.append(td);
