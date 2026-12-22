@@ -31,3 +31,5 @@ jobs:
           node-version: "22"
       - name: Validate pages, local references, scripts and news data
         run: python scripts/check_site.py
+      - name: Test collection CSV import parser
+        run: node --test tests/collection-csv.test.mjs
