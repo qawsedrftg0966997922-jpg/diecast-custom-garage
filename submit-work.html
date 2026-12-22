@@ -42,7 +42,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#111;border:1px solid
 <section class="panel"><h2 style="font-size:19px;margin-top:0">投稿內容預覽</h2><pre id="output">填寫上方資料後，按「產生投稿內容」。</pre><div class="actions"><button id="copy" type="button">複製投稿內容</button><a class="btn secondary" href="https://diecastcustomgarage.freeflarum.com/" target="_blank" rel="noopener noreferrer">前往 DCG 車友論壇</a></div><p id="status" class="notice" role="status" aria-live="polite"></p></section>
 </main><footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
 <script>
-const $=id=>document.getElementById(id),ids=["nickname","car","brand","scale","type","tools","description"];
+const $=id=>document.getElementById(id),ids=["nickname","car","brand","scale","type","tools","description"],previewUrls=[];
+function clearPreviewUrls(){previewUrls.forEach(url=>URL.revokeObjectURL(url));previewUrls.length=0}
 function build(){const v=Object.fromEntries(ids.map(id=>[id,$(id).value.trim()]));if(!v.car||!v.description){$("status").textContent="請先填寫模型車款與作品介紹。";return ""}return [
 "# "+v.car+"｜DCG 改裝作品分享","",
 "**投稿暱稱：** "+(v.nickname||"DCG 車友"),
@@ -56,9 +57,10 @@ function build(){const v=Object.fromEntries(ids.map(id=>[id,$(id).value.trim()])
 ].join("\n")}
 $("workForm").addEventListener("submit",e=>{e.preventDefault();const result=build();if(result){$("output").textContent=result;$("status").textContent="投稿內容已產生，請複製後到論壇發布。"}});
 $("copy").addEventListener("click",async()=>{const text=$("output").textContent;if(text.startsWith("填寫上方")){$("status").textContent="請先產生投稿內容。";return}try{await navigator.clipboard.writeText(text);$("status").textContent="已複製投稿內容。"}catch{$("status").textContent="無法自動複製，請長按預覽文字自行複製。"}});
-$("saveDraft").addEventListener("click",()=>{const data=Object.fromEntries(ids.map(id=>[id,$(id).value]));localStorage.setItem("dcg_work_draft",JSON.stringify(data));$("status").textContent="草稿已儲存在這台裝置的瀏覽器。"});
+$("saveDraft").addEventListener("click",()=>{const data=Object.fromEntries(ids.map(id=>[id,$(id).value]));try{localStorage.setItem("dcg_work_draft",JSON.stringify(data));$("status").textContent="草稿已儲存在這台裝置的瀏覽器。"}catch{$("status").textContent="瀏覽器儲存空間不足，請先複製投稿內容備份。"}});
 function restore(){try{const d=JSON.parse(localStorage.getItem("dcg_work_draft")||"{}");ids.forEach(id=>{if(d[id])$(id).value=d[id]})}catch{}}
-$("clear").addEventListener("click",()=>{if(!confirm("確定清除表單與本機草稿？"))return;$("workForm").reset();localStorage.removeItem("dcg_work_draft");$("preview").replaceChildren();$("output").textContent="填寫上方資料後，按「產生投稿內容」。";$("status").textContent="已清除。"});
-$("photos").addEventListener("change",e=>{const root=$("preview");root.replaceChildren();[...e.target.files].slice(0,8).forEach(file=>{if(!file.type.startsWith("image/"))return;const img=document.createElement("img");img.alt="作品照片預覽";img.src=URL.createObjectURL(file);root.appendChild(img)})});
+$("clear").addEventListener("click",()=>{if(!confirm("確定清除表單與本機草稿？"))return;$("workForm").reset();try{localStorage.removeItem("dcg_work_draft")}catch{}clearPreviewUrls();$("preview").replaceChildren();$("output").textContent="填寫上方資料後，按「產生投稿內容」。";$("status").textContent="已清除。"});
+$("photos").addEventListener("change",e=>{const root=$("preview"),files=[...e.target.files];clearPreviewUrls();root.replaceChildren();if(files.length>8){e.target.value="";$("status").textContent="一次最多選擇 8 張照片。";return}const invalid=files.find(file=>!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024);if(invalid){e.target.value="";$("status").textContent="照片僅支援 JPG、PNG、WebP，且每張不可超過 5MB。";return}files.forEach(file=>{const url=URL.createObjectURL(file),img=document.createElement("img");previewUrls.push(url);img.alt="作品照片預覽";img.loading="lazy";img.src=url;root.appendChild(img)});$("status").textContent=files.length?`已選擇 ${files.length} 張照片，僅供本機預覽。`:""});
+window.addEventListener("pagehide",clearPreviewUrls);
 restore();
 </script>\n<script src="./dcg-menu.js" defer></script>\n</body></html>
