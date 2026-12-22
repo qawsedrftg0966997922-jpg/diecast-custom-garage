@@ -92,8 +92,12 @@ function render(){
   card.appendChild(photoWrap);
   const body=document.createElement("div");
   add(body,"div",(x.brand||"綜合／其他")+"　／　"+(x.type||"新車發表"),"meta");
-  const h=add(body,"h2","");const a=add(h,"a",x.title||"未命名新聞");a.href=safeLink(x.link);a.target="_blank";a.rel="noopener noreferrer";
-  if(x.summary)add(body,"p",x.summary,"summary");
+  const displayTitle=x.title_zh||x.title||"未命名新聞";
+  const h=add(body,"h2","");const a=add(h,"a",displayTitle);a.href=safeLink(x.link);a.target="_blank";a.rel="noopener noreferrer";
+  const displaySummary=x.summary_zh||x.summary||"";
+  if(displaySummary)add(body,"p",displaySummary,"summary");
+  if(x.title_zh&&x.title_zh!==x.title){const original=document.createElement("details");original.className="original";add(original,"summary","查看原文標題與摘要");add(original,"div",x.title||"");if(x.summary)add(original,"p",x.summary);body.appendChild(original)}
+  if(x.carryover)add(body,"span","前次更新保留","status");
   const foot=add(body,"div","","foot");add(foot,"span","來源："+(x.source||"新聞 RSS"));
   add(foot,"span",x.status||"媒體報導","status");
   const link=add(foot,"a","閱讀原始報導 ↗");link.href=safeLink(x.link);link.target="_blank";link.rel="noopener noreferrer";
