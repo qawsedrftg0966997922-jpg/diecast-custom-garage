@@ -141,7 +141,7 @@ def main() -> int:
         except OSError as exc:
             errors.append(f"{source_file.relative_to(ROOT)}: cannot read source: {exc}")
             continue
-        if re.search(r"sb_secret_[A-Za-z0-9_-]+|service_role\\s*[:=]\\s*['\\\"]", source, re.I):
+        if re.search(r"sb_secret_[A-Za-z0-9_-]+|service_role\s*[:=]\s*['\"]", source, re.I):
             errors.append(f"{source_file.relative_to(ROOT)}: possible Supabase server secret in public source")
 
     for data_file in (ROOT / "data/news.json", ROOT / "data/car-news.json"):
