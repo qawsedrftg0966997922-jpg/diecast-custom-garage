@@ -520,12 +520,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "5,140 × 1,920 × 1,555–1,560 mm",
+      "wheelbase": "2,950 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "source": "https://global.toyota/jp/newsroom/lexus/44452094.html",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Toyota／Lexus 官方新世代 ES 尺寸資料；車高依車型"
     },
     {
       "id": "lexus-is",
@@ -541,12 +541,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "4,720 × 1,840 × 1,435 mm",
+      "wheelbase": "2,800 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "source": "https://lexuscdn.lexus.com.tw/lexusweb/upload/car/2026022414382310230011.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Lexus Taiwan 25MY IS 官方型錄規格表"
     },
     {
       "id": "lexus-ls",
@@ -583,12 +583,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "4,890 × 1,920 × 1,695 mm",
+      "wheelbase": "2,850 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Lexus Taiwan 官方 RX 車型規格表；依車型編成"
     },
     {
       "id": "lexus-nx",
@@ -609,7 +609,7 @@
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Lexus Taiwan 官方 NX 車型規格表"
     },
     {
       "id": "lexus-ux",
@@ -625,12 +625,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "4,495 × 1,840 × 約 1,540 mm",
+      "wheelbase": "2,640 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "source": "https://lexuscdn.lexus.com.tw/lexusweb/upload/manual/202601132032288BB1B125.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Lexus Taiwan UX 300h 官方車主手冊規格；車高依天線配備"
     },
     {
       "id": "lexus-lbx",
@@ -646,12 +646,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "4,190 × 1,825 × 1,560 mm",
+      "wheelbase": "2,580 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "source": "https://www.lexus.com.tw/showroom/LBX/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Lexus Taiwan 官方 LBX 車型規格表"
     },
     {
       "id": "lexus-lm",
@@ -688,12 +688,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "4,805 × 1,895 × 1,635 mm",
+      "wheelbase": "2,850 mm",
       "checked": "2026-12-22",
-      "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
+      "source": "https://lexuscdn.lexus.com.tw/lexusweb/upload/car/2024111411205803411021.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "Lexus Taiwan RZ 官方型錄尺寸規格表"
     },
     {
       "id": "mercedes-cla",
