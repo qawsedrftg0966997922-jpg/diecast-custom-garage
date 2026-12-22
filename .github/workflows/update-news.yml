@@ -38,5 +38,21 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/news.json
           git commit -m "Update daily 1:64 news"
-          git pull --rebase origin main
-          git push
+          # Another news workflow may push a different JSON file at the same time.
+          # Rebase onto the latest main and retry if the push races.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            if ! git rebase -X theirs origin/main; then
+              git rebase --abort || true
+              echo "Rebase failed; retrying ($attempt/5)."
+              sleep 5
+              continue
+            fi
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another DCG workflow; retrying ($attempt/5)."
+            sleep 5
+          done
+          echo "Could not push 1:64 news update after 5 attempts."
+          exit 1
