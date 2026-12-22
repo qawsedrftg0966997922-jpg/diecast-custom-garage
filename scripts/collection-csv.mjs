@@ -4,6 +4,7 @@ export function parseBackupCsv(source) {
   let row = [];
   let field = '';
   let quoted = false;
+  let closedQuote = false;
 
   for (let i = 0; i < text.length; i += 1) {
     const ch = text[i];
@@ -13,9 +14,12 @@ export function parseBackupCsv(source) {
         i += 1;
       } else if (ch === '"') {
         quoted = false;
+        closedQuote = true;
       } else {
         field += ch;
       }
+    } else if (closedQuote && ![',', '\\n', '\\r'].includes(ch)) {
+      throw new Error('CSV 備份的引號格式不完整。');
     } else if (ch === '"' && field === '') {
       quoted = true;
     } else if (ch === ',') {
