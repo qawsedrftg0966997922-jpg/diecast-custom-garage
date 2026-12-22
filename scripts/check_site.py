@@ -172,6 +172,46 @@ def main() -> int:
         except (OSError, json.JSONDecodeError) as exc:
             errors.append(f"{data_file.relative_to(ROOT)}: invalid JSON: {exc}")
 
+    # Validate the current-model specification database and its source links.
+    specs_file = ROOT / "data/car-specs.json"
+    if not specs_file.exists():
+        errors.append("Missing data/car-specs.json")
+    else:
+        try:
+            specs = json.loads(specs_file.read_text(encoding="utf-8"))
+            spec_items = specs.get("items") if isinstance(specs, dict) else None
+            if not isinstance(spec_items, list):
+                errors.append("data/car-specs.json: expected an items array")
+            else:
+                seen_ids: set[str] = set()
+                for index, item in enumerate(spec_items, 1):
+                    if not isinstance(item, dict):
+                        errors.append(f"data/car-specs.json: item {index} is not an object")
+                        continue
+                    item_id = str(item.get("id") or "")
+                    if not item_id or not item.get("brand") or not item.get("model"):
+                        errors.append(f"data/car-specs.json: item {index} is missing id, brand or model")
+                    elif item_id in seen_ids:
+                        errors.append(f"data/car-specs.json: duplicate id {item_id}")
+                    seen_ids.add(item_id)
+                    source = str(item.get("source") or "")
+                    if not source.startswith("https://"):
+                        errors.append(f"data/car-specs.json: item {index} has no HTTPS source")
+                    price_value = item.get("priceValue")
+                    if price_value is not None and not isinstance(price_value, (int, float)):
+                        errors.append(f"data/car-specs.json: item {index} has a non-numeric priceValue")
+                    if item.get("checked") and not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", str(item["checked"])):
+                        errors.append(f"data/car-specs.json: item {index} has an invalid checked date")
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"data/car-specs.json: invalid JSON: {exc}")
+
+    # Parse every remaining JSON data file too, even when it has a different schema.
+    for data_file in sorted((ROOT / "data").rglob("*.json")):
+        try:
+            json.loads(data_file.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"{data_file.relative_to(ROOT)}: invalid JSON: {exc}")
+
     if errors:
         print("DCG site checks failed:")
         for error in errors:
