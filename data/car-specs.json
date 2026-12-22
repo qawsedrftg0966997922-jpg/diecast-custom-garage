@@ -20,7 +20,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-crown-sport",
@@ -40,7 +41,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-hilux",
@@ -60,7 +62,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-rav4",
@@ -80,7 +83,8 @@
       "wheelbase": "2,690 mm",
       "checked": "2026-12-22",
       "source": "https://hotaicdn.azureedge.net/toyotaweb/CAR_2026111717285357265637.pdf",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "原始資料來源待補充確認"
     },
     {
       "id": "toyota-rav4-adventure",
@@ -100,7 +104,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-rav4-gr-sport",
@@ -111,16 +116,17 @@
       "priceValue": 139,
       "body": "SUV",
       "fuel": "油電",
-      "engine": "—",
-      "power": "—",
-      "torque": "—",
-      "gearbox": "—",
-      "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "engine": "2,487 c.c. A25A-FXS 直列四缸自然進氣＋Hybrid",
+      "power": "汽油引擎 186 PS；Hybrid 綜效 239 PS",
+      "torque": "汽油引擎 22.5 kg-m",
+      "gearbox": "電子式無段變速",
+      "drive": "E-Four 電子四輪驅動",
+      "dimensions": "4,645 × 1,880 × 1,680 mm",
+      "wheelbase": "2,690 mm",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "source": "https://www.toyota.com.tw/showroom/RAV4_GR/fullsepc.aspx",
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方完整規格配備表"
     },
     {
       "id": "toyota-urban-cruiser",
@@ -140,7 +146,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-bz4x",
@@ -160,7 +167,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-land-cruiser",
@@ -180,7 +188,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-yaris-cross",
@@ -200,7 +209,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-prius-phev",
@@ -220,7 +230,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-town-ace-van",
@@ -240,7 +251,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-town-ace-truck",
@@ -260,7 +272,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-vios",
@@ -280,7 +293,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-altis",
@@ -300,7 +314,8 @@
       "wheelbase": "2,700 mm",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/showroom/ALTIS",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-altis-gr-sport",
@@ -320,7 +335,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-corolla-cross",
@@ -331,16 +347,17 @@
       "priceValue": 80.9,
       "body": "SUV",
       "fuel": "油電",
-      "engine": "—",
-      "power": "—",
-      "torque": "—",
-      "gearbox": "—",
-      "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "engine": "1,798 c.c. 直列四缸（汽油／Hybrid）",
+      "power": "汽油 140 PS；Hybrid 引擎 98 PS／綜效 122 PS",
+      "torque": "汽油 17.5 kg-m；Hybrid 引擎 14.5 kg-m",
+      "gearbox": "Super CVT-i／電子式無段變速（依編成）",
+      "drive": "前輪驅動",
+      "dimensions": "4,460 × 1,825 × 1,620 mm",
+      "wheelbase": "2,640 mm",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "source": "https://www.toyota.com.tw/showroom/COROLLA%20CROSS/fullsepc.aspx",
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方 2026/10 完整規格配備表"
     },
     {
       "id": "toyota-corolla-cross-gr-sport",
@@ -360,7 +377,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-corolla-sport",
@@ -380,7 +398,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-camry",
@@ -400,7 +419,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-gr86",
@@ -420,7 +440,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-gr-yaris",
@@ -431,16 +452,17 @@
       "priceValue": 195,
       "body": "掀背車",
       "fuel": "汽油",
-      "engine": "—",
-      "power": "—",
-      "torque": "—",
-      "gearbox": "—",
-      "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "engine": "1,618 c.c. G16E-GTS 直列三缸渦輪",
+      "power": "280 PS",
+      "torque": "39.8 kg-m",
+      "gearbox": "iMT 6速手排／DAT 8速手自排",
+      "drive": "GR-FOUR 四輪驅動",
+      "dimensions": "3,995 × 1,805 × 1,455 mm",
+      "wheelbase": "2,560 mm",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "source": "https://www.toyota.com.tw/showroom/GR_YARIS/fullsepc.aspx",
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方完整規格配備表"
     },
     {
       "id": "toyota-sienna",
@@ -460,7 +482,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "toyota-alphard",
@@ -480,7 +503,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-es",
@@ -500,7 +524,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-is",
@@ -520,7 +545,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-ls",
@@ -540,7 +566,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-rx",
@@ -560,7 +587,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-nx",
@@ -580,7 +608,8 @@
       "wheelbase": "2,690 mm",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/showroom/NX",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-ux",
@@ -600,7 +629,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-lbx",
@@ -620,7 +650,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-lm",
@@ -640,7 +671,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "lexus-rz",
@@ -660,7 +692,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/buycar/sp/index.aspx",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Lexus Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "mercedes-cla",
@@ -680,7 +713,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Mercedes-Benz Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "mercedes-c-class",
@@ -700,7 +734,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Mercedes-Benz Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "mercedes-eqe",
@@ -720,7 +755,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Mercedes-Benz Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "mercedes-e-class",
@@ -740,7 +776,8 @@
       "wheelbase": "2,961 mm",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/mercedes-benz-the-new-e-class-20231207.html",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Mercedes-Benz Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "mercedes-s-class",
@@ -760,7 +797,8 @@
       "wheelbase": "3,106–3,216 mm",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/s-class-fl-20260911.html",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Mercedes-Benz Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "maybach-s-class",
@@ -780,7 +818,8 @@
       "wheelbase": "—",
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models.html",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "sourceType": "Mercedes-Benz Taiwan 官方車型／售價資料；詳細規格待逐車核對"
     },
     {
       "id": "bmw-ix3-40-excellence",
