@@ -58,12 +58,12 @@
       "torque": "51.0 kg-m",
       "gearbox": "6速自排（依編成）",
       "drive": "後輪驅動／可切換四輪驅動",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "5,320 × 1,885 × 1,815 mm",
+      "wheelbase": "3,085 mm",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/showroom/HILUX/",
+      "source": "https://www.toyota.com.tw/showroom/HILUX/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 2026/07 規配表；動力及售價官方資料"
+      "sourceType": "TOYOTA TAIWAN 官方 HILUX 完整規配表（2026/07 生產規格）"
     },
     {
       "id": "toyota-rav4",
@@ -100,12 +100,12 @@
       "torque": "—",
       "gearbox": "—",
       "drive": "—",
-      "dimensions": "—",
-      "wheelbase": "—",
+      "dimensions": "4,620 × 1,880 × 1,730 mm",
+      "wheelbase": "2,690 mm",
       "checked": "2026-12-22",
-      "source": "https://www.toyota.com.tw/",
+      "source": "https://www.toyota.com.tw/showroom/RAV4_ADV/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方車型／售價資料；詳細規格待逐車核對"
+      "sourceType": "TOYOTA TAIWAN 官方 RAV4 ADVENTURE 4WD 完整規配表"
     },
     {
       "id": "toyota-rav4-gr-sport",
