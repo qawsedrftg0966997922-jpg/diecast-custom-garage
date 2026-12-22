@@ -134,6 +134,16 @@ def main() -> int:
         except (OSError, SyntaxError) as exc:
             errors.append(f"{python_file.relative_to(ROOT)}: Python syntax error: {exc}")
 
+    # Run deterministic, network-free regression tests for the news collectors.
+    tests_dir = ROOT / "tests"
+    if tests_dir.exists():
+        result = subprocess.run(
+            [sys.executable, "-m", "unittest", "discover", "-s", str(tests_dir), "-v"],
+            cwd=ROOT, text=True, capture_output=True, check=False
+        )
+        if result.returncode:
+            errors.append("News regression tests failed:\\n" + (result.stdout + result.stderr).strip())
+
     # A static Pages site must never contain server-side Supabase secrets.
     for source_file in sorted(set(html_files) | local_js):
         try:
