@@ -1,0 +1,25 @@
+name: Validate Taiwan vehicle data
+on:
+  push:
+    paths:
+      - 'data/car-specs.json'
+      - 'scripts/validate-car-specs.mjs'
+      - '.github/workflows/validate-car-specs.yml'
+  pull_request:
+    paths:
+      - 'data/car-specs.json'
+      - 'scripts/validate-car-specs.mjs'
+      - '.github/workflows/validate-car-specs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate vehicle records
+        run: node scripts/validate-car-specs.mjs
