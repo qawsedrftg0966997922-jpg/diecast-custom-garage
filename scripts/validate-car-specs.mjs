@@ -1,0 +1,35 @@
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const file = resolve(root, 'data/car-specs.json');
+const data = JSON.parse(readFileSync(file, 'utf8'));
+const required = ['id','brand','model','trim','price','body','fuel','engine','power','torque','gearbox','drive','dimensions','wheelbase','source','origin'];
+const errors = [];
+const seen = new Set();
+if (!Array.isArray(data.items) || data.items.length === 0) errors.push('items 必須是非空陣列');
+for (const [index, item] of (data.items || []).entries()) {
+  const label = item.id || `第 ${index + 1} 筆`;
+  for (const key of required) {
+    if (item[key] === null || item[key] === undefined || String(item[key]).trim() === '' || String(item[key]).trim() === '—') {
+      errors.push(`${label}: 缺少必要欄位 ${key}`);
+    }
+  }
+  if (item.id && seen.has(item.id)) errors.push(`重複車型 ID：${item.id}`);
+  if (item.id) seen.add(item.id);
+  if (item.source && !/^https:\/\//i.test(item.source)) errors.push(`${label}: 來源網址必須使用 HTTPS`);
+  if (item.priceValue !== null && item.priceValue !== undefined && !Number.isFinite(Number(item.priceValue))) {
+    errors.push(`${label}: priceValue 必須是數字或 null`);
+  }
+  if (item.origin && !/(國產|進口)/.test(item.origin)) errors.push(`${label}: origin 必須標示國產或進口`);
+}
+if (errors.length) {
+  console.error(`車型資料檢查失敗（${errors.length} 項）：`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exitCode = 1;
+} else {
+  const brands = new Set(data.items.map(item => item.brand)).size;
+  const review = data.items.filter(item => /待補充確認|待逐車核對|參考/.test(item.sourceType || '')).length;
+  console.log(`車型資料檢查通過：${data.items.length} 款、${brands} 個品牌；另有 ${review} 款來源／規格需要人工複核。`);
+}
