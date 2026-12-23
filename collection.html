@@ -144,15 +144,18 @@ const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const LOCAL_KEY='dcg_collection_v1';
-let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null,editingPhotoPath='',selectedPhoto=null,selectedAlbumPhotos=[],previewObjectUrls=[];
+let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null,editingPhotoPath='',selectedPhoto=null,selectedAlbumPhotos=[],mainPreviewObjectUrl=null,albumPreviewObjectUrls=[];
 let ocrRawText='',ocrWorker=null,ocrWorkerPromise=null;
 function clearOCRResult(){
  ocrRawText='';$('ocrText').textContent='';$('ocrText').hidden=true;$('applyOCR').hidden=true;$('matchOCRCatalog').hidden=true;$('catalogResults').replaceChildren();$('ocrStatus').textContent='選擇上方車款照片後即可使用免費 OCR 文字辨識。';
 }
 function setMessage(text){$('backupMessage').textContent=text}
-function clearPreviewObjectUrls(){previewObjectUrls.forEach(url=>URL.revokeObjectURL(url));previewObjectUrls=[];}
-function makePreviewUrl(file){const url=URL.createObjectURL(file);previewObjectUrls.push(url);return url;}
-$('photo').addEventListener('change',event=>{clearPreviewObjectUrls();clearOCRResult();selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}if(selectedPhoto.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)){selectedPhoto=null;event.target.value='';$('formMessage').textContent='主照片需為 JPG、PNG 或 WebP，且不可超過 5MB。';$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}const url=makePreviewUrl(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
+function clearMainPreviewObjectUrl(){if(mainPreviewObjectUrl){URL.revokeObjectURL(mainPreviewObjectUrl);mainPreviewObjectUrl=null}}
+function clearAlbumPreviewObjectUrls(){albumPreviewObjectUrls.forEach(url=>URL.revokeObjectURL(url));albumPreviewObjectUrls=[]}
+function clearPreviewObjectUrls(){clearMainPreviewObjectUrl();clearAlbumPreviewObjectUrls()}
+function makeMainPreviewUrl(file){mainPreviewObjectUrl=URL.createObjectURL(file);return mainPreviewObjectUrl}
+function makeAlbumPreviewUrl(file){const url=URL.createObjectURL(file);albumPreviewObjectUrls.push(url);return url}
+$('photo').addEventListener('change',event=>{clearMainPreviewObjectUrl();clearOCRResult();selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}if(selectedPhoto.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)){selectedPhoto=null;event.target.value='';$('formMessage').textContent='主照片需為 JPG、PNG 或 WebP，且不可超過 5MB。';$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}const url=makeMainPreviewUrl(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
 
 async function getOCRWorker(){
  if(ocrWorker)return ocrWorker;
@@ -201,7 +204,7 @@ function applyOCRText(){
 $('runImageOCR').addEventListener('click',runImageOCR);
 $('applyOCR').addEventListener('click',applyOCRText);
 $('matchOCRCatalog').addEventListener('click',matchOCRCatalog);
-$('photoAlbum').addEventListener('change',event=>{clearPreviewObjectUrls();const files=Array.from(event.target.files||[]);const preview=$('albumPreview');preview.replaceChildren();if(files.length>5){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='一次最多新增 5 張相簿照片。';return}if(files.some(f=>f.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='相簿照片需為 JPG、PNG 或 WebP，且每張不可超過 5MB。';return}selectedAlbumPhotos=files;files.forEach(file=>{const img=document.createElement('img');img.src=makePreviewUrl(file);img.alt='本次新增照片預覽';preview.appendChild(img)});$('formMessage').textContent=files.length?'本次選取 '+files.length+' 張相簿照片，儲存收藏時會一併上傳。':'';});
+$('photoAlbum').addEventListener('change',event=>{clearAlbumPreviewObjectUrls();const files=Array.from(event.target.files||[]);const preview=$('albumPreview');preview.replaceChildren();if(files.length>5){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='一次最多新增 5 張相簿照片。';return}if(files.some(f=>f.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(f.type))){event.target.value='';selectedAlbumPhotos=[];$('formMessage').textContent='相簿照片需為 JPG、PNG 或 WebP，且每張不可超過 5MB。';return}selectedAlbumPhotos=files;files.forEach(file=>{const img=document.createElement('img');img.src=makeAlbumPreviewUrl(file);img.alt='本次新增照片預覽';preview.appendChild(img)});$('formMessage').textContent=files.length?'本次選取 '+files.length+' 張相簿照片，儲存收藏時會一併上傳。':'';});
 
 
 const catalogMatches=new Map();
