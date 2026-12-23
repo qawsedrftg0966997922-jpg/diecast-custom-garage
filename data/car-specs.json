@@ -5503,6 +5503,27 @@
       "source": "https://newcar.u-car.com.tw/luxgen/n%E2%81%B7/6734/spec",
       "sourceType": "U-CAR 台灣 n⁷ 規格與車型資料；2026 年式最新編成售價參照 8891 2026-01-02 價格調整報導",
       "origin": "國產（台灣製造）"
+    },
+    {
+      "id": "luxgen-u6-neo",
+      "brand": "Luxgen",
+      "model": "U6 NEO",
+      "trim": "環景勁化版／黑⁺特仕版",
+      "price": "75.9",
+      "priceValue": 75.9,
+      "body": "SUV",
+      "fuel": "汽油",
+      "engine": "1,798 c.c. Twin Scroll Turbo 雙渦流渦輪增壓直列四缸汽油引擎",
+      "power": "202 PS",
+      "torque": "30.6 kg-m",
+      "gearbox": "6 速 Aisin 手自排",
+      "drive": "前輪驅動",
+      "dimensions": "4,630 × 1,825 × 1,620 mm",
+      "wheelbase": "2,720 mm",
+      "checked": "2026-12-23",
+      "source": "https://newcar.u-car.com.tw/Luxgen/U6%20Neo/6908/spec",
+      "sourceType": "U-CAR 台灣 U6 NEO 現行兩款車型規格與售價資料；動力、尺寸與產地逐項核對",
+      "origin": "國產（台灣製造）"
     }
   ]
 }
