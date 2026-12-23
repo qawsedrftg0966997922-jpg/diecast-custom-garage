@@ -5,9 +5,9 @@ const collection = read('../collection.html');
 const catalog = read('../brand-catalog.html');
 const migration = read('../supabase/migrations/20261223031902_expand_dcg_model_catalog_brand_support.sql');
 
-const optionBlock = collection.match(/<datalist id="brandOptions">([\\s\\S]*?)<\\/datalist>/);
-const catalogArray = catalog.match(/const brands=(\\[[^;]+\\]);/);
-const sqlArray = migration.match(/check \\(brand = any \\(array\\[([\\s\\S]*?)\\]\\)\\)/i);
+const optionBlock = collection.match(/<datalist id="brandOptions">([\s\S]*?)<\/datalist>/);
+const catalogArray = catalog.match(/const brands=(\[[^;]+\]);/);
+const sqlArray = migration.match(/check \(brand = any \(array\[([\s\S]*?)\]\)\)/i);
 const errors = [];
 
 if (!optionBlock) errors.push('collection.html 找不到 brandOptions datalist');
