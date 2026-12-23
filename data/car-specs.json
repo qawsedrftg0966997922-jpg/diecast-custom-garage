@@ -3778,8 +3778,8 @@
       "dimensions": "4,527 × 1,829 × 1,674 mm",
       "wheelbase": "2,786 mm",
       "checked": "2026-12-23",
-      "source": "https://www.volkswagen.com.tw/zh/models/touran.html",
-      "sourceType": "Volkswagen Taiwan 官方 Touran 280 TSI Elegance 現行車型規格與售價",
+      "source": "https://newcar.u-car.com.tw/volkswagen/touran/6809/spec",
+      "sourceType": "U-CAR 台灣現行 Touran 280 TSI Life 規格與售價；動力與尺寸資料交叉核對",
       "origin": "進口（海外生產）"
     },
     {
@@ -4486,14 +4486,14 @@
       "fuel": "汽油／輕油電（依編成）",
       "engine": "1,997 c.c. Ingenium 直列四缸渦輪汽油（P250）／5,000 c.c. V8 機械增壓汽油（SVR）",
       "power": "P250 250 PS／SVR 550 PS",
-      "torque": "P250 365 Nm／SVR 700 Nm",
+      "torque": "P250 37.2 kg-m／SVR 71.4 kg-m",
       "gearbox": "8 速手自排",
       "drive": "智慧型四輪驅動",
       "dimensions": "4,747–4,762 × 2,071 × 1,664–1,670 mm",
       "wheelbase": "2,874 mm",
       "checked": "2026-12-23",
-      "source": "https://www.jaguar.com/zh-tw/jdx/jaguar-range/f-pace/models/index.html",
-      "sourceType": "Jaguar Taiwan 官方車款頁確認 P250／SVR 編成與馬力；扭力及售價採 U-CAR／台灣市場資料交叉核對，實際供應以經銷商為準",
+      "source": "https://newcar.u-car.com.tw/jaguar/f-pace/6251/spec",
+      "sourceType": "U-CAR 台灣 F-PACE 三款車型規格與售價；Jaguar Taiwan 官方車款頁確認 P250／SVR 車型",
       "origin": "進口（海外生產）"
     },
     {
