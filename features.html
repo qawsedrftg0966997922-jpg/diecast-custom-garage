@@ -110,7 +110,7 @@ $('priceForm').addEventListener('submit',async e=>{
  try{
   const priceText=$('pprice').value.trim(),price=Number(priceText),date=$('pdate').value||dateNow();
   if(!priceText||!Number.isFinite(price)||price<0)throw new Error('價格必須是大於或等於 0 的有效數字。');
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||Number.isNaN(new Date(date+'T00:00:00Z').getTime())||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw new Error('價格紀錄日期無效。');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(new Date(date+'T00:00:00Z').getTime())||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date)throw new Error('價格紀錄日期無效。');
   const name=$('pname').value.trim();if(!name)throw new Error('請輸入車款名稱。');
   const row={user_id:user.id,car_name:name,brand:$('pbrand').value.trim()||'其他',model_number:$('pnumber').value.trim(),price,source:$('psource').value.trim(),recorded_on:date,notes:$('pnotes').value.trim()};
   const {error}=await supabase.from('dcg_price_records').insert(row);if(error)throw error;
@@ -124,7 +124,7 @@ $('releaseForm').addEventListener('submit',async e=>{
   const sourceUrl=$('rurl').value.trim(),name=$('rname').value.trim(),date=$('rdate').value||null;
   if(!name)throw new Error('請輸入新品車款名稱。');
   if(sourceUrl&&!safeHttps(sourceUrl))throw new Error('新品資訊網址只接受 HTTPS 安全連結。');
-  if(date&&(!/^\\d{4}-\\d{2}-\\d{2}$/.test(date)||Number.isNaN(new Date(date+'T00:00:00Z').getTime())||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date))throw new Error('新品預計日期格式無效。');
+  if(date&&(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(new Date(date+'T00:00:00Z').getTime())||new Date(date+'T00:00:00Z').toISOString().slice(0,10)!==date))throw new Error('新品預計日期格式無效。');
   const row={user_id:user.id,car_name:name,brand:$('rbrand').value.trim()||'其他',model_number:$('rnumber').value.trim(),expected_date:date,status:$('rstatus').value,source_url:sourceUrl,notes:$('rnotes').value.trim()};
   const {error}=await supabase.from('dcg_release_watchlist').insert(row);if(error)throw error;
   $('releaseForm').reset();say('已加入新品追蹤清單。');try{await loadReleases()}catch(refreshError){say('新品追蹤已儲存，但清單刷新失敗；請稍後重新整理。')}
