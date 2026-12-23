@@ -275,7 +275,7 @@ async function saveRecord(record){
    const {error:rowError}=await supabase.from('dcg_collection_photos').insert(rows);if(rowError)throw rowError;
   }catch(error){let cleanupNote='';if(uploaded.length){const cleanup=await supabase.storage.from('dcg-collection-photos').remove(uploaded);if(cleanup.error)cleanupNote=' 暫存照片清理失敗，請聯絡管理員並提供路徑：'+uploaded.join('、');}const albumError=new Error('主收藏資料已儲存，但相簿照片上傳或登記失敗。請重新編輯這筆收藏，再新增相簿照片。詳細原因：'+(error.message||'未知錯誤')+cleanupNote);albumError.collectionSaved=true;throw albumError;}
  }
- editingPhotoPath=photoPath;selectedAlbumPhotos=[];$('photoAlbum').value='';$('albumPreview').replaceChildren();await loadCloud();if(oldPhotoCleanupWarning)setMessage(oldPhotoCleanupWarning);
+ editingPhotoPath=photoPath;selectedAlbumPhotos=[];$('photoAlbum').value='';$('albumPreview').replaceChildren();try{await loadCloud()}catch(refreshError){const savedError=new Error('收藏已成功儲存，但清單重新載入失敗；請稍後重新整理頁面。');savedError.collectionSaved=true;throw savedError}if(oldPhotoCleanupWarning)setMessage(oldPhotoCleanupWarning);
 }
 $('carForm').addEventListener('submit',async event=>{
  event.preventDefault();if(!currentUser)return;
@@ -301,7 +301,7 @@ $('carForm').addEventListener('submit',async event=>{
  }
  $('saveBtn').disabled=true;$('formMessage').textContent='正在儲存至 DCG 雲端……';
  try{await saveRecord(record);resetForm();$('formMessage').textContent='收藏已成功儲存並同步。'}
- catch(error){if(error.collectionSaved){try{await loadCloud()}catch{}$('formMessage').textContent=error.message}else $('formMessage').textContent='儲存失敗：'+(error.message||'請稍後再試。')}
+ catch(error){if(error.collectionSaved){resetForm();try{await loadCloud()}catch{}$('formMessage').textContent=error.message}else $('formMessage').textContent='儲存失敗：'+(error.message||'請稍後再試。')}
  finally{$('saveBtn').disabled=false}
 });
 $('cancelEdit').addEventListener('click',resetForm);
