@@ -48,7 +48,7 @@ for (const [index, item] of (data.items || []).entries()) {
   else if (validDate(data.updated) && item.checked > data.updated) errors.push(`${label}: checked 不可晚於資料庫更新日期`);
   if (item.origin && !/(國產|進口)/.test(item.origin)) errors.push(`${label}: origin 必須標示國產或進口`);
   if (/待補充確認|待逐車核對|待核實|待補/.test(item.sourceType || '')) warnings.push(label);
-  if (/^(依編成|待確認|待補|—)$/.test(String(item.power || '').trim())) warnings.push(label + '（馬力待拆分）');
+  if (/^(依編成|待確認|待補|未公布|—)$/.test(String(item.power || '').trim())) warnings.push(label + '（馬力待拆分）');
   if (/^(依編成|待確認|待補|—)$/.test(String(item.torque || '').trim())) warnings.push(label + '（扭力待拆分）');
 }
 if (errors.length) {
