@@ -108,7 +108,7 @@ def main() -> int:
                 )
                 if result.returncode:
                     detail = (result.stderr or result.stdout).strip().splitlines()
-                    errors.append(f"{page.name}: inline script {index} syntax error: " + (detail[-1] if detail else "unknown error"))
+                    errors.append(f"{page.name}: inline script {index} syntax error:\n" + "\n".join(detail[-8:] if detail else ["unknown error"]))
             finally:
                 temp_path.unlink(missing_ok=True)
 
@@ -123,7 +123,7 @@ def main() -> int:
             )
             if result.returncode:
                 detail = (result.stderr or result.stdout).strip().splitlines()
-                errors.append(f"{js_file.relative_to(ROOT)}: syntax error: " + (detail[-1] if detail else "unknown error"))
+                errors.append(f"{js_file.relative_to(ROOT)}: syntax error:\n" + "\n".join(detail[-8:] if detail else ["unknown error"]))
         finally:
             temp_path.unlink(missing_ok=True)
 
