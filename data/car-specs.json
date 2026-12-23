@@ -5752,12 +5752,12 @@
       "drive": "Q4 四輪驅動",
       "origin": "進口（海外生產）",
       "source": "https://www.maserati.com/tw/zh/models/grecale",
-      "sourceType": "Maserati Taiwan 官方現行 Grecale 車系頁；動力、扭力與尺寸依各版本官方資料",
-      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grecale-fuoriserie",
+      "sourceType": "Maserati Taiwan 2027 年式 Grecale 上市編成；建議售價依 U-CAR 2026-12-15 報導，括號另列符合資格之政府貨物稅補助後價格",
+      "priceSource": "https://news.u-car.com.tw/news/article/90523",
       "id": "maserati-grecale-gt-2026",
       "trim": "GT 2.0 L4 MHEV",
-      "price": "368 萬元起",
-      "priceValue": 368,
+      "price": "338 萬元（符合資格補助後 328 萬元）",
+      "priceValue": 338,
       "fuel": "汽油輕油電",
       "engine": "1,995 c.c. 直列四缸渦輪汽油引擎＋48V 輕油電",
       "power": "300 HP",
@@ -5774,11 +5774,11 @@
       "drive": "Q4 四輪驅動",
       "origin": "進口（海外生產）",
       "source": "https://www.maserati.com/tw/zh/models/grecale",
-      "sourceType": "Maserati Taiwan 官方 Grecale 現行編成與建議售價；Modena 330 HP 規格依原廠資料",
+      "sourceType": "Maserati Taiwan 2027 年式 Grecale 上市編成；建議售價依 U-CAR 2026-12-15 報導，括號另列符合資格之政府貨物稅補助後價格",
       "id": "maserati-grecale-modena-2026",
       "trim": "Modena 2.0 L4 MHEV",
-      "price": "418 萬元起",
-      "priceValue": 418,
+      "price": "393 萬元（符合資格補助後 383 萬元）",
+      "priceValue": 393,
       "fuel": "汽油輕油電",
       "engine": "1,995 c.c. 直列四缸渦輪汽油引擎＋48V 輕油電",
       "power": "330 HP",
@@ -5787,7 +5787,7 @@
       "dimensions": "4,847 × 1,979 × 1,667 mm",
       "wheelbase": "2,901 mm",
       "checked": "2026-12-23",
-      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-focuses-on-grecale-expanded-my25-range-new-colours"
+      "priceSource": "https://news.u-car.com.tw/news/article/90523"
     },
     {
       "brand": "Maserati",
@@ -5796,11 +5796,11 @@
       "drive": "Q4 四輪驅動",
       "origin": "進口（海外生產）",
       "source": "https://www.maserati.com/tw/zh/models/grecale",
-      "sourceType": "Maserati Taiwan 官方 Grecale 現行編成與建議售價；Trofeo 530 HP 規格依原廠資料",
+      "sourceType": "Maserati Taiwan 2027 年式 Grecale 上市編成；建議售價依 U-CAR 2026-12-15 報導，括號另列符合資格之政府貨物稅補助後價格",
       "id": "maserati-grecale-trofeo-2026",
       "trim": "Trofeo 3.0 V6",
-      "price": "602 萬元起",
-      "priceValue": 602,
+      "price": "588 萬元（符合資格補助後 583 萬元）",
+      "priceValue": 588,
       "fuel": "汽油",
       "engine": "2,992 c.c. V6 90° 雙渦輪增壓汽油引擎",
       "power": "530 PS",
@@ -5809,7 +5809,7 @@
       "dimensions": "4,876 × 1,979 × 1,663 mm",
       "wheelbase": "2,901 mm",
       "checked": "2026-12-23",
-      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-focuses-on-grecale-expanded-my25-range-new-colours"
+      "priceSource": "https://news.u-car.com.tw/news/article/90523"
     },
     {
       "brand": "Maserati",
@@ -6166,8 +6166,8 @@
       "brand": "Maserati",
       "model": "Grecale",
       "trim": "Modena V6 3.0",
-      "price": "未公布（請洽總代理）",
-      "priceValue": null,
+      "price": "458 萬元（符合資格補助後 453 萬元）",
+      "priceValue": 458,
       "body": "SUV",
       "fuel": "汽油",
       "engine": "2,992 c.c. V6 90° Nettuno 雙渦輪增壓汽油引擎",
@@ -6179,8 +6179,9 @@
       "wheelbase": "2,901 mm",
       "origin": "進口（海外生產）",
       "source": "https://www.maserati.com/tw/zh/models/grecale",
-      "sourceType": "Maserati Taiwan 官方現行 Grecale 車系頁列示 Modena V6 390 PS；公開頁面未列台灣建議售價",
-      "checked": "2026-12-23"
+      "sourceType": "Maserati Taiwan 2027 年式 Grecale 上市編成；建議售價依 U-CAR 2026-12-15 報導，括號另列符合資格之政府貨物稅補助後價格",
+      "checked": "2026-12-23",
+      "priceSource": "https://news.u-car.com.tw/news/article/90523"
     }
   ]
 }
