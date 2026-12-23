@@ -122,6 +122,9 @@ using (user_id=(select auth.uid()) or ((select auth.jwt())->'app_metadata'->>'ro
 -- Work photos: replace the owner ALL policy with command-specific policies;
 -- the existing public-read policy remains the single SELECT policy.
 drop policy if exists "DCG owners manage work photos" on public.dcg_work_photos;
+drop policy if exists "DCG owners add work photos" on public.dcg_work_photos;
+drop policy if exists "DCG owners update work photos" on public.dcg_work_photos;
+drop policy if exists "DCG owners delete work photos" on public.dcg_work_photos;
 create policy "DCG owners add work photos" on public.dcg_work_photos for insert to authenticated
 with check (
   user_id=(select auth.uid())
