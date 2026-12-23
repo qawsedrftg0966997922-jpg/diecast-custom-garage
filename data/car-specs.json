@@ -5817,8 +5817,8 @@
       "body": "SUV",
       "drive": "Q4 四輪驅動",
       "origin": "進口（海外生產）",
-      "source": "https://www.maserati.com/tw/zh/news/grecalefolgore-sonusfaber21",
-      "sourceType": "Maserati Taiwan 官方 Grecale Folgore 售價、550 CV／820 Nm 動力資料；尺寸依原廠 2026 技術型錄",
+      "source": "https://www.maserati.com/tw/zh/models/grecale",
+      "sourceType": "Maserati Taiwan 現行 Grecale 官方車型頁與 Folgore 上市售價新聞；550 CV／820 Nm、105 kWh 與尺寸依原廠規格",
       "id": "maserati-grecale-folgore-2026",
       "trim": "Folgore 純電",
       "price": "499 萬元起",
@@ -5831,7 +5831,7 @@
       "dimensions": "4,874 × 1,979 × 1,663 mm",
       "wheelbase": "2,901 mm",
       "checked": "2026-12-23",
-      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-focuses-on-grecale-expanded-my25-range-new-colours"
+      "priceSource": "https://www.maserati.com/tw/zh/news/grecalefolgore-sonusfaber21"
     },
     {
       "id": "mg-hs-15t-flagship-2026",
