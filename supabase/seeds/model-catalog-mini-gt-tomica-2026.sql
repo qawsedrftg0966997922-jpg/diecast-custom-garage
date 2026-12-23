@@ -1,0 +1,24 @@
+insert into public.dcg_model_catalog
+ (brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes,status)
+select v.brand,v.product_name,v.product_number,v.series,v.scale,v.color_version,v.source_name,v.source_url,v.notes,v.status
+from (values
+('Mini GT','Toyota Alphard 40 KUHL White','MGT01339','MINI GT','1:64','White','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Nissan GT-R Nismo 2024 Black','MGT01338','MINI GT','1:64','Black','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Hyundai Veloster N Performance Blue','MGT01346','MINI GT','1:64','Performance Blue','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Hyundai Ioniq 5 N Performance Blue Matt','MGT01345','MINI GT','1:64','Performance Blue Matt','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Hyundai Ioniq 6 N Performance Blue Pearl','MGT01344','MINI GT','1:64','Performance Blue Pearl','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Lamborghini LB-Silhouette WORKS MURCIELAGO GT Evo Advan','MGT01337','LB Works','1:64','Advan livery','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Mercedes-AMG GT3 #888 Mercedes-AMG Team GMR Meguiar''s Bathurst 12 Hour 2025','MGT01336','IMSA','1:64','Team GMR #888','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Toyota Vellfire 40 KUHL Gold Metallic','MGT01335','MINI GT','1:64','Gold Metallic','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Aston Martin Vantage GT3 Evo #44 Magnus Racing 2025 IMSA Daytona 24 Hrs','MGT01334','IMSA','1:64','Magnus Racing #44','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Nissan GT-R Nismo 2024 Tsukuba Production Car Lap Record with Matsuda Figure','MGT01333','MINI GT','1:64','Black','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','Porsche Carrera GT GT Silver','MGT01236','MINI GT','1:64','GT Silver','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Mini GT','BMW M4 CS Frozen Isle of Man Green Metallic','MGT01328','MINI GT','1:64','Frozen Isle of Man Green Metallic','MINI GT 官方產品目錄（第 2 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=2','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Tomica','TOMICA No.120 Honda CIVIC TYPE R Race Control Car','No.120 / Item 917113','Tomica No.1-120','依車款而異','Yellow Race Control','Takara Tomy Asia 官方 Tomica No.1-120 產品頁','https://www.takaratomyasia.com/en/toys/tomica/tomica-no1-120/tomica-no120-honda-civic-type-r-race-control-car','官方產品頁已列商品編號；Tomica 比例依車款而異','approved'),
+('Tomica','TOMICA No.10 Aston Martin Vanquish Zagato','No.10 / Item 798378','Tomica No.1-120','依車款而異','Red','Takara Tomy Asia 官方 Tomica No.1-120 產品頁','https://www.takaratomyasia.com/en/toys/tomica/tomica-no1-120/tomica-no10-aston-martin-vanquish-zagato','官方產品頁已列商品編號；Tomica 比例依車款而異','approved'),
+('Tomica','TOMICA No.100 Toyota CAMRY SPORTS','No.100 / Item 798538','Tomica No.1-120','依車款而異','Blue','Takara Tomy Asia 官方 Tomica No.1-120 產品頁','https://www.takaratomyasia.com/en/toys/tomica/tomica-no1-120/tomica-no100-toyota-camry-sports','官方產品頁已列商品編號；Tomica 比例依車款而異','approved')
+) as v(brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes,status)
+where not exists (
+ select 1 from public.dcg_model_catalog c
+ where c.brand=v.brand and c.product_number=v.product_number
+);
