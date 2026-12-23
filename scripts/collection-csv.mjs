@@ -83,7 +83,7 @@ export function parseBackupCsv(source) {
     if (values.length > mapped.length) throw new Error('CSV 第 ' + (index + 2) + ' 列的欄位數量不一致。');
     return Object.fromEntries(mapped.map((key, column) => {
       let value = String(values[column] ?? '');
-      if (/^'(?:[=+@]|-)/.test(value)) value = value.slice(1);
+      if (/^'[\\s]*(?:[=+@]|-)/.test(value)) value = value.slice(1);
       if (key === 'is_limited' || key === 'is_public') {
         const normalized = value.trim().toLowerCase();
         if (['是', '公開', 'true', '1'].includes(normalized)) value = true;
