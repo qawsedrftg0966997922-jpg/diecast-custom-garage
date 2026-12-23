@@ -48,6 +48,7 @@
     .dcg-motion-ready .card:hover,.dcg-motion-ready .poll:hover,.dcg-motion-ready .panel:hover,.dcg-motion-ready .stat:hover,.dcg-motion-ready .backup-action:hover{transform:translateY(-4px);border-color:#8d713d;box-shadow:0 12px 30px rgba(0,0,0,.22)}
     .dcg-motion-ready .chip{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
     .dcg-motion-ready .chip:hover{background:#2a2419;border-color:#c5a45e;color:#f2d99b;transform:translateY(-2px)}
+    @media(prefers-reduced-motion:reduce){.dcg-motion-ready main img,.dcg-motion-ready main img:hover{transform:none!important;filter:none!important}}
     #dcgScrollProgress{position:fixed;z-index:10003;inset:0 auto auto 0;height:3px;width:100%;background:linear-gradient(90deg,#8d713d,#e5cc8d);transform:scaleX(0);transform-origin:left center;pointer-events:none;will-change:transform}
     #dcgBackTop{position:fixed;z-index:9998;right:20px;bottom:20px;width:44px;height:44px;border:1px solid #8d713d;border-radius:50%;background:#171511;color:#e0c27b;font-size:20px;box-shadow:0 5px 20px #0007;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s,transform .22s,visibility .22s;cursor:pointer}
     #dcgBackTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
