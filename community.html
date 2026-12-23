@@ -64,7 +64,7 @@ $('feedList').addEventListener('click',async e=>{const b=e.target.closest('butto
  if(b.dataset.reportPost){const reason=prompt('請輸入檢舉原因：');if(reason){const r=await supabase.from('dcg_reports').insert({reporter_id:user.id,target_type:'post',target_id:b.dataset.reportPost,reason});msg('globalMsg',r.error?'檢舉失敗：'+r.error.message:'已收到檢舉，謝謝協助維護社群。')}}
 });
 $('feedList').addEventListener('submit',async e=>{
- const form=e.target.closest('[data-comment]');if(!form)return;e.preventDefault();if(!user)return;const button=e.submitter||form.querySelector('button[type="submit"]');if(button?.disabled)return;
+ const form=e.target.closest('[data-comment]');if(!form)return;e.preventDefault();if(!user)return;const button=e.submitter||form.querySelector('button[type="submit"],button:not([type])');if(button?.disabled)return;
  const formData=new FormData(form),content=String(formData.get('content')||'').trim(),parent_id=formData.get('parent_id')||null;if(!content){msg('globalMsg','留言內容不能只有空白。');return}
  if(button)button.disabled=true;try{const r=await supabase.from('dcg_post_comments').insert({post_id:form.dataset.comment,user_id:user.id,content,parent_id});if(r.error)throw r.error;form.reset();try{await loadFeed()}catch(refreshError){msg('globalMsg','留言已送出，但動態清單刷新失敗；請稍後重新整理。')}}catch(error){msg('globalMsg','留言失敗：'+(error.message||'請稍後再試。'))}finally{if(button)button.disabled=false}
 });
@@ -80,7 +80,7 @@ $('messageList').addEventListener('click',async e=>{const b=e.target.closest('[d
 $('notificationList').addEventListener('click',async e=>{const b=e.target.closest('[data-notice-read]');if(!b)return;const r=await supabase.from('dcg_notifications').update({read_at:new Date().toISOString()}).eq('id',b.dataset.noticeRead).eq('user_id',user.id);if(r.error)msg('globalMsg',r.error.message);await loadNotifications()});
 $('readAll').addEventListener('click',async()=>{if(!user)return;const r=await supabase.from('dcg_notifications').update({read_at:new Date().toISOString()}).eq('user_id',user.id).is('read_at',null);if(r.error)msg('globalMsg',r.error.message);await loadNotifications()});
 $('eventForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!user)return;const button=e.submitter||$('eventForm').querySelector('button[type="submit"]');if(button?.disabled)return;if(button)button.disabled=true;
+ e.preventDefault();if(!user)return;const button=e.submitter||$('eventForm').querySelector('button[type="submit"],button:not([type])');if(button?.disabled)return;if(button)button.disabled=true;
  try{
   const startInput=$('eventStart').value,endInput=$('eventEnd').value,startDate=new Date(startInput),endDate=endInput?new Date(endInput):null;
   if(!startInput||Number.isNaN(startDate.getTime()))throw new Error('請輸入有效的活動開始時間。');
@@ -99,7 +99,7 @@ $('eventList').addEventListener('click',async e=>{const b=e.target.closest('butt
 $('blockBtn').addEventListener('click',async()=>{if(!user)return location.href='login.html';const id=$('blockUser').value.trim();if(!/^[0-9a-f-]{36}$/i.test(id)||id===user.id)return msg('blockMsg','請輸入有效且非自己的會員 UUID。');const r=await supabase.from('dcg_blocks').insert({blocker_id:user.id,blocked_id:id});msg('blockMsg',r.error?'封鎖失敗：'+r.error.message:'已封鎖此會員。');await loadStats()});
 $('blockedList').addEventListener('click',async e=>{const b=e.target.closest('[data-unblock]');if(!b)return;const r=await supabase.from('dcg_blocks').delete().eq('blocker_id',user.id).eq('blocked_id',b.dataset.unblock);if(r.error)msg('globalMsg',r.error.message);await loadStats()});
 $('errorReportForm').addEventListener('submit',async e=>{
- e.preventDefault();if(!user)return location.href='login.html';const form=e.currentTarget,button=e.submitter||form.querySelector('button[type="submit"]');if(button?.disabled)return;if(button)button.disabled=true;
+ e.preventDefault();if(!user)return location.href='login.html';const form=e.currentTarget,button=e.submitter||form.querySelector('button[type="submit"],button:not([type])');if(button?.disabled)return;if(button)button.disabled=true;
  try{const description=$('errorDescription').value.trim();if(description.length<5)throw new Error('問題描述至少需要 5 個字。');const r=await supabase.from('dcg_error_reports').insert({user_id:user.id,page_url:location.href,description});if(r.error)throw r.error;form.reset();msg('errorReportMsg','已收到問題回報，感謝協助改善 DCG。')}catch(error){msg('errorReportMsg','回報失敗：'+(error.message||'請稍後再試。'))}finally{if(button)button.disabled=false}
 });
 async function init(){const {data:{user:u},error}=await supabase.auth.getUser();if(error)throw error;user=u;$('postForm').classList.toggle('hidden',!user);$('loginHint').classList.toggle('hidden',!!user);$('eventForm').classList.toggle('hidden',!user);$('eventLogin').classList.toggle('hidden',!!user);$('myEmail').textContent=user?.email||'訪客';if(!user){$('messageList').innerHTML='<div class="empty">登入會員後查看私人訊息。</div>';$('notificationList').innerHTML='<div class="empty">登入會員後查看通知。</div>'}await loadProfiles();await Promise.all([loadFeed(),loadEvents(),loadAnnouncements()]);if(user)await Promise.all([loadStats(),loadMessages(),loadNotifications()]);const tab=location.hash.slice(1);if(['feed','members','messages','notifications','events'].includes(tab))showTab(tab)}
