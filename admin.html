@@ -42,7 +42,7 @@ $('challengeForm').addEventListener('submit',async e=>{
   const startInput=$('challengeStart').value,endInput=$('challengeEnd').value,month=$('challengeMonth').value,startDate=new Date(startInput),endDate=new Date(endInput);
   if(!startInput||!endInput||Number.isNaN(startDate.getTime())||Number.isNaN(endDate.getTime()))throw new Error('請填寫有效的開始與截止時間。');
   if(endDate<=startDate)throw new Error('截止時間必須晚於開始時間。');
-  if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(month)||Number.isNaN(new Date(month+'T00:00:00Z').getTime())||new Date(month+'T00:00:00Z').toISOString().slice(0,10)!==month)throw new Error('請選擇有效的主題月份。');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(month)||Number.isNaN(new Date(month+'T00:00:00Z').getTime())||new Date(month+'T00:00:00Z').toISOString().slice(0,10)!==month)throw new Error('請選擇有效的主題月份。');
   const title=$('challengeTitle').value.trim();if(!title)throw new Error('請輸入主題名稱。');
   const row={title,description:$('challengeDescription').value.trim(),month_key:month,starts_at:startDate.toISOString(),ends_at:endDate.toISOString(),created_by:user.id,status:'published'};
   const r=await s.from('dcg_challenges').insert(row);if(r.error)throw r.error;
