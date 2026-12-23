@@ -5482,6 +5482,27 @@
       "source": "https://www.kia.com/tw/showroom/ceed-sw/specification.html",
       "sourceType": "Kia Taiwan 官方規格表；Apex／Luxe 編成與售價依總代理官方價格公告",
       "origin": "進口（斯洛伐克生產）"
+    },
+    {
+      "id": "luxgen-n7-2026",
+      "brand": "Luxgen",
+      "model": "n⁷",
+      "trim": "5 人純粹版／LR 5 人粹鍊＋版／7 人亮點版／LR 5 人亮點版／LR 7 人亮點版（2026 年式）",
+      "price": "102.9–149.9",
+      "priceValue": 102.9,
+      "body": "SUV",
+      "fuel": "純電",
+      "engine": "57.73 kWh／82.74 kWh 電池（依編成）；單馬達後置永磁同步電動馬達",
+      "power": "230 hp",
+      "torque": "34.7 kg-m",
+      "gearbox": "單速固定齒比傳動",
+      "drive": "後輪驅動（RWD）",
+      "dimensions": "4,695 × 1,895 × 1,625 mm",
+      "wheelbase": "2,920 mm",
+      "checked": "2026-12-23",
+      "source": "https://newcar.u-car.com.tw/luxgen/n%E2%81%B7/6734/spec",
+      "sourceType": "U-CAR 台灣 n⁷ 規格與車型資料；2026 年式最新編成售價參照 8891 2026-01-02 價格調整報導",
+      "origin": "國產（台灣製造）"
     }
   ]
 }
