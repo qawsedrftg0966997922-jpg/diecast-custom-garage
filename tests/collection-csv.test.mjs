@@ -30,7 +30,13 @@ test('拒絕未結束的引號與不一致欄位', () => {
   assert.throws(() => parseBackupCsv('車款名稱,備註\n"S680","x",多餘欄'), /欄位數量不一致/);
 });
 
-test('拒絕缺少車款名稱欄或重複欄位', () => {
+test('拒絕缺少車款名稱欄、空白欄名或重複欄位', () => {
   assert.throws(() => parseBackupCsv('車款名稱,車款名稱\n"Tomica","Mini GT"'), /欄位名稱重複/);
   assert.throws(() => parseBackupCsv('品牌,編號\n"Tomica","001"'), /找不到「車款名稱」欄/);
+  assert.throws(() => parseBackupCsv('車款名稱,\n"Tomica","001"'), /空白欄位名稱/);
+});
+
+test('拒絕未成對或出現在欄位中間的引號與欄位缺漏', () => {
+  assert.throws(() => parseBackupCsv('車款名稱,備註\nTom"ica,備註'), /引號格式不完整/);
+  assert.throws(() => parseBackupCsv('車款名稱,備註\n"Tomica"'), /欄位數量不一致/);
 });
