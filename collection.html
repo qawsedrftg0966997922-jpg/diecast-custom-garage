@@ -245,12 +245,37 @@ async function loadCloud(){
  if(!ownerId&&!currentUser){$('formTitle').textContent='請先登入 DCG 會員';$('carForm').hidden=true;$('list').textContent='登入後即可管理自己的收藏。';$('backupMessage').textContent='請先登入會員，再使用雲端收藏功能。';const a=document.createElement('a');a.className='button';a.href=SITE_URL+'login.html';a.textContent='前往會員登入';$('list').appendChild(a);$('importLocal').disabled=true;return}
  if(publicMode){$('carForm').hidden=true;$('importLocal').hidden=true;$('backupMessage').textContent='這是會員分享的公開收藏清單。';$('exportJson').hidden=true;$('exportCsv').hidden=true;$('importFile').parentElement.hidden=true;$('shareArea').textContent='公開收藏檢視模式';}
  const target=ownerId||currentUser.id;
- const {data,error}=await supabase.from('dcg_collections').select('*').eq('user_id',target).order('created_at',{ascending:false});if(error)throw error;
- cars=(data||[]).map(normalize);
+ let data=[],from=0;
+ while(true){
+  const page=await supabase.from('dcg_collections').select('*').eq('user_id',target).order('created_at',{ascending:false}).order('id',{ascending:false}).range(from,from+499);
+  if(page.error)throw page.error;
+  data=data.concat(page.data||[]);
+  if(!page.data||page.data.length<500)break;
+  from+=500;
+ }
+ cars=data.map(normalize);
  refreshBrandFilter();
- const ids=cars.map(x=>x.id);
- if(ids.length){const {data:photos,error:photoError}=await supabase.from('dcg_collection_photos').select('id,collection_id,photo_path,caption,sort_order,created_at').in('collection_id',ids).order('sort_order',{ascending:true}).order('created_at',{ascending:true}).order('id',{ascending:true});if(photoError)throw photoError;const grouped={};(photos||[]).forEach(p=>(grouped[p.collection_id]??=[]).push(p));cars.forEach(x=>x.album=grouped[x.id]||[]);}
- await Promise.all(cars.map(async x=>{const paths=[x.photo_path,...x.album.map(p=>p.photo_path)].filter(Boolean);const signed=await Promise.all(paths.map(path=>supabase.storage.from('dcg-collection-photos').createSignedUrl(path,3600)));if(x.photo_path)x.photo_url=signed[0]?.data?.signedUrl||'';x.album=x.album.map((p,i)=>({...p,photo_url:signed[(x.photo_path?1:0)+i]?.data?.signedUrl||''}));}));
+ const ids=cars.map(x=>x.id),grouped={};
+ for(let i=0;i<ids.length;i+=100){
+  const chunk=ids.slice(i,i+100);let photoRows=[],photoFrom=0;
+  while(true){
+   const page=await supabase.from('dcg_collection_photos').select('id,collection_id,photo_path,caption,sort_order,created_at').in('collection_id',chunk).order('sort_order',{ascending:true}).order('created_at',{ascending:true}).order('id',{ascending:true}).range(photoFrom,photoFrom+499);
+   if(page.error)throw page.error;
+   photoRows=photoRows.concat(page.data||[]);
+   if(!page.data||page.data.length<500)break;
+   photoFrom+=500;
+  }
+  photoRows.forEach(p=>(grouped[p.collection_id]??=[]).push(p));
+ }
+ cars.forEach(x=>x.album=grouped[x.id]||[]);
+ for(let i=0;i<cars.length;i+=20){
+  await Promise.all(cars.slice(i,i+20).map(async x=>{
+   const paths=[x.photo_path,...x.album.map(p=>p.photo_path)].filter(Boolean);
+   const signed=await Promise.all(paths.map(path=>supabase.storage.from('dcg-collection-photos').createSignedUrl(path,3600)));
+   if(x.photo_path)x.photo_url=signed[0]?.data?.signedUrl||'';
+   x.album=x.album.map((p,index)=>({...p,photo_url:signed[(x.photo_path?1:0)+index]?.data?.signedUrl||''}));
+  }));
+ }
  if(!publicMode){$('shareArea').textContent='你的公開收藏分享連結：'+SITE_URL+'collection.html?member='+currentUser.id;const share=document.createElement('button');share.type='button';share.className='secondary';share.textContent='複製公開收藏連結';share.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE_URL+'collection.html?member='+currentUser.id);setMessage('公開收藏連結已複製。')}catch{setMessage('無法自動複製，請手動複製上方連結。')}});$('shareArea').appendChild(document.createTextNode('　'));$('shareArea').appendChild(share);}
  render();
 }
