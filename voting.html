@@ -176,7 +176,7 @@ $('createForm').addEventListener('submit',async event=>{
  const endsValue=$('endsAt').value,endsAt=endsValue?new Date(endsValue).toISOString():null;
  if(endsAt&&new Date(endsAt)<=new Date(startsAt)){setMessage('createMessage','截止時間必須晚於開始時間。');return}
  const button=$('createButton');button.disabled=true;setMessage('createMessage','正在建立投票……');
- let pollId=null,coverPath=null;
+ let pollId=null,coverPath=null,committed=false;
  try{
   const coverUpload=await uploadCover($('coverImage').files[0]);coverPath=coverUpload?.path||null;const coverImageUrl=coverUpload?.url||'';
   const {data:poll,error}=await supabase.from('dcg_polls').insert({title,description,category,poll_type:pollType,poll_mode:mode,max_choices:maxChoices,status:'draft',show_results:$('showResults').checked,comments_enabled:$('commentsEnabled').checked,cover_image_url:coverImageUrl,starts_at:startsAt,ends_at:endsAt,created_by:currentUser.id}).select('id').single();
@@ -184,11 +184,10 @@ $('createForm').addEventListener('submit',async event=>{
   const rows=options.map((o,index)=>({poll_id:pollId,option_text:o.option_text,image_url:o.image_url,sort_order:index}));
   const {error:optionError}=await supabase.from('dcg_poll_options').insert(rows);if(optionError)throw optionError;
   const {data:published,error:publishError}=await supabase.from('dcg_polls').update({status:'active'}).eq('id',pollId).eq('created_by',currentUser.id).select('id').single();if(publishError)throw publishError;if(!published?.id)throw new Error('投票未能成功發布，請確認管理權限後重試。');
-  coverPath=null;$('createForm').reset();$('pollType').disabled=false;syncMode();setMessage('createMessage','投票已建立並發布！可以複製連結分享到 Facebook。');await loadData();
+  committed=true;coverPath=null;$('createForm').reset();$('pollType').disabled=false;syncMode();setMessage('createMessage','投票已建立並發布！可以複製連結分享到 Facebook。');try{await loadData()}catch(refreshError){setMessage('createMessage','投票已成功發布，但清單暫時無法更新；請稍後重新整理頁面。')}
  }catch(error){
-  if(pollId)await supabase.from('dcg_polls').delete().eq('id',pollId).eq('created_by',currentUser.id).eq('status','draft');
-  if(coverPath)await supabase.storage.from('dcg-poll-images').remove([coverPath]);
-  setMessage('createMessage','建立失敗：'+(error.message||'請稍後再試。'));
+  if(!committed){if(pollId)await supabase.from('dcg_polls').delete().eq('id',pollId).eq('created_by',currentUser.id).eq('status','draft');if(coverPath)await supabase.storage.from('dcg-poll-images').remove([coverPath]);setMessage('createMessage','建立失敗：'+(error.message||'請稍後再試。'))}
+  else setMessage('createMessage','投票已成功發布，但後續資料刷新失敗；請稍後重新整理頁面。');
  }finally{button.disabled=false}
 });
 $('filters').addEventListener('click',event=>{const b=event.target.closest('[data-filter]');if(!b)return;activeFilter=b.dataset.filter;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));renderPolls()});
@@ -210,22 +209,22 @@ $('pollList').addEventListener('click',async event=>{
   }
   if(!selected.length){setMessage('pageMessage','請先選擇至少一個選項。');return}
   if(selected.length>Number(poll.max_choices)){setMessage('pageMessage','選擇數量超過限制。');return}
-  vote.disabled=true;vote.textContent='投票送出中……';let ballotId=null;
+  vote.disabled=true;vote.textContent='投票送出中……';let ballotId=null,ballotCommitted=false;
   try{
    const {data:ballot,error}=await supabase.from('dcg_poll_ballots').insert({poll_id:pollId,user_id:currentUser.id}).select('id').single();
    if(error)throw error;ballotId=ballot.id;
    const rows=selected.map(x=>({ballot_id:ballotId,poll_id:pollId,option_id:x.option_id,rank_position:x.rank_position}));
    const {error:selectionError}=await supabase.from('dcg_poll_selections').insert(rows);if(selectionError)throw selectionError;
-   setMessage('pageMessage','投票成功！感謝你參與 DCG。');await loadData();
+   ballotCommitted=true;setMessage('pageMessage','投票成功！感謝你參與 DCG。');try{await loadData()}catch(refreshError){setMessage('pageMessage','投票已成功記錄，但結果暫時無法刷新；請稍後重新整理頁面。')}
   }catch(error){
-   if(ballotId)await supabase.from('dcg_poll_ballots').delete().eq('id',ballotId).eq('user_id',currentUser.id);
-   setMessage('pageMessage','投票失敗：'+(error.message||'請稍後再試。'));vote.disabled=false;vote.textContent='送出我的投票';await loadData();
+   if(!ballotCommitted){if(ballotId)await supabase.from('dcg_poll_ballots').delete().eq('id',ballotId).eq('user_id',currentUser.id);setMessage('pageMessage','投票失敗：'+(error.message||'請稍後再試。'));vote.disabled=false;vote.textContent='送出我的投票';try{await loadData()}catch{}}
+   else setMessage('pageMessage','投票已成功記錄，但畫面刷新失敗；請稍後重新整理頁面。');
   }return;
  }
  const close=event.target.closest('[data-close]');if(close){
   const pollId=close.dataset.close;if(!confirm('確定要提前結束這場投票嗎？結束後會員將無法再投票。'))return;
   close.disabled=true;const {data:closed,error}=await supabase.from('dcg_polls').update({status:'closed'}).eq('id',pollId).eq('created_by',currentUser.id).select('id').single();
-  if(error||!closed?.id){setMessage('pageMessage','結束投票失敗：'+(error?.message||'沒有更新任何資料，請確認你是投票建立者。'));close.disabled=false}else{setMessage('pageMessage','投票已結束。');await loadData()}
+  if(error||!closed?.id){setMessage('pageMessage','結束投票失敗：'+(error?.message||'沒有更新任何資料，請確認你是投票建立者。'));close.disabled=false}else{setMessage('pageMessage','投票已結束。');try{await loadData()}catch(refreshError){setMessage('pageMessage','投票已結束，但畫面刷新失敗；請稍後重新整理頁面。')}}
  }
 });
 $('pollList').addEventListener('submit',async event=>{
@@ -236,7 +235,7 @@ $('pollList').addEventListener('submit',async event=>{
  try{
   const {error}=await supabase.from('dcg_poll_comments').insert({poll_id:pollId,user_id:currentUser.id,content});
   if(error)throw error;
-  setMessage('pageMessage','留言已發布。');form.reset();await loadData();
+  setMessage('pageMessage','留言已發布。');form.reset();try{await loadData()}catch(refreshError){setMessage('pageMessage','留言已成功發布，但清單刷新失敗；請稍後重新整理頁面。')}
  }catch(error){setMessage('pageMessage','留言失敗：'+(error.message||'請稍後再試。'))}
  finally{button.disabled=false}
 });
