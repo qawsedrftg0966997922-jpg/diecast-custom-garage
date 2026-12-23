@@ -5,6 +5,7 @@ Disallow: /login.html
 Disallow: /member.html
 Disallow: /update-password.html
 Disallow: /admin.html
+Disallow: /feature-center.html
 Disallow: /collection.html
 Disallow: /showcase.html
 
