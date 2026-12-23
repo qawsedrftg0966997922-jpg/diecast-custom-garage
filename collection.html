@@ -138,7 +138,6 @@ button,.button{border:1px solid var(--gold);background:var(--gold);color:#15120b
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 import { parseBackupCsv } from './scripts/collection-csv.mjs';
-import { createWorker } from 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.esm.min.js';
 const SUPABASE_URL='https://fevdtmokwtvgqhwrnotu.supabase.co';
 const SUPABASE_KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
 const SITE_URL='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
@@ -146,30 +145,42 @@ const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
 const LOCAL_KEY='dcg_collection_v1';
 let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null,editingPhotoPath='',selectedPhoto=null,selectedAlbumPhotos=[],previewObjectUrls=[];
-let ocrRawText='';
+let ocrRawText='',ocrWorker=null,ocrWorkerPromise=null;
 function setMessage(text){$('backupMessage').textContent=text}
 function clearPreviewObjectUrls(){previewObjectUrls.forEach(url=>URL.revokeObjectURL(url));previewObjectUrls=[];}
 function makePreviewUrl(file){const url=URL.createObjectURL(file);previewObjectUrls.push(url);return url;}
 $('photo').addEventListener('change',event=>{clearPreviewObjectUrls();selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}if(selectedPhoto.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)){selectedPhoto=null;event.target.value='';$('formMessage').textContent='主照片需為 JPG、PNG 或 WebP，且不可超過 5MB。';$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}const url=makePreviewUrl(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
 
+async function getOCRWorker(){
+ if(ocrWorker)return ocrWorker;
+ if(!ocrWorkerPromise){
+  ocrWorkerPromise=(async()=>{
+   const module=await import('https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.esm.min.js');
+   if(typeof module.createWorker!=='function')throw new Error('OCR 模組未正確載入，請重新整理後再試。');
+   return module.createWorker('eng+chi_tra',1,{logger:m=>{if(m.status==='recognizing text')$('ocrStatus').textContent='正在辨識文字：'+Math.round((m.progress||0)*100)+'%';}});
+  })().then(worker=>{ocrWorker=worker;return worker}).catch(error=>{ocrWorkerPromise=null;throw error});
+ }
+ return ocrWorkerPromise;
+}
 async function runImageOCR(){
  const file=selectedPhoto||$('photo').files?.[0];
  if(!file){$('ocrStatus').textContent='請先選擇上方車款照片。';return}
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){ $('ocrStatus').textContent='僅支援 JPG、PNG、WebP。';return}
- const button=$('runImageOCR');button.disabled=true;$('applyOCR').hidden=true;$('ocrText').hidden=true;$('ocrStatus').textContent='正在載入免費辨識模型，首次使用可能需要較久時間……';
- let worker;
+ if(file.size>5*1024*1024){$('ocrStatus').textContent='照片不可超過 5MB。';return}
+ const button=$('runImageOCR');button.disabled=true;$('applyOCR').hidden=true;$('matchOCRCatalog').hidden=true;$('ocrText').hidden=true;$('ocrStatus').textContent='正在載入免費 OCR 模型，首次使用需要下載語言資料；後續辨識會重用模型。';
  try{
-  worker=await createWorker('eng+chi_tra',1,{logger:m=>{if(m.status==='recognizing text')$('ocrStatus').textContent='正在辨識文字：'+Math.round((m.progress||0)*100)+'%';}});
+  const worker=await getOCRWorker();
   const result=await worker.recognize(file);
   ocrRawText=String(result.data.text||'').trim();
   $('ocrText').textContent=ocrRawText||'沒有辨識到清楚文字。請改用盒裝標籤或底盤編號的近拍照片。';
   $('ocrText').hidden=false;
-  $('ocrStatus').textContent='辨識完成（信心參考值 '+Math.round(result.data.confidence||0)+'%）。請核對結果，勿直接視為正確資料。';
+  $('ocrStatus').textContent='辨識完成（信心參考值 '+Math.round(result.data.confidence||0)+'%）。這是 OCR 文字結果，不是車款外觀辨識；請核對後再套用。';
   $('applyOCR').hidden=!ocrRawText;
   $('matchOCRCatalog').hidden=!ocrRawText;
  }catch(error){$('ocrStatus').textContent='辨識暫時失敗：'+(error.message||'請稍後再試。')+'；可檢查網路後重試。'}
- finally{if(worker)await worker.terminate();button.disabled=false}
+ finally{button.disabled=false}
 }
+window.addEventListener('pagehide',()=>{if(ocrWorker){const worker=ocrWorker;ocrWorker=null;ocrWorkerPromise=null;worker.terminate().catch(()=>{})}});
 function applyOCRText(){
  const text=ocrRawText;if(!text)return;
  const upper=text.toUpperCase();
@@ -210,7 +221,7 @@ async function matchOCRCatalog(){
  const error=results.find(x=>x.error)?.error;if(error){root.textContent='資料庫比對失敗：'+error.message;return}
  const rows=results.flatMap(x=>x.data||[]).filter((x,i,a)=>a.findIndex(y=>y.id===x.id)===i).slice(0,8);
  root.replaceChildren();
- if(!rows.length){root.textContent='目前 48 筆已核准資料中沒有找到相符候選。可手動搜尋或提交新車款；這不代表照片辨識錯誤。';return}
+ if(!rows.length){root.textContent='目前已核准的車款資料中沒有找到相符候選。可手動搜尋或提交新車款；這不代表照片辨識錯誤。';return}
  const note=document.createElement('p');note.className='small';note.textContent='以下是依 OCR 文字線索找到的資料庫候選，不是 AI 外觀辨識結果；請自行確認。';root.appendChild(note);
  rows.forEach(row=>{catalogMatches.set(row.id,row);const button=document.createElement('button');button.type='button';button.dataset.catalogId=row.id;button.textContent=[row.brand,row.product_name,row.product_number?'編號 '+row.product_number:'',row.scale].filter(Boolean).join('　｜　');root.appendChild(button)});
 }
