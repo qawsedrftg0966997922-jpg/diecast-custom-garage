@@ -7,11 +7,17 @@ declare
 begin
   -- Announcements/challenges already include admins in their public-read policies.
   execute 'drop policy if exists "DCG admins manage announcements" on public.dcg_announcements';
+  execute 'drop policy if exists "DCG admins insert announcements" on public.dcg_announcements';
+  execute 'drop policy if exists "DCG admins update announcements" on public.dcg_announcements';
+  execute 'drop policy if exists "DCG admins delete announcements" on public.dcg_announcements';
   execute 'create policy "DCG admins insert announcements" on public.dcg_announcements for insert to authenticated with check (' || v_admin || ')';
   execute 'create policy "DCG admins update announcements" on public.dcg_announcements for update to authenticated using (' || v_admin || ') with check (' || v_admin || ')';
   execute 'create policy "DCG admins delete announcements" on public.dcg_announcements for delete to authenticated using (' || v_admin || ')';
 
   execute 'drop policy if exists "DCG admins manage challenges" on public.dcg_challenges';
+  execute 'drop policy if exists "DCG admins insert challenges" on public.dcg_challenges';
+  execute 'drop policy if exists "DCG admins update challenges" on public.dcg_challenges';
+  execute 'drop policy if exists "DCG admins delete challenges" on public.dcg_challenges';
   execute 'create policy "DCG admins insert challenges" on public.dcg_challenges for insert to authenticated with check (' || v_admin || ')';
   execute 'create policy "DCG admins update challenges" on public.dcg_challenges for update to authenticated using (' || v_admin || ') with check (' || v_admin || ')';
   execute 'create policy "DCG admins delete challenges" on public.dcg_challenges for delete to authenticated using (' || v_admin || ')';
