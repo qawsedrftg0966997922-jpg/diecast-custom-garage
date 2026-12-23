@@ -146,10 +146,13 @@ const $=id=>document.getElementById(id);
 const LOCAL_KEY='dcg_collection_v1';
 let cars=[],editingId=null,currentUser=null,publicMode=false,ownerId=null,editingPhotoPath='',selectedPhoto=null,selectedAlbumPhotos=[],previewObjectUrls=[];
 let ocrRawText='',ocrWorker=null,ocrWorkerPromise=null;
+function clearOCRResult(){
+ ocrRawText='';$('ocrText').textContent='';$('ocrText').hidden=true;$('applyOCR').hidden=true;$('matchOCRCatalog').hidden=true;$('catalogResults').replaceChildren();$('ocrStatus').textContent='選擇上方車款照片後即可使用免費 OCR 文字辨識。';
+}
 function setMessage(text){$('backupMessage').textContent=text}
 function clearPreviewObjectUrls(){previewObjectUrls.forEach(url=>URL.revokeObjectURL(url));previewObjectUrls=[];}
 function makePreviewUrl(file){const url=URL.createObjectURL(file);previewObjectUrls.push(url);return url;}
-$('photo').addEventListener('change',event=>{clearPreviewObjectUrls();selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}if(selectedPhoto.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)){selectedPhoto=null;event.target.value='';$('formMessage').textContent='主照片需為 JPG、PNG 或 WebP，且不可超過 5MB。';$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}const url=makePreviewUrl(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
+$('photo').addEventListener('change',event=>{clearPreviewObjectUrls();clearOCRResult();selectedPhoto=event.target.files?.[0]||null;if(!selectedPhoto){$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}if(selectedPhoto.size>5*1024*1024||!['image/jpeg','image/png','image/webp'].includes(selectedPhoto.type)){selectedPhoto=null;event.target.value='';$('formMessage').textContent='主照片需為 JPG、PNG 或 WebP，且不可超過 5MB。';$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');return}const url=makePreviewUrl(selectedPhoto);$('photoPreview').src=url;$('photoPreview').hidden=false;});
 
 async function getOCRWorker(){
  if(ocrWorker)return ocrWorker;
@@ -167,7 +170,7 @@ async function runImageOCR(){
  if(!file){$('ocrStatus').textContent='請先選擇上方車款照片。';return}
  if(!['image/jpeg','image/png','image/webp'].includes(file.type)){ $('ocrStatus').textContent='僅支援 JPG、PNG、WebP。';return}
  if(file.size>5*1024*1024){$('ocrStatus').textContent='照片不可超過 5MB。';return}
- const button=$('runImageOCR');button.disabled=true;$('applyOCR').hidden=true;$('matchOCRCatalog').hidden=true;$('ocrText').hidden=true;$('ocrStatus').textContent='正在載入免費 OCR 模型，首次使用需要下載語言資料；後續辨識會重用模型。';
+ const button=$('runImageOCR');button.disabled=true;$('photo').disabled=true;$('applyOCR').hidden=true;$('matchOCRCatalog').hidden=true;$('ocrText').hidden=true;$('ocrStatus').textContent='正在載入免費 OCR 模型，首次使用需要下載語言資料；後續辨識會重用模型。';
  try{
   const worker=await getOCRWorker();
   const result=await worker.recognize(file);
@@ -178,7 +181,7 @@ async function runImageOCR(){
   $('applyOCR').hidden=!ocrRawText;
   $('matchOCRCatalog').hidden=!ocrRawText;
  }catch(error){$('ocrStatus').textContent='辨識暫時失敗：'+(error.message||'請稍後再試。')+'；可檢查網路後重試。'}
- finally{button.disabled=false}
+ finally{button.disabled=false;$('photo').disabled=false}
 }
 window.addEventListener('pagehide',()=>{if(ocrWorker){const worker=ocrWorker;ocrWorker=null;ocrWorkerPromise=null;worker.terminate().catch(()=>{})}});
 function applyOCRText(){
@@ -230,7 +233,7 @@ $('searchCatalog').addEventListener('click',searchCatalog);$('catalogSearch').ad
 $('catalogResults').addEventListener('click',e=>{const b=e.target.closest('[data-catalog-id]');if(!b)return;const row=catalogMatches.get(b.dataset.catalogId);if(!row)return;$('name').value=row.product_name||'';$('modelNumber').value=row.product_number||'';if(row.brand&&!Array.from($('brand').options).some(o=>o.value===row.brand))$('brand').add(new Option(row.brand,row.brand));if(row.brand)$('brand').value=row.brand;if(row.scale&&Array.from($('scale').options).some(o=>o.value===row.scale))$('scale').value=row.scale;if(row.series)$('series').value=row.series;if(row.color_version)$('colorVersion').value=row.color_version;$('formMessage').textContent='已帶入車款資料，請確認後儲存收藏。';});
 function money(value){return Number(value||0).toLocaleString('zh-TW')}
 function escapeText(value){return String(value??'')}
-function resetForm(){clearPreviewObjectUrls();editingId=null;editingPhotoPath='';selectedPhoto=null;selectedAlbumPhotos=[];$('carForm').reset();$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');$('albumPreview').replaceChildren();$('formTitle').textContent='新增收藏';$('saveBtn').textContent='加入收藏清單';$('cancelEdit').hidden=true;$('formMessage').textContent=''}
+function resetForm(){clearPreviewObjectUrls();clearOCRResult();editingId=null;editingPhotoPath='';selectedPhoto=null;selectedAlbumPhotos=[];$('carForm').reset();$('photoPreview').hidden=true;$('photoPreview').removeAttribute('src');$('albumPreview').replaceChildren();$('formTitle').textContent='新增收藏';$('saveBtn').textContent='加入收藏清單';$('cancelEdit').hidden=true;$('formMessage').textContent=''}
 function normalize(row){return {id:row.id,name:row.name,model_number:row.model_number||'',brand:row.brand||'其他',scale:row.scale||'1:64',status:row.status||'已入手',price:row.price??'',date:row.purchase_date||row.date||'',notes:row.notes||'',is_public:!!row.is_public,series:row.series||'',color_version:row.color_version||'',market_price:row.market_price??'',personal_rating:row.personal_rating??'',duplicate_count:Number(row.duplicate_count||1),purchase_store:row.purchase_store||'',condition_note:row.condition_note||'',box_condition:row.box_condition||'',is_limited:!!row.is_limited,photo_path:row.photo_path||'',photo_url:'',album:[],createdAt:row.created_at?new Date(row.created_at).getTime():Number(row.createdAt||Date.now())}}
 async function loadCloud(){
  const params=new URLSearchParams(location.search);ownerId=params.get('member');
