@@ -1,0 +1,18 @@
+insert into public.dcg_model_catalog
+ (brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes,status)
+select 'Mini GT',v.product_name,v.product_number,v.series,v.scale,v.color_version,v.source_name,v.source_url,v.notes,v.status
+from (values
+('Lamborghini Huracan GT3 EVO2 #9 Pfaff Motorsports 2025 IMSA WeatherTech GTD Pro','MGT01327','IMSA','1:64','Pfaff Motorsports #9','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('BMW M Hybrid V8 GTP #24 BMW M Team RLL 2024 IMSA Daytona 24 Hrs','MGT01326','IMSA','1:64','BMW M Team RLL #24','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Abarth 595 LB-WORKS x Abas Works 1000 TC Tribute','MGT01325','LB Works','1:64','Abas Works livery','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Lotus Esprit S1 The Spy Who Loved Me Submarine','MGT00920','007 Movie Car','1:64','Submarine version','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Citroën 2CV For Your Eyes Only','MGT00919','007 Movie Car','1:64','Movie version','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Subaru Impreza WRC98 #17 1999 Rally Monte-Carlo','MGT01324','Rally','1:64','Rally Monte-Carlo #17','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('BMW M3 M Performance Touring Riviera Blue','MGT01319','MINI GT','1:64','Riviera Blue','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('McLaren F1 GTR 1995 Presentation','MGT01318','MINI GT','1:64','Presentation livery','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Honda Prelude Rallye Red','MGT01317','MINI GT','1:64','Rallye Red','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Nissan Z VeilSide FFZ400 Ikazuchi Yellow','MGT01316','VeilSide','1:64','Ikazuchi Yellow','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('McLaren MP4/4 #11 Alain Prost 1988 Canadian Grand Prix 2nd Place','MGT01315','Formula 1','1:64','Alain Prost #11','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved'),
+('Lamborghini LB-Silhouette WORKS MURCIELAGO GT Evo Fighter','MGT01314','LB Works','1:64','Fighter livery','MINI GT 官方產品目錄（第 3 頁；官方頁面標示預購）','https://minigt.tsm-models.com/index.php?action=product-list&b_id=13&p=3','官方產品清單標示 Pre-Order（預購）；核對日期 2026-12-23','approved')
+) as v(product_name,product_number,series,scale,color_version,source_name,source_url,notes,status)
+where not exists(select 1 from public.dcg_model_catalog c where c.brand='Mini GT' and c.product_number=v.product_number);
