@@ -33,3 +33,5 @@ jobs:
         run: python scripts/check_site.py
       - name: Test collection CSV import parser
         run: node --test tests/collection-csv.test.mjs
+      - name: Validate Taiwan vehicle data
+        run: node scripts/validate-car-specs.mjs
