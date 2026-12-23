@@ -48,12 +48,21 @@
     .dcg-motion-ready .card:hover,.dcg-motion-ready .poll:hover,.dcg-motion-ready .panel:hover,.dcg-motion-ready .stat:hover,.dcg-motion-ready .backup-action:hover{transform:translateY(-4px);border-color:#8d713d;box-shadow:0 12px 30px rgba(0,0,0,.22)}
     .dcg-motion-ready .chip{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease}
     .dcg-motion-ready .chip:hover{background:#2a2419;border-color:#c5a45e;color:#f2d99b;transform:translateY(-2px)}
-    @media(prefers-reduced-motion:reduce){body.dcg-motion-ready main{animation:none}.dcg-reveal{opacity:1;transform:none;transition:none}.dcg-motion-ready .btn,.dcg-motion-ready button,.dcg-motion-ready .button,.dcg-motion-ready .card,.dcg-motion-ready .poll,.dcg-motion-ready .panel,.dcg-motion-ready .stat,.dcg-motion-ready .backup-action,.dcg-motion-ready .chip{transition:none}.dcg-motion-ready .btn:hover,.dcg-motion-ready button:hover,.dcg-motion-ready .button:hover,.dcg-motion-ready .card:hover,.dcg-motion-ready .poll:hover,.dcg-motion-ready .panel:hover,.dcg-motion-ready .stat:hover,.dcg-motion-ready .backup-action:hover,.dcg-motion-ready .chip:hover{transform:none;box-shadow:none}}
+    #dcgScrollProgress{position:fixed;z-index:10003;inset:0 auto auto 0;height:3px;width:100%;background:linear-gradient(90deg,#8d713d,#e5cc8d);transform:scaleX(0);transform-origin:left center;pointer-events:none;will-change:transform}
+    #dcgBackTop{position:fixed;z-index:9998;right:20px;bottom:20px;width:44px;height:44px;border:1px solid #8d713d;border-radius:50%;background:#171511;color:#e0c27b;font-size:20px;box-shadow:0 5px 20px #0007;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .22s,transform .22s,visibility .22s;cursor:pointer}
+    #dcgBackTop.visible{opacity:1;visibility:visible;transform:translateY(0)}
+    #dcgBackTop:hover{background:#2a2419;box-shadow:0 7px 22px rgba(197,164,94,.22)}
+    .dcg-motion-ready main article,.dcg-motion-ready main .post,.dcg-motion-ready main .poll-list>* ,.dcg-motion-ready main .grid>* ,.dcg-motion-ready main .stats>*{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+    .dcg-motion-ready main article:hover,.dcg-motion-ready main .post:hover,.dcg-motion-ready main .poll-list>*:hover,.dcg-motion-ready main .grid>*:hover,.dcg-motion-ready main .stats>*:hover{border-color:#8d713d;box-shadow:0 10px 26px rgba(0,0,0,.2)}
+    .dcg-motion-ready main img{transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease}
+    .dcg-motion-ready main a:focus-visible,.dcg-motion-ready main button:focus-visible,#dcgBackTop:focus-visible{outline:2px solid #e0c27b;outline-offset:3px}
+    @media(hover:hover) and (pointer:fine){.dcg-motion-ready main .post:hover img,.dcg-motion-ready main article:hover img{transform:scale(1.025);filter:saturate(1.06)}}
+    @media(prefers-reduced-motion:reduce){body.dcg-motion-ready main{animation:none}.dcg-reveal{opacity:1;transform:none;transition:none}#dcgBackTop{transition:none}.dcg-motion-ready .btn,.dcg-motion-ready button,.dcg-motion-ready .button,.dcg-motion-ready .card,.dcg-motion-ready .poll,.dcg-motion-ready .panel,.dcg-motion-ready .stat,.dcg-motion-ready .backup-action,.dcg-motion-ready .chip,.dcg-motion-ready main img,.dcg-motion-ready main article,.dcg-motion-ready main .post,.dcg-motion-ready main .poll-list>* ,.dcg-motion-ready main .grid>* ,.dcg-motion-ready main .stats>*{transition:none}.dcg-motion-ready .btn:hover,.dcg-motion-ready button:hover,.dcg-motion-ready .button:hover,.dcg-motion-ready .card:hover,.dcg-motion-ready .poll:hover,.dcg-motion-ready .panel:hover,.dcg-motion-ready .stat:hover,.dcg-motion-ready .backup-action:hover,.dcg-motion-ready .chip:hover{transform:none;box-shadow:none}}
   `;
   document.head.appendChild(style);
 
   document.body.classList.add('dcg-motion-ready');
-  const motionTargets = document.querySelectorAll('main .hero, main section, main .card, main .step, main .panel, main .poll, main .stat, main .newsbox, main .backup-action, main > .kicker');
+  const motionTargets = document.querySelectorAll('main .hero, main section, main article, main .card, main .step, main .panel, main .poll, main .post, main .stat, main .newsbox, main .backup-action, main .poll-list > *, main .grid > *, main .stats > *, main details, main > .kicker');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const motionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -69,6 +78,37 @@
       motionObserver.observe(element);
     });
   }
+
+  const progress = document.createElement('div');
+  progress.id = 'dcgScrollProgress';
+  progress.setAttribute('aria-hidden', 'true');
+  const backTop = document.createElement('button');
+  backTop.id = 'dcgBackTop';
+  backTop.type = 'button';
+  backTop.textContent = '↑';
+  backTop.setAttribute('aria-label', '回到頁面頂端');
+  backTop.title = '回到頂端';
+  document.body.append(progress, backTop);
+  let scrollTicking = false;
+  function updateScrollUI() {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const amount = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progress.style.transform = 'scaleX(' + amount + ')';
+    backTop.classList.toggle('visible', window.scrollY > 420);
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateScrollUI, { passive: true });
+  backTop.addEventListener('click', () => window.scrollTo({
+    top: 0,
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+  }));
+  updateScrollUI();
   const shade = document.createElement('div');
   shade.id = 'dcgMenuShade';
   shade.setAttribute('aria-hidden', 'true');
