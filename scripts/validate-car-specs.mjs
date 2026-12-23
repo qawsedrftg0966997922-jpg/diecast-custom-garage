@@ -34,6 +34,7 @@ for (const [index, item] of (data.items || []).entries()) {
   if (item.brand && item.model && item.trim && seenVariants.has(variantKey)) errors.push(`${label}: 品牌、車系與編成組合重複`);
   if (variantKey && item.brand && item.model && item.trim) seenVariants.add(variantKey);
   if (item.source && !/^https:\/\//i.test(item.source)) errors.push(`${label}: 來源網址必須使用 HTTPS`);
+  if (item.priceSource && !/^https:\/\//i.test(item.priceSource)) errors.push(`${label}: 價格來源網址必須使用 HTTPS`);
   if (!Object.prototype.hasOwnProperty.call(item, 'priceValue')) {
     errors.push(`${label}: 必須明確提供 priceValue（未公布價格請填 null）`);
   } else if (item.priceValue !== null &&
