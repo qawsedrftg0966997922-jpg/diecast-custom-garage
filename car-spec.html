@@ -32,9 +32,10 @@ function render(){
   if(o&&!(o==="國產（台灣組裝）"?String(x.origin||"").includes("國產"):String(x.origin||"").includes("進口")))return false;
   if(q&&![x.brand,x.model,x.trim,x.body,x.fuel,x.engine,x.sourceType].join(" ").toLocaleLowerCase().includes(q))return false;
   if(priceRange){
-   const price=Number(x.priceValue);
-   if(priceRange==="unknown")return x.priceValue===null||x.priceValue===undefined||x.priceValue===""||!Number.isFinite(price);
-   if(!Number.isFinite(price))return false;
+   const hasPrice=x.priceValue!==null&&x.priceValue!==undefined&&x.priceValue!=="";
+   const price=hasPrice?Number(x.priceValue):NaN;
+   if(priceRange==="unknown")return !hasPrice||!Number.isFinite(price);
+   if(!hasPrice||!Number.isFinite(price))return false;
    if(priceRange==="0-100"&&!(price>=0&&price<100))return false;
    if(priceRange==="100-200"&&!(price>=100&&price<200))return false;
    if(priceRange==="200-500"&&!(price>=200&&price<500))return false;
