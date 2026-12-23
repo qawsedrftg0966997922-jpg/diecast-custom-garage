@@ -9,6 +9,7 @@ const required = ['id','brand','model','trim','price','body','fuel','engine','po
 const errors = [];
 const seen = new Set();
 const warnings = [];
+const seenVariants = new Set();
 const validDate = value => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ''))) return false;
   const date = new Date(value + 'T00:00:00Z');
@@ -29,12 +30,21 @@ for (const [index, item] of (data.items || []).entries()) {
   }
   if (item.id && seen.has(item.id)) errors.push(`重複車型 ID：${item.id}`);
   if (item.id) seen.add(item.id);
+  const variantKey = [item.brand, item.model, item.trim].map(value => String(value || '').trim().toLocaleLowerCase()).join('|');
+  if (item.brand && item.model && item.trim && seenVariants.has(variantKey)) errors.push(`${label}: 品牌、車系與編成組合重複`);
+  if (variantKey && item.brand && item.model && item.trim) seenVariants.add(variantKey);
   if (item.source && !/^https:\/\//i.test(item.source)) errors.push(`${label}: 來源網址必須使用 HTTPS`);
-  if (item.priceValue !== null && item.priceValue !== undefined &&
+  if (!Object.prototype.hasOwnProperty.call(item, 'priceValue')) {
+    errors.push(`${label}: 必須明確提供 priceValue（未公布價格請填 null）`);
+  } else if (item.priceValue !== null &&
       (typeof item.priceValue !== 'number' || !Number.isFinite(item.priceValue) || item.priceValue < 0)) {
     errors.push(`${label}: priceValue 必須是非負數字或 null`);
   }
+  if (item.priceValue === null && !/(未公布|待確認|洽詢|依編成)/i.test(String(item.price || ''))) {
+    errors.push(`${label}: 售價未提供數值，但 price 欄位沒有說明待確認狀態`);
+  }
   if (!validDate(item.checked)) errors.push(`${label}: checked 必須是有效 YYYY-MM-DD 日期`);
+  else if (validDate(data.updated) && item.checked > data.updated) errors.push(`${label}: checked 不可晚於資料庫更新日期`);
   if (item.origin && !/(國產|進口)/.test(item.origin)) errors.push(`${label}: origin 必須標示國產或進口`);
   if (/待補充確認|待逐車核對|待核實|待補/.test(item.sourceType || '')) warnings.push(label);
   if (/^(依編成|待確認|待補|—)$/.test(String(item.power || '').trim())) warnings.push(label + '（馬力待拆分）');
