@@ -21,6 +21,8 @@ test('保留含逗號、雙引號與換行的欄位', () => {
 test('移除匯出時用來防止試算表公式執行的前綴', () => {
   const result = parseBackupCsv(`車款名稱,備註\n"安全名稱","'= +@"`);
   assert.equal(result[0].notes, '= +@');
+  const spaced = parseBackupCsv(`車款名稱,備註\n"安全名稱","'  =SUM(A1:A2)"`);
+  assert.equal(spaced[0].notes, '  =SUM(A1:A2)');
 });
 
 test('拒絕未結束的引號與不一致欄位', () => {
