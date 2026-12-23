@@ -81,7 +81,7 @@ $('workList').addEventListener('submit',async e=>{
  const form=e.target.closest('[data-comment]');if(!form)return;e.preventDefault();if(!user)return location.href='login.html';
  const content=String(new FormData(form).get('content')||'').trim(),parent_id=form.querySelector('[name=parent_id]').value||null;if(!content){message('pageMsg','留言內容不能只有空白。');return}
  const button=form.querySelector('button[type=submit]');if(button.disabled)return;button.disabled=true;
- try{const result=await supabase.from('dcg_work_comments').insert({work_id:form.dataset.comment,user_id:user.id,content,parent_id});if(result.error)throw result.error;form.reset();message('pageMsg','留言已發布。');try{await load()}catch(refreshError){message('pageMsg','留言已成功發布，但畫面刷新失敗；請稍後重新整理頁面。'}}
+ try{const result=await supabase.from('dcg_work_comments').insert({work_id:form.dataset.comment,user_id:user.id,content,parent_id});if(result.error)throw result.error;form.reset();message('pageMsg','留言已發布。');try{await load()}catch(refreshError){message('pageMsg','留言已成功發布，但畫面刷新失敗；請稍後重新整理頁面。')}}
  catch(error){message('pageMsg','留言失敗：'+(error.message||'請稍後再試。'))}
  finally{button.disabled=false}
 });
