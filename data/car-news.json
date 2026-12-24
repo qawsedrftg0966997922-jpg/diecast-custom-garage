@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 18:41（台灣時間）",
+  "updated": "2026-12-24 22:38（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -161,14 +161,14 @@
       "title_zh": "安全功能與防盜對策更加完善！Toyota「Land Cruiser 250」日本小改款｜CARNEWS - 車訊網",
       "summary": "安全功能與防盜對策更加完善！Toyota「Land Cruiser 250」日本小改款｜CARNEWS 車訊網",
       "summary_zh": "安全功能與防盜對策更加完善！Toyota「Land Cruiser 250」日本小改款｜CARNEWS 車訊網",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE04Nklfbk4wN0FnWE1RZFFPN3IwTnU1WkpyR2loS0dVS2hmUkZFX19hNExOa0UwN29XeDY4MEozQ0hzaU1QSDlkUDA1aGZSN3NDZWhnT25pRmdfS1dVVWduNw?oc=5",
-      "source": "車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/951451",
+      "source": "www.carnews.com",
       "date": "2026-12-18 22:31",
       "brand": "Toyota",
       "type": "改款／更新",
       "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": ""
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/toyota_landcruiser_250_main.jpg",
+      "image_source": "新聞原文頁面圖片"
     },
     {
       "title": "Toyota Sienna 2027年式加拿大發表第六代油電升級至251匹、每公升跑15.6公里｜CARNEWS - 車訊網",
@@ -210,20 +210,6 @@
       "type": "電動車",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261204_lexus_nx_001.jpg",
-      "image_source": "新聞原文頁面圖片"
-    },
-    {
-      "title": "Toyota「\"新\"Corolla Cross」日本發售後「訂單湧入」現在的交車時間是？到底「能不能下單」？特仕車＆配備升級的小改款車型現況，我們問了經銷店｜CARNEWS - 車訊網",
-      "title_zh": "Toyota「\"新\"Corolla Cross」日本發售後「訂單湧入」現在的交車時間是？到底「能不能下單」？特仕車＆配備升級的小改款車型現況，我們問了經銷店｜CARNEWS - 車訊網",
-      "summary": "Toyota「\"新\"Corolla Cross」日本發售後「訂單湧入」現在的交車時間是？到底「能不能下單」？特仕車＆配備升級的小改款車型現況，我們問了經銷店｜CARNEWS 車訊網",
-      "summary_zh": "Toyota「\"新\"Corolla Cross」日本發售後「訂單湧入」現在的交車時間是？到底「能不能下單」？特仕車＆配備升級的小改款車型現況，我們問了經銷店｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/950778",
-      "source": "www.carnews.com",
-      "date": "2026-12-17 21:25",
-      "brand": "Toyota",
-      "type": "改款／更新",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261210_toyota_corolla_cross_0000.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
