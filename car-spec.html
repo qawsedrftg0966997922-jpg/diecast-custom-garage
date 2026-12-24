@@ -30,7 +30,7 @@ function render(){
   if(body&&!String(x.body||"").toLocaleLowerCase().includes(body.toLocaleLowerCase()))return false;
   if(f&&!String(x.fuel||"").toLocaleLowerCase().includes(f.toLocaleLowerCase()))return false;
   if(o&&!(o==="國產（台灣組裝）"?String(x.origin||"").includes("國產"):String(x.origin||"").includes("進口")))return false;
-  if(q&&![x.brand,x.model,x.trim,x.body,x.fuel,x.engine,x.sourceType].join(" ").toLocaleLowerCase().includes(q))return false;
+  if(q&&![x.brand,x.model,x.trim,x.body,x.fuel,x.engine,x.power,x.torque,x.gearbox,x.drive,x.dimensions,x.wheelbase,x.origin,x.price,x.sourceType].join(" ").toLocaleLowerCase().includes(q))return false;
   if(priceRange){
    const hasPrice=x.priceValue!==null&&x.priceValue!==undefined&&x.priceValue!=="";
    const price=hasPrice?Number(x.priceValue):NaN;
