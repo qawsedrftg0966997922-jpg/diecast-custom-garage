@@ -67,6 +67,7 @@
     @media(prefers-reduced-motion:reduce){body.dcg-motion-ready main{animation:none}.dcg-reveal{opacity:1;transform:none;transition:none}#dcgBackTop{transition:none}.dcg-motion-ready .btn,.dcg-motion-ready button,.dcg-motion-ready .button,.dcg-motion-ready .card,.dcg-motion-ready .poll,.dcg-motion-ready .panel,.dcg-motion-ready .stat,.dcg-motion-ready .backup-action,.dcg-motion-ready .chip,.dcg-motion-ready main img,.dcg-motion-ready main article,.dcg-motion-ready main .post,.dcg-motion-ready main .poll-list>* ,.dcg-motion-ready main .grid>* ,.dcg-motion-ready main .stats>*{transition:none}.dcg-motion-ready .btn:hover,.dcg-motion-ready button:hover,.dcg-motion-ready .button:hover,.dcg-motion-ready .card:hover,.dcg-motion-ready .poll:hover,.dcg-motion-ready .panel:hover,.dcg-motion-ready .stat:hover,.dcg-motion-ready .backup-action:hover,.dcg-motion-ready .chip:hover{transform:none;box-shadow:none}}
   `;
 
+  style.textContent += `
     /* DCG 全站質感動態：低干擾金色光暈、互動回饋與載入層次 */
     body{isolation:isolate}
     body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,rgba(197,164,94,.075),transparent 32%),radial-gradient(ellipse at 88% 72%,rgba(197,164,94,.055),transparent 34%);animation:dcgAmbientDrift 22s ease-in-out infinite alternate}
@@ -156,6 +157,33 @@
     .dcg-motion-ready main .tabs .tab,.dcg-motion-ready main .toolbar button,.dcg-motion-ready main .filters button{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
     .dcg-motion-ready main .tabs .tab:hover,.dcg-motion-ready main .toolbar button:hover,.dcg-motion-ready main .filters button:hover{transform:translateY(-1px);border-color:#c5a45e}
     @media(prefers-reduced-motion:reduce){.dcg-motion-ready main .catalog-results>*,.dcg-motion-ready main .poll-list>*,.dcg-motion-ready main .backup-grid>*,.dcg-motion-ready main .update,.dcg-motion-ready main .option,.dcg-motion-ready main .option-result,.dcg-motion-ready main .photo-preview,.dcg-motion-ready main .album-preview,.dcg-motion-ready main .showcase-card,.dcg-motion-ready main .work-card,.dcg-motion-ready main .stat::after,.dcg-motion-ready main .poll-cover img,.dcg-motion-ready main .option-img img{transition:none!important}.dcg-motion-ready main .catalog-results>*:hover,.dcg-motion-ready main .poll-list>*:hover,.dcg-motion-ready main .backup-grid>*:hover,.dcg-motion-ready main .update:hover,.dcg-motion-ready main .option:hover,.dcg-motion-ready main .option-result:hover{transform:none;box-shadow:none}}
+    /* 第四批：鍵盤焦點、觸控按壓與表單回饋 */
+    .dcg-motion-ready :where(a,button,input,select,textarea,[role="button"],[tabindex]):focus-visible{
+      outline:2px solid #e0c27b;outline-offset:3px;border-radius:4px
+    }
+    .dcg-motion-ready :where(input,select,textarea){
+      transition:border-color .2s ease,box-shadow .2s ease,background-color .2s ease
+    }
+    .dcg-motion-ready :where(input,select,textarea):focus{
+      border-color:#c5a45e!important;box-shadow:0 0 0 3px rgba(197,164,94,.13)
+    }
+    .dcg-motion-ready :where(button,.btn,.button,[role="button"]){
+      -webkit-tap-highlight-color:transparent;touch-action:manipulation
+    }
+    @media(hover:none){
+      .dcg-motion-ready :where(button,.btn,.button,[role="button"]):active{
+        transform:scale(.975);filter:brightness(1.12)
+      }
+      .dcg-motion-ready main .card:active,.dcg-motion-ready main .panel:active{
+        border-color:#c5a45e
+      }
+    }
+    .dcg-motion-ready main :where(img,video){height:auto}
+    @media(prefers-reduced-motion:reduce){
+      .dcg-motion-ready :where(input,select,textarea){transition:none}
+      .dcg-motion-ready :where(button,.btn,.button,[role="button"]):active{transform:none}
+    }
+  `;
 
   document.head.appendChild(style);
 
