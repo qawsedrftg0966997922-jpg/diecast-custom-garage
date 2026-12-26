@@ -87,6 +87,36 @@
     #dcgBackTop{backdrop-filter:blur(8px)}
     @media(prefers-reduced-motion:reduce){body::before,.dcg-motion-ready main .hero::after{animation:none!important}.dcg-motion-ready main .card:hover,.dcg-motion-ready main .panel:hover,.dcg-motion-ready main article:hover{animation:none!important}}
 
+
+    /* 第二批：導覽、首頁內容與選單的細節動態 */
+    @keyframes dcgMenuEnter{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+    @keyframes dcgHeroTextEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes dcgRuleGrow{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:.7}}
+    #dcgMenuPanel.open .dcg-menu-head{animation:dcgHeroTextEnter .42s ease both}
+    #dcgMenuPanel.open .dcg-menu-group{animation:dcgMenuEnter .38s ease both}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(2){animation-delay:.025s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(3){animation-delay:.05s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(4){animation-delay:.075s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(5){animation-delay:.1s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(6){animation-delay:.125s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(7){animation-delay:.15s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(8){animation-delay:.175s}
+    #dcgMenuPanel.open .dcg-menu-group:nth-of-type(9){animation-delay:.2s}
+    #dcgMenuPanel.open .dcg-menu-foot{animation:dcgHeroTextEnter .4s .22s ease both}
+    body.dcg-scrolled header{box-shadow:0 8px 26px rgba(0,0,0,.24);border-bottom-color:rgba(197,164,94,.35);transition:box-shadow .25s ease,border-color .25s ease}
+    body.dcg-scrolled header .nav{min-height:62px;transition:min-height .25s ease}
+    header .nav{transition:min-height .25s ease}
+    .dcg-motion-ready main .hero .eyebrow{animation:dcgHeroTextEnter .55s .08s ease both}
+    .dcg-motion-ready main .hero h1{animation:dcgHeroTextEnter .65s .18s ease both}
+    .dcg-motion-ready main .hero p{animation:dcgHeroTextEnter .65s .28s ease both}
+    .dcg-motion-ready main .hero .actions{animation:dcgHeroTextEnter .65s .4s ease both}
+    .dcg-motion-ready main .section-tag::after{content:"";display:block;width:44px;height:1px;margin-top:7px;background:linear-gradient(90deg,#c5a45e,transparent);transform-origin:left;animation:dcgRuleGrow .65s .15s ease both}
+    .dcg-motion-ready main .grid>*:nth-child(3n+1),.dcg-motion-ready main .stats>*:nth-child(3n+1){transition-delay:0ms}
+    .dcg-motion-ready main .grid>*:nth-child(3n+2),.dcg-motion-ready main .stats>*:nth-child(3n+2){transition-delay:70ms}
+    .dcg-motion-ready main .grid>*:nth-child(3n),.dcg-motion-ready main .stats>*:nth-child(3n){transition-delay:140ms}
+    .dcg-motion-ready main ::selection{background:rgba(197,164,94,.35);color:#fff}
+    @media(prefers-reduced-motion:reduce){#dcgMenuPanel.open .dcg-menu-head,#dcgMenuPanel.open .dcg-menu-group,#dcgMenuPanel.open .dcg-menu-foot,.dcg-motion-ready main .hero .eyebrow,.dcg-motion-ready main .hero h1,.dcg-motion-ready main .hero p,.dcg-motion-ready main .hero .actions,.dcg-motion-ready main .section-tag::after{animation:none!important}body.dcg-scrolled header .nav{min-height:0}}
+
   document.head.appendChild(style);
 
   document.body.classList.add('dcg-motion-ready');
@@ -123,6 +153,7 @@
     const amount = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
     progress.style.transform = 'scaleX(' + amount + ')';
     backTop.classList.toggle('visible', window.scrollY > 420);
+    document.body.classList.toggle('dcg-scrolled', window.scrollY > 12);
     scrollTicking = false;
   }
   window.addEventListener('scroll', () => {
