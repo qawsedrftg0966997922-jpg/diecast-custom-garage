@@ -5661,11 +5661,14 @@
       "torque": "原廠／報導未公布",
       "drive": "四輪驅動",
       "origin": "進口（義大利製造）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/741950",
+      "checked": "2026-12-26",
+      "source": "https://www.sema.org/news-media/enews/2026/29/movers-shakers-new-ferrari-luce-tailor-made-charity-turn-14-adds-team",
       "priceSource": "https://www.carnews.com/newcars/news/741950",
       "availability": "已在台發表；預計 2027 年第 1 季開始交車",
-      "sourceType": "CARNEWS 2026-08-14 報導：台灣基本車價 2,608 萬元起；四馬達 1,050 hp、122 kWh、WLTP 續航超過 530 km；預計 2027 年第 1 季交車"
+      "sourceType": "Ferrari Luce 公開技術資料彙整；尺寸與軸距依技術規格資料，傳動型式參考 MotorTrend 原型車資料；量產最終規格待原廠確認",
+      "gearbox": "單速自動變速（純電傳動）",
+      "dimensions": "5,026 × 1,999 × 1,544 mm",
+      "wheelbase": "2,961 mm"
     },
     {
       "id": "volvo-ex90-plus-single-motor-rwd-2026",
@@ -5683,9 +5686,11 @@
       "drive": "後輪驅動",
       "range": "WLTP 最高 565 km",
       "origin": "進口（海外生產）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/820222",
-      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力、電池及續航資料"
+      "checked": "2026-12-26",
+      "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
+      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力、電池及續航資料",
+      "dimensions": "5,037 × 1,964 × 1,747 mm",
+      "wheelbase": "2,985 mm"
     },
     {
       "id": "volvo-ex90-ultra-twin-motor-eawd-2026",
@@ -5703,9 +5708,11 @@
       "drive": "eAWD 電子四輪驅動",
       "range": "WLTP 最高 625 km",
       "origin": "進口（海外生產）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/820222",
-      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力、電池及續航資料"
+      "checked": "2026-12-26",
+      "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
+      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力、電池及續航資料",
+      "dimensions": "5,037 × 1,964 × 1,747 mm",
+      "wheelbase": "2,985 mm"
     },
     {
       "id": "volvo-ex90-ultra-twin-motor-performance-7s-2026",
@@ -5724,9 +5731,11 @@
       "range": "依官方認證編成資料",
       "acceleration": "0–100 km/h 4.2 秒",
       "origin": "進口（海外生產）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/820222",
-      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力與加速資料"
+      "checked": "2026-12-26",
+      "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
+      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力與加速資料",
+      "dimensions": "5,037 × 1,964 × 1,747 mm",
+      "wheelbase": "2,985 mm"
     },
     {
       "id": "volvo-ex90-ultra-twin-motor-performance-6s-2026",
@@ -5744,9 +5753,11 @@
       "drive": "eAWD 電子四輪驅動",
       "acceleration": "0–100 km/h 4.2 秒",
       "origin": "進口（海外生產）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/820222",
-      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力與加速資料"
+      "checked": "2026-12-26",
+      "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
+      "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力與加速資料",
+      "dimensions": "5,037 × 1,964 × 1,747 mm",
+      "wheelbase": "2,985 mm"
     },
     {
       "id": "hyundai-tucson-l-shadow-limited-2026",
@@ -5757,12 +5768,16 @@
       "body": "中型 SUV",
       "fuel": "汽油油電",
       "engine": "1.6 T-GDi Turbo Hybrid",
-      "power": "沿用原 Premium-C 車型動力規格",
+      "power": "230 PS（綜效）",
       "drive": "以前輪驅動為主，依基礎車型編成",
       "origin": "進口（海外生產）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/827737",
-      "sourceType": "CARNEWS 2026-10-06 限量特仕車上市報導；入主價包含符合資格之政府補助，非未折抵建議售價"
+      "checked": "2026-12-26",
+      "source": "https://www.hyundai-motor.com.tw/clicktobuy/tucson-l",
+      "sourceType": "Hyundai Taiwan TUCSON L 官方技術規格；Shadow Limited 依原 Premium-C 基礎車型動力規格",
+      "torque": "35.7 kg-m（油電系統綜效）",
+      "gearbox": "6 速手自排（Turbo Hybrid 專用）",
+      "dimensions": "4,630 × 1,865 × 1,680 mm",
+      "wheelbase": "2,755 mm"
     },
     {
       "id": "hyundai-mufasa-shadow-limited-2026",
@@ -5799,9 +5814,11 @@
       "gearbox": "CVT 無段變速",
       "drive": "前輪驅動",
       "origin": "國產（台灣組裝）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/617115",
-      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價"
+      "checked": "2026-12-26",
+      "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
+      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價",
+      "dimensions": "4,460 × 1,825 × 1,620 mm",
+      "wheelbase": "2,640 mm"
     },
     {
       "id": "toyota-corolla-cross-the-60th-hev-2026",
@@ -5813,13 +5830,16 @@
       "body": "SUV",
       "fuel": "汽油油電",
       "engine": "1,798 c.c. Hybrid 油電系統",
-      "power": "依官方油電系統規格",
+      "power": "122 PS（綜效）",
       "gearbox": "E-CVT 電子控制無段變速",
       "drive": "前輪驅動",
       "origin": "國產（台灣組裝）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/617115",
-      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價"
+      "checked": "2026-12-26",
+      "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；The 60th Hybrid 對應油電系統規格",
+      "torque": "汽油引擎 14.5 kg-m；電動馬達 16.6 kg-m",
+      "dimensions": "4,460 × 1,825 × 1,620 mm",
+      "wheelbase": "2,640 mm"
     },
     {
       "id": "toyota-altis-the-60th-gas-2026",
@@ -5836,9 +5856,11 @@
       "gearbox": "CVT 無段變速",
       "drive": "前輪驅動",
       "origin": "國產（台灣組裝）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/617115",
-      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價"
+      "checked": "2026-12-26",
+      "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
+      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價",
+      "dimensions": "4,630 × 1,780 × 1,435 mm",
+      "wheelbase": "2,700 mm"
     },
     {
       "id": "toyota-altis-the-60th-hev-2026",
@@ -5850,13 +5872,16 @@
       "body": "房車",
       "fuel": "汽油油電",
       "engine": "1,798 c.c. Hybrid 油電系統",
-      "power": "依官方油電系統規格",
+      "power": "122 PS（綜效）",
       "gearbox": "E-CVT 電子控制無段變速",
       "drive": "前輪驅動",
       "origin": "國產（台灣組裝）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/617115",
-      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價"
+      "checked": "2026-12-26",
+      "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
+      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；The 60th Hybrid 對應油電系統規格",
+      "torque": "汽油引擎 14.5 kg-m；電動馬達 16.6 kg-m",
+      "dimensions": "4,630 × 1,780 × 1,435 mm",
+      "wheelbase": "2,700 mm"
     },
     {
       "id": "toyota-corolla-sport-the-60th-2026",
@@ -5873,9 +5898,11 @@
       "gearbox": "CVT 無段變速",
       "drive": "前輪驅動",
       "origin": "進口（海外生產）",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/617115",
-      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表；報導所列為預購價"
+      "checked": "2026-12-26",
+      "source": "https://www.toyota.com.tw/showroom/COROLLA_SPORT/fullsepc.aspx",
+      "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表；報導所列為預購價",
+      "dimensions": "4,375 × 1,790 × 1,460 mm",
+      "wheelbase": "2,640 mm"
     },
     {
       "brand": "Hyundai",
@@ -6320,16 +6347,18 @@
       "torque": "61.2 kg-m（引擎）＋21.0 kg-m（ISG 短暫輔助）",
       "gearbox": "AMG SPEEDSHIFT TCT 9G 9 速跑車變速箱",
       "drive": "AMG Performance 4MATIC+ 全可變式四輪驅動",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/829401",
-      "sourceType": "CARNEWS 2026-10-07 台灣上市報導；售價、動力及加速數據",
+      "checked": "2026-12-26",
+      "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/glc-53-20260929.html",
+      "sourceType": "台灣賓士官方 GLC 53 SUV／Coupé 技術規格及售價",
       "origin": "進口（海外生產）",
       "id": "mercedes-amg-glc-53-suv",
       "body": "中型性能 SUV",
       "trim": "GLC 53 4MATIC+ SUV",
       "price": "416",
       "priceValue": 416,
-      "notes": "0–100 km/h 4.0 秒；可選鑠影套件"
+      "notes": "0–100 km/h 4.0 秒；可選鑠影套件",
+      "dimensions": "4,749 × 1,920 × 1,635 mm",
+      "wheelbase": "2,888 mm"
     },
     {
       "brand": "Mercedes-AMG",
@@ -6340,16 +6369,18 @@
       "torque": "61.2 kg-m（引擎）＋21.0 kg-m（ISG 短暫輔助）",
       "gearbox": "AMG SPEEDSHIFT TCT 9G 9 速跑車變速箱",
       "drive": "AMG Performance 4MATIC+ 全可變式四輪驅動",
-      "checked": "2026-12-25",
-      "source": "https://www.carnews.com/newcars/news/829401",
-      "sourceType": "CARNEWS 2026-10-07 台灣上市報導；售價、動力及加速數據",
+      "checked": "2026-12-26",
+      "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/glc-53-20260929.html",
+      "sourceType": "台灣賓士官方 GLC 53 SUV／Coupé 技術規格及售價",
       "origin": "進口（海外生產）",
       "id": "mercedes-amg-glc-53-coupe",
       "body": "中型性能斜背 SUV",
       "trim": "GLC 53 4MATIC+ Coupé",
       "price": "429",
       "priceValue": 429,
-      "notes": "0–100 km/h 4.2 秒；可選鑠影套件"
+      "notes": "0–100 km/h 4.2 秒；可選鑠影套件",
+      "dimensions": "4,792 × 1,920 × 1,603 mm",
+      "wheelbase": "2,888 mm"
     },
     {
       "brand": "Lexus",
@@ -6546,7 +6577,8 @@
       "power": "360 PS（Overboost）",
       "torque": "563 Nm",
       "drive": "後輪驅動",
-      "notes": "0–100 km/h 5.7 秒；2027年式"
+      "notes": "0–100 km/h 5.7 秒；2027年式",
+      "engine": "後軸單具永磁同步電動馬達；100 kWh 高性能電池"
     },
     {
       "brand": "Porsche",
@@ -6554,7 +6586,7 @@
       "body": "純電豪華中型 SUV",
       "fuel": "純電 BEV",
       "checked": "2026-12-26",
-      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-electric/",
+      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-4-electric/",
       "sourceType": "Porsche Taiwan 官方 2027 年式車型售價與技術資料",
       "origin": "進口（海外生產）",
       "dimensions": "4,784 × 1,938 × 1,623 mm",
@@ -6567,7 +6599,8 @@
       "power": "408 PS（Overboost）",
       "torque": "650 Nm",
       "drive": "四輪驅動",
-      "notes": "0–100 km/h 5.2 秒；2027年式"
+      "notes": "0–100 km/h 5.2 秒；2027年式",
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
     },
     {
       "brand": "Porsche",
@@ -6575,7 +6608,7 @@
       "body": "純電豪華中型 SUV",
       "fuel": "純電 BEV",
       "checked": "2026-12-26",
-      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-electric/",
+      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-4s-electric/",
       "sourceType": "Porsche Taiwan 官方 2027 年式車型售價與技術資料",
       "origin": "進口（海外生產）",
       "dimensions": "4,784 × 1,938 × 1,623 mm",
@@ -6588,7 +6621,8 @@
       "power": "516 PS（Overboost）",
       "torque": "820 Nm",
       "drive": "四輪驅動",
-      "notes": "0–100 km/h 4.1 秒；100 kWh 電池；DC 最大充電功率 270 kW"
+      "notes": "0–100 km/h 4.1 秒；100 kWh 電池；DC 最大充電功率 270 kW",
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
     },
     {
       "brand": "Porsche",
@@ -6596,7 +6630,7 @@
       "body": "純電豪華中型 SUV",
       "fuel": "純電 BEV",
       "checked": "2026-12-26",
-      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-electric/",
+      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-gts-electric/",
       "sourceType": "Porsche Taiwan 官方 2027 年式車型售價與技術資料",
       "origin": "進口（海外生產）",
       "dimensions": "4,784 × 1,938 × 1,623 mm",
@@ -6609,7 +6643,8 @@
       "power": "571 PS（Overboost）",
       "torque": "955 Nm（Launch Control）",
       "drive": "四輪驅動",
-      "notes": "0–100 km/h 3.8 秒；2027年式"
+      "notes": "0–100 km/h 3.8 秒；2027年式",
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
     },
     {
       "brand": "Porsche",
@@ -6617,7 +6652,7 @@
       "body": "純電豪華中型 SUV",
       "fuel": "純電 BEV",
       "checked": "2026-12-26",
-      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-electric/",
+      "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-electric-models/macan-turbo-electric/",
       "sourceType": "Porsche Taiwan 官方 2027 年式車型售價與技術資料",
       "origin": "進口（海外生產）",
       "dimensions": "4,784 × 1,938 × 1,623 mm",
@@ -6630,7 +6665,8 @@
       "power": "639 PS（Overboost）",
       "torque": "1,130 Nm（Launch Control）",
       "drive": "四輪驅動",
-      "notes": "0–100 km/h 3.3 秒；2027年式"
+      "notes": "0–100 km/h 3.3 秒；2027年式",
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
     },
     {
       "id": "rx-350-luxury-2027",
