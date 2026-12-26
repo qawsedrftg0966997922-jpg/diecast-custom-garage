@@ -33,6 +33,7 @@
     header .top,header .nav{padding-left:60px}
     @media(prefers-reduced-motion:reduce){#dcgMenuToggle span,#dcgMenuShade,#dcgMenuPanel{transition:none}}
     @media(max-width:600px){#dcgMenuToggle{left:12px;top:10px}}
+    @media(max-width:760px){header .navlinks{display:none!important}header .nav{min-height:64px;padding-left:64px;align-items:center;flex-direction:row;gap:8px}header .logo{font-size:12px;letter-spacing:1px;line-height:1.35}#dcgMenuToggle{width:42px;height:42px}#dcgMenuPanel{width:min(330px,88vw);padding:18px 16px 28px}#dcgMenuPanel .dcg-menu-head{padding-top:46px}#dcgMenuPanel a{min-height:42px;padding:10px;font-size:13px}#dcgBackTop{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
   `;
 
   style.textContent += `
