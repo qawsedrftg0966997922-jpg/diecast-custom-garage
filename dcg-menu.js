@@ -33,10 +33,14 @@
     header .top,header .nav{padding-left:60px}
     @media(prefers-reduced-motion:reduce){#dcgMenuToggle span,#dcgMenuShade,#dcgMenuPanel{transition:none}}
     @media(max-width:600px){#dcgMenuToggle{left:12px;top:10px}}
-    @media(max-width:760px){header .navlinks{display:none!important}header .nav{min-height:64px;padding-left:64px;align-items:center;flex-direction:row;gap:8px}header .logo{font-size:12px;letter-spacing:1px;line-height:1.35}#dcgMenuToggle{width:42px;height:42px}#dcgMenuPanel{width:min(330px,88vw);padding:18px 16px 28px}#dcgMenuPanel .dcg-menu-head{padding-top:46px}#dcgMenuPanel a{min-height:42px;padding:10px;font-size:13px}#dcgBackTop{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
+    @media(max-width:760px){header .nav{min-height:0;padding:10px 0 7px;align-items:stretch;flex-direction:column;gap:8px}header .logo{font-size:12px;letter-spacing:1px;line-height:1.35}header .navlinks{display:flex!important;width:100%;max-width:100%;gap:7px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;white-space:nowrap;padding:2px 0 9px;scrollbar-width:thin;scrollbar-color:#8d713d #211e18;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scroll-snap-type:x proximity}header .navlinks a{flex:0 0 auto;padding:7px 12px;border:1px solid #39342b;background:#191919;font-size:12px;scroll-snap-align:start}header .navlinks .login{border-color:#8d713d;background:#211e18}#dcgMenuToggle{display:none!important}#dcgMenuPanel{width:min(330px,88vw);padding:18px 16px 28px}#dcgMenuPanel .dcg-menu-head{padding-top:46px}#dcgMenuPanel a{min-height:42px;padding:10px;font-size:13px}#dcgBackTop{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}}
   `;
 
   style.textContent += `
+    body{font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;letter-spacing:0;font-weight:400}
+    h1,h2,h3,h4{letter-spacing:0;font-weight:650}
+    p,li,label,input,button,select,textarea{letter-spacing:0}
+    @media(max-width:760px){header .logo{font-weight:650}header .navlinks a{font-weight:500;border-radius:4px}}
     @keyframes dcgFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
     @keyframes dcgSoftGlow{0%,100%{box-shadow:0 0 0 rgba(197,164,94,0)}50%{box-shadow:0 0 24px rgba(197,164,94,.13)}}
     body.dcg-motion-ready main{animation:dcgFadeUp .65s cubic-bezier(.2,.7,.2,1) both}
