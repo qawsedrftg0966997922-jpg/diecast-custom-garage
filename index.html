@@ -27,7 +27,7 @@ main{width:min(100%,520px);padding:34px 28px;background:var(--panel);border:1px 
 </main>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAhgFVzj');
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmR0bW9rd3R2Z3Fod3Jub3R1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODI2MzQsImV4cCI6MjExMTg1ODYzNH0.-O99YMupKWH1pmdDhGRL6M_G6HChkdxdD9YVRlhmhAU');
 const status=document.getElementById('status');
 try{
  const {data,error}=await supabase.auth.getSession();
