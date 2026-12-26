@@ -92,7 +92,7 @@ main{padding:38px 22px 70px}.kicker{color:var(--gold);font-size:12px;letter-spac
 </main><footer>Diecast Custom Garage｜1:64 Diecast Custom &amp; Collection</footer>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmR0bW9rd3R2Z3Fod3Jub3R1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODI2MzQsImV4cCI6MjExMTg1ODYzNH0.-O99YMupKWH1pmdDhGRL6M_G6HChkdxdD9YVRlhmhAU');
 const $=id=>document.getElementById(id);let user=null;
 const say=t=>$('status').textContent=t;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
