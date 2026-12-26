@@ -117,10 +117,50 @@
     .dcg-motion-ready main ::selection{background:rgba(197,164,94,.35);color:#fff}
     @media(prefers-reduced-motion:reduce){#dcgMenuPanel.open .dcg-menu-head,#dcgMenuPanel.open .dcg-menu-group,#dcgMenuPanel.open .dcg-menu-foot,.dcg-motion-ready main .hero .eyebrow,.dcg-motion-ready main .hero h1,.dcg-motion-ready main .hero p,.dcg-motion-ready main .hero .actions,.dcg-motion-ready main .section-tag::after{animation:none!important}body.dcg-scrolled header .nav{min-height:0}}
 
+
+    /* 第三批：收藏、新聞、投票與作品展示專屬動態 */
+    .dcg-motion-ready main .catalog-results>*,
+    .dcg-motion-ready main .poll-list>*,
+    .dcg-motion-ready main .backup-grid>*,
+    .dcg-motion-ready main .update,
+    .dcg-motion-ready main .option,
+    .dcg-motion-ready main .option-result,
+    .dcg-motion-ready main .photo-preview,
+    .dcg-motion-ready main .album-preview,
+    .dcg-motion-ready main .showcase-card,
+    .dcg-motion-ready main .work-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,opacity .55s ease}
+    @media(hover:hover) and (pointer:fine){
+      .dcg-motion-ready main .catalog-results>*:hover,
+      .dcg-motion-ready main .poll-list>*:hover,
+      .dcg-motion-ready main .backup-grid>*:hover,
+      .dcg-motion-ready main .update:hover,
+      .dcg-motion-ready main .option:hover,
+      .dcg-motion-ready main .option-result:hover,
+      .dcg-motion-ready main .photo-preview:hover,
+      .dcg-motion-ready main .album-preview:hover,
+      .dcg-motion-ready main .showcase-card:hover,
+      .dcg-motion-ready main .work-card:hover{transform:translateY(-3px);border-color:#a8894d;box-shadow:0 10px 26px rgba(0,0,0,.22)}
+      .dcg-motion-ready main .poll-cover img,
+      .dcg-motion-ready main .option-img img,
+      .dcg-motion-ready main .photo-preview img,
+      .dcg-motion-ready main .album-preview img{transition:transform .4s ease,filter .35s ease}
+      .dcg-motion-ready main .poll-cover:hover img,
+      .dcg-motion-ready main .option-img:hover img,
+      .dcg-motion-ready main .photo-preview:hover img,
+      .dcg-motion-ready main .album-preview:hover img{transform:scale(1.035);filter:saturate(1.08)}
+    }
+    .dcg-motion-ready main .stat{position:relative;overflow:hidden}
+    .dcg-motion-ready main .stat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c5a45e,transparent);transform:scaleX(.25);opacity:.35;transition:transform .35s ease,opacity .35s ease}
+    .dcg-motion-ready main .stat:hover::after{transform:scaleX(1);opacity:.9}
+    .dcg-motion-ready main .option-result .bar>*,.dcg-motion-ready main .option-result .bar span{transition:width .75s cubic-bezier(.2,.7,.2,1)}
+    .dcg-motion-ready main .tabs .tab,.dcg-motion-ready main .toolbar button,.dcg-motion-ready main .filters button{transition:color .2s ease,background .2s ease,border-color .2s ease,transform .2s ease}
+    .dcg-motion-ready main .tabs .tab:hover,.dcg-motion-ready main .toolbar button:hover,.dcg-motion-ready main .filters button:hover{transform:translateY(-1px);border-color:#c5a45e}
+    @media(prefers-reduced-motion:reduce){.dcg-motion-ready main .catalog-results>*,.dcg-motion-ready main .poll-list>*,.dcg-motion-ready main .backup-grid>*,.dcg-motion-ready main .update,.dcg-motion-ready main .option,.dcg-motion-ready main .option-result,.dcg-motion-ready main .photo-preview,.dcg-motion-ready main .album-preview,.dcg-motion-ready main .showcase-card,.dcg-motion-ready main .work-card,.dcg-motion-ready main .stat::after,.dcg-motion-ready main .poll-cover img,.dcg-motion-ready main .option-img img{transition:none!important}.dcg-motion-ready main .catalog-results>*:hover,.dcg-motion-ready main .poll-list>*:hover,.dcg-motion-ready main .backup-grid>*:hover,.dcg-motion-ready main .update:hover,.dcg-motion-ready main .option:hover,.dcg-motion-ready main .option-result:hover{transform:none;box-shadow:none}}
+
   document.head.appendChild(style);
 
   document.body.classList.add('dcg-motion-ready');
-  const motionTargets = document.querySelectorAll('main .hero, main section, main article, main .card, main .step, main .panel, main .poll, main .post, main .stat, main .newsbox, main .backup-action, main .poll-list > *, main .grid > *, main .stats > *, main details, main > .kicker');
+  const motionTargets = document.querySelectorAll('main .hero, main section, main article, main .card, main .step, main .panel, main .poll, main .post, main .stat, main .newsbox, main .backup-action, main .poll-list > *, main .grid > *, main .stats > *, main .catalog-results > *, main .update, main .option, main .option-result, main .photo-preview, main .album-preview, main .backup-grid > *, main .tabs > *, main details, main > .kicker');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     const motionObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -135,6 +175,38 @@
       element.style.transitionDelay = (index % 4) * 65 + 'ms';
       motionObserver.observe(element);
     });
+  }
+
+
+  // 讓即時載入的收藏、投票與新聞卡片也能套用進場效果。
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const dynamicMotionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('dcg-visible');
+          dynamicMotionObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    const dynamicSelector = 'main .catalog-results > *, main .poll-list > *, main .backup-grid > *, main .update, main .option, main .option-result, main .photo-preview, main .album-preview, main .showcase-card, main .work-card';
+    const observeDynamic = root => {
+      if (root.nodeType !== 1) return;
+      if (root.matches && root.matches(dynamicSelector) && !root.classList.contains('dcg-reveal')) {
+        root.classList.add('dcg-reveal');
+        dynamicMotionObserver.observe(root);
+      }
+      if (root.querySelectorAll) root.querySelectorAll(dynamicSelector).forEach(element => {
+        if (!element.classList.contains('dcg-reveal')) {
+          element.classList.add('dcg-reveal');
+          dynamicMotionObserver.observe(element);
+        }
+      });
+    };
+    const contentRoot = document.querySelector('main');
+    if (contentRoot) {
+      const contentObserver = new MutationObserver(records => records.forEach(record => record.addedNodes.forEach(observeDynamic)));
+      contentObserver.observe(contentRoot, { childList: true, subtree: true });
+    }
   }
 
   const progress = document.createElement('div');
