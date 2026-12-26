@@ -60,7 +60,7 @@ button.primary,.button{border:1px solid #7897b7;background:#7897b7;color:#101820
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const SUPABASE_URL='https://fevdtmokwtvgqhwrnotu.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
+const SUPABASE_PUBLISHABLE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmR0bW9rd3R2Z3Fod3Jub3R1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODI2MzQsImV4cCI6MjExMTg1ODYzNH0.-O99YMupKWH1pmdDhGRL6M_G6HChkdxdD9YVRlhmhAU';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const $=id=>document.getElementById(id);
 let currentUser=null,allPolls=[],allOptions=[],allCounts=[],myBallots=[],allComments=[],activeFilter='全部';
