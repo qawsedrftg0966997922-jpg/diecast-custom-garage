@@ -14,7 +14,7 @@
 </main>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmR0bW9rd3R2Z3Fod3Jub3R1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODI2MzQsImV4cCI6MjExMTg1ODYzNH0.-O99YMupKWH1pmdDhGRL6M_G6HChkdxdD9YVRlhmhAU');
 const brands=["Tomica","Tomica Limited Vintage","Mini GT","Tarmac Works","INNO64","POP RACE","Para64","Hobby Japan","Kyosho","LCD Models","AR Box","Bburago","Hot Wheels","Matchbox","Majorette","GreenLight","Auto World","Johnny Lightning","M2 Machines","BM Creations","Era Car","GCD","Time Micro","Motorhelix","Almost Real","Tiny","Schuco","Norev","Welly","Maisto","Solido","IXO","Spark","CMC","其他"];
 const $=id=>document.getElementById(id);const filter=$('brandFilter'),formBrand=$('brand');
 brands.forEach(b=>{const a=document.createElement('option');a.value=b;a.textContent=b;filter.append(a);const c=a.cloneNode(true);formBrand.append(c);});$('brand').addEventListener('change',()=>{const custom=formBrand.value==='其他';$('customBrandField').hidden=!custom;$('customBrand').required=custom;if(!custom)$('customBrand').value='';});
