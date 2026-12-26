@@ -10,7 +10,7 @@
 <h2>公開收藏清單</h2><div id="list" class="grid"><div class="empty">正在讀取公開收藏…</div></div><p class="muted" style="margin-top:24px">此頁僅顯示會員主動公開的資料，不會顯示登入電子郵件或私人收藏。</p></main>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmR0bW9rd3R2Z3Fod3Jub3R1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODI2MzQsImV4cCI6MjExMTg1ODYzNH0.-O99YMupKWH1pmdDhGRL6M_G6HChkdxdD9YVRlhmhAU');
 const $=id=>document.getElementById(id);const params=new URLSearchParams(location.search),id=params.get('member');
 function showError(message){$('name').textContent='無法顯示此展示頁';$('list').className='error';$('list').textContent=message;}
 if(!id||!/^[0-9a-f-]{36}$/i.test(id)){showError('展示頁連結格式不正確。');}
