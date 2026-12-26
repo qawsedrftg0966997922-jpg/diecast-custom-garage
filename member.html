@@ -22,7 +22,7 @@ button,.btn{display:inline-block;background:var(--gold);color:#15120b;border:1px
 </main>
 <script type="module">
 import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZldmR0bW9rd3R2Z3Fod3Jub3R1Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyODI2MzQsImV4cCI6MjExMTg1ODYzNH0.-O99YMupKWH1pmdDhGRL6M_G6HChkdxdD9YVRlhmhAU');
 const $=id=>document.getElementById(id);const status=$('status');let user=null,existingCover='',profileUploads=[];
 const {data,error}=await supabase.auth.getUser();if(error||!data.user){location.replace('login.html');}else{user=data.user;$('memberEmail').textContent=user.email||'已登入會員';}
 const link=()=>new URL('showcase.html?member='+encodeURIComponent(user.id),location.href).href;
