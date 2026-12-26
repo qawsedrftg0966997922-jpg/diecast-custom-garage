@@ -37,6 +37,7 @@
   `;
 
   style.textContent += `
+    @media(min-width:761px){header .nav{gap:18px;min-width:0}header .logo{flex:0 0 auto;white-space:nowrap;font-size:13px;letter-spacing:.8px}header .navlinks{display:flex!important;flex:1 1 auto;min-width:0;max-width:calc(100% - 205px);overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;white-space:nowrap;gap:16px;padding:8px 4px;scrollbar-width:thin;scrollbar-color:#8d713d #211e18;overscroll-behavior-x:contain}header .navlinks a{flex:0 0 auto;white-space:nowrap;font-size:12px;letter-spacing:0}header .navlinks::-webkit-scrollbar{height:6px}header .navlinks::-webkit-scrollbar-track{background:#211e18}header .navlinks::-webkit-scrollbar-thumb{background:#8d713d;border-radius:8px}}
     body{font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;letter-spacing:0;font-weight:400}
     h1,h2,h3,h4{letter-spacing:0;font-weight:650}
     p,li,label,input,button,select,textarea{letter-spacing:0}
