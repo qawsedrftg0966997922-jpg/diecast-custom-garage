@@ -66,6 +66,27 @@
     @media(hover:hover) and (pointer:fine){.dcg-motion-ready main .post:hover img,.dcg-motion-ready main article:hover img{transform:scale(1.025);filter:saturate(1.06)}}
     @media(prefers-reduced-motion:reduce){body.dcg-motion-ready main{animation:none}.dcg-reveal{opacity:1;transform:none;transition:none}#dcgBackTop{transition:none}.dcg-motion-ready .btn,.dcg-motion-ready button,.dcg-motion-ready .button,.dcg-motion-ready .card,.dcg-motion-ready .poll,.dcg-motion-ready .panel,.dcg-motion-ready .stat,.dcg-motion-ready .backup-action,.dcg-motion-ready .chip,.dcg-motion-ready main img,.dcg-motion-ready main article,.dcg-motion-ready main .post,.dcg-motion-ready main .poll-list>* ,.dcg-motion-ready main .grid>* ,.dcg-motion-ready main .stats>*{transition:none}.dcg-motion-ready .btn:hover,.dcg-motion-ready button:hover,.dcg-motion-ready .button:hover,.dcg-motion-ready .card:hover,.dcg-motion-ready .poll:hover,.dcg-motion-ready .panel:hover,.dcg-motion-ready .stat:hover,.dcg-motion-ready .backup-action:hover,.dcg-motion-ready .chip:hover{transform:none;box-shadow:none}}
   `;
+
+    /* DCG 全站質感動態：低干擾金色光暈、互動回饋與載入層次 */
+    body{isolation:isolate}
+    body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 12% 18%,rgba(197,164,94,.075),transparent 32%),radial-gradient(ellipse at 88% 72%,rgba(197,164,94,.055),transparent 34%);animation:dcgAmbientDrift 22s ease-in-out infinite alternate}
+    @keyframes dcgAmbientDrift{from{transform:translate3d(-1.2%,0,0) scale(1)}to{transform:translate3d(1.2%,1%,0) scale(1.035)}}
+    @keyframes dcgGoldSweep{0%{background-position:180% 0}100%{background-position:-180% 0}}
+    @keyframes dcgBorderPulse{0%,100%{border-color:rgba(141,113,61,.45)}50%{border-color:rgba(224,194,123,.9)}}
+    .dcg-motion-ready main .hero{position:relative;overflow:hidden}
+    .dcg-motion-ready main .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,rgba(224,194,123,.055) 48%,transparent 68%);background-size:220% 100%;animation:dcgGoldSweep 11s linear infinite}
+    .dcg-motion-ready main .hero>*{position:relative;z-index:1}
+    .dcg-motion-ready main h1,.dcg-motion-ready main h2{ text-wrap:balance }
+    .dcg-motion-ready main .btn,.dcg-motion-ready main button,.dcg-motion-ready main .button{position:relative;overflow:hidden}
+    @media(hover:hover) and (pointer:fine){.dcg-motion-ready main .btn:hover,.dcg-motion-ready main button:hover,.dcg-motion-ready main .button:hover{border-color:#e0c27b}.dcg-motion-ready main a:not(.btn):not(.logo){text-decoration-color:rgba(224,194,123,.0);text-underline-offset:4px;transition:color .2s ease,text-decoration-color .2s ease}.dcg-motion-ready main a:not(.btn):not(.logo):hover{text-decoration:underline;text-decoration-color:rgba(224,194,123,.75)}}
+    .dcg-motion-ready main section:not(.hero){position:relative}
+    .dcg-motion-ready main section:not(.hero)::before{content:"";position:absolute;top:0;left:50%;width:min(180px,28vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(197,164,94,.55),transparent);opacity:.55}
+    .dcg-motion-ready main img{transform-origin:center;backface-visibility:hidden}
+    .dcg-motion-ready main .card:hover,.dcg-motion-ready main .panel:hover,.dcg-motion-ready main article:hover{animation:dcgBorderPulse 1.6s ease-in-out 1}
+    #dcgScrollProgress{box-shadow:0 0 10px rgba(224,194,123,.28)}
+    #dcgBackTop{backdrop-filter:blur(8px)}
+    @media(prefers-reduced-motion:reduce){body::before,.dcg-motion-ready main .hero::after{animation:none!important}.dcg-motion-ready main .card:hover,.dcg-motion-ready main .panel:hover,.dcg-motion-ready main article:hover{animation:none!important}}
+
   document.head.appendChild(style);
 
   document.body.classList.add('dcg-motion-ready');
