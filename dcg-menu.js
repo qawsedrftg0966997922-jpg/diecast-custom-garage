@@ -187,6 +187,12 @@
 
   document.head.appendChild(style);
 
+  // 將會員登入固定放在水平導覽列最左側，所有共用導覽頁面一致。
+  document.querySelectorAll('header .navlinks').forEach(nav => {
+    const loginLink = nav.querySelector('a.login, a[href$="login.html"]');
+    if (loginLink && nav.firstElementChild !== loginLink) nav.insertBefore(loginLink, nav.firstElementChild);
+  });
+
   document.body.classList.add('dcg-motion-ready');
   const motionTargets = document.querySelectorAll('main .hero, main section, main article, main .card, main .step, main .panel, main .poll, main .post, main .stat, main .newsbox, main .backup-action, main .poll-list > *, main .grid > *, main .stats > *, main .catalog-results > *, main .update, main .option, main .option-result, main .photo-preview, main .album-preview, main .backup-grid > *, main .tabs > *, main details, main > .kicker');
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
