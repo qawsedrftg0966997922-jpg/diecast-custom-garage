@@ -10491,6 +10491,48 @@
       "sourceType": "Nissan Taiwan 官方 2026-12-08 預售公告；125.9 萬元為預售接單價，正式售價預計上市時公布；U-CAR 報導指出預計 2026-12-28 發表、2027 年初交車",
       "origin": "進口（海外生產）",
       "notes": "預售車款；配備含 Bose 音響與 3D 360 度環景依 U-CAR 報導，實際規格以正式上市公告為準"
+    },
+    {
+      "id": "bentley-torcal-2028-standard",
+      "brand": "Bentley",
+      "model": "Torcal",
+      "trim": "Torcal 標準版（2028 年式）",
+      "price": "1,068 萬元起",
+      "priceValue": 1068,
+      "body": "豪華純電大型 SUV",
+      "fuel": "純電",
+      "engine": "前後軸雙永磁同步電動馬達；800V 高壓電氣架構；113 kWh 電池",
+      "power": "821 PS（綜效）",
+      "torque": "約 121.7 kg-m（1,194 Nm；不同資料來源標示略有差異）",
+      "gearbox": "單速固定齒比",
+      "drive": "雙馬達全時四輪驅動",
+      "dimensions": "5,008 × 2,025 × 1,677 mm（車寬不含後視鏡）",
+      "wheelbase": "3,023 mm",
+      "checked": "2026-12-26",
+      "source": "https://www.bentleymotors.com/",
+      "sourceType": "Bentley Torcal 2028 年式台灣發表資料；台灣基本售價與性能規格參考 U-CAR 2026-12-16 報導；車輛預計 2027 年第四季起交付",
+      "origin": "進口（英國品牌，海外生產）"
+    },
+    {
+      "id": "bentley-torcal-2028-s",
+      "brand": "Bentley",
+      "model": "Torcal",
+      "trim": "Torcal S（2028 年式）",
+      "price": "1,068 萬元起；S 車型套件約另加 200 萬元（實際報價依總代理）",
+      "priceValue": 1068,
+      "body": "豪華純電大型 SUV（性能版）",
+      "fuel": "純電",
+      "engine": "前後軸雙永磁同步電動馬達；800V 高壓電氣架構；113 kWh 電池",
+      "power": "888 PS（彈射起步模式）",
+      "torque": "約 137.7 kg-m（1,350 Nm）",
+      "gearbox": "單速固定齒比",
+      "drive": "雙馬達全時四輪驅動",
+      "dimensions": "5,008 × 2,025 × 1,677 mm（車寬不含後視鏡）",
+      "wheelbase": "3,023 mm",
+      "checked": "2026-12-26",
+      "source": "https://www.bentleymotors.com/",
+      "sourceType": "Bentley Torcal 2028 年式台灣發表資料；標準版基本售價 1,068 萬元，S 車型套件價約另加 200 萬元，非獨立完整建議售價；性能規格參考 U-CAR 2026-12-16 報導",
+      "origin": "進口（英國品牌，海外生產）"
     }
   ]
 }
