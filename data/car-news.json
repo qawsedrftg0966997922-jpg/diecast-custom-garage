@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27 18:24（台灣時間）",
+  "updated": "2026-12-27 22:24（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -42,6 +42,20 @@
       "type": "電動車",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/5cf688928f853d2f84d4b6baa7ff0db1.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "新世代Corolla海外傳2027年亮相 低趴造型、1.5L油電對照現行Altis｜CARNEWS - 車訊網",
+      "title_zh": "新世代Corolla海外傳2027年亮相 低趴造型、1.5L油電對照現行Altis｜CARNEWS - 車訊網",
+      "summary": "新世代Corolla海外傳2027年亮相 低趴造型、1.5L油電對照現行Altis｜CARNEWS 車訊網",
+      "summary_zh": "新世代Corolla海外傳2027年亮相 低趴造型、1.5L油電對照現行Altis｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/949796",
+      "source": "www.carnews.com",
+      "date": "2026-12-21 11:11",
+      "brand": "綜合／其他",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/109a739164f7aed617614d3ab037ce9a.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
