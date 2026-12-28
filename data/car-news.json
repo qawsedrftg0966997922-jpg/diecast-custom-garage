@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 18:43（台灣時間）",
+  "updated": "2026-12-28 22:45（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -13,22 +13,8 @@
       "brand": "Bugatti",
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": ""
-    },
-    {
-      "title": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 - CARLINK鏈車網",
-      "title_zh": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 - CARLINK鏈車網",
-      "summary": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 CARLINK鏈車網",
-      "summary_zh": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 CARLINK鏈車網",
-      "link": "https://www.lian-car.com/article/43638-bugatti-hybrid-taiwan",
-      "source": "www.lian-car.com",
-      "date": "2026-12-28 10:25",
-      "brand": "Bugatti",
-      "type": "新車發表",
-      "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": "",
+      "image": "https://www.lian-car.com/uploads/202612/20261228111601-3cc475.webp",
+      "image_source": "新聞原文頁面圖片",
       "carryover": true
     },
     {
@@ -43,7 +29,8 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_SV_YG_1-1.jpg",
-      "image_source": "新聞原文頁面圖片"
+      "image_source": "新聞原文頁面圖片",
+      "carryover": true
     }
   ]
 }
