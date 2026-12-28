@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 22:45（台灣時間）",
+  "updated": "2026-12-29 06:28（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -14,8 +14,7 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.lian-car.com/uploads/202612/20261228111601-3cc475.webp",
-      "image_source": "新聞原文頁面圖片",
-      "carryover": true
+      "image_source": "新聞原文頁面圖片"
     },
     {
       "title": "Lamborghini Revuelto SV 日本首次公開亮相！綜效1065匹、限量1963輛，東京改裝車展預計可上車拍照｜CARNEWS - 車訊網",
@@ -29,8 +28,49 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_SV_YG_1-1.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "carryover": true
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "Toyota「\"3人座\"Century」受矚目！採用前後開啟的「滑門」＆\"雙門Coupe\"，以副駕駛座為主角的CENTURY Concept Model是什麼？ - Yahoo - 汽機車",
+      "title_zh": "Toyota「\"3人座\"Century」受矚目！採用前後開啟的「滑門」＆\"雙門Coupe\"，以副駕駛座為主角的CENTURY Concept Model是什麼？ - Yahoo - 汽機車",
+      "summary": "Toyota「\"3人座\"Century」受矚目！採用前後開啟的「滑門」＆\"雙門Coupe\"，以副駕駛座為主角的CENTURY Concept Model是什麼？ Yahoo - 汽機車",
+      "summary_zh": "Toyota「\"3人座\"Century」受矚目！採用前後開啟的「滑門」＆\"雙門Coupe\"，以副駕駛座為主角的CENTURY Concept Model是什麼？ Yahoo - 汽機車",
+      "link": "https://autos.yahoo.com.tw/news/toyota-3%E4%BA%BA%E5%BA%A7-century-%E5%8F%97%E7%9F%9A%E7%9B%AE-%E6%8E%A1%E7%94%A8%E5%89%8D%E5%BE%8C%E9%96%8B%E5%95%9F%E7%9A%84-090000276.html",
+      "source": "autos.yahoo.com.tw",
+      "date": "2026-12-27 17:00",
+      "brand": "Toyota",
+      "type": "概念車／原型車",
+      "status": "媒體報導／待官方核實",
+      "image": "https://s.yimg.com/lo/mysterio/api/6D2618E2F1BA11C69B1D840EEF5A8E5AEC3AA33D63584C13451097B53DEFE7B3/subgraphmysterio/resizefit_w2400_h1350;quality_80;format_webp/https:%2F%2Fmedia.zenfs.com%2Fen%2Ftwautos.carnews.com%2F6786bae31e5af2c6736c4fec272c9905.jpg_up.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "經銷端傳Honda現行Fit車系已出清完畢，小改款車型有望2027年1月初正式發表 - U-CAR",
+      "title_zh": "經銷端傳Honda現行Fit車系已出清完畢，小改款車型有望2027年1月初正式發表 - U-CAR",
+      "summary": "經銷端傳Honda現行Fit車系已出清完畢，小改款車型有望2027年1月初正式發表 U-CAR",
+      "summary_zh": "經銷端傳Honda現行Fit車系已出清完畢，小改款車型有望2027年1月初正式發表 U-CAR",
+      "link": "https://www.u-car.com.tw/headline.asp?headlineid=72898",
+      "source": "www.u-car.com.tw",
+      "date": "2026-12-27 11:23",
+      "brand": "Honda",
+      "type": "改款／更新",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90610.jpg",
+      "image_source": "新聞原文頁面圖片"
+    },
+    {
+      "title": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 - U-CAR試車",
+      "title_zh": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 - U-CAR試車",
+      "summary": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 U-CAR試車",
+      "summary_zh": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 U-CAR試車",
+      "link": "https://roadtest.u-car.com.tw/roadtest/article/90584",
+      "source": "roadtest.u-car.com.tw",
+      "date": "2026-12-24 18:54",
+      "brand": "Nissan",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/cartitleimage_90584.jpg",
+      "image_source": "新聞原文頁面圖片"
     }
   ]
 }
