@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 12:55（台灣時間）",
+  "updated": "2026-12-28 18:43（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -13,8 +13,23 @@
       "brand": "Bugatti",
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.lian-car.com/uploads/202612/20261228111601-3cc475.webp",
-      "image_source": "新聞原文頁面圖片"
+      "image": "",
+      "image_source": ""
+    },
+    {
+      "title": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 - CARLINK鏈車網",
+      "title_zh": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 - CARLINK鏈車網",
+      "summary": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 CARLINK鏈車網",
+      "summary_zh": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 CARLINK鏈車網",
+      "link": "https://www.lian-car.com/article/43638-bugatti-hybrid-taiwan",
+      "source": "www.lian-car.com",
+      "date": "2026-12-28 10:25",
+      "brand": "Bugatti",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": "",
+      "carryover": true
     },
     {
       "title": "Lamborghini Revuelto SV 日本首次公開亮相！綜效1065匹、限量1963輛，東京改裝車展預計可上車拍照｜CARNEWS - 車訊網",
@@ -28,20 +43,6 @@
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_SV_YG_1-1.jpg",
-      "image_source": "新聞原文頁面圖片"
-    },
-    {
-      "title": "Audi Nuvolari奪年度量產車設計獎！萬轉V8油電綜效1001匹、限量499輛，美國售價70萬美元起｜CARNEWS - 車訊網",
-      "title_zh": "Audi Nuvolari奪年度量產車設計獎！萬轉V8油電綜效1001匹、限量499輛，美國售價70萬美元起｜CARNEWS - 車訊網",
-      "summary": "Audi Nuvolari奪年度量產車設計獎！萬轉V8油電綜效1001匹、限量499輛，美國售價70萬美元起｜CARNEWS 車訊網",
-      "summary_zh": "Audi Nuvolari奪年度量產車設計獎！萬轉V8油電綜效1001匹、限量499輛，美國售價70萬美元起｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/958047",
-      "source": "www.carnews.com",
-      "date": "2026-12-27 05:36",
-      "brand": "Audi",
-      "type": "上市／價格",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_Audi_YG_nasi.jpg",
       "image_source": "新聞原文頁面圖片"
     }
   ]
