@@ -1,7 +1,32 @@
--- Exact MINI GT official product detail URLs verified by following each item from the official paginated catalog on 2026-12-29.
+-- Exact MINI GT official product detail URLs verified from official paginated catalog item links on 2026-12-29.
+-- Product numbers absent from the reviewed official pages are intentionally not fabricated.
 update public.dcg_model_catalog as c
 set source_url=v.source_url,updated_at=now()
 from (values
+('MGT01389','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2490'),
+('MGT01391','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2397'),
+('MGT01392','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2398'),
+('MGT01393','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2399'),
+('MGT01394','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2400'),
+('MGT01395','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2401'),
+('MGT01396','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2402'),
+('MGT01413','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2403'),
+('MGT01414','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2421'),
+('MGT01415','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2422'),
+('MGT01416','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2423'),
+('MGT01417','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2424'),
+('MGT01418','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2425'),
+('MGT01419','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2437'),
+('MGT01420','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2438'),
+('MGT01421','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2439'),
+('MGT01422','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2440'),
+('MGT01423','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2473'),
+('MGT01424','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2441'),
+('MGT01429','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2435'),
+('MGT01435','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2442'),
+('MGT01436','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2436'),
+('MGT01439','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2459'),
+('MGT01440','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2460'),
 ('MGT01441','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2461'),
 ('MGT01442','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2462'),
 ('MGT01443','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2474'),
