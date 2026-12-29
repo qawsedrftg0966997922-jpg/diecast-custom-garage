@@ -3363,6 +3363,31 @@
       "engineConfig": "直列四缸・渦輪增壓・柴油",
       "manufacturerModelCode": "FGB71EL6C",
       "grossVehicleWeight": "6,500 kg"
+    },
+    {
+      "id": "isuzu-lt134pl5-145t-bus-2026",
+      "brand": "ISUZU",
+      "model": "LT 14.5噸大型巴士底盤",
+      "trim": "LT134PL5｜14.5噸大巴底盤",
+      "price": "依車身打造及座位配置洽詢",
+      "priceValue": null,
+      "body": "大型巴士底盤",
+      "fuel": "柴油",
+      "engine": "7,790 c.c. 6HK1E5N 直列六缸渦輪柴油引擎",
+      "power": "240 PS / 2,400 rpm",
+      "torque": "706 Nm（約72 kg-m）/ 1,450 rpm",
+      "gearbox": "MZW6P 6速手排",
+      "drive": "後輪驅動",
+      "dimensions": "11,175 × 2,464 × 1,800 mm（底盤規格）",
+      "wheelbase": "5,700 mm",
+      "checked": "2026-12-29",
+      "source": "https://www.isuzu.com.tw/wp-content/uploads/2015/01/LT-BUS-specEN.pdf",
+      "sourceType": "ISUZU 官方 LT 巴士底盤規格 PDF；台灣官方現行車款頁仍列 LT 14.5噸大巴",
+      "origin": "台灣市場供應（官方車款頁列示）",
+      "notes": "台灣 ISUZU 官方車款頁目前仍列 LT 14.5噸大巴；可取得的詳細規格文件為 LT134PL5、Euro 5 版本（文件較早），實際現售批次排放規範及配備須向總代理確認，不將舊文件誤標為六期。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油",
+      "grossVehicleWeight": "14,500 kg",
+      "manufacturerModelCode": "LT134PL5"
     }
   ]
 }
