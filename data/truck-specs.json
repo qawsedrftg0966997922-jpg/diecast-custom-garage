@@ -22,7 +22,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/HILUX/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 HILUX 完整規配表；售價、尺寸、柴油動力及四輪傳動規格"
+      "sourceType": "TOYOTA TAIWAN 官方 HILUX 完整規配表；售價、尺寸、柴油動力及四輪傳動規格",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "cmc-zinger-pickup",
@@ -43,7 +44,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mitsubishi-motors.com.tw/zingerpickup",
       "sourceType": "中華三菱 ZINGER PICKUP 官方規格配備表；尺寸依三開／晶鑽型",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "cmc-j-space-van",
@@ -64,7 +66,8 @@
       "checked": "2026-12-22",
       "source": "https://cmc.mitsubishi-motors.com.tw/cmcpublished/download/J%20SPACE%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8A20250312.pdf",
       "sourceType": "中華汽車 J SPACE 官方手冊規格表；廂型車尺寸",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・自然進氣"
     },
     {
       "id": "cmc-j-space-pickup",
@@ -85,7 +88,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/gallery/CMC/J%20Space%E8%B2%A8%E8%BB%8A/7211/spec",
       "sourceType": "U-CAR 台灣 J SPACE 貨車各底盤／木床編成規格",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・自然進氣"
     },
     {
       "id": "cmc-e300-van",
@@ -106,7 +110,8 @@
       "checked": "2026-12-22",
       "source": "https://www.china-motor.com.tw/E300",
       "sourceType": "中華汽車官方規格配備表",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "電動馬達"
     },
     {
       "id": "cmc-e300-truck",
@@ -127,7 +132,8 @@
       "checked": "2026-12-22",
       "source": "https://www.china-motor.com.tw/E300",
       "sourceType": "中華汽車官方規格配備表",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "電動馬達"
     },
     {
       "id": "cmc-delica-van",
@@ -148,7 +154,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mitsubishi-motors.com.tw/delica",
       "sourceType": "中華三菱 DELICA 廂型車官方規格配備表",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "cmc-delica-truck",
@@ -169,7 +176,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mitsubishi-motors.com.tw/delicapu",
       "sourceType": "中華三菱 DELICA 貨車官方規格配備表；貨床尺寸依編成",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "cmc-et35-vr34t",
@@ -190,7 +198,8 @@
       "checked": "2026-12-22",
       "source": "https://www.china-motor.com.tw/et35",
       "sourceType": "中華汽車官方車型頁；售價與產地參考 U-CAR",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "單馬達純電動"
     },
     {
       "id": "cmc-et35-vr38t",
@@ -211,7 +220,8 @@
       "checked": "2026-12-22",
       "source": "https://www.china-motor.com.tw/et35",
       "sourceType": "中華汽車官方車型頁；售價與產地參考 U-CAR",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "單馬達純電動"
     },
     {
       "id": "cmc-et35-vr34w",
@@ -232,7 +242,8 @@
       "checked": "2026-12-22",
       "source": "https://www.china-motor.com.tw/et35",
       "sourceType": "中華汽車官方車型頁；售價與產地參考 U-CAR",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "單馬達純電動"
     },
     {
       "id": "cmc-et35-vr38w",
@@ -253,7 +264,8 @@
       "checked": "2026-12-22",
       "source": "https://www.china-motor.com.tw/et35",
       "sourceType": "中華汽車官方車型頁；售價與產地參考 U-CAR",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "單馬達純電動"
     },
     {
       "id": "kia-kaon",
@@ -274,7 +286,8 @@
       "checked": "2026-12-22",
       "source": "https://www.kia.com/tw/showroom/kaon/specification.html",
       "sourceType": "Kia Taiwan KAON 貨卡官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "id": "suzuki-carry",
@@ -295,7 +308,8 @@
       "checked": "2026-12-22",
       "source": "https://www.taiwansuzuki.com.tw/uploads/car_list/174133915022.pdf",
       "sourceType": "台灣 SUZUKI CARRY 官方規格配備表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待原廠資料確認"
     },
     {
       "brand": "Hyundai",
@@ -317,7 +331,8 @@
       "price": "77.8",
       "priceValue": 77.8,
       "gearbox": "6 速手排",
-      "notes": "建議售價 77.8 萬元；單廂可加價 2.5 萬元選配原廠木床。"
+      "notes": "建議售價 77.8 萬元；單廂可加價 2.5 萬元選配原廠木床。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Hyundai",
@@ -339,7 +354,8 @@
       "price": "81.8",
       "priceValue": 81.8,
       "gearbox": "5 速手自排",
-      "notes": "建議售價 81.8 萬元；5 速手自排車型配備定速系統；可加價 2.5 萬元選配原廠木床。"
+      "notes": "建議售價 81.8 萬元；5 速手自排車型配備定速系統；可加價 2.5 萬元選配原廠木床。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Hyundai",
@@ -361,7 +377,8 @@
       "price": "83.8",
       "priceValue": 83.8,
       "gearbox": "5 速手自排",
-      "notes": "建議售價 83.8 萬元；5 速手自排車型配備定速系統；可加價 2.5 萬元選配原廠木床。"
+      "notes": "建議售價 83.8 萬元；5 速手自排車型配備定速系統；可加價 2.5 萬元選配原廠木床。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Hyundai",
@@ -383,7 +400,8 @@
       "price": "98.8",
       "priceValue": 98.8,
       "gearbox": "5 速手自排",
-      "notes": "建議售價 98.8 萬元；六人座雙廂設定；5 速手自排車型配備定速系統。"
+      "notes": "建議售價 98.8 萬元；六人座雙廂設定；5 速手自排車型配備定速系統。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "toyota-town-ace-van-2seat-mt-2026",
@@ -404,7 +422,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACEVAN/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-van-5seat-mt-2026",
@@ -425,7 +444,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACEVAN/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-van-5seat-at-2026",
@@ -446,7 +466,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACEVAN/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-van-5seat-at-tss-2026",
@@ -467,7 +488,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACEVAN/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 廂型車完整規配表；價格、座位、車重、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-truck-iron-bed-mt-2026",
@@ -488,7 +510,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACE/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-truck-wood-bed-mt-2026",
@@ -509,7 +532,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACE/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-truck-wood-bed-at-2026",
@@ -530,7 +554,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACE/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "toyota-town-ace-truck-wood-bed-at-tss-2026",
@@ -551,7 +576,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/TOWNACE/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 TOWN ACE 貨卡完整規配表；價格、車身尺寸、載重及動力",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "hyundai-tucson-l-glt-b-gas-2026",
@@ -572,7 +598,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/customize/tucson-l-glt-b",
       "origin": "國產（台灣生產）",
-      "sourceType": "Hyundai Taiwan 官方 TUCSON L 客製頁；售價、汽油動力與車型"
+      "sourceType": "Hyundai Taiwan 官方 TUCSON L 客製頁；售價、汽油動力與車型",
+      "engineConfig": "直列四缸・渦輪增壓"
     },
     {
       "id": "kia-k2500-2027-2wd-single-auto",
@@ -595,7 +622,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "3 人"
+      "seats": "3 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-2wd-single-manual",
@@ -618,7 +646,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "3 人"
+      "seats": "3 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-2wd-king-auto",
@@ -641,7 +670,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "3 人"
+      "seats": "3 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-2wd-king-manual",
@@ -664,7 +694,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "3 人"
+      "seats": "3 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-2wd-double-auto",
@@ -687,7 +718,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "6 人"
+      "seats": "6 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-2wd-double-manual",
@@ -710,7 +742,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "6 人"
+      "seats": "6 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-4wd-single-manual",
@@ -733,7 +766,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "3 人"
+      "seats": "3 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-k2500-2027-4wd-double-manual",
@@ -756,7 +790,8 @@
       "sourceType": "Kia Taiwan 官方 K2500 2026/11 規格表；售價依台灣森那美起亞 2026/12 車款價格資訊",
       "origin": "進口（韓國生產）",
       "status": "正式在售（27年式）",
-      "seats": "6 人"
+      "seats": "6 人",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Ford",
@@ -779,7 +814,8 @@
       "trim": "3.0 V6 Wildtrak（27年式）",
       "price": "179.8 萬元",
       "priceValue": 179.8,
-      "notes": "最大拖曳能力 3,500 kg；最大涉水深度 800 mm。"
+      "notes": "最大拖曳能力 3,500 kg；最大涉水深度 800 mm。",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Ford",
@@ -802,7 +838,8 @@
       "trim": "3.0 V6 EcoBoost Raptor（27年式）",
       "price": "208.8 萬元",
       "priceValue": 208.8,
-      "notes": "FOX 2.5 吋 Live Valve 避震器；最大涉水深度 850 mm。"
+      "notes": "FOX 2.5 吋 Live Valve 避震器；最大涉水深度 850 mm。",
+      "engineConfig": "汽缸配置待原廠資料確認"
     },
     {
       "id": "fuso-canter-2026",
@@ -824,7 +861,8 @@
       "source": "https://fuso.tw/wp-content/uploads/2026/11/2026_Canter%E5%9E%8B%E9%8C%84.pdf",
       "sourceType": "FUSO Taiwan 2026 Canter 官方型錄；官方車系頁",
       "origin": "進口（日本生產）",
-      "notes": "總重涵蓋 5–8.55 噸級；5 噸級採 150 PS／400 Nm，較高噸級可達 175 PS／430 Nm。依實際底盤型號確認細部尺寸與配備。"
+      "notes": "總重涵蓋 5–8.55 噸級；5 噸級採 150 PS／400 Nm，較高噸級可達 175 PS／430 Nm。依實際底盤型號確認細部尺寸與配備。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "fuso-ecanter-2026",
@@ -846,7 +884,8 @@
       "source": "https://fuso.tw/ecanter/",
       "sourceType": "FUSO Taiwan eCanter 官方車系頁及 2025 官方型錄",
       "origin": "進口（日本生產）",
-      "notes": "提供 5 噸與 8.55 噸級；電池容量依底盤配置選擇 S／M／L。實際供應車型依台灣市場及經銷商確認。"
+      "notes": "提供 5 噸與 8.55 噸級；電池容量依底盤配置選擇 S／M／L。實際供應車型依台灣市場及經銷商確認。",
+      "engineConfig": "三相永磁同步電動馬達"
     },
     {
       "id": "fuso-super-great-2026",
@@ -868,7 +907,8 @@
       "source": "https://fuso.tw/super-great-tractor-unit/",
       "sourceType": "FUSO Taiwan Super Great 官方規格頁及型錄",
       "origin": "進口（日本生產）",
-      "notes": "總重級距 21.5–46 噸；官方資料列出 394 PS／2,000 Nm 與 455 PS／2,200 Nm 等動力版本，車身尺寸及驅動型式依底盤型號而異。"
+      "notes": "總重級距 21.5–46 噸；官方資料列出 394 PS／2,000 Nm 與 455 PS／2,200 Nm 等動力版本，車身尺寸及驅動型式依底盤型號而異。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "DAF",
@@ -890,7 +930,8 @@
       "priceValue": null,
       "power": "530 PS",
       "torque": "275.5 kg-m",
-      "drive": "4×2 後軸驅動"
+      "drive": "4×2 後軸驅動",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "DAF",
@@ -912,7 +953,8 @@
       "priceValue": null,
       "power": "480 PS",
       "torque": "255 kg-m",
-      "drive": "6×2 後雙軸配置（舉中軸）"
+      "drive": "6×2 後雙軸配置（舉中軸）",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "DAF",
@@ -934,7 +976,8 @@
       "priceValue": null,
       "power": "480 PS",
       "torque": "255 kg-m",
-      "drive": "6×2 後雙軸配置（舉後軸）"
+      "drive": "6×2 後雙軸配置（舉後軸）",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "id": "dfsk-a380-winmax-2026",
@@ -956,7 +999,8 @@
       "source": "https://www.dfsk.com.tw/news/detail/372",
       "sourceType": "DFSK 台灣官方車型資訊及 U-CAR 規格資料",
       "origin": "國產（台灣製造）",
-      "notes": "建議售價 65.8 萬元；雙側滑門、後尾門，最大載重 1,240 kg。"
+      "notes": "建議售價 65.8 萬元；雙側滑門、後尾門，最大載重 1,240 kg。",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "dfsk-golden-win-2026",
@@ -978,7 +1022,8 @@
       "source": "https://www.dfsk.com.tw/news/detail/345",
       "sourceType": "DFSK 台灣官方車型資訊及 U-CAR 規格資料",
       "origin": "國產（台灣製造）",
-      "notes": "建議售價 49.8 萬元；貨台 2,900 × 1,540 mm，最大載重 1,342 kg。促銷及汰舊換新價另計。"
+      "notes": "建議售價 49.8 萬元；貨台 2,900 × 1,540 mm，最大載重 1,342 kg。促銷及汰舊換新價另計。",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "id": "dfsk-big-win-2026",
@@ -1000,7 +1045,8 @@
       "source": "https://www.dfsk.com.tw/news/detail/213",
       "sourceType": "DFSK 台灣官方上市公告及車型資訊",
       "origin": "國產（台灣製造）",
-      "notes": "建議售價 63.8 萬元；雙廂四人座、後座中央空調，最大載重 1,270 kg。"
+      "notes": "建議售價 63.8 萬元；雙廂四人座、後座中央空調，最大載重 1,270 kg。",
+      "engineConfig": "直列四缸・自然進氣・汽油"
     },
     {
       "brand": "ISUZU",
@@ -1022,7 +1068,8 @@
       "source": "https://www.isuzu.com.tw/n-4/?car_type=nlr51",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "台灣總代理現行 N 系列；NLR、NMR 動力 150 PS／38.3 kg-m。"
+      "notes": "台灣總代理現行 N 系列；NLR、NMR 動力 150 PS／38.3 kg-m。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1044,7 +1091,8 @@
       "source": "https://www.isuzu.com.tw/n-4/?car_type=nlr51",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "以 NLR 5 噸底盤打造，提供 11 呎中軸及 14 呎長軸冷藏／冷凍車。"
+      "notes": "以 NLR 5 噸底盤打造，提供 11 呎中軸及 14 呎長軸冷藏／冷凍車。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1066,7 +1114,8 @@
       "source": "https://www.isuzu.com.tw/n-4/?car_type=nlr51",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "台灣總代理提供框式木床完成車。"
+      "notes": "台灣總代理提供框式木床完成車。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1088,7 +1137,8 @@
       "source": "https://www.isuzu.com.tw/n-4/?car_type=nmr65",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "N 系列官方資料列示 NLR／NMR 共用 4JJ1 動力。"
+      "notes": "N 系列官方資料列示 NLR／NMR 共用 4JJ1 動力。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1110,7 +1160,8 @@
       "source": "https://www.isuzu.com.tw/n-4/?car_type=npr75",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "NPR75 動力採 4HK1E6C-C，官方列示 190 PS／52 kg-m。"
+      "notes": "NPR75 動力採 4HK1E6C-C，官方列示 190 PS／52 kg-m。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1132,7 +1183,8 @@
       "source": "https://www.isuzu.com.tw/n-4/?car_type=nqr90",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "NQR 系列官方動力資料列示 190 PS／52 kg-m；全氣壓煞車。"
+      "notes": "NQR 系列官方動力資料列示 190 PS／52 kg-m；全氣壓煞車。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1154,7 +1206,8 @@
       "source": "https://www.isuzu.com.tw/f-series/?car_type=frr11",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "官方 F 系列資料：11 噸最大 240 PS／78 kg-m。"
+      "notes": "官方 F 系列資料：11 噸最大 240 PS／78 kg-m。",
+      "engineConfig": "直列四缸・雙渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1176,7 +1229,8 @@
       "source": "https://www.isuzu.com.tw/f-series/?car_type=fvr15",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "官方 F 系列資料：15 噸最大 240 PS／78 kg-m。"
+      "notes": "官方 F 系列資料：15 噸最大 240 PS／78 kg-m。",
+      "engineConfig": "直列四缸・雙渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1198,7 +1252,8 @@
       "source": "https://www.isuzu.com.tw/f-series/?car_type=fvr18.5",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "官方 F 系列資料：18.5 噸最大 275 PS／100 kg-m；自排車型採 Allison 變速箱。"
+      "notes": "官方 F 系列資料：18.5 噸最大 275 PS／100 kg-m；自排車型採 Allison 變速箱。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "ISUZU",
@@ -1220,7 +1275,8 @@
       "source": "https://www.isuzu.com.tw/nqr-bus/?car_type=nqr85",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣組裝（依車型）",
-      "notes": "台灣總代理現行 Bus Series 車型；動力細項待原廠巴士規格表核對。"
+      "notes": "台灣總代理現行 Bus Series 車型；動力細項待原廠巴士規格表核對。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1242,7 +1298,8 @@
       "source": "https://www.hino.com.tw/car.aspx?1=",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "總重 3,490 kg；官方提供底盤車及框式完成車，短軸與長軸可選。"
+      "notes": "總重 3,490 kg；官方提供底盤車及框式完成車，短軸與長軸可選。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1264,7 +1321,8 @@
       "source": "https://www.hino.com.tw/products/300at-6",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 300 系列 6.5 噸自排規格，提供三種軸距。"
+      "notes": "官方 300 系列 6.5 噸自排規格，提供三種軸距。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1286,7 +1344,8 @@
       "source": "https://www.hino.com.tw/car.aspx?25=",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方型錄列示 10.4 噸與 11 噸底盤，240 PS／81 kg-m。"
+      "notes": "官方型錄列示 10.4 噸與 11 噸底盤，240 PS／81 kg-m。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1308,7 +1367,8 @@
       "source": "https://www.hino.com.tw/car.aspx?28=",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 700 系列 4×2 曳引車型錄資料；聯結總重 35 噸。"
+      "notes": "官方 700 系列 4×2 曳引車型錄資料；聯結總重 35 噸。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1330,7 +1390,8 @@
       "source": "https://www.hino.com.tw/car.aspx?8=",
       "sourceType": "台灣總代理官方車型頁／規格資料",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "另有不同總重及軸距規格，依車型確認；本筆整理官方頁列示的曳引車產品群。"
+      "notes": "另有不同總重及軸距規格，依車型確認；本筆整理官方頁列示的曳引車產品群。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1352,7 +1413,8 @@
       "source": "https://www.hino.com.tw/car.aspx?23=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 300 系列 5–8 噸產品線；N04C 4,009 c.c. 動力。"
+      "notes": "官方 300 系列 5–8 噸產品線；N04C 4,009 c.c. 動力。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1374,7 +1436,8 @@
       "source": "https://www.hino.com.tw/car.aspx?23=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方規格列示 7.4 噸短／長軸。"
+      "notes": "官方規格列示 7.4 噸短／長軸。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1396,7 +1459,8 @@
       "source": "https://www.hino.com.tw/car.aspx?23=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方規格列示 7.5 噸寬座艙自排。"
+      "notes": "官方規格列示 7.5 噸寬座艙自排。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1418,7 +1482,8 @@
       "source": "https://www.hino.com.tw/car.aspx?23=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "300 系列官方涵蓋 8 噸級；寬座艙手排可選 180 PS／47.9 kg-m。"
+      "notes": "300 系列官方涵蓋 8 噸級；寬座艙手排可選 180 PS／47.9 kg-m。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1440,7 +1505,8 @@
       "source": "https://www.hino.com.tw/car.aspx?27=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 500 系列 15.5／17 噸規格，J08E-WS 動力 280 PS／84 kg-m。"
+      "notes": "官方 500 系列 15.5／17 噸規格，J08E-WS 動力 280 PS／84 kg-m。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1462,7 +1528,8 @@
       "source": "https://www.hino.com.tw/car.aspx?27=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 500 系列 15.5／17 噸規格，J08E-WS 動力 280 PS／84 kg-m。"
+      "notes": "官方 500 系列 15.5／17 噸規格，J08E-WS 動力 280 PS／84 kg-m。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1484,7 +1551,8 @@
       "source": "https://www.hino.com.tw/car.aspx?26=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 700 系列 6×2 大貨車，總重級距約 26 噸。"
+      "notes": "官方 700 系列 6×2 大貨車，總重級距約 26 噸。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1506,7 +1574,8 @@
       "source": "https://www.hino.com.tw/car.aspx?29=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 700 系列 6×4 大貨車及特種底盤產品。"
+      "notes": "官方 700 系列 6×4 大貨車及特種底盤產品。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1528,7 +1597,8 @@
       "source": "https://www.hino.com.tw/car.aspx?29=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 6×4 砂石車型錄列示 A09C-VN 360 PS／160 kg-m。"
+      "notes": "官方 6×4 砂石車型錄列示 A09C-VN 360 PS／160 kg-m。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1550,7 +1620,8 @@
       "source": "https://www.hino.com.tw/car.aspx?29=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方 700 系列列有 6×4 混凝土攪拌車用途；引擎依底盤型號確認。"
+      "notes": "官方 700 系列列有 6×4 混凝土攪拌車用途；引擎依底盤型號確認。",
+      "engineConfig": "汽缸配置待原廠資料確認"
     },
     {
       "brand": "Toyota",
@@ -1572,7 +1643,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?3=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "2026 年式上掀式尾門版本；車輛總重 3,300 kg。"
+      "notes": "2026 年式上掀式尾門版本；車輛總重 3,300 kg。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -1594,7 +1666,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?3=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "2026 年式對開式尾門版本；車輛總重 3,300 kg。"
+      "notes": "2026 年式對開式尾門版本；車輛總重 3,300 kg。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -1616,7 +1689,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?4=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "福祉車型提供輪椅乘客位置，乘員配置依核定型式。"
+      "notes": "福祉車型提供輪椅乘客位置，乘員配置依核定型式。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -1638,7 +1712,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?4=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "2026 年 3 月 27 日新增上市，兼顧載客與行李承載。"
+      "notes": "2026 年 3 月 27 日新增上市，兼顧載客與行李承載。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -1660,7 +1735,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?4=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "觀光型座位配置。"
+      "notes": "觀光型座位配置。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -1682,7 +1758,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?4=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "觀光型座位配置。"
+      "notes": "觀光型座位配置。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -1704,7 +1781,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?4=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "觀光型座位配置。"
+      "notes": "觀光型座位配置。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1726,7 +1804,8 @@
       "source": "https://www.hino.com.tw/car.aspx?6=",
       "sourceType": "HINO Taiwan 官方 300 系列 Hybrid 規格頁及 2026 規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "201V 鎳氫電池；油電馬達 35 kW／420 Nm，具怠速熄火功能。"
+      "notes": "201V 鎳氫電池；油電馬達 35 kW／420 Nm，具怠速熄火功能。",
+      "engineConfig": "電動馬達"
     },
     {
       "brand": "HINO",
@@ -1748,7 +1827,8 @@
       "source": "https://www.hino.com.tw/car.aspx?6=",
       "sourceType": "HINO Taiwan 官方 300 系列 Hybrid 規格頁及 2026 規格表",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "201V 鎳氫電池；油電馬達 35 kW／420 Nm，提供不同軸距配置。"
+      "notes": "201V 鎳氫電池；油電馬達 35 kW／420 Nm，提供不同軸距配置。",
+      "engineConfig": "電動馬達"
     },
     {
       "brand": "HINO",
@@ -1770,7 +1850,8 @@
       "source": "https://www.hino.com.tw/car.aspx?23=",
       "sourceType": "HINO Taiwan 官方 300 系列車型頁及完成車資訊",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "官方車系列有 5 噸木床貨斗完成車，實際車體尺寸依木床與底盤配置確認。"
+      "notes": "官方車系列有 5 噸木床貨斗完成車，實際車體尺寸依木床與底盤配置確認。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1792,7 +1873,8 @@
       "source": "https://www.hino.com.tw/sitemap.aspx",
       "sourceType": "HINO Taiwan 官方車款目錄及 500 系列規格資料",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "HINO 官方 500 系列產品目錄明列 17 噸鋁合金鷗翼大貨車；動力依 17 噸 J08E 車系規格。"
+      "notes": "HINO 官方 500 系列產品目錄明列 17 噸鋁合金鷗翼大貨車；動力依 17 噸 J08E 車系規格。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1814,7 +1896,8 @@
       "source": "https://www.hino.com.tw/car.aspx?13=",
       "sourceType": "HINO Taiwan 官方 RK 大客車規格頁",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "車輛總重 14.5 噸；完成車身、座位及用途依車體打造核定。"
+      "notes": "車輛總重 14.5 噸；完成車身、座位及用途依車體打造核定。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1836,7 +1919,8 @@
       "source": "https://www.hino.com.tw/car.aspx?16=",
       "sourceType": "HINO Taiwan 官方 RM 360P 大客車規格頁",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "車輛總重 18 噸；空氣懸吊，依車身打造用途核定。"
+      "notes": "車輛總重 18 噸；空氣懸吊，依車身打造用途核定。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "HINO",
@@ -1858,7 +1942,8 @@
       "source": "https://www.hino.com.tw/car.aspx?16=",
       "sourceType": "HINO Taiwan 官方 RM 360P 大客車規格頁",
       "origin": "台灣市場供應（產地依車型確認）",
-      "notes": "車輛總重 18 噸；自排版本配置 ZF 6AP1720B，空氣懸吊。"
+      "notes": "車輛總重 18 噸；自排版本配置 ZF 6AP1720B，空氣懸吊。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油"
     },
     {
       "brand": "Volvo Trucks",
@@ -1878,7 +1963,8 @@
       "model": "FH Aero",
       "trim": "62T 540 Air Pusher 曳引車",
       "power": "540 hp",
-      "drive": "6×2（Pusher）"
+      "drive": "6×2（Pusher）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -1898,7 +1984,8 @@
       "model": "FH Aero",
       "trim": "62T 540 Air Tag 曳引車",
       "power": "540 hp",
-      "drive": "6×2（Tag）"
+      "drive": "6×2（Tag）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -1918,7 +2005,8 @@
       "model": "FH Aero",
       "trim": "62R 540 AirTag 曳引／大貨車底盤",
       "power": "540 hp",
-      "drive": "6×2（AirTag）"
+      "drive": "6×2（AirTag）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -1938,7 +2026,8 @@
       "model": "FM",
       "trim": "42T 380 Air 曳引車",
       "power": "380 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -1958,7 +2047,8 @@
       "model": "FM",
       "trim": "42T 380 Leaf 曳引車",
       "power": "380 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -1978,7 +2068,8 @@
       "model": "FM",
       "trim": "42T 420 Air 曳引車",
       "power": "420 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -1998,7 +2089,8 @@
       "model": "FM",
       "trim": "42T 460 Leaf 曳引車",
       "power": "460 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2018,7 +2110,8 @@
       "model": "FM",
       "trim": "42T 500 Air 曳引車",
       "power": "500 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2038,7 +2131,8 @@
       "model": "FM",
       "trim": "62R 420 AirTag 曳引／大貨車底盤",
       "power": "420 hp",
-      "drive": "6×2"
+      "drive": "6×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2058,7 +2152,8 @@
       "model": "FM",
       "trim": "62R 500 AirTag 曳引／大貨車底盤",
       "power": "500 hp",
-      "drive": "6×2"
+      "drive": "6×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2078,7 +2173,8 @@
       "model": "FM",
       "trim": "62T 420 Air Pusher 曳引車",
       "power": "420 hp",
-      "drive": "6×2（Pusher）"
+      "drive": "6×2（Pusher）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2098,7 +2194,8 @@
       "model": "FM",
       "trim": "62T 500 Air Pusher 曳引車",
       "power": "500 hp",
-      "drive": "6×2（Pusher）"
+      "drive": "6×2（Pusher）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2118,7 +2215,8 @@
       "model": "FM",
       "trim": "62T 500 Air Tag 曳引車",
       "power": "500 hp",
-      "drive": "6×2（Tag）"
+      "drive": "6×2（Tag）",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2138,7 +2236,8 @@
       "model": "FM",
       "trim": "64R 420 Leaf 大貨車底盤",
       "power": "420 hp",
-      "drive": "6×4"
+      "drive": "6×4",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2158,7 +2257,8 @@
       "model": "FM",
       "trim": "64R 500 Leaf 曳引／大貨車底盤",
       "power": "500 hp",
-      "drive": "6×4"
+      "drive": "6×4",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2178,7 +2278,8 @@
       "model": "FM",
       "trim": "82R 500 AirTag 大貨車底盤（30噸）",
       "power": "500 hp",
-      "drive": "8×2"
+      "drive": "8×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2198,7 +2299,8 @@
       "model": "FM",
       "trim": "82R 500 AirTag 大貨車底盤（32噸）",
       "power": "500 hp",
-      "drive": "8×2"
+      "drive": "8×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2218,7 +2320,8 @@
       "model": "FL",
       "trim": "42R 320 Air 中型卡車",
       "power": "320 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "brand": "Volvo Trucks",
@@ -2238,7 +2341,8 @@
       "model": "FL",
       "trim": "42R 320 Leaf 中型卡車",
       "power": "320 hp",
-      "drive": "4×2"
+      "drive": "4×2",
+      "engineConfig": "柴油引擎（汽缸配置待確認）"
     },
     {
       "id": "scania-p430-b6x4nz-xt-2027",
@@ -2258,7 +2362,8 @@
       "checked": "2026-12-29",
       "source": "https://www.scania.com/tw/zh/home/about-scania/newsroom/news/latest/2027-scania-super.html",
       "origin": "進口（Scania 台灣導入）",
-      "sourceType": "Scania 台灣 2026-05-29 官方上市資訊：2027 年式 Super 11 公升車系、430 hp 動力及首波 XT P430 B6X4NZ 工程車；未公開之價格、扭力與尺寸不臆測"
+      "sourceType": "Scania 台灣 2026-05-29 官方上市資訊：2027 年式 Super 11 公升車系、430 hp 動力及首波 XT P430 B6X4NZ 工程車；未公開之價格、扭力與尺寸不臆測",
+      "engineConfig": "直列五缸・渦輪增壓・柴油"
     }
   ]
 }
