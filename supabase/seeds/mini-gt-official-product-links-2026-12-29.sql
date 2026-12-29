@@ -53,6 +53,9 @@ from (values
 ('MGT01388-R','https://minigt.tsm-models.com/index.php?action=product-detail&id=2479'),
 ('MGT01253','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2480'),
 ('MGT01255','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2481'),
+('MGT00921','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2426'),
+('MGT00929','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2427'),
+('MGT01313','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2428'),
 ('MGT01188','https://minigt.tsm-models.com/index.php?action=product-detail&id=2457'),
 ('MGT01349','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2467'),
 ('MGT01359','https://minigt.tsm-models.com/index.php?action=product-detail&id=2468')
