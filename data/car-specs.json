@@ -2982,10 +2982,11 @@
       "drive": "四輪驅動",
       "dimensions": "4,882 × 1,894 × 1,950 mm",
       "wheelbase": "3,008 mm",
-      "checked": "2026-12-22",
-      "source": "https://www.jeep.com/content/dam/cross-regional/stellantis/jeep/asean/taiwan/zh_tw/spec-sheet/2026/202610%20Jeep%20Wrangler%20SP%E8%A6%8F%E6%A0%BC%E9%85%8D%E5%82%99%E8%A1%A8.pdf",
-      "sourceType": "Jeep Taiwan 2026 Wrangler Sahara SP 官方規格表；85 週年車款車身基礎",
-      "origin": "進口（海外生產）"
+      "checked": "2026-12-29",
+      "source": "https://www.media.stellantis.com/as-en/jeep/press/two-icons-one-legacy-jeep-introduces-wrangler-85th-anniversary-and-whitecap-limited-editions-in-taiwan",
+      "sourceType": "Stellantis／Jeep 官方 2026/11/12 台灣限量版上市公告；動力、售價、限量數及專屬配備；車身尺寸沿用 Jeep Taiwan 2026 官方規格表",
+      "origin": "進口（海外生產）",
+      "notes": "限量20輛；Whitecap白色三片式硬頂、白色水箱護罩、18吋輪圈、McKinley皮椅；標配YAKIMA HD Bar車頂架；Selec-Trac Active On-Demand 4x4、Trac-Lok後差速器；離地高242 mm、涉水深度762 mm。"
     },
     {
       "id": "jeep-wrangler-rubicon-85th",
@@ -3003,10 +3004,11 @@
       "drive": "四輪驅動",
       "dimensions": "4,882 × 1,931 × 1,950 mm",
       "wheelbase": "3,008 mm",
-      "checked": "2026-12-22",
-      "source": "https://www.jeep.com/content/dam/cross-regional/stellantis/jeep/asean/taiwan/zh_tw/spec-sheet/2026/202610%20Jeep%20Wrangler%20SP%E8%A6%8F%E6%A0%BC%E9%85%8D%E5%82%99%E8%A1%A8.pdf",
-      "sourceType": "Jeep Taiwan 2026 Wrangler Rubicon SP 官方規格表；85 週年車款車身基礎",
-      "origin": "進口（海外生產）"
+      "checked": "2026-12-29",
+      "source": "https://www.media.stellantis.com/as-en/jeep/press/two-icons-one-legacy-jeep-introduces-wrangler-85th-anniversary-and-whitecap-limited-editions-in-taiwan",
+      "sourceType": "Stellantis／Jeep 官方 2026/11/12 台灣限量版上市公告；動力、售價、限量數及專屬配備；車身尺寸沿用 Jeep Taiwan 2026 官方規格表",
+      "origin": "進口（海外生產）",
+      "notes": "限量20輛；85週年專屬復古格紋座椅、Maya Gold縫線、專屬銘牌、17吋輪圈；Rock-Trac Active On-Demand 4x4、4:1低速檔、Tru-Lok電子差速器鎖定及可斷開式前防傾桿；離地高252 mm。"
     },
     {
       "id": "jaguar-fpace",
@@ -10266,9 +10268,9 @@
       "wheelbase": "2,665 mm",
       "checked": "2026-12-29",
       "source": "https://new.nissan.com.tw/nissan/cars/qashqai",
-      "sourceType": "Nissan Taiwan 官方車款規格頁；2026/12/28 正式上市公告，建議售價 124.9 萬元",
+      "sourceType": "Nissan Taiwan 官方 QASHQAI 車款規格頁（動力、馬力、扭力、尺寸、油耗）；2026/12/28 官方上市新聞稿（售價及配備）",
       "origin": "進口（海外生產）",
-      "notes": "正式上市車型。WLTC 平均油耗 22.5 km/L；Sport 模式 0–100 km/h 7.6 秒。實際能源效率以能源署公告為準。"
+      "notes": "2026/12/28正式上市，建議售價124.9萬元。第三代e-POWER：1.5L ZR15DDTe專用發電引擎，馬達直接驅動車輪；馬達扭力Standard 31.7 kg-m／Sport 33.6 kg-m（原廠另標示330 Nm）；馬達馬力190／205 PS，WLTC平均油耗22.5 km/L。配備ProPILOT、ICC全速域跟車、LKA車道維持、3D AVM 360度環景與BOSE音響。"
     },
     {
       "id": "bentley-torcal-2028-standard",
