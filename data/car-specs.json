@@ -10957,7 +10957,7 @@
       "checked": "2026-12-29",
       "source": "https://www.mitsubishi-motors.com.tw/xforce",
       "sourceType": "中華三菱官方 XFORCE 車型規格表；售價依台灣上市價格公告",
-      "origin": "國產（台灣生產）",
+      "origin": "國產（中華汽車楊梅廠生產）",
       "status": "正式在售"
     },
     {
@@ -10979,7 +10979,7 @@
       "checked": "2026-12-29",
       "source": "https://www.mitsubishi-motors.com.tw/xforce",
       "sourceType": "中華三菱官方 XFORCE 車型規格表；售價依台灣上市價格公告",
-      "origin": "國產（台灣生產）",
+      "origin": "國產（中華汽車楊梅廠生產）",
       "status": "正式在售"
     },
     {
@@ -11001,7 +11001,7 @@
       "checked": "2026-12-29",
       "source": "https://www.mitsubishi-motors.com.tw/xforce",
       "sourceType": "中華三菱官方 XFORCE 車型規格表；售價依台灣上市價格公告",
-      "origin": "國產（台灣生產）",
+      "origin": "國產（中華汽車楊梅廠生產）",
       "status": "正式在售"
     },
     {
@@ -11093,7 +11093,7 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行車型資料；實際接單狀態建議向原廠確認"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
     },
     {
       "id": "luxgen-urx-neo-blackplus",
@@ -11115,7 +11115,7 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行車型資料；實際接單狀態建議向原廠確認"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
     },
     {
       "id": "luxgen-urx-neo-7lifestyle",
@@ -11137,7 +11137,7 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行車型資料；實際接單狀態建議向原廠確認"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
     },
     {
       "id": "luxgen-urx-neo-7lifestyleplus",
@@ -11159,51 +11159,7 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行車型資料；實際接單狀態建議向原廠確認"
-    },
-    {
-      "id": "luxgen-u6-neo-vision",
-      "brand": "Luxgen",
-      "model": "U6 NEO",
-      "trim": "環景勁化版",
-      "price": "75.9 萬元",
-      "priceValue": 75.9,
-      "body": "中型 SUV",
-      "fuel": "汽油",
-      "engine": "1,798 c.c. Twin Scroll Turbo 雙渦流渦輪增壓直列四缸",
-      "power": "202 PS",
-      "torque": "30.6 kg-m",
-      "gearbox": "6 速 Aisin 手自排",
-      "drive": "前輪驅動",
-      "dimensions": "4,630 × 1,825 × 1,620 mm",
-      "wheelbase": "2,720 mm",
-      "checked": "2026-12-29",
-      "source": "https://newcar.u-car.com.tw/luxgen/u6%20neo/6908/overall",
-      "sourceType": "U-CAR 台灣 U6 NEO 現行兩款車型規格與售價資料",
-      "origin": "國產（台灣製造）",
-      "status": "現行車型資料；實際接單狀態建議向原廠確認"
-    },
-    {
-      "id": "luxgen-u6-neo-blackplus",
-      "brand": "Luxgen",
-      "model": "U6 NEO",
-      "trim": "黑⁺特仕版",
-      "price": "75.9 萬元",
-      "priceValue": 75.9,
-      "body": "中型 SUV",
-      "fuel": "汽油",
-      "engine": "1,798 c.c. Twin Scroll Turbo 雙渦流渦輪增壓直列四缸",
-      "power": "202 PS",
-      "torque": "30.6 kg-m",
-      "gearbox": "6 速 Aisin 手自排",
-      "drive": "前輪驅動",
-      "dimensions": "4,630 × 1,825 × 1,620 mm",
-      "wheelbase": "2,720 mm",
-      "checked": "2026-12-29",
-      "source": "https://newcar.u-car.com.tw/luxgen/u6%20neo/6908/overall",
-      "sourceType": "U-CAR 台灣 U6 NEO 現行兩款車型規格與售價資料",
-      "origin": "國產（台灣製造）",
-      "status": "現行車型資料；實際接單狀態建議向原廠確認"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
     },
     {
       "id": "mg-hs-20t-awd-2026",
