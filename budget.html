@@ -81,7 +81,7 @@ function analyzeBudgets(){
  const totals={};s.items.forEach(x=>totals[x.category]=(totals[x.category]||0)+x.qty*x.price);
  const total=sum().total,cap=s.monthlyCap;
  $('budgetAnalysis').innerHTML='<div class="cost-line"><span>本專案目前支出</span><strong>'+money(total)+'</strong></div><div class="cost-line"><span>每月收藏額度</span><strong>'+(cap?money(cap):'未設定')+'</strong></div><div class="cost-line"><span>每月額度餘額</span><strong>'+(cap?money(cap-total):'—')+'</strong></div>'+groups.map(g=>{let spent=g.match.reduce((a,k)=>a+(totals[k]||0),0),limit=Number(s[g.cap])||0,pct=limit?Math.min(100,spent/limit*100):0;return '<div class="analysis-row"><span>'+g.label+'</span><div class="bar"><i style="width:'+pct+'%"></i></div><b>'+money(spent)+(limit?' / '+money(limit):'')+'</b></div>'}).join('');
- $('costBreakdown').innerHTML=Object.keys(totals).sort((a,b)=>totals[b]-totals[a]).map(k=>'<div class="cost-line"><span>'+k+'</span><strong>'+money(totals[k])+'</strong></div>').join('')||'<span class="muted">新增費用後會自動顯示分類成本。</span>';
+ $('costBreakdown').innerHTML=Object.keys(totals).sort((a,b)=>totals[b]-totals[a]).map(k=>'<div class="cost-line"><span>'+k+'</span><strong>'+money(totals[k])+'</strong></div>').join('')||'<div class="muted" style="padding:12px 4px;line-height:1.8">目前尚無分類成本資料。這裡是<strong style="color:#e0c27b">自動統計區</strong>，不是輸入欄位。請到上方「02｜新增材料與零件」，填寫品項名稱、分類、數量與單價，再按「加入明細」，分類成本就會自動顯示在這裡。</div>';
 }
 function saveHistory(){
  let list=[];try{list=JSON.parse(localStorage.getItem(historyKey)||'[]')}catch{}
