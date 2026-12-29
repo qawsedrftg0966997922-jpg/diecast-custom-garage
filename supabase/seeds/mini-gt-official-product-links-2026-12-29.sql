@@ -51,8 +51,10 @@ from (values
 ('MGT01467','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2493'),
 ('MGT01387-R','https://minigt.tsm-models.com/index.php?action=product-detail&id=2479'),
 ('MGT01388-R','https://minigt.tsm-models.com/index.php?action=product-detail&id=2479'),
+('MGT01253','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2480'),
+('MGT01255','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2481'),
 ('MGT01188','https://minigt.tsm-models.com/index.php?action=product-detail&id=2457'),
-('MGT01349','https://minigt.tsm-models.com/index.php?action=product-detail&id=2468'),
+('MGT01349','https://minigt.tsm-models.com/index.php?action=product-detail&b_id=13&id=2467'),
 ('MGT01359','https://minigt.tsm-models.com/index.php?action=product-detail&id=2468')
 ) as v(product_number,source_url)
 where upper(c.product_number)=upper(v.product_number);
