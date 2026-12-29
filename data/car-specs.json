@@ -11217,6 +11217,28 @@
       "price": "208.8 萬元",
       "priceValue": 208.8,
       "notes": "FOX 2.5 吋 Live Valve 避震器；最大涉水深度 850 mm。"
+    },
+    {
+      "id": "nissan-x-trail-light-sensor-2026",
+      "brand": "Nissan",
+      "model": "X-TRAIL",
+      "trim": "光感版（2026/12 限時追加編成）",
+      "price": "109.9",
+      "priceValue": 109.9,
+      "body": "SUV",
+      "fuel": "汽油",
+      "engine": "1,497 c.c. VC-Turbo 可變壓縮比渦輪",
+      "power": "204 PS",
+      "torque": "30.6 kg-m",
+      "gearbox": "CVT 無段變速",
+      "drive": "前輪驅動",
+      "dimensions": "4,690 × 1,840 × 1,730 mm",
+      "wheelbase": "2,705 mm",
+      "checked": "2026-12-29",
+      "source": "https://new.nissan.com.tw/nissan/news/press/2348",
+      "sourceType": "Nissan Taiwan 官方 2026/12/01 新聞稿；原廠確認光感版為精粋版既有電動尾門升級光標感應功能；車輛動力與尺寸沿用官方 X-TRAIL 規格表",
+      "origin": "國產（台灣組裝）",
+      "notes": "建議售價109.9萬元起；以精粋版為基礎，既有足感應電動尾門升級為光標感應功能（配備價值1.5萬元）。2026/12/1–12/31活動優惠99.9萬元起，該優惠價包含符合資格之舊換新貨物稅補助及購車金，並非一般建議售價。1.5L VC-Turbo 204 PS、30.6 kg-m，CVT、前輪驅動；全車系標配ProPILOT。"
     }
   ]
 }
