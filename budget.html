@@ -1,115 +1,32 @@
-<!doctype html>
-<html lang="zh-Hant"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="DCG 1:64 模型車改裝預算計算器，記錄模型車、輪圈、輪胎、塗料與工具材料費用，自動統計總成本並匯出紀錄。">
-<meta name="theme-color" content="#101010"><meta name="robots" content="index,follow">
-<link rel="canonical" href="https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/budget.html">
-<title>1:64 模型車改裝預算計算器｜Diecast Custom Garage</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><meta name="description" content="DCG 1:64 模型車改裝預算計算器與熱感應收據列印動畫。"><title>1:64 改裝預算計算器｜DCG</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.75}a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
-header{border-bottom:1px solid var(--line);padding:17px 22px}.top,main{max-width:1000px;margin:auto}.top{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.logo{font-size:13px;letter-spacing:2px;font-weight:800}
-main{padding:40px 22px 75px}.eyebrow{font-size:12px;letter-spacing:3px;color:var(--gold)}h1{font-size:clamp(30px,5vw,44px);margin:8px 0}.intro{color:var(--muted);max-width:760px}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.stat{background:#1b1915;border:1px solid #594a2e;padding:17px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:25px;color:var(--gold2);font-variant-numeric:tabular-nums}
-.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:17px 0}.panel h2{font-size:18px;color:var(--gold2);margin:0 0 14px}
-label{display:block;font-size:13px;color:#d8d1c4}input,select,textarea{width:100%;margin-top:5px;padding:11px 12px;background:#111;border:1px solid #514936;color:var(--text);border-radius:0;font:inherit;min-width:0}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-.formgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button,.btn{display:inline-block;padding:10px 15px;border:1px solid var(--gold);background:var(--gold);color:#15120b;font-weight:700;cursor:pointer;font-size:13px}.secondary{background:transparent;color:var(--gold2)}.danger{border-color:#85534a;color:#f1b6aa;background:transparent}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #38332a}th{color:var(--gold2);font-weight:600}td{color:#d4cec2}.num{text-align:right;font-variant-numeric:tabular-nums}.empty{text-align:center;color:var(--muted);padding:25px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.note{padding:13px 16px;border-left:3px solid var(--gold);background:#1a1814;color:#c9c1b2;font-size:12px}.status{min-height:22px;color:var(--muted);font-size:12px}
-@media(max-width:700px){main{padding-top:28px}.summary{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr 1fr}.formgrid label:first-child{grid-column:1/-1}}
-@media(max-width:430px){.formgrid,.twocol{grid-template-columns:1fr}.formgrid label:first-child{grid-column:auto}}
-</style></head><body>
-<header><div class="top"><a class="logo" href="home.html">DIECAST CUSTOM GARAGE</a><a href="home.html">返回 DCG 首頁</a></div></header>
-<main>
-<div class="eyebrow">DCG / BUILD COST PLANNER</div><h1>1:64 改裝預算計算器</h1>
-<p class="intro">建立每台模型車的改裝成本清單。輸入零件、材料與工具費用，系統會自動計算小計及總額，方便規劃預算與回顧每次改裝支出。</p>
-<div class="summary">
-<div class="stat"><small>目前項目數</small><strong id="itemsCount">0</strong></div>
-<div class="stat"><small>材料與零件總額</small><strong id="grandTotal">NT$ 0</strong></div>
-<div class="stat"><small>平均單項成本</small><strong id="average">NT$ 0</strong></div>
-</div>
-<section class="panel">
-<h2>01｜改裝專案資料</h2>
-<div class="twocol">
-<label>模型車款名稱<input id="projectName" maxlength="80" placeholder="例如：Tomica Nissan GT-R"></label>
-<label>品牌／比例<input id="projectBrand" maxlength="60" placeholder="例如：Tomica／1:64"></label>
-</div>
-</section>
-<section class="panel">
-<h2>02｜新增材料與零件</h2>
-<div class="formgrid">
-<label>品項名稱<input id="itemName" maxlength="80" placeholder="例如：改裝輪圈"></label>
-<label>分類<select id="category"><option>模型車本體</option><option>輪圈／輪胎</option><option>塗料／耗材</option><option>工具</option><option>配件／零件</option><option>運費</option><option>其他</option></select></label>
-<label>數量<input id="quantity" type="number" min="1" max="9999" step="1" value="1"></label>
-<label>單價（NT$）<input id="unitPrice" type="number" min="0" max="9999999" step="1" placeholder="0"></label>
-</div>
-<div class="actions"><button id="add">＋ 加入項目</button></div>
-<p class="status" id="formStatus" role="status" aria-live="polite"></p>
-</section>
-<section class="panel">
-<h2>03｜費用明細</h2>
-<div class="tablewrap"><table><thead><tr><th>品項</th><th>分類</th><th class="num">數量</th><th class="num">單價</th><th class="num">小計</th><th>操作</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">尚未新增項目</td></tr></tbody></table></div>
-<div class="actions"><button id="export">匯出 CSV 明細</button><button id="backup" class="secondary">匯出 JSON 備份</button><button id="import" class="secondary">匯入 JSON 備份</button><input id="importFile" type="file" accept=".json,application/json" hidden><button id="clear" class="danger">清空明細</button></div>
-<p class="status" id="status" role="status" aria-live="polite">資料會自動儲存在目前裝置的瀏覽器。</p>
-</section>
-<div class="note">計算方式：每項小計＝數量 × 單價；總額為所有項目小計加總。此工具只作個人預算紀錄，不代表商品市價。資料保存在目前瀏覽器，不會自動上傳或跨裝置同步；建議定期匯出備份。</div>
-<div class="actions"><a class="btn secondary" href="collection.html">我的模型車收藏</a><a class="btn secondary" href="toolkit.html">改裝工具清單</a><a class="btn secondary" href="guides.html">改裝教學</a></div>
-</main>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 "Noto Sans TC","Microsoft JhengHei",Arial,sans-serif}a{color:var(--gold2);text-decoration:none}header{padding:16px 22px;border-bottom:1px solid var(--line)}.top,main{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.logo{font-size:13px;letter-spacing:2px;font-weight:bold}main{padding:35px 22px 70px}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}h1{font-size:clamp(29px,5vw,43px);margin:8px 0}.intro,.muted{color:var(--muted)}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);padding:16px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:22px;color:var(--gold2)}.layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px;align-items:start}.panel{margin:15px 0}.panel h2{font-size:17px;color:var(--gold2);margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.four{grid-template-columns:2fr 1fr 1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}label{display:block;font-size:13px;color:#d8d1c4}input,select{width:100%;padding:10px;margin-top:5px;background:#111;border:1px solid #514936;color:var(--text);font:inherit;min-width:0}button,.btn{padding:10px 14px;border:1px solid var(--gold);background:var(--gold);color:#15120b;font-weight:bold;cursor:pointer;font-size:13px}.secondary{background:transparent;color:var(--gold2)}.danger{background:transparent;color:#f1b6aa;border-color:#85534a}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.status{font-size:12px;color:var(--muted);min-height:20px}.tablewrap{overflow:auto}table{width:100%;min-width:560px;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line)}th{color:var(--gold2)}.num{text-align:right}.empty{text-align:center;color:var(--muted);padding:20px}.receipt-area{position:sticky;top:15px}.receipt-shell{background:#25221c;padding:15px;border:1px solid #5a4b30}.receipt-head{display:flex;justify-content:space-between;color:var(--gold2);font-size:11px;letter-spacing:2px;margin-bottom:10px}.printer{background:#111;padding:12px 12px 0;border:1px solid #50432c;border-radius:7px}.slot{height:8px;background:#050505;border-radius:8px}.paper-viewport{max-height:570px;overflow:auto;padding:0 8px}.paper{background:#f4f0e6;color:#211f1a;padding:20px 16px 24px;margin:auto;max-width:340px;font:12px/1.55 "Courier New",monospace;box-shadow:0 5px 18px #0005;transform-origin:top}.paper h3{text-align:center;font-size:18px;letter-spacing:2px;margin:0}.center{text-align:center}.tiny{font-size:10px}.rule{border-top:1px dashed #777;margin:9px 0}.line{display:flex;justify-content:space-between;gap:8px}.line span:first-child{overflow-wrap:anywhere}.receipt-items{display:grid;gap:5px}.total{font-weight:bold;font-size:18px}.grand{font-size:22px}.printing .paper{animation:feed 2.2s cubic-bezier(.2,.7,.2,1) both}.printing .slot{box-shadow:0 0 13px #e0c27b}.printing .receipt-head{color:#fff0b8}@keyframes feed{0%{transform:translateY(-35px);clip-path:inset(0 0 100%);opacity:.25}70%{opacity:1}100%{transform:translateY(0);clip-path:inset(0);opacity:1}}@media(prefers-reduced-motion:reduce){.printing .paper{animation:none}}@media(max-width:850px){.layout{grid-template-columns:1fr}.receipt-area{position:static}.summary{grid-template-columns:repeat(2,1fr)}}@media(max-width:580px){main{padding:25px 13px 55px}.grid,.four,.three{grid-template-columns:1fr}.summary{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.panel{padding:13px}}@media print{body{background:white;color:#111}header,main>.eyebrow,main>h1,main>.intro,.summary,.layout>div:first-child,.receipt-head,.actions,.print-status{display:none!important}main{padding:0}.layout{display:block}.receipt-area{position:static}.receipt-shell,.printer{background:white;border:0;padding:0;box-shadow:none}.slot{display:none}.paper-viewport{max-height:none;overflow:visible;padding:0}.paper{box-shadow:none;width:78mm;max-width:78mm;animation:none!important;transform:none!important}}
+</style></head><body><header><div class="top"><a class="logo" href="home.html">DIECAST CUSTOM GARAGE</a><a href="home.html">返回 DCG 首頁</a></div></header><main>
+<div class="eyebrow">DCG / BUILD COST PLANNER</div><h1>1:64 改裝預算計算器</h1><p class="intro">細分模型、輪圈、烤漆、底盤、配件、工具、人工與運費；結帳時可播放熱感應收據逐步出紙動畫。</p>
+<div class="summary"><div class="stat"><small>費用項目</small><strong id="count">0</strong></div><div class="stat"><small>材料／零件</small><strong id="sub">NT$ 0</strong></div><div class="stat"><small>人工及其他</small><strong id="extras">NT$ 0</strong></div><div class="stat"><small>應付總額</small><strong id="grand">NT$ 0</strong></div></div>
+<div class="layout"><div>
+<section class="panel"><h2>01｜專案資料</h2><div class="grid"><label>模型車款<input id="car" maxlength="80" placeholder="例如：Nissan GT-R R35"></label><label>品牌／比例<input id="brand" maxlength="60" placeholder="Mini GT／1:64"></label><label>客戶／暱稱<input id="customer" maxlength="50" placeholder="可留空"></label><label>預算上限<input id="limit" type="number" min="0" placeholder="不設定可留空"></label></div></section>
+<section class="panel"><h2>02｜新增材料與零件</h2><div class="grid four"><label>品項名稱<input id="name" maxlength="80" placeholder="例如：深唇鋁圈"></label><label>分類<select id="category"><option>模型車本體</option><option>輪圈／輪胎</option><option>車身套件</option><option>底盤／懸吊</option><option>塗料／烤漆</option><option>內裝細節</option><option>燈具／透明件</option><option>工具／耗材</option><option>配件／零件</option><option>運費</option><option>其他</option></select></label><label>數量<input id="qty" type="number" min="1" max="9999" value="1"></label><label>單價 NT$<input id="price" type="number" min="0" placeholder="0"></label></div><div class="actions"><button id="add">＋ 加入明細</button></div><p id="formStatus" class="status" role="status"></p></section>
+<section class="panel"><h2>03｜施工費用與折扣</h2><div class="grid three"><label>施工人工 NT$<input id="labor" type="number" min="0" value="0"></label><label>其他費用 NT$<input id="other" type="number" min="0" value="0"></label><label>折扣 NT$<input id="discount" type="number" min="0" value="0"></label></div><p class="muted">人工可包含拆解、打磨、補土、烤漆與組裝。</p></section>
+<section class="panel"><h2>04｜費用明細</h2><div class="tablewrap"><table><thead><tr><th>品項</th><th>分類</th><th class="num">數量</th><th class="num">單價</th><th class="num">小計</th><th>操作</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">尚未新增項目</td></tr></tbody></table></div><div class="actions"><button id="csv">匯出 CSV</button><button id="backup" class="secondary">JSON 備份</button><button id="import" class="secondary">匯入備份</button><input id="file" type="file" accept=".json,application/json" hidden><button id="clear" class="danger">清空專案</button></div><p id="status" class="status" role="status">資料自動儲存在目前裝置。</p></section>
+<p id="notice" class="muted"></p></div>
+<aside class="receipt-area" id="receiptArea"><div class="receipt-shell"><div class="receipt-head"><span>DCG THERMAL PRINTER</span><span>80mm</span></div><div class="printer"><div class="slot"></div><div class="paper-viewport"><article class="paper" id="receipt"><h3>DCG GARAGE</h3><div class="center tiny">1:64 DIECAST CUSTOM WORKSHOP</div><div class="rule"></div><div class="line"><span>單據編號</span><span id="rNo">尚未結帳</span></div><div class="line"><span>日期</span><span id="rDate">—</span></div><div class="line"><span>車款</span><span id="rCar">未設定</span></div><div class="line"><span>品牌</span><span id="rBrand">—</span></div><div class="line"><span>客戶</span><span id="rCustomer">—</span></div><div class="rule"></div><b>改裝工程明細</b><div class="receipt-items" id="rItems"><div class="center">尚無項目</div></div><div class="rule"></div><div class="line"><span>材料／零件</span><span id="rSub">NT$ 0</span></div><div class="line"><span>施工人工</span><span id="rLabor">NT$ 0</span></div><div class="line"><span>其他費用</span><span id="rOther">NT$ 0</span></div><div class="line"><span>折扣</span><span id="rDiscount">- NT$ 0</span></div><div class="rule"></div><div class="line total"><span>應付總額</span><span class="grand" id="rGrand">NT$ 0</span></div><div class="rule"></div><div class="center tiny">THANK YOU FOR CHOOSING DCG</div><div class="center tiny">* 非正式發票／個人估價單 *</div></article></div></div><div class="actions"><button id="checkout">▣ 開始列印收據</button><button id="print" class="secondary">列印／存成 PDF</button><button id="reset" class="secondary">重設動畫</button></div><p id="printStatus" class="status print-status" role="status">收據預覽會隨明細即時更新。</p></div></aside></div>
+<div class="actions"><a class="btn secondary" href="collection.html">我的收藏</a><a class="btn secondary" href="toolkit.html">改裝工具清單</a><a class="btn secondary" href="guides.html">改裝教學</a></div></main>
 <script>
-const $=id=>document.getElementById(id),key='dcg_budget_projects_v1';
-let state={name:'',brand:'',items:[]};
-const money=n=>'NT$ '+Number(n||0).toLocaleString('zh-TW',{maximumFractionDigits:0});
-function save(){try{localStorage.setItem(key,JSON.stringify(state));$('status').textContent='已自動保存於目前裝置。'}catch{$('status').textContent='無法自動保存，請使用 JSON 備份。'}}
-function render(){
- $('projectName').value=state.name;$('projectBrand').value=state.brand;
- $('itemsCount').textContent=state.items.length;
- const total=state.items.reduce((s,x)=>s+x.qty*x.price,0);
- $('grandTotal').textContent=money(total);
- $('average').textContent=money(state.items.length?total/state.items.length:0);
- $('rows').innerHTML='';
- if(!state.items.length){$('rows').innerHTML='<tr><td colspan="6" class="empty">尚未新增項目</td></tr>';return;}
- state.items.forEach((x,i)=>{
-  const tr=document.createElement('tr');
-  const vals=[x.name,x.category,String(x.qty),money(x.price),money(x.qty*x.price)];
-  vals.forEach((v,j)=>{const td=document.createElement('td');td.textContent=v;if(j>=2)td.className='num';tr.appendChild(td)});
-  const td=document.createElement('td'),btn=document.createElement('button');btn.className='danger';btn.textContent='刪除';btn.addEventListener('click',()=>{state.items.splice(i,1);save();render()});td.appendChild(btn);tr.appendChild(td);$('rows').appendChild(tr);
- });
-}
-function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-$('add').addEventListener('click',()=>{
- const name=$('itemName').value.trim(),qty=Number($('quantity').value),price=Number($('unitPrice').value);
- if(!name){$('formStatus').textContent='請先輸入品項名稱。';$('itemName').focus();return;}
- if(!Number.isInteger(qty)||qty<1||qty>9999||!Number.isFinite(price)||price<0||price>9999999){$('formStatus').textContent='請確認數量及單價，數量至少為 1，金額不可為負數。';return;}
- state.name=$('projectName').value.trim();state.brand=$('projectBrand').value.trim();
- state.items.push({name,category:$('category').value,qty,price});
- $('itemName').value='';$('quantity').value='1';$('unitPrice').value='';$('formStatus').textContent='已加入項目。';save();render();
-});
-['projectName','projectBrand'].forEach(id=>$(id).addEventListener('change',()=>{state.name=$('projectName').value.trim();state.brand=$('projectBrand').value.trim();save()}));
-$('import').addEventListener('click',()=>$('importFile').click());
-$('importFile').addEventListener('change',async event=>{
- const file=event.target.files&&event.target.files[0];if(!file)return;
- try{
-  if(file.size>1024*1024)throw new Error('檔案超過 1 MB，請選擇較小的備份。');
-  const parsed=JSON.parse(await file.text());
-  if(!parsed||!Array.isArray(parsed.items)||parsed.items.length>1000)throw new Error('備份格式不正確或項目數量過多。');
-  const items=parsed.items.map(x=>{
-   const qty=Number(x.qty),price=Number(x.price),name=String(x.name||'').trim();
-   if(!name||name.length>80||!Number.isInteger(qty)||qty<1||qty>9999||!Number.isFinite(price)||price<0||price>9999999)throw new Error('備份中有不正確的品項、數量或單價。');
-   return {name,category:String(x.category||'其他').slice(0,30),qty,price};
-  });
-  state={name:String(parsed.name||'').slice(0,80),brand:String(parsed.brand||'').slice(0,60),items};
-  save();render();$('status').textContent='備份匯入成功，共 '+items.length+' 個項目。';
- }catch(error){$('status').textContent='匯入失敗：'+error.message;}
- event.target.value='';
-});
-$('clear').addEventListener('click',()=>{if(!confirm('確定清空這個專案的所有費用明細？'))return;state.items=[];save();render()});
-$('backup').addEventListener('click',()=>download('dcg-budget-backup.json',JSON.stringify({...state,exportedAt:new Date().toISOString()},null,2),'application/json'));
-$('export').addEventListener('click',()=>{
- const esc=v=>{let s=String(v??'');if(/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
- const lines=[['模型車款',state.name],['品牌／比例',state.brand],[],['品項','分類','數量','單價(NT$)','小計(NT$)'],...state.items.map(x=>[x.name,x.category,x.qty,x.price,x.qty*x.price]),['','','','總計',state.items.reduce((s,x)=>s+x.qty*x.price,0)]];
- download('dcg-budget.csv','\uFEFF'+lines.map(row=>row.map(esc).join(',')).join('\r\n'),'text/csv;charset=utf-8');
-});
-try{const raw=localStorage.getItem(key);if(raw){const parsed=JSON.parse(raw);if(parsed&&Array.isArray(parsed.items))state={name:String(parsed.name||''),brand:String(parsed.brand||''),items:parsed.items.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))&&Number.isFinite(Number(x.price))).map(x=>({name:x.name,category:String(x.category||'其他'),qty:Number(x.qty),price:Number(x.price)}))}}}catch{}
-render();
-</script>\n<script src="./dcg-menu.js" defer></script>\n</body></html>
+const $=id=>document.getElementById(id),key='dcg_budget_projects_v1';let s={name:'',category:'',brand:'',customer:'',limit:0,labor:0,other:0,discount:0,items:[]};
+const money=n=>'NT$ '+Math.round(Number(n)||0).toLocaleString('zh-TW'),num=id=>Math.max(0,Number($(id).value)||0),sum=()=>{let sub=s.items.reduce((a,x)=>a+x.qty*x.price,0);return{sub,total:Math.max(0,sub+s.labor+s.other-s.discount)}};
+function fields(){s.name=$('car').value.trim();s.brand=$('brand').value.trim();s.customer=$('customer').value.trim();s.limit=num('limit');s.labor=num('labor');s.other=num('other');s.discount=num('discount')}
+function save(){try{localStorage.setItem(key,JSON.stringify(s));$('status').textContent='已保存於目前裝置。'}catch{$('status').textContent='保存失敗，請匯出 JSON 備份。'}}
+function receipt(){let t=sum();$('rCar').textContent=s.name||'未設定';$('rBrand').textContent=s.brand||'—';$('rCustomer').textContent=s.customer||'—';$('rSub').textContent=money(t.sub);$('rLabor').textContent=money(s.labor);$('rOther').textContent=money(s.other);$('rDiscount').textContent='- '+money(s.discount);$('rGrand').textContent=money(t.total);$('rItems').replaceChildren();if(!s.items.length){let d=document.createElement('div');d.className='center';d.textContent='尚無項目';$('rItems').append(d)}s.items.forEach(x=>{let d=document.createElement('div'),a=document.createElement('div'),b=document.createElement('div');a.className='line';let n=document.createElement('span'),v=document.createElement('span');n.textContent=x.name;v.textContent=money(x.qty*x.price);a.append(n,v);b.className='tiny';b.textContent=x.category+' × '+x.qty+' @ '+money(x.price);d.append(a,b);$('rItems').append(d)})}
+function render(){let t=sum();$('car').value=s.name;$('brand').value=s.brand;$('customer').value=s.customer;$('limit').value=s.limit||'';$('labor').value=s.labor;$('other').value=s.other;$('discount').value=s.discount;$('count').textContent=s.items.length;$('sub').textContent=money(t.sub);$('extras').textContent=money(s.labor+s.other);$('grand').textContent=money(t.total);$('rows').replaceChildren();if(!s.items.length){let tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=6;td.className='empty';td.textContent='尚未新增項目';tr.append(td);$('rows').append(tr)}s.items.forEach((x,i)=>{let tr=document.createElement('tr');[x.name,x.category,x.qty,money(x.price),money(x.qty*x.price)].forEach((v,j)=>{let td=document.createElement('td');td.textContent=v;if(j>=2)td.className='num';tr.append(td)});let td=document.createElement('td'),b=document.createElement('button');b.className='danger';b.textContent='刪除';b.onclick=()=>{s.items.splice(i,1);save();render()};td.append(b);tr.append(td);$('rows').append(tr)});$('notice').textContent=s.limit?(t.total>s.limit?'⚠ 超出預算 '+money(t.total-s.limit):'預算餘額 '+money(s.limit-t.total)):'小計＝材料零件＋人工＋其他費用－折扣。';receipt()}
+function download(name,data,type){let u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+$('add').onclick=()=>{let name=$('name').value.trim(),qty=Number($('qty').value),price=Number($('price').value);if(!name){$('formStatus').textContent='請輸入品項名稱。';return}if(!Number.isInteger(qty)||qty<1||qty>9999||!Number.isFinite(price)||price<0||price>9999999){$('formStatus').textContent='請確認數量與單價。';return}fields();s.items.push({name,category:$('category').value,qty,price});$('name').value='';$('qty').value=1;$('price').value='';$('formStatus').textContent='已新增。';save();render()};
+['car','brand','customer','limit','labor','other','discount'].forEach(id=>$(id).onchange=()=>{fields();save();render()});
+$('checkout').onclick=()=>{fields();save();render();$('rNo').textContent='DCG-'+Date.now().toString().slice(-10);$('rDate').textContent=new Date().toLocaleString('zh-TW');let a=$('receiptArea');a.classList.remove('printing');void a.offsetWidth;a.classList.add('printing');$('printStatus').textContent='收據列印中……';setTimeout(()=>$('printStatus').textContent='列印完成！可列印或存成 PDF。',2300)};
+$('reset').onclick=()=>{$('receiptArea').classList.remove('printing');$('printStatus').textContent='動畫已重設。'};$('print').onclick=()=>{fields();render();window.print()};
+$('clear').onclick=()=>{if(!confirm('確定清空整份專案？'))return;s={name:'',brand:'',customer:'',limit:0,labor:0,other:0,discount:0,items:[]};save();render();$('rNo').textContent='尚未結帳';$('rDate').textContent='—'};
+$('backup').onclick=()=>download('dcg-budget-backup.json',JSON.stringify({...s,exportedAt:new Date().toISOString()},null,2),'application/json');$('import').onclick=()=>$('file').click();
+$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>1048576)throw Error('檔案超過 1 MB');let p=JSON.parse(await f.text());if(!p||!Array.isArray(p.items)||p.items.length>1000)throw Error('格式錯誤');let items=p.items.map(x=>{let qty=Number(x.qty),price=Number(x.price),name=String(x.name||'').trim();if(!name||!Number.isInteger(qty)||qty<1||!Number.isFinite(price)||price<0)throw Error('品項資料錯誤');return{name,category:String(x.category||'其他'),qty,price}});s={name:String(p.name||''),brand:String(p.brand||''),customer:String(p.customer||''),limit:Math.max(0,Number(p.limit)||0),labor:Math.max(0,Number(p.labor)||0),other:Math.max(0,Number(p.other??p.otherFee)||0),discount:Math.max(0,Number(p.discount)||0),items};save();render()}catch(err){$('status').textContent='匯入失敗：'+err.message}e.target.value=''};
+$('csv').onclick=()=>{let t=sum(),rows=[['車款',s.name],['品牌',s.brand],[],['品項','分類','數量','單價','小計'],...s.items.map(x=>[x.name,x.category,x.qty,x.price,x.qty*x.price]),[],['材料小計',t.sub],['人工',s.labor],['其他',s.other],['折扣',s.discount],['總計',t.total]],esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download('dcg-budget.csv','\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n'),'text/csv;charset=utf-8')};
+try{let p=JSON.parse(localStorage.getItem(key)||'null');if(p&&Array.isArray(p.items))s={name:String(p.name||''),brand:String(p.brand||''),customer:String(p.customer||''),limit:Math.max(0,Number(p.limit)||0),labor:Math.max(0,Number(p.labor)||0),other:Math.max(0,Number(p.other??p.otherFee)||0),discount:Math.max(0,Number(p.discount)||0),items:p.items.filter(x=>x&&typeof x.name==='string'&&Number(x.qty)>0&&Number(x.price)>=0).map(x=>({name:x.name,category:String(x.category||'其他'),qty:Number(x.qty),price:Number(x.price)}))}}catch{}render();
+</script><script src="./dcg-menu.js" defer></script></body></html>
