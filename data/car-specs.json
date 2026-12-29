@@ -5192,16 +5192,16 @@
       "gearbox": "7 速 DCT 雙離合器自手排",
       "drive": "前輪驅動",
       "wheelbase": "2,580 mm",
-      "checked": "2026-12-25",
+      "checked": "2026-12-29",
       "source": "https://www.kia.com/tw/showroom/stonic/specification.html",
-      "sourceType": "Kia Taiwan 官方 Stonic 規格配備表與車型售價頁",
+      "sourceType": "Kia Taiwan 官方 Stonic 完整規格表及現行售價頁（2026/12）",
       "origin": "進口（海外生產）",
       "id": "kia-stonic-signature-48v",
       "trim": "1.0T 48V Mild Hybrid Signature",
       "price": "89.9",
       "priceValue": 89.9,
       "dimensions": "4,165 × 1,760 × 1,500 mm",
-      "notes": "16 吋鋁圈；全速域 SCC、FCA、LKA、LFA、BCA、RCCA 等主動安全配備"
+      "notes": "Signature標準車型；16吋鋁圈，官方NEDC平均油耗19.8 km/L；具全速域SCC、FCA、LKA、LFA、BCA及RCCA等駕駛輔助配備。"
     },
     {
       "brand": "Kia",
@@ -5214,16 +5214,16 @@
       "gearbox": "7 速 DCT 雙離合器自手排",
       "drive": "前輪驅動",
       "wheelbase": "2,580 mm",
-      "checked": "2026-12-25",
+      "checked": "2026-12-29",
       "source": "https://www.kia.com/tw/showroom/stonic/specification.html",
-      "sourceType": "Kia Taiwan 官方 Stonic 規格配備表與車型售價頁",
+      "sourceType": "Kia Taiwan 官方 Stonic 完整規格表；2026/12/10 官方 GT-line 限量上市公告（售價、限量數及13項專屬套件）",
       "origin": "進口（海外生產）",
       "id": "kia-stonic-gt-line-48v",
       "trim": "1.0T 48V Mild Hybrid GT-line（限量100台）",
       "price": "93.9",
       "priceValue": 93.9,
       "dimensions": "4,175 × 1,760 × 1,520 mm",
-      "notes": "GT-line 專屬運動化外觀、17 吋鋁圈、Off-white 雙色內裝、Qi 無線充電"
+      "notes": "全台限量100台，售價93.9萬元；較Signature增加13項GT-line專屬套件，含運動化前後保桿、17吋雙色鋁圈、Off-white雙色內裝、專屬座椅與方向盤、Qi無線充電、頭燈迎賓功能及金屬踏板。48V輕油電，官方NEDC平均油耗20 km/L。"
     },
     {
       "brand": "Mercedes-Benz",
