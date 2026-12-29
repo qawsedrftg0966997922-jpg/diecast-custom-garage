@@ -21,7 +21,8 @@
       "checked": "2026-12-23",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 2026/11 官方 RAV4 ADVENTURE 4WD 車型與規格頁"
+      "sourceType": "TOYOTA TAIWAN 2026/11 官方 RAV4 ADVENTURE 4WD 車型與規格頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-rav4-gr-sport",
@@ -42,7 +43,8 @@
       "checked": "2026-12-23",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 2026/11 官方 RAV4 GR SPORT 4WD 車型與規格頁"
+      "sourceType": "TOYOTA TAIWAN 2026/11 官方 RAV4 GR SPORT 4WD 車型與規格頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-urban-cruiser",
@@ -63,7 +65,8 @@
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/showroom/URBAN_CRUISER/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN URBAN CRUISER 官方規格"
+      "sourceType": "TOYOTA TAIWAN URBAN CRUISER 官方規格",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-bz4x",
@@ -84,7 +87,8 @@
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/showroom/bZ4X/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN bZ4X 官方完整規配表"
+      "sourceType": "TOYOTA TAIWAN bZ4X 官方完整規配表",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "toyota-altis-gr-sport",
@@ -105,7 +109,8 @@
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/showroom/ALTIS%20GR%20SPORT/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALTIS GR SPORT 完整規配表"
+      "sourceType": "TOYOTA TAIWAN 官方 ALTIS GR SPORT 完整規配表",
+      "engineConfig": "汽缸配置待確認・汽油・Hybrid 油電"
     },
     {
       "id": "toyota-corolla-cross-gr-sport",
@@ -126,7 +131,8 @@
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN COROLLA CROSS GR SPORT 官方規配資料"
+      "sourceType": "TOYOTA TAIWAN COROLLA CROSS GR SPORT 官方規配資料",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "toyota-corolla-sport",
@@ -147,7 +153,8 @@
       "checked": "2026-12-22",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_SPORT/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 COROLLA SPORT 完整規配表"
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA SPORT 完整規配表",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "lexus-is",
@@ -168,7 +175,8 @@
       "checked": "2026-12-22",
       "source": "https://lexuscdn.lexus.com.tw/lexusweb/upload/car/20251230164401B8JTMWLE.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan FY26 IS 300h 官方型錄；三車型共用引擎規格"
+      "sourceType": "Lexus Taiwan FY26 IS 300h 官方型錄；三車型共用引擎規格",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lexus-ls",
@@ -189,7 +197,8 @@
       "checked": "2026-12-22",
       "source": "https://lexuscdn.lexus.com.tw/lexusweb/upload/car/2024112214052431032012.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan 25MY LS 500h 官方型錄規格表"
+      "sourceType": "Lexus Taiwan 25MY LS 500h 官方型錄規格表",
+      "engineConfig": "V6・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lexus-rz",
@@ -210,7 +219,8 @@
       "checked": "2026-12-22",
       "source": "https://www.lexus.com.tw/showroom/RZ/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RZ 純電車系官方規格資料"
+      "sourceType": "Lexus Taiwan RZ 純電車系官方規格資料",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "mercedes-c-class",
@@ -231,7 +241,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/saloon/c-class/overview.html",
       "origin": "進口（海外生產）",
-      "sourceType": "Mercedes-Benz Taiwan C-Class 官方技術資料；C 180 規格"
+      "sourceType": "Mercedes-Benz Taiwan C-Class 官方技術資料；C 180 規格",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mercedes-eqe",
@@ -252,7 +263,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/saloon/eqe/overview.html",
       "origin": "進口（海外生產）",
-      "sourceType": "Mercedes-Benz EQE 官方車身尺寸資料"
+      "sourceType": "Mercedes-Benz EQE 官方車身尺寸資料",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-e-class",
@@ -273,7 +285,8 @@
       "checked": "2026-12-23",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/saloon/e-class/overview.html",
       "origin": "進口（海外生產）",
-      "sourceType": "Mercedes-Benz Taiwan 官方 E 200 技術資料；尺寸與售價參考總代理現行資訊"
+      "sourceType": "Mercedes-Benz Taiwan 官方 E 200 技術資料；尺寸與售價參考總代理現行資訊",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "maybach-s-class",
@@ -294,7 +307,8 @@
       "checked": "2026-12-23",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/mm-s-class-fl-20260911.html",
       "origin": "進口（海外生產）",
-      "sourceType": "台灣賓士 2026-09-11 官方上市規格與售價；S 580 4MATIC 單一車型"
+      "sourceType": "台灣賓士 2026-09-11 官方上市規格與售價；S 580 4MATIC 單一車型",
+      "engineConfig": "V8・雙渦輪・汽油・48V／輕油電"
     },
     {
       "id": "bmw-ix3-40-excellence",
@@ -315,7 +329,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261002-bmw-ix3.html",
       "sourceType": "BMW Taiwan 官方 iX3 新車發表資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "bmw-ix3-40-m-sport",
@@ -336,7 +351,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261002-bmw-ix3.html",
       "sourceType": "BMW Taiwan 官方 iX3 新車發表資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "bmw-ix3-50-xdrive",
@@ -357,7 +373,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261002-bmw-ix3.html",
       "sourceType": "BMW Taiwan 官方 iX3 新車發表資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "rr-spectre-series-ii",
@@ -378,7 +395,8 @@
       "checked": "2026-12-26",
       "source": "https://www.rolls-roycemotorcars.com/",
       "sourceType": "Rolls-Royce 官方 Spectre 技術資料；台灣總代理 2026-12-15 Series II 發表售價及專屬套件價格依車界週報報導 https://www.autofuture.tw/articles/detail?id=865",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "ferrari-12cilindri",
@@ -399,7 +417,8 @@
       "checked": "2026-12-22",
       "source": "https://www.ferrari.com/content/dam/ferrari-fcom/old/pdf/CS_Ferrari_12Cilindri_gbr.pdf",
       "sourceType": "Ferrari 官方 12Cilindri 技術規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V12・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx-30-2026",
@@ -420,7 +439,8 @@
       "checked": "2026-12-23",
       "source": "https://www.mazda.com.tw/news/news/20260914/",
       "sourceType": "Mazda Taiwan 官方 2027 年式 CX-30 發表及售價資料；動力與尺寸沿用官方規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・汽油"
     },
     {
       "id": "volvo-xc60-t8-awd-my26",
@@ -441,7 +461,8 @@
       "checked": "2026-12-22",
       "source": "https://www.volvocartw.com/pdf/carsp/XC60.pdf",
       "sourceType": "Volvo Taiwan XC60 T8 AWD PHEV 官方規格配備表；台灣現行售價 299 萬元",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "volvo-xc90-t8-awd-my26",
@@ -462,7 +483,8 @@
       "checked": "2026-12-26",
       "source": "https://news.u-car.com.tw/news/article/90574",
       "sourceType": "U-CAR 2026/12/20 Volvo XC90 新年式價格及 T8 動力更新；新年式系統綜效 406 hp／68.3 kg-m、純電續航 62 km",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "BMW",
@@ -483,7 +505,8 @@
       "power": "286 PS＋18 PS（48V 輔助）",
       "torque": "400 Nm",
       "drive": "後輪驅動",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -504,7 +527,8 @@
       "power": "400 PS＋18 PS（48V 輔助）",
       "torque": "540 Nm",
       "drive": "後輪驅動",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -525,7 +549,8 @@
       "power": "400 PS＋18 PS（48V 輔助）",
       "torque": "540 Nm",
       "drive": "後輪驅動",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-a3-sportback-my26",
@@ -546,7 +571,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a3/a3-sportback/my2025/spec-sheet/MY25_Audi_A3_Sportback_SpecSheet_0212.pdf",
       "sourceType": "Audi Taiwan 官方規格表；售價參考台灣新車資料庫",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-a5-avant-my26",
@@ -567,7 +593,8 @@
       "checked": "2026-12-23",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a5/a5-avant/spec-sheet/MY2025_Audi_A5_Avant_SpecSheet_1007.pdf",
       "sourceType": "Audi Taiwan 官方 A5 Avant／S5 Avant 技術規格表；台灣在售 4 車型編成與售價資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6／直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q2-my26",
@@ -588,7 +615,8 @@
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/q2/q2/",
       "sourceType": "Audi Taiwan Q2 35 TFSI 官方車型資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-q4-etron-45-advanced",
@@ -609,7 +637,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q4-e-tron/q4-e-tron/my2025/spec-sheet/MY25_Audi_Q4_e-tron_SpecSheet_0204.pdf",
       "sourceType": "Audi Taiwan 官方規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "audi-q4-etron-55-quattro",
@@ -630,7 +659,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q4-e-tron/q4-e-tron/my2025/spec-sheet/MY25_Audi_Q4_e-tron_SpecSheet_0204.pdf",
       "sourceType": "Audi Taiwan 官方規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "audi-q6-etron-my26",
@@ -651,7 +681,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q6-e-tron/q6-e-tron/spec-sheet/MY25_Audi_Q6_e-tron_SpecSheet_0327.pdf",
       "sourceType": "Audi Taiwan Q6 e-tron 官方規格表；MY2025",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "audi-q6-sportback-etron-my26",
@@ -672,7 +703,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q6-e-tron/q6-e-tron/spec-sheet/MY25_Audi_Q6_e-tron_SpecSheet_0327.pdf",
       "sourceType": "Audi Taiwan Q6 e-tron 同平台規格表；Sportback 車高依車身型式",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "audi-a8-my26",
@@ -693,7 +725,8 @@
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/a8/a8/",
       "sourceType": "Audi Taiwan A8 55 TFSI quattro 官方車型規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "id": "audi-q8-my26",
@@ -714,7 +747,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q8/q8/my2025/spec-sheet/MY25_Audi_Q8_SpecSheet_0328.pdf",
       "sourceType": "Audi Taiwan 官方 Q8 規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-rs3-my26",
@@ -735,7 +769,8 @@
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/a3/rs-3-sportback/",
       "sourceType": "Audi Taiwan RS 3 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列五缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-sq5-my26",
@@ -756,7 +791,8 @@
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/q5/sq5/",
       "sourceType": "Audi Taiwan SQ5 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-sq6-etron-my26",
@@ -777,7 +813,8 @@
       "checked": "2026-12-22",
       "source": "https://www.audi.com.tw/zh/models/q6-e-tron/sq6-e-tron/",
       "sourceType": "Audi Taiwan MY2026 SQ6 e-tron 台灣售價；2026/07 年式更新",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "audi-rsq8-my26",
@@ -798,7 +835,8 @@
       "checked": "2026-12-22",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/q8/rs-q8/my2025/spec-sheet/MY25_Audi_RS_Q8_SpecSheet_1226.pdf",
       "sourceType": "Audi Taiwan RS Q8 官方規格表；依標準／Performance 編成",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "bmw-x1-sdrive18i-my26",
@@ -819,7 +857,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/news/press/2025/20251106-bmw-x1-m-sport-edition-launch.html",
       "sourceType": "BMW Taiwan 總代理新聞稿及官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "id": "bmw-x1-sdrive20i-my26",
@@ -840,7 +879,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/261029-bmw-x1-u11-ix1-u11e-technical-data.pdf.asset.1793610615263.pdf",
       "sourceType": "BMW Taiwan 官方技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列三缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "bmw-x2-sdrive20i-my26",
@@ -861,7 +901,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/261029-bmw-x-series-x2-ix2-u10-technical-data.pdf.asset.1793610615286.pdf",
       "sourceType": "BMW Taiwan 官方技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列三缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "bmw-x2-m35i-my26",
@@ -882,7 +923,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/zh_TW/download/ebrochure/x-series/261029-bmw-x-series-x2-ix2-u10-technical-data.pdf.asset.1793610615286.pdf",
       "sourceType": "BMW Taiwan 官方技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "bmw-x3-20-xdrive-my26",
@@ -903,7 +945,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/x-series/20260112%20-bmw-x3-g45-x3m50-technical-data.pdf",
       "sourceType": "BMW Taiwan 官方技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "bmw-x3-m50-xdrive-my26",
@@ -924,7 +967,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/x-series/20260112%20-bmw-x3-g45-x3m50-technical-data.pdf",
       "sourceType": "BMW Taiwan 官方技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "bmw-x7-my26",
@@ -945,7 +989,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/x-series/231004-bmw-x7-g07-technical-data.pdf.asset.1696413305686.pdf",
       "sourceType": "BMW Taiwan 官方 X7 技術規格表；動力依 xDrive40i／M60i",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8／直列六缸・汽油・48V／輕油電"
     },
     {
       "id": "bmw-m2-coupe-my26",
@@ -966,7 +1011,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/all-models/m-series/bmw-2-series-m-models/bmw-m2-coupe.html",
       "sourceType": "BMW Taiwan M2 官方車型資料及技術規格；含 M xDrive 新編成",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油"
     },
     {
       "id": "bmw-m3-sedan-my26",
@@ -987,7 +1033,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan.html",
       "sourceType": "BMW Taiwan M3 Competition Sedan 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油"
     },
     {
       "id": "bmw-m3-touring-my26",
@@ -1008,7 +1055,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/m-series/240829-bmw-m3-g80-m3-touring-g81-technical-data.pdf.asset.1724903087771.pdf",
       "sourceType": "BMW Taiwan M3 Touring 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油"
     },
     {
       "id": "bmw-m4-coupe-my26",
@@ -1029,7 +1077,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/dam/bmw/marketTW/bmw_com_tw/technicaldata/m-series/240829-bmw-m3-g80-m3-touring-g81-technical-data.pdf.asset.1724903087771.pdf",
       "sourceType": "BMW Taiwan M4 Coupé 同世代底盤尺寸規格；動力依車型編成",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油"
     },
     {
       "id": "bmw-m5-sedan-my26",
@@ -1050,7 +1099,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/all-models/m-series/m5-series/bmw-m5-sedan.html",
       "sourceType": "BMW Taiwan M5 Sedan 官方車型技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "bmw-m5-touring-my26",
@@ -1071,7 +1121,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/content/bmw/marketTW/bmw_com_tw/zh/all-models/m-series/m5-series/bmw-m5-touring.html",
       "sourceType": "BMW Taiwan M5 Touring 官方車型技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "bmw-xm-my26",
@@ -1092,7 +1143,8 @@
       "checked": "2026-12-22",
       "source": "https://www.bmw.com.tw/zh/all-models/m-series/xm-series/bmw-xm.html",
       "sourceType": "BMW Taiwan XM 官方車型規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-eqb",
@@ -1113,7 +1165,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/eqa-eqb-eqe-20240222.html",
       "sourceType": "台灣賓士 EQB 250+／EQB 300 4MATIC 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "mercedes-eqe-suv",
@@ -1134,7 +1187,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/eqa-eqb-eqe-20240222.html",
       "sourceType": "台灣賓士 EQE SUV 300／350 4MATIC 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-gla",
@@ -1155,7 +1209,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/suv/gla/overview.html",
       "sourceType": "Mercedes-Benz Taiwan GLA 官方技術資料；GLA 180／200",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "mercedes-glc-electric",
@@ -1176,7 +1231,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/glc-electric-20261119.html",
       "sourceType": "台灣賓士 2026-11-19 官方新車資訊及完整編成規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glc-gas",
@@ -1197,7 +1253,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/compare.html/mercedes-benz-gla-vs-mercedes-benz-glc",
       "sourceType": "Mercedes-Benz Taiwan GLC 汽油版官方車型比較與技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mercedes-glc-coupe",
@@ -1218,7 +1275,8 @@
       "checked": "2026-12-23",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/glc-edition-20260907.html",
       "sourceType": "台灣賓士 2026/09 官方 GLC Coupé 星耀版編成與售價公告；動力依官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mercedes-gle",
@@ -1239,7 +1297,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/suv/gle/overview.html",
       "sourceType": "Mercedes-Benz Taiwan GLE 300 d／450 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "id": "mercedes-gle-coupe",
@@ -1260,7 +1319,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/suv/gle-coupe/overview.html",
       "sourceType": "Mercedes-Benz Taiwan GLE 300 d Coupé 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "id": "mercedes-gls",
@@ -1281,7 +1341,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/compare.html/mercedes-benz-gla-vs-mercedes-benz-gls",
       "sourceType": "Mercedes-Benz Taiwan GLS 官方車型比較與技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mercedes-g-class-electric",
@@ -1302,7 +1363,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/suv/g-class-electric/overview.html",
       "sourceType": "Mercedes-Benz G 580 with EQ Technology 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・四馬達"
     },
     {
       "id": "mercedes-g-class",
@@ -1323,7 +1385,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/suv/g-class/overview.html",
       "sourceType": "Mercedes-Benz Taiwan G-Class 450d／G500／AMG G63 車系資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8／直列六缸・雙渦輪・柴油"
     },
     {
       "id": "maybach-gls",
@@ -1344,7 +1407,8 @@
       "checked": "2026-12-23",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/suv/gls-maybach/overview.html",
       "sourceType": "台灣賓士官方 Mercedes-Maybach GLS 600 4MATIC 現行車型頁與技術資料；參考售價 1,148 萬元",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油・48V／輕油電"
     },
     {
       "id": "maybach-sl",
@@ -1365,7 +1429,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mercedes-benz.com.tw/passengercars/models/cabriolet-roadster/sl-maybach/overview.html",
       "sourceType": "Mercedes-Maybach SL 680 Monogram Series 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "foxtron-cavira-emerge",
@@ -1386,7 +1451,8 @@
       "checked": "2026-12-22",
       "source": "https://www.foxtronev.com/news-center/cavira-official-launch",
       "sourceType": "FOXTRON 官方售價及規格",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "foxtron-cavira-pioneer",
@@ -1407,7 +1473,8 @@
       "checked": "2026-12-22",
       "source": "https://www.foxtronev.com/news-center/cavira-official-launch",
       "sourceType": "FOXTRON 官方售價及規格",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "cmc-zinger",
@@ -1428,7 +1495,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/CMC/Zinger/7168/spec",
       "sourceType": "U-CAR 台灣 2026 年式 CMC Zinger 各編成規格",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "foxtron-bria-elegant",
@@ -1449,7 +1517,8 @@
       "checked": "2026-12-22",
       "source": "https://cars.tvbs.com.tw/spec/foxtron/2026-foxtron-bria",
       "sourceType": "台灣車型規格資料；售價及產地已核對",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・單馬達"
     },
     {
       "id": "foxtron-bria-emerge",
@@ -1470,7 +1539,8 @@
       "checked": "2026-12-22",
       "source": "https://cars.tvbs.com.tw/spec/foxtron/2026-foxtron-bria",
       "sourceType": "台灣車型規格資料；售價及產地已核對",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・單馬達"
     },
     {
       "id": "foxtron-bria-pioneer",
@@ -1491,7 +1561,8 @@
       "checked": "2026-12-22",
       "source": "https://cars.tvbs.com.tw/spec/foxtron/2026-foxtron-bria",
       "sourceType": "台灣車型規格資料；售價及產地已核對",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "honda-civic-ehev",
@@ -1512,7 +1583,8 @@
       "checked": "2026-12-22",
       "source": "https://www.honda-taiwan.com.tw/2025CIVIC/index.html",
       "sourceType": "Honda Taiwan 官方 CIVIC e:HEV 規格配備表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "honda-zrv",
@@ -1533,7 +1605,8 @@
       "checked": "2026-12-22",
       "source": "https://www.honda-taiwan.com.tw/2026ZR-V/pdf/HondaZRV.pdf",
       "sourceType": "Honda Taiwan 2026 ZR-V e:HEV 官方規格配備表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "ford-mustang",
@@ -1554,7 +1627,8 @@
       "checked": "2026-12-22",
       "source": "https://www.ford.com/cars/mustang/models/",
       "sourceType": "Ford Mustang S650 原廠車身尺寸；台灣車型依版本",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8／直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "ford-tourneo-connect",
@@ -1575,7 +1649,8 @@
       "checked": "2026-12-22",
       "source": "https://api.fordlioho.com.tw/model-compare/?carIds=v761-active&nameplateKey=tourneo-v761",
       "sourceType": "Ford Taiwan 官方車型比較；Tourneo Connect Trend／Active",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・柴油"
     },
     {
       "id": "ford-tourneo-custom",
@@ -1596,7 +1671,8 @@
       "checked": "2026-12-22",
       "source": "https://www.ford.com.tw/showroom/vans/tourneo-custom/",
       "sourceType": "Ford Taiwan Tourneo Custom 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・柴油"
     },
     {
       "id": "hyundai-ioniq5",
@@ -1617,7 +1693,8 @@
       "checked": "2026-12-23",
       "source": "https://newcar.u-car.com.tw/Hyundai/Ioniq%205/6917/spec",
       "sourceType": "U-CAR 台灣 IONIQ 5 EV520／EV650 現行規格資料；電池、馬力、扭力與尺寸逐項核對",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-ioniq5n",
@@ -1638,7 +1715,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/Hyundai/Ioniq%205%20N/6834/spec",
       "sourceType": "U-CAR 台灣 IONIQ 5 N 車型規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-mufasa",
@@ -1659,7 +1737,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/Hyundai/Mufasa/7330/spec",
       "sourceType": "U-CAR 台灣販售 MUFASA GLB／GLC 編成規格",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "nissan-ariya",
@@ -1680,7 +1759,8 @@
       "checked": "2026-12-22",
       "source": "https://new.nissan.com.tw/nissan/cars/spec/ariya",
       "sourceType": "Nissan Taiwan 官方 ARIYA 規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "subaru-e-outback",
@@ -1702,7 +1782,8 @@
       "source": "https://subaru.asia/tw/zh/news/525/subaru%E7%B4%94%E9%9B%BB%E5%A4%A7%E7%89%A9%E6%97%97%E8%89%A6-e-outback-%E9%9C%87%E6%92%BC%E4%B8%8A%E5%B8%82-%E9%96%8B%E5%95%9F%E7%B4%94%E9%9B%BB%E8%B7%A8%E7%95%8C%E6%96%B0%E7%B4%80%E5%85%83-375%E5%8C%B9%E7%8B%82%E6%9A%B4%E9%A6%AC%E5%8A%9B45%E7%A7%92%E9%9B%B6%E7%99%BE%E5%8A%A0%E9%80%9F-%E7%B7%A0%E9%80%A0%E5%93%81%E7%89%8C%E9%87%8F%E7%94%A2%E8%BB%8A%E6%80%A7%E8%83%BD新標竿",
       "sourceType": "Subaru Taiwan 2026-12-11 官方上市新聞；尺寸、馬力、電池、續航、充電及售價依官方與 U-CAR 規格資料交叉核對",
       "origin": "進口（海外生產）",
-      "notes": "NEDC 續航 599 km；DC 最高 150 kW，10–80% 約 28 分鐘；169.8 萬為 2026/12/31 前限時優惠價，非建議售價"
+      "notes": "NEDC 續航 599 km；DC 最高 150 kW，10–80% 約 28 分鐘；169.8 萬為 2026/12/31 前限時優惠價，非建議售價",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "subaru-crosstrek",
@@ -1723,7 +1804,8 @@
       "checked": "2026-12-22",
       "source": "https://www.subaru.asia/tw/zh/vehicles/crosstrek/specifications",
       "sourceType": "Subaru Taiwan Crosstrek 2.0 i-S 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "水平對臥四缸／直列四缸・汽油"
     },
     {
       "id": "subaru-solterra",
@@ -1744,7 +1826,8 @@
       "checked": "2026-12-22",
       "source": "https://www.subaru.asia/tw/zh/vehicles/solterra/specifications",
       "sourceType": "Subaru Solterra 原廠車身尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "subaru-wrx",
@@ -1765,7 +1848,8 @@
       "checked": "2026-12-22",
       "source": "https://www.subaru.asia/tw/zh/vehicles/wrx/specifications",
       "sourceType": "Subaru Taiwan WRX 2.4 Turbo 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "subaru-wrx-wagon",
@@ -1786,7 +1870,8 @@
       "checked": "2026-12-22",
       "source": "https://www.subaru.asia/tw/zh/vehicles/wrx-wagon/specifications",
       "sourceType": "Subaru Taiwan WRX WAGON 官方規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "suzuki-swift",
@@ -1807,7 +1892,8 @@
       "checked": "2026-12-22",
       "source": "https://www.taiwansuzuki.com.tw/uploads/car_list/174133893622.pdf",
       "sourceType": "台灣 SUZUKI SWIFT 官方規格配備表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・汽油・48V／輕油電"
     },
     {
       "id": "suzuki-jimny",
@@ -1830,7 +1916,8 @@
       "sourceType": "2026 台灣小改款車型售價與配備資料；售價另由 U-CAR 新車上市報導交叉核對",
       "origin": "進口（海外生產）",
       "safety": "全速域 ACC 主動車距控制巡航、LDP 車道偏離輔助、DSBS II 雙感知器煞車輔助、前後超音波停車感測器；雙色車身加價 1 萬元",
-      "notes": "小改款新增駕駛輔助與停車感測配備，單一車型建議售價維持 84.9 萬元；雙色版本加價 1 萬元。"
+      "notes": "小改款新增駕駛輔助與停車感測配備，單一車型建議售價維持 84.9 萬元；雙色版本加價 1 萬元。",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "suzuki-vitara",
@@ -1851,7 +1938,8 @@
       "checked": "2026-12-22",
       "source": "https://www.taiwansuzuki.com.tw/uploads/car_list/174133908122.pdf",
       "sourceType": "台灣 SUZUKI 官方 VITARA 規格配備表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "suzuki-scross",
@@ -1872,7 +1960,8 @@
       "checked": "2026-12-22",
       "source": "https://www.taiwansuzuki.com.tw/uploads/car_list/175204138636.pdf",
       "sourceType": "台灣 SUZUKI 官方 S-CROSS 規格配備表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "tesla-model-3",
@@ -1893,7 +1982,8 @@
       "checked": "2026-12-22",
       "source": "https://www.tesla.com/zh_tw/model3",
       "sourceType": "Tesla Taiwan Model 3 官方規格；車高及車長依版本",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "tesla-model-y",
@@ -1914,7 +2004,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/Tesla/Model%20Y/7089/spec",
       "sourceType": "U-CAR 台灣 Model Y RWD／Long Range AWD／Performance 規格；車高依版本",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "volkswagen-polo",
@@ -1935,7 +2026,8 @@
       "checked": "2026-12-22",
       "source": "https://www.volkswagen.com.tw/idhub/content/dam/onehub_pkw/importers/tw/brochure/2026_The_Polo.pdf",
       "sourceType": "Volkswagen Taiwan Polo 1.0 TSI 官方型錄",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "volkswagen-polo-gti",
@@ -1956,7 +2048,8 @@
       "checked": "2026-12-22",
       "source": "https://www.volkswagen.com.tw/idhub/content/dam/onehub_pkw/importers/tw/brochure/2026_The_Polo_GT.pdf",
       "sourceType": "Volkswagen Taiwan Polo GTI 官方型錄",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "volkswagen-golf",
@@ -1977,7 +2070,8 @@
       "checked": "2026-12-23",
       "source": "https://www.volkswagen.com.tw/zh/models/golf.html",
       "sourceType": "Volkswagen Taiwan 2026 年式 Golf 官方車型規格與現行售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volkswagen-golf-gti",
@@ -1998,7 +2092,8 @@
       "checked": "2026-12-23",
       "source": "https://www.volkswagen.com.tw/zh/models/golf-gti.html",
       "sourceType": "Volkswagen Taiwan 官方 Golf GTI／GTI Edition 50 車型規格與售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "volkswagen-golf-r",
@@ -2019,7 +2114,8 @@
       "checked": "2026-12-23",
       "source": "https://www.volkswagen.com.tw/zh/models/golf-r.html",
       "sourceType": "Volkswagen Taiwan 官方 Golf R 車型規格與 2026/12 現行售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "volkswagen-golf-variant",
@@ -2040,7 +2136,8 @@
       "checked": "2026-12-23",
       "source": "https://www.volkswagen.com.tw/idhub/content/dam/onehub_pkw/importers/tw/brochure/20261006/2026_The%20Golf%20n%20Golf%20Variant%20%E5%9E%8B%E9%8C%84_20261006_FA_V2.pdf",
       "sourceType": "Volkswagen Taiwan MY2026 Golf Variant 官方型錄與技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volkswagen-golf-r-variant",
@@ -2061,7 +2158,8 @@
       "checked": "2026-12-23",
       "source": "https://www.volkswagen.com.tw/zh/models/golf-r.html",
       "sourceType": "Volkswagen Taiwan 官方 Golf R Variant 車型規格與現行售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "volkswagen-touran",
@@ -2082,7 +2180,8 @@
       "checked": "2026-12-23",
       "source": "https://newcar.u-car.com.tw/volkswagen/touran/6809/spec",
       "sourceType": "U-CAR 台灣現行 Touran 280 TSI Life 規格與售價；動力與尺寸資料交叉核對",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "volkswagen-t-cross",
@@ -2103,7 +2202,8 @@
       "checked": "2026-12-22",
       "source": "https://www.volkswagen.com.tw/zh/models/t-cross.html",
       "sourceType": "Volkswagen Taiwan 官方 T-Cross 車型資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "volkswagen-t-roc",
@@ -2124,7 +2224,8 @@
       "checked": "2026-12-23",
       "source": "https://www.volkswagen.com.tw/zh/about-volkswagen/news/2026-07-31.html",
       "sourceType": "台灣福斯 2026/07 全新 T-Roc 官方上市公告；新年式動力、尺寸及含補助參考售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volkswagen-tiguan",
@@ -2145,7 +2246,8 @@
       "checked": "2026-12-22",
       "source": "https://www.volkswagen.com.tw/zh/models/tiguan.html",
       "sourceType": "Volkswagen Taiwan The Tiguan 官方車型售價與規格；四編成 139.8–199.8 萬元",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volkswagen-passat",
@@ -2166,7 +2268,8 @@
       "checked": "2026-12-22",
       "source": "https://www.volkswagen.com.tw/idhub/content/dam/onehub_pkw/importers/tw/brochure/20261006/2026_The%20Passat%20%E5%9E%8B%E9%8C%84_20261006_FA_V1.pdf",
       "sourceType": "Volkswagen Taiwan MY2026 Passat 官方型錄",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "porsche-911-carrera",
@@ -2187,7 +2290,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/911/carrera-models/911-carrera/",
       "sourceType": "Porsche Taiwan 911 Carrera 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "水平對臥六缸・雙渦輪・汽油"
     },
     {
       "id": "porsche-911-turbo-s",
@@ -2208,7 +2312,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/911/911-turbo-models/911-turbo-s/",
       "sourceType": "Porsche Taiwan 官方 911 Turbo S 技術數據",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "水平對臥六缸・汽油・Hybrid 油電"
     },
     {
       "id": "porsche-911-gt3",
@@ -2229,7 +2334,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/911/911-gt3-models/911-gt3/",
       "sourceType": "Porsche Taiwan 911 GT3 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "水平對臥六缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "porsche-taycan",
@@ -2250,7 +2356,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/taycan/taycan-models/taycan/",
       "sourceType": "Porsche Taiwan 官方 Taycan 技術數據；依電池版本",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "porsche-taycan-4",
@@ -2271,7 +2378,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/taycan/taycan-models/taycan-4/",
       "sourceType": "Porsche Taiwan Taycan 4 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "porsche-panamera",
@@ -2292,7 +2400,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/panamera/panamera-models/panamera/",
       "sourceType": "Porsche Taiwan 官方 Panamera 技術數據",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6・渦輪增壓・汽油"
     },
     {
       "id": "porsche-panamera-turbo-e-hybrid",
@@ -2313,7 +2422,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/panamera/panamera-models/panamera-turbo-e-hybrid/",
       "sourceType": "Porsche Taiwan Panamera Turbo E-Hybrid 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "porsche-macan",
@@ -2334,7 +2444,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/macan/macan-models/macan/",
       "sourceType": "Porsche Taiwan 官方 Macan 技術數據",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "porsche-cayenne",
@@ -2355,7 +2466,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/cayenne/cayenne-models/cayenne/",
       "sourceType": "Porsche Taiwan 官方 Cayenne 技術數據；基礎汽油版",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6・渦輪增壓・汽油"
     },
     {
       "id": "porsche-cayenne-electric",
@@ -2376,7 +2488,8 @@
       "checked": "2026-12-22",
       "source": "https://www.porsche.com/taiwan/zh-tw/models/cayenne/cayenne-electric-models/cayenne-electric/",
       "sourceType": "Porsche Taiwan 官方 Cayenne Electric 技術數據",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "skoda-fabia",
@@ -2397,7 +2510,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/92db6161-ad52-43e9-b6bf-df5ea9afb1bc",
       "sourceType": "Škoda Taiwan MY2026 Fabia 官方規配表；2027 年式售價維持不變",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸／直列三缸・渦輪增壓・汽油"
     },
     {
       "id": "skoda-scala",
@@ -2418,7 +2532,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/4d81eade-b6a6-4bb4-b35a-c2312edbd8d6#page=6",
       "sourceType": "Škoda Taiwan MY2026 Scala 官方規配表；2027 年式售價依總代理現行車型資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸／直列三缸・渦輪增壓・汽油"
     },
     {
       "id": "skoda-kamiq",
@@ -2439,7 +2554,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/223e3901-248f-40a3-b3d8-6fd6bf23957f",
       "sourceType": "Škoda Taiwan MY2026 Kamiq 官方規配表；2027 年式售價維持不變",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸／直列三缸・渦輪增壓・汽油"
     },
     {
       "id": "skoda-karoq",
@@ -2460,7 +2576,8 @@
       "checked": "2026-12-22",
       "source": "https://www.skoda.com.tw/_doc/bdacbbf0-c97a-4a67-b615-b4d272faafd6",
       "sourceType": "Škoda Taiwan Karoq 官方型錄車身尺寸圖",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "skoda-kodiaq",
@@ -2481,7 +2598,8 @@
       "checked": "2026-12-22",
       "source": "https://www.skoda.com.tw/_doc/172b5288-59b5-4666-8437-b90b3d700b5c",
       "sourceType": "Škoda Taiwan MY2026 Kodiaq 官方規格表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "skoda-octavia",
@@ -2502,7 +2620,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/4dc3cadd-b7e4-443a-9fd4-d36d5809e189",
       "sourceType": "Škoda Taiwan MY2026 Octavia 官方規配表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "skoda-octavia-combi",
@@ -2523,7 +2642,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/451dc03f-8df9-4f8c-b80b-6a14ce560b5b",
       "sourceType": "Škoda Taiwan MY2026 Octavia Combi 官方規配表",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "skoda-superb",
@@ -2544,7 +2664,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/72be3bf4-39ed-44a8-ac73-1c42117c6a38#page=2",
       "sourceType": "Škoda Taiwan MY2026 Superb 官方規配表；2027 年式編成與售價依總代理公告",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "skoda-superb-combi",
@@ -2565,7 +2686,8 @@
       "checked": "2026-12-23",
       "source": "https://www.skoda.com.tw/_doc/72be3bf4-39ed-44a8-ac73-1c42117c6a38#page=3",
       "sourceType": "Škoda Taiwan MY2026 Superb Combi 官方規配表；2027 年式編成與售價依總代理公告",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "landrover-range-rover",
@@ -2586,7 +2708,8 @@
       "checked": "2026-12-23",
       "source": "https://www.rangerover.com/zh-tw/news/rr-rrs-26my.html",
       "sourceType": "Range Rover Taiwan 2026 年式官方售價、車型編成及原廠規格手冊",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8／直列六缸・雙渦輪・汽油・48V／輕油電"
     },
     {
       "id": "landrover-evoque",
@@ -2607,7 +2730,8 @@
       "checked": "2026-12-22",
       "source": "https://www.rangerover.com/zh-tw/range-rover-evoque/index.html",
       "sourceType": "Range Rover Taiwan Evoque P250 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "landrover-range-rover-sport",
@@ -2628,7 +2752,8 @@
       "checked": "2026-12-23",
       "source": "https://www.rangerover.com/zh-tw/news/rr-rrs-26my.html",
       "sourceType": "Range Rover Sport Taiwan 2026 年式官方售價、車型編成及原廠規格手冊",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8／直列六缸・雙渦輪・柴油・48V／輕油電"
     },
     {
       "id": "landrover-velar",
@@ -2649,7 +2774,8 @@
       "checked": "2026-12-22",
       "source": "https://www.rangerover.com/zh-tw/range-rover-velar/index.html",
       "sourceType": "Range Rover Taiwan Velar P250 官方技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "landrover-defender",
@@ -2670,7 +2796,8 @@
       "checked": "2026-12-22",
       "source": "https://www.landrover.tw/defender/defender/index.html",
       "sourceType": "Land Rover Taiwan Defender 官方動力編成",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・柴油"
     },
     {
       "id": "jeep-wrangler-sahara-85th",
@@ -2692,7 +2819,8 @@
       "source": "https://www.media.stellantis.com/as-en/jeep/press/two-icons-one-legacy-jeep-introduces-wrangler-85th-anniversary-and-whitecap-limited-editions-in-taiwan",
       "sourceType": "Stellantis／Jeep 官方 2026/11/12 台灣限量版上市公告；動力、售價、限量數及專屬配備；車身尺寸沿用 Jeep Taiwan 2026 官方規格表",
       "origin": "進口（海外生產）",
-      "notes": "限量20輛；Whitecap白色三片式硬頂、白色水箱護罩、18吋輪圈、McKinley皮椅；標配YAKIMA HD Bar車頂架；Selec-Trac Active On-Demand 4x4、Trac-Lok後差速器；離地高242 mm、涉水深度762 mm。"
+      "notes": "限量20輛；Whitecap白色三片式硬頂、白色水箱護罩、18吋輪圈、McKinley皮椅；標配YAKIMA HD Bar車頂架；Selec-Trac Active On-Demand 4x4、Trac-Lok後差速器；離地高242 mm、涉水深度762 mm。",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "jeep-wrangler-rubicon-85th",
@@ -2714,7 +2842,8 @@
       "source": "https://www.media.stellantis.com/as-en/jeep/press/two-icons-one-legacy-jeep-introduces-wrangler-85th-anniversary-and-whitecap-limited-editions-in-taiwan",
       "sourceType": "Stellantis／Jeep 官方 2026/11/12 台灣限量版上市公告；動力、售價、限量數及專屬配備；車身尺寸沿用 Jeep Taiwan 2026 官方規格表",
       "origin": "進口（海外生產）",
-      "notes": "限量20輛；85週年專屬復古格紋座椅、Maya Gold縫線、專屬銘牌、17吋輪圈；Rock-Trac Active On-Demand 4x4、4:1低速檔、Tru-Lok電子差速器鎖定及可斷開式前防傾桿；離地高252 mm。"
+      "notes": "限量20輛；85週年專屬復古格紋座椅、Maya Gold縫線、專屬銘牌、17吋輪圈；Rock-Trac Active On-Demand 4x4、4:1低速檔、Tru-Lok電子差速器鎖定及可斷開式前防傾桿；離地高252 mm。",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "jaguar-fpace",
@@ -2735,7 +2864,8 @@
       "checked": "2026-12-23",
       "source": "https://newcar.u-car.com.tw/jaguar/f-pace/6251/spec",
       "sourceType": "U-CAR 台灣 F-PACE 三款車型規格與售價；Jaguar Taiwan 官方車款頁確認 P250／SVR 車型",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8／直列四缸・渦輪增壓・機械增壓・汽油・48V／輕油電"
     },
     {
       "id": "alfa-giulia-sprint",
@@ -2756,7 +2886,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/giulia",
       "sourceType": "Alfa Romeo Taiwan Giulia 車型尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "alfa-giulia-intensa",
@@ -2777,7 +2908,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/giulia",
       "sourceType": "Alfa Romeo Taiwan Giulia 車型尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "alfa-giulia-quadrifoglio",
@@ -2798,7 +2930,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/giulia",
       "sourceType": "Alfa Romeo Giulia 車系尺寸；Quadrifoglio 車寬依性能車體",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "id": "alfa-stelvio-sprint",
@@ -2819,7 +2952,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/stelvio",
       "sourceType": "Alfa Romeo Taiwan Stelvio 車型尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "alfa-stelvio-intensa",
@@ -2840,7 +2974,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/stelvio",
       "sourceType": "Alfa Romeo Taiwan Stelvio 車型尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "alfa-junior-ibrida",
@@ -2861,7 +2996,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/junior-ibrida1",
       "sourceType": "Alfa Romeo Taiwan Junior Ibrida 官方車身尺寸",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・Hybrid 油電"
     },
     {
       "id": "alfa-junior-elettrica",
@@ -2882,7 +3018,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/junior-elettrica",
       "sourceType": "Alfa Romeo Taiwan Junior Elettrica 官方車身尺寸",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "lamborghini-temerario",
@@ -2903,7 +3040,8 @@
       "checked": "2026-12-22",
       "source": "https://www.lamborghini.com/en-en/models/temerario",
       "sourceType": "Lamborghini Temerario 原廠 V8 引擎技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・Hybrid 油電"
     },
     {
       "id": "lamborghini-revuelto",
@@ -2924,7 +3062,8 @@
       "checked": "2026-12-22",
       "source": "https://www.lamborghini.com/en-en/models/revuelto",
       "sourceType": "Lamborghini Revuelto 原廠 V12 引擎技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V12・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lamborghini-urus-se",
@@ -2945,7 +3084,8 @@
       "checked": "2026-12-22",
       "source": "https://www.lamborghini.com/en-en/models/urus/urus-se",
       "sourceType": "Lamborghini Urus SE 原廠技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mini-cooper-3door",
@@ -2966,7 +3106,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mini.com.tw/content/dam/MINI/marketTW/mini_com_tw/e-brochure/2025-mini-cooper.pdf",
       "sourceType": "MINI Taiwan 新世代 Cooper 3-Door 官方型錄尺寸",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "mini-cooper-5door",
@@ -2987,7 +3128,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mini.com.tw/content/dam/MINI/marketTW/mini_com_tw/e-brochure/2025-mini-cooper-5door.pdf",
       "sourceType": "MINI Taiwan 新世代 Cooper 5-Door 官方型錄尺寸",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "mini-countryman",
@@ -3008,7 +3150,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/mini/countryman/6613/spec",
       "sourceType": "MINI Taiwan 官方技術資料及 U-CAR 售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・汽油・48V／輕油電"
     },
     {
       "id": "mini-countryman-electric",
@@ -3029,7 +3172,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mini.com.tw/content/dam/MINI/marketTW/mini_com_tw/e-brochure/20251224-u25-mini-countryman.pdf.asset.1766561313428.pdf",
       "sourceType": "MINI Taiwan Countryman Electric 官方型錄規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mini-cabrio",
@@ -3050,7 +3194,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mini.com.tw/content/dam/MINI/marketTW/mini_com_tw/e-brochure/2025-mini-cabrio.pdf",
       "sourceType": "MINI Taiwan Cabrio 官方型錄尺寸",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "alfa-giulia-estrema",
@@ -3071,7 +3216,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/giulia",
       "sourceType": "Alfa Romeo Taiwan Giulia Estrema 官方尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "alfa-stelvio-estrema",
@@ -3092,7 +3238,8 @@
       "checked": "2026-12-22",
       "source": "https://www.alfaromeo-tw.com/models/stelvio",
       "sourceType": "Alfa Romeo Taiwan Stelvio Estrema 官方尺寸資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "jeep-wrangler-sahara",
@@ -3113,7 +3260,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/jeep/wrangler/7076/spec",
       "sourceType": "U-CAR 台灣車型規格及建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "jeep-wrangler-rubicon",
@@ -3134,7 +3282,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/jeep/wrangler/7076/spec",
       "sourceType": "U-CAR 台灣車型規格及建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "aston-vantage-s",
@@ -3155,7 +3304,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/list/astonmartin",
       "sourceType": "U-CAR 台灣現售車型及售價；Start Engine 規格資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "aston-dbx-s",
@@ -3176,7 +3326,8 @@
       "checked": "2026-12-22",
       "source": "https://www.startengine.com.tw/cars.php",
       "sourceType": "Start Engine 台灣車款資料庫及售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "aston-db12-s",
@@ -3197,7 +3348,8 @@
       "checked": "2026-12-22",
       "source": "https://www.astonmartin.com/en/models/db12-s",
       "sourceType": "Aston Martin DB12 S 原廠尺寸與重量規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "aston-vanquish",
@@ -3218,7 +3370,8 @@
       "checked": "2026-12-22",
       "source": "https://www.astonmartin.com/en/models/vanquish",
       "sourceType": "Aston Martin Vanquish V12 原廠技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "id": "aston-vanquish-volante",
@@ -3239,7 +3392,8 @@
       "checked": "2026-12-22",
       "source": "https://www.astonmartin.com/en/models/vanquish-volante",
       "sourceType": "Aston Martin Vanquish Volante V12 原廠技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "id": "mclaren-gts",
@@ -3260,7 +3414,8 @@
       "checked": "2026-12-22",
       "source": "https://cars.mclaren.com/en/gts",
       "sourceType": "McLaren GTS 原廠技術資料",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "mclaren-artura-coupe",
@@ -3281,7 +3436,8 @@
       "checked": "2026-12-22",
       "source": "https://i.i-sgcm.com/new_cars/cars/21516/brochures/brochure_20240306114756.pdf",
       "sourceType": "McLaren Artura Coupe 原廠產品手冊",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mclaren-artura-spider",
@@ -3302,7 +3458,8 @@
       "checked": "2026-12-22",
       "source": "https://di-uploads-pod31.s3.us-east-1.amazonaws.com/mclarenpalmbeach/uploads/2024/03/USA-Artura-Spider-Product-Brochure-Final-Folder.pdf",
       "sourceType": "McLaren Artura Spider 原廠產品手冊",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mclaren-750s-coupe",
@@ -3323,7 +3480,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/mclaren/750s%20coupe/6996/spec",
       "sourceType": "U-CAR 台灣 McLaren 750S Coupe 規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "mclaren-750s-spider",
@@ -3344,7 +3502,8 @@
       "checked": "2026-12-22",
       "source": "https://mclaren-hakko.com/mclaren-nagoya/wp/wp-content/uploads/2024/09/750S-Spider_%E3%82%B9%E3%83%9A%E3%83%83%E3%82%AF%E3%82%B7%E3%83%BC%E3%83%88.pdf",
       "sourceType": "McLaren 750S Spider 原廠技術規格",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "hyundai-venue",
@@ -3365,7 +3524,8 @@
       "checked": "2026-12-22",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/venue",
       "sourceType": "Hyundai Taiwan VENUE 官方車型規格；台灣官網售價 73.9 萬元起",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-2-2026",
@@ -3386,7 +3546,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mazda.com.tw/globalassets/cars/mazda2/pdf/MAZDA2_Spec_202605.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "台灣馬自達官方 MAZDA2 規格配備表（2026/05）"
+      "sourceType": "台灣馬自達官方 MAZDA2 規格配備表（2026/05）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-3-2027",
@@ -3407,7 +3568,8 @@
       "checked": "2026-12-22",
       "source": "https://www.mazda.com.tw/cars/all-new-mazda3/",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "台灣馬自達官方 2027 年式車系頁及 2026 規格表；售價依 2027 編成資訊"
+      "sourceType": "台灣馬自達官方 2027 年式車系頁及 2026 規格表；售價依 2027 編成資訊",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "bentley-bentayga-ewb-2026",
@@ -3428,7 +3590,8 @@
       "checked": "2026-12-22",
       "source": "https://newcar.u-car.com.tw/bentley/bentayga%20ewb/7068/spec",
       "sourceType": "U-CAR 台灣 Bentayga EWB 規格與售價",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "id": "bmw-ix4-40-xdrive-m-sport",
@@ -3449,7 +3612,8 @@
       "price": "預售參考 288",
       "priceValue": 288,
       "power": "374 PS",
-      "torque": "520 Nm"
+      "torque": "520 Nm",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "bmw-ix4-50-xdrive-m-sport",
@@ -3470,7 +3634,8 @@
       "price": "預售參考 319",
       "priceValue": 319,
       "power": "469 PS",
-      "torque": "645 Nm"
+      "torque": "645 Nm",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "kia-ceed-sw-2026",
@@ -3491,7 +3656,8 @@
       "checked": "2026-12-23",
       "source": "https://www.kia.com/tw/showroom/ceed-sw/specification.html",
       "sourceType": "Kia Taiwan 官方規格表；Apex／Luxe 編成與售價依總代理官方價格公告",
-      "origin": "進口（斯洛伐克生產）"
+      "origin": "進口（斯洛伐克生產）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "luxgen-n7-2026",
@@ -3512,7 +3678,8 @@
       "checked": "2026-12-23",
       "source": "https://newcar.u-car.com.tw/luxgen/n%E2%81%B7/6734/spec",
       "sourceType": "U-CAR 台灣 n⁷ 規格與車型資料；2026 年式最新編成售價參照 8891 2026-01-02 價格調整報導",
-      "origin": "國產（台灣製造）"
+      "origin": "國產（台灣製造）",
+      "engineConfig": "純電動・單馬達"
     },
     {
       "brand": "Peugeot",
@@ -3534,7 +3701,8 @@
       "dimensions": "4,687 × 1,848 × 1,485 mm",
       "wheelbase": "2,787 mm",
       "source": "https://www.peugeot.com.tw/our-models/408_hybrid.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3556,7 +3724,8 @@
       "dimensions": "4,687 × 1,848 × 1,485 mm",
       "wheelbase": "2,787 mm",
       "source": "https://www.peugeot.com.tw/our-models/408_hybrid.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3578,7 +3747,8 @@
       "dimensions": "4,687 × 1,848 × 1,485 mm",
       "wheelbase": "2,787 mm",
       "source": "https://www.peugeot.com.tw/our-models/408_hybrid.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3600,7 +3770,8 @@
       "dimensions": "4,687 × 1,848 × 1,485 mm",
       "wheelbase": "2,787 mm",
       "source": "https://www.peugeot.com.tw/our-models/408_hybrid.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260921_408hybriddebut.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3622,7 +3793,8 @@
       "dimensions": "4,542 × 1,895 × 1,666 mm",
       "wheelbase": "2,730 mm",
       "source": "https://www.peugeot.com.tw/our-models/3008-suv/spec-3008-suv.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3644,7 +3816,8 @@
       "dimensions": "4,542 × 1,895 × 1,666 mm",
       "wheelbase": "2,730 mm",
       "source": "https://www.peugeot.com.tw/our-models/3008-suv/spec-3008-suv.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3666,7 +3839,8 @@
       "dimensions": "4,542 × 1,895 × 1,666 mm",
       "wheelbase": "2,730 mm",
       "source": "https://www.peugeot.com.tw/our-models/3008-suv/spec-3008-suv.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3688,7 +3862,8 @@
       "dimensions": "4,791 × 1,895 × 1,731 mm",
       "wheelbase": "2,894 mm",
       "source": "https://www.peugeot.com.tw/our-models/5008-suv/spec-5008-suv.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3710,7 +3885,8 @@
       "dimensions": "4,791 × 1,895 × 1,731 mm",
       "wheelbase": "2,894 mm",
       "source": "https://www.peugeot.com.tw/our-models/5008-suv/spec-5008-suv.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -3732,7 +3908,8 @@
       "dimensions": "4,791 × 1,895 × 1,731 mm",
       "wheelbase": "2,894 mm",
       "source": "https://www.peugeot.com.tw/our-models/5008-suv/spec-5008-suv.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Maserati",
@@ -3754,7 +3931,8 @@
       "gearbox": "ZF 8 速手自排",
       "dimensions": "4,873 × 1,947 × 1,687 mm",
       "wheelbase": "2,901 mm",
-      "checked": "2026-12-26"
+      "checked": "2026-12-26",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "Maserati",
@@ -3776,7 +3954,8 @@
       "dimensions": "4,873 × 1,947 × 1,687 mm",
       "wheelbase": "2,901 mm",
       "checked": "2026-12-26",
-      "priceSource": "https://news.u-car.com.tw/news/article/90523"
+      "priceSource": "https://news.u-car.com.tw/news/article/90523",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "Maserati",
@@ -3798,7 +3977,8 @@
       "dimensions": "4,876 × 1,979 × 1,663 mm",
       "wheelbase": "2,901 mm",
       "checked": "2026-12-26",
-      "priceSource": "https://news.u-car.com.tw/news/article/90523"
+      "priceSource": "https://news.u-car.com.tw/news/article/90523",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "brand": "Maserati",
@@ -3820,7 +4000,8 @@
       "dimensions": "4,874 × 1,979 × 1,663 mm",
       "wheelbase": "2,901 mm",
       "checked": "2026-12-26",
-      "priceSource": "https://www.maserati.com/tw/zh/news/grecalefolgore-sonusfaber21"
+      "priceSource": "https://www.maserati.com/tw/zh/news/grecalefolgore-sonusfaber21",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "mg-hs-15t-flagship-2026",
@@ -3841,7 +4022,8 @@
       "origin": "進口（海外生產）",
       "source": "https://www.mgmotor.com.tw/hs",
       "sourceType": "MG Taiwan 官方 HS 車型頁；建議售價與動力、尺寸規格",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "mg-hs-phev-max-2026",
@@ -3862,7 +4044,8 @@
       "origin": "進口（海外生產）",
       "source": "https://www.mgmotor.com.tw/hs-phev",
       "sourceType": "MG Taiwan 官方 HS PHEV 車型頁；建議售價、動力、純電里程與尺寸規格",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Maserati",
@@ -3884,7 +4067,8 @@
       "dimensions": "4,959 × 1,957 × 1,353 mm",
       "wheelbase": "2,929 mm",
       "source": "https://www.maserati.com/tw/zh/models/granturismo",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "brand": "Maserati",
@@ -3906,7 +4090,8 @@
       "dimensions": "4,975 × 1,957 × 1,392 mm",
       "wheelbase": "2,929 mm",
       "source": "https://www.maserati.com/global/en/models/granturismo/granturismo-trim",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "id": "maserati-granturismo-folgore-2026",
@@ -3928,7 +4113,8 @@
       "source": "https://www.maserati.com/global/en/models/granturismo/granturismo-folgore",
       "sourceType": "Maserati Taiwan 官方 2025 年式 GranTurismo 售價資料；Folgore 技術規格依原廠現行全球車型頁",
       "checked": "2026-12-23",
-      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grancabrio-folgore-granturismo-full-range-complete"
+      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grancabrio-folgore-granturismo-full-range-complete",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "maserati-grancabrio-2026",
@@ -3950,7 +4136,8 @@
       "source": "https://www.maserati.com/global/en/models/grancabrio",
       "sourceType": "Maserati Taiwan 官方 GranCabrio 490 CV 售價；技術規格依原廠全球型錄",
       "checked": "2026-12-23",
-      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grancabrio-folgore-granturismo-full-range-complete"
+      "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grancabrio-folgore-granturismo-full-range-complete",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "brand": "Maserati",
@@ -3972,7 +4159,8 @@
       "priceValue": 1238,
       "dimensions": "4,667 × 1,965 × 1,226 mm",
       "wheelbase": "2,700 mm",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "brand": "Maserati",
@@ -3994,7 +4182,8 @@
       "priceValue": 1390,
       "dimensions": "4,667 × 1,965 × 1,214 mm",
       "wheelbase": "2,700 mm",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "brand": "Peugeot",
@@ -4016,7 +4205,8 @@
       "dimensions": "4,300 × 1,770 × 1,565 mm",
       "wheelbase": "2,605 mm",
       "source": "https://www.peugeot.com.tw/our-models/2008-hybrid-gt-pack/2008-hybrid-gt-pack-spec.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -4038,7 +4228,8 @@
       "dimensions": "4,300 × 1,770 × 1,565 mm",
       "wheelbase": "2,605 mm",
       "source": "https://www.peugeot.com.tw/our-models/2008-hybrid-gt-pack/2008-hybrid-gt-pack-spec.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/peugeot-2026-upgrade.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Peugeot",
@@ -4060,7 +4251,8 @@
       "dimensions": "4,055 × 1,745 × 1,480 mm",
       "wheelbase": "2,540 mm",
       "source": "https://www.peugeot.com.tw/brand/Latest-News/20260720_208hybriddebut.html",
-      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260720_208hybriddebut.html"
+      "priceSource": "https://www.peugeot.com.tw/brand/Latest-News/20260720_208hybriddebut.html",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Citroën",
@@ -4082,7 +4274,8 @@
       "id": "citroen-c5-aircross-plus-2026",
       "trim": "PLUS",
       "price": "126.8 萬元（補助後最低 116.8 萬元）",
-      "priceValue": 126.8
+      "priceValue": 126.8,
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Citroën",
@@ -4104,7 +4297,8 @@
       "id": "citroen-c5-aircross-max-2026",
       "trim": "MAX",
       "price": "139.8 萬元（補助後最低 129.8 萬元）",
-      "priceValue": 139.8
+      "priceValue": 139.8,
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "maserati-grancabrio-trofeo-2026",
@@ -4126,7 +4320,8 @@
       "source": "https://www.maserati.com/global/en/models/grancabrio",
       "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grancabrio-folgore-granturismo-full-range-complete",
       "sourceType": "Maserati Taiwan 官方 GranCabrio Trofeo 售價；技術規格依原廠全球型錄",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "id": "maserati-grancabrio-folgore-2026",
@@ -4148,7 +4343,8 @@
       "source": "https://www.maserati.com/global/en/models/grancabrio/grancabrio-folgore",
       "priceSource": "https://www.maserati.com/tw/zh/news/maserati-grancabrio-folgore-granturismo-full-range-complete",
       "sourceType": "Maserati Taiwan 官方 GranCabrio Folgore 售價與動力資料；尺寸依原廠型錄",
-      "checked": "2026-12-23"
+      "checked": "2026-12-23",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "maserati-grecale-modena-v6-2026",
@@ -4170,7 +4366,8 @@
       "source": "https://www.maserati.com/tw/zh/models/grecale",
       "sourceType": "Maserati Taiwan 官方 2027 年式車型頁；2026-12-15 台灣上市售價依 U-CAR 報導，原始建議售價 458 萬，符合資格貨物稅補助後約 453 萬",
       "checked": "2026-12-26",
-      "priceSource": "https://news.u-car.com.tw/news/article/90523"
+      "priceSource": "https://news.u-car.com.tw/news/article/90523",
+      "engineConfig": "V6・雙渦輪・汽油"
     },
     {
       "id": "lotus-emira-turbo-se-2027",
@@ -4192,7 +4389,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/775725",
       "priceSource": "https://www.carnews.com/newcars/news/775725",
-      "sourceType": "CARNEWS 2026-09-07 報導確認 2027 年式建議售價；動力規格參考 2027 Emira Turbo SE 車型資料"
+      "sourceType": "CARNEWS 2026-09-07 報導確認 2027 年式建議售價；動力規格參考 2027 Emira Turbo SE 車型資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "lotus-emira-v6-se-2027",
@@ -4214,7 +4412,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/775725",
       "priceSource": "https://www.carnews.com/newcars/news/775725",
-      "sourceType": "CARNEWS 2026-09-07 報導確認 2027 年式建議售價；動力規格參考 2027 Emira V6 SE 車型資料"
+      "sourceType": "CARNEWS 2026-09-07 報導確認 2027 年式建議售價；動力規格參考 2027 Emira V6 SE 車型資料",
+      "engineConfig": "V6・機械增壓・汽油"
     },
     {
       "id": "lotus-emira-420-sport-2027",
@@ -4236,7 +4435,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/775725",
       "priceSource": "https://www.carnews.com/newcars/news/775725",
-      "sourceType": "CARNEWS 2026-09-07 報導：已開放預訂、預計 2026 年底首批抵台；420 hp、51.0 kg-m、8 速 DCT、0–100 km/h 3.9 秒、極速 300 km/h"
+      "sourceType": "CARNEWS 2026-09-07 報導：已開放預訂、預計 2026 年底首批抵台；420 hp、51.0 kg-m、8 速 DCT、0–100 km/h 3.9 秒、極速 300 km/h",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "citroen-berlingo-max-m-2026",
@@ -4258,7 +4458,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/582082",
       "priceSource": "https://www.citroen.com.tw/about-citroen/news/2026_citroen-upgrade.html",
-      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料"
+      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "citroen-berlingo-max-modutop-m-2026",
@@ -4280,7 +4481,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/582082",
       "priceSource": "https://www.citroen.com.tw/about-citroen/news/2026_citroen-upgrade.html",
-      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料"
+      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "citroen-berlingo-xtr-modutop-m-2026",
@@ -4302,7 +4504,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/582082",
       "priceSource": "https://www.citroen.com.tw/about-citroen/news/2026_citroen-upgrade.html",
-      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料"
+      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "citroen-berlingo-max-xl-2026",
@@ -4324,7 +4527,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/582082",
       "priceSource": "https://www.citroen.com.tw/about-citroen/news/2026_citroen-upgrade.html",
-      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料"
+      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "citroen-berlingo-xtr-xl-2026",
@@ -4346,7 +4550,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/582082",
       "priceSource": "https://www.citroen.com.tw/about-citroen/news/2026_citroen-upgrade.html",
-      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料"
+      "sourceType": "CARNEWS 2026 正年式售價表；CITROËN Taiwan 官方 2026 年式售價與車型資料；動力規格參考台灣規格資料",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "ferrari-luce-2027",
@@ -4369,7 +4574,8 @@
       "sourceType": "Ferrari Luce 公開技術資料彙整；尺寸與軸距依技術規格資料，傳動型式參考 MotorTrend 原型車資料；量產最終規格待原廠確認",
       "gearbox": "單速自動變速（純電傳動）",
       "dimensions": "5,026 × 1,999 × 1,544 mm",
-      "wheelbase": "2,961 mm"
+      "wheelbase": "2,961 mm",
+      "engineConfig": "純電動・四馬達"
     },
     {
       "id": "volvo-ex90-plus-single-motor-rwd-2026",
@@ -4391,7 +4597,8 @@
       "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
       "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力、電池及續航資料",
       "dimensions": "5,037 × 1,964 × 1,747 mm",
-      "wheelbase": "2,985 mm"
+      "wheelbase": "2,985 mm",
+      "engineConfig": "純電動・單馬達"
     },
     {
       "id": "volvo-ex90-ultra-twin-motor-eawd-2026",
@@ -4413,7 +4620,8 @@
       "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
       "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力、電池及續航資料",
       "dimensions": "5,037 × 1,964 × 1,747 mm",
-      "wheelbase": "2,985 mm"
+      "wheelbase": "2,985 mm",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "volvo-ex90-ultra-twin-motor-performance-7s-2026",
@@ -4436,7 +4644,8 @@
       "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
       "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力與加速資料",
       "dimensions": "5,037 × 1,964 × 1,747 mm",
-      "wheelbase": "2,985 mm"
+      "wheelbase": "2,985 mm",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "volvo-ex90-ultra-twin-motor-performance-6s-2026",
@@ -4458,7 +4667,8 @@
       "source": "https://www.volvocars.com/tw/cars/ex90-electric/specifications/",
       "sourceType": "CARNEWS 2026-10-01 台灣正式發表報導；售價、動力與加速資料",
       "dimensions": "5,037 × 1,964 × 1,747 mm",
-      "wheelbase": "2,985 mm"
+      "wheelbase": "2,985 mm",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "hyundai-tucson-l-shadow-limited-2026",
@@ -4479,7 +4689,8 @@
       "gearbox": "6 速手自排（Turbo Hybrid 專用）",
       "dimensions": "4,630 × 1,865 × 1,680 mm",
       "wheelbase": "2,755 mm",
-      "priceValue": 115.9
+      "priceValue": 115.9,
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "id": "hyundai-mufasa-shadow-limited-2026",
@@ -4500,7 +4711,8 @@
       "checked": "2026-12-25",
       "source": "https://www.carnews.com/newcars/news/827737",
       "sourceType": "CARNEWS 2026-10-06 限量特仕車上市報導；入主價包含符合資格之政府補助，非未折抵建議售價",
-      "priceValue": 84.9
+      "priceValue": 84.9,
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-corolla-cross-the-60th-gas-2026",
@@ -4521,7 +4733,8 @@
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價",
       "dimensions": "4,460 × 1,825 × 1,620 mm",
-      "wheelbase": "2,640 mm"
+      "wheelbase": "2,640 mm",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-corolla-cross-the-60th-hev-2026",
@@ -4542,7 +4755,8 @@
       "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；The 60th Hybrid 對應油電系統規格",
       "torque": "汽油引擎 14.5 kg-m；電動馬達 16.6 kg-m",
       "dimensions": "4,460 × 1,825 × 1,620 mm",
-      "wheelbase": "2,640 mm"
+      "wheelbase": "2,640 mm",
+      "engineConfig": "汽缸配置待確認・汽油・Hybrid 油電"
     },
     {
       "id": "toyota-altis-the-60th-gas-2026",
@@ -4563,7 +4777,8 @@
       "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
       "sourceType": "CARNEWS 2026-05-07 The 60th-Corolla 六十週年典藏版正式發表及售價",
       "dimensions": "4,630 × 1,780 × 1,435 mm",
-      "wheelbase": "2,700 mm"
+      "wheelbase": "2,700 mm",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-altis-the-60th-hev-2026",
@@ -4584,7 +4799,8 @@
       "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；The 60th Hybrid 對應油電系統規格",
       "torque": "汽油引擎 14.5 kg-m；電動馬達 16.6 kg-m",
       "dimensions": "4,630 × 1,780 × 1,435 mm",
-      "wheelbase": "2,700 mm"
+      "wheelbase": "2,700 mm",
+      "engineConfig": "汽缸配置待確認・汽油・Hybrid 油電"
     },
     {
       "id": "toyota-corolla-sport-the-60th-2026",
@@ -4605,7 +4821,8 @@
       "source": "https://www.toyota.com.tw/showroom/COROLLA_SPORT/fullsepc.aspx",
       "sourceType": "TOYOTA TAIWAN 官方 COROLLA SPORT 完整規配表；正式售價取代先前預購價",
       "dimensions": "4,375 × 1,790 × 1,460 mm",
-      "wheelbase": "2,640 mm"
+      "wheelbase": "2,640 mm",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Hyundai",
@@ -4626,7 +4843,8 @@
       "engine": "2,199 c.c. 2.2 CRDi 柴油渦輪",
       "power": "177 PS",
       "torque": "43.8 kg-m",
-      "gearbox": "8 速手自排"
+      "gearbox": "8 速手自排",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・柴油"
     },
     {
       "brand": "Hyundai",
@@ -4647,7 +4865,8 @@
       "engine": "2,199 c.c. 2.2 CRDi 柴油渦輪",
       "power": "177 PS",
       "torque": "43.8 kg-m",
-      "gearbox": "8 速手自排"
+      "gearbox": "8 速手自排",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・柴油"
     },
     {
       "brand": "Hyundai",
@@ -4668,7 +4887,8 @@
       "engine": "1,598 c.c. 1.6T-GDi 渦輪油電",
       "power": "225 PS（系統綜效）",
       "torque": "37.4 kg-m（系統綜效）",
-      "gearbox": "6 速手自排"
+      "gearbox": "6 速手自排",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "brand": "Hyundai",
@@ -4689,7 +4909,8 @@
       "engine": "1,598 c.c. 1.6T-GDi 渦輪油電",
       "power": "225 PS（系統綜效）",
       "torque": "37.4 kg-m（系統綜效）",
-      "gearbox": "6 速手自排"
+      "gearbox": "6 速手自排",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "brand": "Hyundai",
@@ -4711,7 +4932,8 @@
       "power": "225 PS（系統綜效）",
       "torque": "37.4 kg-m（系統綜效）",
       "gearbox": "6 速手自排",
-      "notes": "CEO 尊榮座椅與 Bose 音響；另有天窗版本"
+      "notes": "CEO 尊榮座椅與 Bose 音響；另有天窗版本",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "brand": "Hyundai",
@@ -4733,7 +4955,8 @@
       "power": "225 PS（系統綜效）",
       "torque": "37.4 kg-m（系統綜效）",
       "gearbox": "6 速手自排",
-      "notes": "CEO 尊榮座椅、Bose 音響及天窗"
+      "notes": "CEO 尊榮座椅、Bose 音響及天窗",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "brand": "Kia",
@@ -4755,7 +4978,8 @@
       "trim": "Trendy 1.2L",
       "price": "59.9",
       "priceValue": 59.9,
-      "notes": "入門車型；Drive Wise 駕駛輔助配備依官方編成"
+      "notes": "入門車型；Drive Wise 駕駛輔助配備依官方編成",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "brand": "Kia",
@@ -4777,7 +5001,8 @@
       "trim": "Apex 1.2L",
       "price": "67.9",
       "priceValue": 67.9,
-      "notes": "較 Trendy 增加盲區偵測、盲區防撞、後方交通警示與主動煞車等配備"
+      "notes": "較 Trendy 增加盲區偵測、盲區防撞、後方交通警示與主動煞車等配備",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "brand": "Kia",
@@ -4799,7 +5024,8 @@
       "trim": "Cappuccino Edition 1.2L（限量100台）",
       "price": "70.9",
       "priceValue": 70.9,
-      "notes": "限量100台；牛奶白外觀、焦糖棕內裝、駕駛座通風、雙前座加熱、方向盤加熱及電動天窗"
+      "notes": "限量100台；牛奶白外觀、焦糖棕內裝、駕駛座通風、雙前座加熱、方向盤加熱及電動天窗",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "brand": "Hyundai",
@@ -4821,7 +5047,8 @@
       "trim": "2.5 Turbo Hybrid 旗艦｜7人座",
       "price": "258",
       "priceValue": 258,
-      "notes": "台灣正式上市單一基本車型；2/2/3 座椅配置"
+      "notes": "台灣正式上市單一基本車型；2/2/3 座椅配置",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "brand": "Hyundai",
@@ -4843,7 +5070,8 @@
       "trim": "2.5 Turbo Hybrid New Calligraphy｜7人座",
       "price": "288",
       "priceValue": 288,
-      "notes": "加價 30 萬元選購 New Calligraphy 頂級客製套件；含 Nappa 真皮、第一二排 Relaxation 座椅等升級"
+      "notes": "加價 30 萬元選購 New Calligraphy 頂級客製套件；含 Nappa 真皮、第一二排 Relaxation 座椅等升級",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "brand": "Kia",
@@ -4865,7 +5093,8 @@
       "price": "89.9",
       "priceValue": 89.9,
       "dimensions": "4,165 × 1,760 × 1,500 mm",
-      "notes": "Signature標準車型；16吋鋁圈，官方NEDC平均油耗19.8 km/L；具全速域SCC、FCA、LKA、LFA、BCA及RCCA等駕駛輔助配備。"
+      "notes": "Signature標準車型；16吋鋁圈，官方NEDC平均油耗19.8 km/L；具全速域SCC、FCA、LKA、LFA、BCA及RCCA等駕駛輔助配備。",
+      "engineConfig": "直列三缸・渦輪增壓・48V／輕油電"
     },
     {
       "brand": "Kia",
@@ -4887,7 +5116,8 @@
       "price": "93.9",
       "priceValue": 93.9,
       "dimensions": "4,175 × 1,760 × 1,520 mm",
-      "notes": "全台限量100台，售價93.9萬元；較Signature增加13項GT-line專屬套件，含運動化前後保桿、17吋雙色鋁圈、Off-white雙色內裝、專屬座椅與方向盤、Qi無線充電、頭燈迎賓功能及金屬踏板。48V輕油電，官方NEDC平均油耗20 km/L。"
+      "notes": "全台限量100台，售價93.9萬元；較Signature增加13項GT-line專屬套件，含運動化前後保桿、17吋雙色鋁圈、Off-white雙色內裝、專屬座椅與方向盤、Qi無線充電、頭燈迎賓功能及金屬踏板。48V輕油電，官方NEDC平均油耗20 km/L。",
+      "engineConfig": "直列三缸・渦輪增壓・48V／輕油電"
     },
     {
       "brand": "Mercedes-Benz",
@@ -4908,7 +5138,8 @@
       "power": "313 hp（引擎）＋23 hp（ISG）",
       "torque": "650 Nm",
       "dimensions": "5,203 × 1,921 × 1,503 mm",
-      "wheelbase": "3,106 mm"
+      "wheelbase": "3,106 mm",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "brand": "Mercedes-Benz",
@@ -4929,7 +5160,8 @@
       "power": "381 hp（引擎）＋23 hp（ISG）",
       "torque": "560 Nm",
       "dimensions": "5,304 × 1,921 × 1,503 mm",
-      "wheelbase": "3,216 mm"
+      "wheelbase": "3,216 mm",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "brand": "Mercedes-Benz",
@@ -4951,7 +5183,8 @@
       "torque": "560 Nm",
       "dimensions": "5,304 × 1,921 × 1,503 mm",
       "wheelbase": "3,216 mm",
-      "notes": "長軸 Exclusive；後座舒適套件等級依官方選配表"
+      "notes": "長軸 Exclusive；後座舒適套件等級依官方選配表",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "brand": "Mercedes-Benz",
@@ -4973,7 +5206,8 @@
       "torque": "750 Nm",
       "dimensions": "5,304 × 1,921 × 1,503 mm",
       "wheelbase": "3,216 mm",
-      "notes": "長軸 V8 旗艦；後座雙螢幕等配備依官方編成"
+      "notes": "長軸 V8 旗艦；後座雙螢幕等配備依官方編成",
+      "engineConfig": "V8・雙渦輪・柴油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -4995,7 +5229,8 @@
       "engine": "2,993 c.c. 直列六缸柴油渦輪",
       "power": "286 hp",
       "torque": "650 Nm",
-      "notes": "20 吋 M 星輻式輪圈、M 跑車化電子懸吊、harman/kardon 音響、Disney+"
+      "notes": "20 吋 M 星輻式輪圈、M 跑車化電子懸吊、harman/kardon 音響、Disney+",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -5017,7 +5252,8 @@
       "engine": "2,998 c.c. 直列六缸汽油渦輪",
       "power": "381 hp",
       "torque": "540 Nm",
-      "notes": "21 吋 M Y 輻式輪圈、雙前座舒適型及通風座椅、Disney+"
+      "notes": "21 吋 M Y 輻式輪圈、雙前座舒適型及通風座椅、Disney+",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -5039,7 +5275,8 @@
       "engine": "2,998 c.c. 直列六缸汽油渦輪",
       "power": "381 hp",
       "torque": "540 Nm",
-      "notes": "21 吋 M Y 輻式輪圈、雙前座舒適型及通風座椅、Disney+"
+      "notes": "21 吋 M Y 輻式輪圈、雙前座舒適型及通風座椅、Disney+",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "Mercedes-AMG",
@@ -5061,7 +5298,8 @@
       "priceValue": 416,
       "notes": "0–100 km/h 4.0 秒；可選鑠影套件",
       "dimensions": "4,749 × 1,920 × 1,635 mm",
-      "wheelbase": "2,888 mm"
+      "wheelbase": "2,888 mm",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "Mercedes-AMG",
@@ -5083,7 +5321,8 @@
       "priceValue": 429,
       "notes": "0–100 km/h 4.2 秒；可選鑠影套件",
       "dimensions": "4,792 × 1,920 × 1,603 mm",
-      "wheelbase": "2,888 mm"
+      "wheelbase": "2,888 mm",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "Lexus",
@@ -5105,7 +5344,8 @@
       "torque": "依官方規格表",
       "gearbox": "Hybrid E-CVT",
       "drive": "前輪驅動",
-      "notes": "平均油耗最高 25.8 km/L"
+      "notes": "平均油耗最高 25.8 km/L",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Lexus",
@@ -5127,7 +5367,8 @@
       "torque": "依官方規格表",
       "gearbox": "Hybrid E-CVT",
       "drive": "前輪驅動",
-      "notes": "平均油耗最高 25.8 km/L；配備依頂級版編成"
+      "notes": "平均油耗最高 25.8 km/L；配備依頂級版編成",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Lexus",
@@ -5149,7 +5390,8 @@
       "torque": "依官方規格表",
       "gearbox": "單速固定齒比傳動",
       "drive": "DIRECT4 電子式四輪驅動",
-      "notes": "WLTC 續航最高 505 km；74.69 kWh 電池"
+      "notes": "WLTC 續航最高 505 km；74.69 kWh 電池",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "brand": "Lexus",
@@ -5171,7 +5413,8 @@
       "torque": "依官方規格表",
       "gearbox": "單速固定齒比傳動",
       "drive": "DIRECT4 電子式四輪驅動",
-      "notes": "WLTC 續航最高 505 km；74.69 kWh 電池；旗艦版專屬內裝與配備"
+      "notes": "WLTC 續航最高 505 km；74.69 kWh 電池；旗艦版專屬內裝與配備",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "brand": "Toyota",
@@ -5193,7 +5436,8 @@
       "fuel": "汽油油電 HEV",
       "power": "239 PS（系統綜效）",
       "torque": "引擎 22.5 kg-m",
-      "notes": "雙極鎳氫電池；平均油耗 20.2 km/L；21 吋鋁圈"
+      "notes": "雙極鎳氫電池；平均油耗 20.2 km/L；21 吋鋁圈",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油・Hybrid 油電"
     },
     {
       "brand": "Toyota",
@@ -5215,7 +5459,8 @@
       "fuel": "插電式油電 PHEV",
       "power": "306 PS（系統綜效）",
       "torque": "引擎 22.3 kg-m",
-      "notes": "17.4 kWh 鋰離子電池；純電續航依測試規範；標配 AVS 可變阻尼與 DRS 後輪主動轉向"
+      "notes": "17.4 kWh 鋰離子電池；純電續航依測試規範；標配 AVS 可變阻尼與 DRS 後輪主動轉向",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・PHEV 插電式油電"
     },
     {
       "brand": "Toyota",
@@ -5237,7 +5482,8 @@
       "engine": "2,487 c.c. A25A-FXS 直列四缸自然進氣＋Hybrid",
       "power": "230 PS（引擎與馬達系統綜效依原廠標示）",
       "torque": "引擎 22.5 kg-m",
-      "notes": "車重 1,720 kg；前置油電系統"
+      "notes": "車重 1,720 kg；前置油電系統",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油・Hybrid 油電"
     },
     {
       "brand": "Toyota",
@@ -5259,7 +5505,8 @@
       "engine": "2,393 c.c. T24A-FTS 直列四缸渦輪＋Hybrid",
       "power": "348 PS（系統綜效）",
       "torque": "引擎 46.9 kg-m",
-      "notes": "車重 1,950 kg；渦輪油電動力"
+      "notes": "車重 1,950 kg；渦輪油電動力",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "brand": "Porsche",
@@ -5281,7 +5528,8 @@
       "torque": "563 Nm",
       "drive": "後輪驅動",
       "notes": "0–100 km/h 5.7 秒；2027年式",
-      "engine": "後軸單具永磁同步電動馬達；100 kWh 高性能電池"
+      "engine": "後軸單具永磁同步電動馬達；100 kWh 高性能電池",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Porsche",
@@ -5303,7 +5551,8 @@
       "torque": "650 Nm",
       "drive": "四輪驅動",
       "notes": "0–100 km/h 5.2 秒；2027年式",
-      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Porsche",
@@ -5325,7 +5574,8 @@
       "torque": "820 Nm",
       "drive": "四輪驅動",
       "notes": "0–100 km/h 4.1 秒；100 kWh 電池；DC 最大充電功率 270 kW",
-      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Porsche",
@@ -5347,7 +5597,8 @@
       "torque": "955 Nm（Launch Control）",
       "drive": "四輪驅動",
       "notes": "0–100 km/h 3.8 秒；2027年式",
-      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Porsche",
@@ -5369,7 +5620,8 @@
       "torque": "1,130 Nm（Launch Control）",
       "drive": "四輪驅動",
       "notes": "0–100 km/h 3.3 秒；2027年式",
-      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池"
+      "engine": "前、後軸雙具永磁同步電動馬達；100 kWh 高性能電池",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "rx-350-luxury-2027",
@@ -5390,7 +5642,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "rx-350-premium-2027",
@@ -5411,7 +5664,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "rx-350-flagship-2027",
@@ -5432,7 +5686,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "rx-350-fsport-2027",
@@ -5453,7 +5708,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "rx-350h-luxury-2027",
@@ -5474,7 +5730,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "rx-350h-premium-2027",
@@ -5495,7 +5752,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "rx-350h-flagship-2027",
@@ -5516,7 +5774,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "rx-450hplus-luxury-2027",
@@ -5537,7 +5796,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・PHEV 插電式油電"
     },
     {
       "id": "rx-450hplus-flagship-2027",
@@ -5558,7 +5818,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・PHEV 插電式油電"
     },
     {
       "id": "rx-500h-fsport-performance-2027",
@@ -5579,7 +5840,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/RX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）"
+      "sourceType": "Lexus Taiwan RX 官方車型頁；售價依 2027 年式台灣車型價格表（https://auto.ltn.com.tw/news/33185）",
+      "engineConfig": "直列四缸・渦輪增壓・Hybrid 油電"
     },
     {
       "id": "nx-200-elite-2026",
@@ -5600,7 +5862,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "nx-200-luxury-2026",
@@ -5621,7 +5884,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "nx-350h-luxury-2026",
@@ -5642,7 +5906,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "nx-350h-premium-2026",
@@ -5663,7 +5928,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "nx-350h-flagship-2026",
@@ -5684,7 +5950,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "nx-350-overtrail-2026",
@@ -5705,7 +5972,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "nx-350-fsport-2026",
@@ -5726,7 +5994,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "nx-450hplus-luxury-2026",
@@ -5747,7 +6016,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・PHEV 插電式油電"
     },
     {
       "id": "nx-450hplus-fsport-2026",
@@ -5768,7 +6038,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/NX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）"
+      "sourceType": "Lexus Taiwan NX 官方車型頁；售價交叉核對 2026 車型規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-nx）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・PHEV 插電式油電"
     },
     {
       "id": "lm-350h-7seat-2026",
@@ -5789,7 +6060,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LM/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）"
+      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lm-500h-6seat-2026",
@@ -5810,7 +6082,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LM/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）"
+      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）",
+      "engineConfig": "直列四缸・渦輪增壓・Hybrid 油電"
     },
     {
       "id": "lm-350h-4seat-2026",
@@ -5831,7 +6104,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LM/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）"
+      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lm-500h-4seat-2026",
@@ -5852,7 +6126,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LM/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）"
+      "sourceType": "Lexus Taiwan LM 官方車型頁；售價與座椅編成參照 2026 規格表（https://cars.tvbs.com.tw/spec/lexus/2026-lexus-lm）",
+      "engineConfig": "直列四缸・渦輪增壓・Hybrid 油電"
     },
     {
       "id": "lbx-active-2027",
@@ -5873,7 +6148,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LBX/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）"
+      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）",
+      "engineConfig": "直列三缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lbx-activeplus-2027",
@@ -5894,7 +6170,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LBX/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）"
+      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）",
+      "engineConfig": "直列三缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lbx-cool-2027",
@@ -5915,7 +6192,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LBX/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）"
+      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）",
+      "engineConfig": "直列三缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lbx-relax-2027",
@@ -5936,7 +6214,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LBX/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）"
+      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）",
+      "engineConfig": "直列三缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "lbx-relaxplus-2027",
@@ -5957,7 +6236,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/LBX/",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）"
+      "sourceType": "Lexus Taiwan LBX 2027 年式官方車型頁；售價交叉核對 8891 新車報導（https://c.8891.com.tw/news/lexus/lbx/22869）",
+      "engineConfig": "直列三缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "ux-300h-luxury-2027",
@@ -5978,7 +6258,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/UX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan UX 2027 年式官方車型頁"
+      "sourceType": "Lexus Taiwan UX 2027 年式官方車型頁",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "id": "ux-300h-fsport-design-2027",
@@ -5999,7 +6280,8 @@
       "checked": "2026-12-26",
       "source": "https://www.lexus.com.tw/showroom/UX",
       "origin": "進口（海外生產）",
-      "sourceType": "Lexus Taiwan UX 2027 年式官方車型頁"
+      "sourceType": "Lexus Taiwan UX 2027 年式官方車型頁",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・Hybrid 油電"
     },
     {
       "checked": "2026-12-26",
@@ -6020,7 +6302,8 @@
       "wheelbase": "3,552 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/phantom%20series%20ii/5515/overall",
       "sourceType": "U-CAR 台灣 Phantom Series II 車型介紹；總代理以美元接單，未換算新台幣",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6041,7 +6324,8 @@
       "wheelbase": "3,772 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/phantom%20series%20ii/5515/overall",
       "sourceType": "U-CAR 台灣 Phantom Series II 車型介紹；總代理以美元接單，未換算新台幣",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6062,7 +6346,8 @@
       "wheelbase": "3,295 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/ghost%20series%20ii/6911/spec",
       "sourceType": "U-CAR 台灣 Ghost Series II 完整車型規格與建議售價",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6083,7 +6368,8 @@
       "wheelbase": "3,465 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/ghost%20series%20ii/6911/spec",
       "sourceType": "U-CAR 台灣 Ghost Series II 完整車型規格與建議售價",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6104,7 +6390,8 @@
       "wheelbase": "3,295 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/ghost%20series%20ii/6911/spec",
       "sourceType": "U-CAR 台灣 Ghost Series II 完整車型規格與建議售價",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6125,7 +6412,8 @@
       "wheelbase": "3,295 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/cullinan%20series%20ii/6832/overall",
       "sourceType": "U-CAR 台灣 Cullinan Series II 官方導入車型、售價與規格",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6146,7 +6434,8 @@
       "wheelbase": "3,295 mm",
       "source": "https://newcar.u-car.com.tw/rolls-royce/cullinan%20series%20ii/6832/overall",
       "sourceType": "U-CAR 台灣 Cullinan Series II 官方導入車型、售價與規格",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V12・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6167,7 +6456,8 @@
       "wheelbase": "2,851 mm",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gt/7064/overall",
       "sourceType": "U-CAR 台灣 Continental GT 各編成售價與規格；綜效輸出依車型",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6188,7 +6478,8 @@
       "wheelbase": "2,851 mm",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gt/7064/overall",
       "sourceType": "U-CAR 台灣 Continental GT 各編成售價與規格；綜效輸出依車型",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6209,7 +6500,8 @@
       "wheelbase": "2,851 mm",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gt/7064/overall",
       "sourceType": "U-CAR 台灣 Continental GT 各編成售價與規格；綜效輸出依車型",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6230,7 +6522,8 @@
       "wheelbase": "2,995 mm",
       "source": "https://newcar.u-car.com.tw/bentley/bentayga/7067/spec",
       "sourceType": "U-CAR 台灣 Bentayga V8／Speed 車型售價與規格；0–100 km/h 4.5 秒",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6251,7 +6544,8 @@
       "wheelbase": "2,995 mm",
       "source": "https://newcar.u-car.com.tw/bentley/bentayga/7067/spec",
       "sourceType": "U-CAR 台灣 Bentayga V8／Speed 車型售價與規格；0–100 km/h 3.6 秒",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "V8・雙渦輪・汽油"
     },
     {
       "checked": "2026-12-26",
@@ -6272,7 +6566,8 @@
       "wheelbase": "2,848 mm",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gtc/7065/spec",
       "sourceType": "U-CAR 台灣 Continental GTC 車型編成、售價與規格；價格依標準／Speed／Mulliner",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6293,7 +6588,8 @@
       "wheelbase": "2,848 mm",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gtc/7065/spec",
       "sourceType": "U-CAR 台灣 Continental GTC 車型編成、售價與規格；價格依標準／Speed／Mulliner",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6314,7 +6610,8 @@
       "wheelbase": "2,848 mm",
       "source": "https://newcar.u-car.com.tw/bentley/continental%20gtc/7065/spec",
       "sourceType": "U-CAR 台灣 Continental GTC 車型編成、售價與規格；價格依標準／Speed／Mulliner",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6335,7 +6632,8 @@
       "wheelbase": "3,194 mm",
       "source": "https://newcar.u-car.com.tw/bentley/flying%20spur/7319/overall",
       "sourceType": "U-CAR 台灣 Flying Spur 車型編成與售價；標準／Speed／Mulliner",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6356,7 +6654,8 @@
       "wheelbase": "3,194 mm",
       "source": "https://newcar.u-car.com.tw/bentley/flying%20spur/7319/overall",
       "sourceType": "U-CAR 台灣 Flying Spur 車型編成與售價；標準／Speed／Mulliner",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6377,7 +6676,8 @@
       "wheelbase": "3,194 mm",
       "source": "https://newcar.u-car.com.tw/bentley/flying%20spur/7319/overall",
       "sourceType": "U-CAR 台灣 Flying Spur 車型編成與售價；標準／Speed／Mulliner",
-      "origin": "進口（英國品牌，海外生產）"
+      "origin": "進口（英國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6398,7 +6698,8 @@
       "wheelbase": "2,995 mm",
       "source": "https://www.bmw.com.tw/zh/news/press/2025/20250902-bmw-i5-product-enhancement.html",
       "sourceType": "BMW Taiwan 2026 年式 i5／i5 Touring 官方售價與續航資料",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6419,7 +6720,8 @@
       "wheelbase": "2,995 mm",
       "source": "https://www.bmw.com.tw/zh/news/press/2025/20250902-bmw-i5-product-enhancement.html",
       "sourceType": "BMW Taiwan 2026 年式 i5／i5 Touring 官方售價與續航資料",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6440,7 +6742,8 @@
       "wheelbase": "2,995 mm",
       "source": "https://www.bmw.com.tw/zh/news/press/2025/20250902-bmw-i5-product-enhancement.html",
       "sourceType": "BMW Taiwan 2026 年式 i5／i5 Touring 官方售價與續航資料",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6461,7 +6764,8 @@
       "wheelbase": "2,995 mm",
       "source": "https://www.bmw.com.tw/zh/news/press/2025/20250902-bmw-i5-product-enhancement.html",
       "sourceType": "BMW Taiwan 2026 年式 i5／i5 Touring 官方售價與續航資料",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6482,7 +6786,8 @@
       "wheelbase": "2,681 mm",
       "source": "https://www.audi.com.tw/zh/models/q3/q3-suv/",
       "sourceType": "Audi Taiwan 新世代 Q3 台灣官方車型頁；正式售價參照 U-CAR 2026/05/08 上市報導（https://news.u-car.com.tw/news/article/87595）",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "checked": "2026-12-26",
@@ -6503,7 +6808,8 @@
       "wheelbase": "2,681 mm",
       "source": "https://www.audi.com.tw/zh/models/q3/q3-suv/",
       "sourceType": "Audi Taiwan 新世代 Q3 台灣官方車型頁；正式售價參照 U-CAR 2026/05/08 上市報導（https://news.u-car.com.tw/news/article/87595）",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "checked": "2026-12-26",
@@ -6524,7 +6830,8 @@
       "wheelbase": "2,681 mm",
       "source": "https://www.audi.com.tw/zh/models/q3/q3-sportback/",
       "sourceType": "Audi Taiwan 新世代 Q3 台灣官方車型頁；正式售價參照 U-CAR 2026/05/08 上市報導（https://news.u-car.com.tw/news/article/87595）",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "checked": "2026-12-26",
@@ -6545,7 +6852,8 @@
       "wheelbase": "2,681 mm",
       "source": "https://www.audi.com.tw/zh/models/q3/q3-sportback/",
       "sourceType": "Audi Taiwan 新世代 Q3 台灣官方車型頁；正式售價參照 U-CAR 2026/05/08 上市報導（https://news.u-car.com.tw/news/article/87595）",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "checked": "2026-12-26",
@@ -6566,7 +6874,8 @@
       "wheelbase": "3,215 mm",
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261216-bmw-7-series.html",
       "sourceType": "BMW Taiwan 官方 2026-12-16 全新 7 Series／i7 上市資料及 BMW 台灣官方技術資料 PDF；尺寸依技術資料表",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6587,7 +6896,8 @@
       "wheelbase": "3,215 mm",
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261216-bmw-7-series.html",
       "sourceType": "BMW Taiwan 官方 2026-12-16 全新 7 Series／i7 上市資料及 BMW 台灣官方技術資料 PDF；尺寸依技術資料表",
-      "origin": "進口（德國品牌，海外生產）"
+      "origin": "進口（德國品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6608,7 +6918,8 @@
       "wheelbase": "2,702 mm",
       "source": "https://www.volvocartw.com/pdf/carsp/EX40.pdf",
       "sourceType": "Volvo Taiwan MY26.5 官方 EX40 規格配備表；續航 540 km，0–100 km/h 7.3 秒",
-      "origin": "進口（瑞典品牌，海外生產）"
+      "origin": "進口（瑞典品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "checked": "2026-12-26",
@@ -6629,7 +6940,8 @@
       "wheelbase": "2,702 mm",
       "source": "https://www.volvocartw.com/pdf/carsp/EX40.pdf",
       "sourceType": "Volvo Taiwan MY26.5 官方 EX40 規格配備表；續航 623 km，0–100 km/h 4.8 秒",
-      "origin": "進口（瑞典品牌，海外生產）"
+      "origin": "進口（瑞典品牌，海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-cla-200-eq-my26",
@@ -6650,7 +6962,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/cla-sedan-launch-20260319.html",
       "origin": "進口（海外生產）",
-      "sourceType": "台灣賓士官方 CLA 新車發表資料；售價、動力、電池、續航及車身尺寸"
+      "sourceType": "台灣賓士官方 CLA 新車發表資料；售價、動力、電池、續航及車身尺寸",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-cla-250-plus-eq-my26",
@@ -6671,7 +6984,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/cla-sedan-launch-20260319.html",
       "origin": "進口（海外生產）",
-      "sourceType": "台灣賓士官方 CLA 新車發表資料；售價、動力、電池、續航及車身尺寸"
+      "sourceType": "台灣賓士官方 CLA 新車發表資料；售價、動力、電池、續航及車身尺寸",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-cla-180-my26",
@@ -6692,7 +7006,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/cla-sedan-launch-20260319.html",
       "origin": "進口（海外生產）",
-      "sourceType": "台灣賓士官方 CLA 新車發表規格表；售價採官方發表價"
+      "sourceType": "台灣賓士官方 CLA 新車發表規格表；售價採官方發表價",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mercedes-cla-220-my26",
@@ -6713,7 +7028,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/cla-sedan-launch-20260319.html",
       "origin": "進口（海外生產）",
-      "sourceType": "台灣賓士官方 CLA 新車發表規格表；售價採官方發表價"
+      "sourceType": "台灣賓士官方 CLA 新車發表規格表；售價採官方發表價",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q5-tfsi-150kw-advanced-my26",
@@ -6734,7 +7050,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/Audi/Q5/7249/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料"
+      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q5-tfsi-quattro-150kw-advanced-my26",
@@ -6755,7 +7072,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/Audi/Q5/7249/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料"
+      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q5-tfsi-quattro-150kw-sline-my26",
@@ -6776,7 +7094,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/Audi/Q5/7249/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料"
+      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-sq5-my26-detailed",
@@ -6797,7 +7116,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/Audi/Q5/7249/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料"
+      "sourceType": "U-CAR 台灣 Q5 四車型規格比較；價格、動力、尺寸、驅動及油耗資料",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-a6-sedan-tfsi-150kw-my26",
@@ -6818,7 +7138,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a6/spec-sheet/MY2026_Audi_A6_Sedan_Avant_SpecSheet.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Limousine 對應車型"
+      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Limousine 對應車型",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-a6-sedan-tfsi-200kw-quattro-sline-my26",
@@ -6839,7 +7160,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a6/spec-sheet/MY2026_Audi_A6_Sedan_Avant_SpecSheet.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Limousine 對應車型"
+      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Limousine 對應車型",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-a6-avant-tfsi-150kw-my26",
@@ -6860,7 +7182,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a6/spec-sheet/MY2026_Audi_A6_Sedan_Avant_SpecSheet.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Avant 對應車型"
+      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Avant 對應車型",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-a6-avant-tfsi-200kw-quattro-sline-my26",
@@ -6881,7 +7204,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a6/spec-sheet/MY2026_Audi_A6_Sedan_Avant_SpecSheet.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Avant 對應車型"
+      "sourceType": "Audi Taiwan MY2026 A6 官方技術資訊及價格表；Avant 對應車型",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "toyota-corolla-cross-gas-deluxe-2026",
@@ -6902,7 +7226,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、動力及變速系統"
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、動力及變速系統",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-corolla-cross-gas-deluxe-option-2026",
@@ -6923,7 +7248,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、動力及變速系統"
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、動力及變速系統",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-corolla-cross-hybrid-deluxe-2026",
@@ -6944,7 +7270,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、馬達與綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、馬達與綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-corolla-cross-hybrid-deluxe-option-2026",
@@ -6965,7 +7292,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、馬達與綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、馬達與綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-corolla-cross-hybrid-flagship-2026",
@@ -6986,7 +7314,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/COROLLA_CROSS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、馬達與綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 COROLLA CROSS 完整規配表；價格、尺寸、引擎、馬達與綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "audi-a5-sedan-tfsi-110kw-advanced-my26",
@@ -7007,7 +7336,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a5/a5-sedan/spec-sheet/MY25_Audi_A5_Sedan_S5_Sedan_Specsheet_0923.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料"
+      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-a5-sedan-tfsi-110kw-sline-my26",
@@ -7028,7 +7358,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a5/a5-sedan/spec-sheet/MY25_Audi_A5_Sedan_S5_Sedan_Specsheet_0923.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料"
+      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-a5-sedan-tfsi-150kw-sline-my26",
@@ -7049,7 +7380,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a5/a5-sedan/spec-sheet/MY25_Audi_A5_Sedan_S5_Sedan_Specsheet_0923.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料"
+      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "audi-s5-sedan-my26",
@@ -7070,7 +7402,8 @@
       "checked": "2026-12-26",
       "source": "https://media.audi.com/is/content/audi/country/tw/assets/models/a5/a5-sedan/spec-sheet/MY25_Audi_A5_Sedan_S5_Sedan_Specsheet_0923.pdf",
       "origin": "進口（海外生產）",
-      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料"
+      "sourceType": "Audi Taiwan A5 Sedan 官方規格表；2026 年式售價依台灣 8891 新車資料",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q5-sportback-tfsi-150kw-advanced-my26",
@@ -7091,7 +7424,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/audi/q5%20sportback/7250/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地"
+      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q5-sportback-tfsi-quattro-150kw-advanced-my26",
@@ -7112,7 +7446,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/audi/q5%20sportback/7250/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地"
+      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-q5-sportback-tfsi-quattro-150kw-sline-my26",
@@ -7133,7 +7468,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/audi/q5%20sportback/7250/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地"
+      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "audi-sq5-sportback-my26",
@@ -7154,7 +7490,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/audi/q5%20sportback/7250/spec",
       "origin": "進口（墨西哥製造）",
-      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地"
+      "sourceType": "U-CAR 台灣 Q5 Sportback 四車型規格比較；售價、動力、尺寸、驅動及產地",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "toyota-altis-18-classic-2026",
@@ -7175,7 +7512,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎及動力",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-altis-18-deluxe-2026",
@@ -7196,7 +7534,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎及動力",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-altis-hybrid-deluxe-2026",
@@ -7217,7 +7556,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎、馬達及綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎、馬達及綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-altis-hybrid-premium-2026",
@@ -7238,7 +7578,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/ALTIS/fullsepc.aspx",
       "origin": "國產（台灣組裝）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎、馬達及綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 ALTIS 完整規配表；售價、尺寸、引擎、馬達及綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-camry-20-deluxe-2026",
@@ -7259,7 +7600,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/CAMRY/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎與動力"
+      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎與動力",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-camry-20-flagship-2026",
@@ -7280,7 +7622,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/CAMRY/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎與動力"
+      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎與動力",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-camry-hybrid-deluxe-2026",
@@ -7301,7 +7644,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/CAMRY/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎、馬達及綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎、馬達及綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-camry-hybrid-flagship-2026",
@@ -7322,7 +7666,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/CAMRY/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎、馬達及綜效動力"
+      "sourceType": "TOYOTA TAIWAN 官方 CAMRY 完整規配表；售價、尺寸、引擎、馬達及綜效動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mazda-cx5-25s-awd-elite-2027",
@@ -7343,7 +7688,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-5/pdf/2026_mazda-cx-5_brochure_2.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx5-25s-awd-exclusive-2027",
@@ -7364,7 +7710,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-5/pdf/2026_mazda-cx-5_brochure_2.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx5-25s-awd-premium-2027",
@@ -7385,7 +7732,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-5/pdf/2026_mazda-cx-5_brochure_2.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx5-25s-awd-premium-plus-2027",
@@ -7406,7 +7754,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-5/pdf/2026_mazda-cx-5_brochure_2.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-5 官方型錄；車型售價與共同規格",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx60-25s-elite-plus-2027",
@@ -7427,7 +7776,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-60/pdf/2027_mazda-cx-60_brochure-1.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-60 官方型錄；售價、動力、驅動與車身尺寸"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-60 官方型錄；售價、動力、驅動與車身尺寸",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx60-25s-awd-exclusive-2027",
@@ -7448,7 +7798,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-60/pdf/2027_mazda-cx-60_brochure-1.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-60 官方型錄；售價、動力、驅動與車身尺寸"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-60 官方型錄；售價、動力、驅動與車身尺寸",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-cx60-33t-awd-premium-sport-2027",
@@ -7469,7 +7820,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-60/pdf/2027_mazda-cx-60_brochure-1.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-60 官方型錄；售價、動力、驅動與車身尺寸"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-60 官方型錄；售價、動力、驅動與車身尺寸",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mazda-cx90-33t-awd-elite-plus-2027",
@@ -7490,7 +7842,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-90/13/2027_mazda-cx-90_brochure.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-90 官方型錄；售價、車身尺寸及動力"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-90 官方型錄；售價、車身尺寸及動力",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mazda-cx90-33t-awd-premium-2027",
@@ -7511,7 +7864,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-90/13/2027_mazda-cx-90_brochure.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-90 官方型錄；售價、車身尺寸及動力"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-90 官方型錄；售價、車身尺寸及動力",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mazda-cx90-33t-awd-premium-captain-seat-2027",
@@ -7532,7 +7886,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/globalassets/cars/cx-90/13/2027_mazda-cx-90_brochure.pdf",
       "origin": "進口（日本品牌，海外生產）",
-      "sourceType": "Mazda Taiwan 2027 年式 CX-90 官方型錄；售價、車身尺寸及動力"
+      "sourceType": "Mazda Taiwan 2027 年式 CX-90 官方型錄；售價、車身尺寸及動力",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "honda-crv-vti-s-2026",
@@ -7553,7 +7908,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/2026CR-V/index.html",
       "origin": "國產（台灣生產）",
-      "sourceType": "Honda Taiwan 2026 CR-V 官方規格及售價；車重 1,588 kg"
+      "sourceType": "Honda Taiwan 2026 CR-V 官方規格及售價；車重 1,588 kg",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "honda-crv-s-2026",
@@ -7574,7 +7930,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/2026CR-V/index.html",
       "origin": "國產（台灣生產）",
-      "sourceType": "Honda Taiwan 2026 CR-V 官方規格及售價；車重 1,601 kg"
+      "sourceType": "Honda Taiwan 2026 CR-V 官方規格及售價；車重 1,601 kg",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "honda-crv-ehev-s-2026",
@@ -7595,7 +7952,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/2026CR-V/file/Honda_CR-V_Catalogue.pdf",
       "origin": "國產（台灣生產）",
-      "sourceType": "Honda Taiwan 2026 CR-V 官方型錄；油電馬達輸出與尺寸規格"
+      "sourceType": "Honda Taiwan 2026 CR-V 官方型錄；油電馬達輸出與尺寸規格",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "honda-crv-ehev-prestige-2026",
@@ -7616,7 +7974,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/2026CR-V/file/Honda_CR-V_Catalogue.pdf",
       "origin": "國產（台灣生產）",
-      "sourceType": "Honda Taiwan 2026 CR-V 官方型錄；油電馬達輸出與尺寸規格"
+      "sourceType": "Honda Taiwan 2026 CR-V 官方型錄；油電馬達輸出與尺寸規格",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "honda-hrv-s-2026",
@@ -7637,7 +7996,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/hrv/",
       "origin": "進口（泰國生產）",
-      "sourceType": "Honda Taiwan HR-V 官方規格與售價"
+      "sourceType": "Honda Taiwan HR-V 官方規格與售價",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "honda-hrv-ehev-s-2026",
@@ -7658,7 +8018,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/hrv/",
       "origin": "進口（泰國生產）",
-      "sourceType": "Honda Taiwan HR-V 官方規格與售價；油電馬達輸出與尺寸"
+      "sourceType": "Honda Taiwan HR-V 官方規格與售價；油電馬達輸出與尺寸",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "honda-hrv-ehev-prestige-2026",
@@ -7679,7 +8040,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/hrv/",
       "origin": "進口（泰國生產）",
-      "sourceType": "Honda Taiwan HR-V 官方規格與售價；油電馬達輸出與尺寸"
+      "sourceType": "Honda Taiwan HR-V 官方規格與售價；油電馬達輸出與尺寸",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "honda-fit-home-gas-2026",
@@ -7700,7 +8062,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/Auto/Cars/FIT",
       "origin": "進口（日本生產）",
-      "sourceType": "Honda Taiwan FIT 官方規格與售價"
+      "sourceType": "Honda Taiwan FIT 官方規格與售價",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "honda-fit-ehev-2026",
@@ -7721,7 +8084,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/Auto/Cars/FIT",
       "origin": "進口（日本生產）",
-      "sourceType": "Honda Taiwan FIT 官方規格與售價；油電馬達輸出與尺寸"
+      "sourceType": "Honda Taiwan FIT 官方規格與售價；油電馬達輸出與尺寸",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-yaris-cross-enjoy-2026",
@@ -7742,7 +8106,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/YARISCROSS/fullsepc.aspx",
       "origin": "進口（印尼生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 YARiS CROSS 完整規配表；價格、動力、車身尺寸及變速系統"
+      "sourceType": "TOYOTA TAIWAN 官方 YARiS CROSS 完整規配表；價格、動力、車身尺寸及變速系統",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-yaris-cross-cool-2026",
@@ -7763,7 +8128,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/YARISCROSS/fullsepc.aspx",
       "origin": "進口（印尼生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 YARiS CROSS 完整規配表；價格、動力、車身尺寸及變速系統"
+      "sourceType": "TOYOTA TAIWAN 官方 YARiS CROSS 完整規配表；價格、動力、車身尺寸及變速系統",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-yaris-cross-playful-2026",
@@ -7784,7 +8150,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/YARISCROSS/fullsepc.aspx",
       "origin": "進口（印尼生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 YARiS CROSS 完整規配表；價格、動力、車身尺寸及變速系統"
+      "sourceType": "TOYOTA TAIWAN 官方 YARiS CROSS 完整規配表；價格、動力、車身尺寸及變速系統",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-rav4-hev-deluxe-2026",
@@ -7805,7 +8172,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-rav4-hev-premium-2026",
@@ -7826,7 +8194,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-rav4-hev-premium-plus-2026",
@@ -7847,7 +8216,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-rav4-hev-flagship-2026",
@@ -7868,7 +8238,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力"
+      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-rav4-phev-2026",
@@ -7889,7 +8260,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/RAV4/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及 PHEV 動力"
+      "sourceType": "TOYOTA TAIWAN 官方 2026/11 起適用 RAV4 完整規配表；售價、尺寸及 PHEV 動力",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-prius-phev-flagship-2026",
@@ -7910,7 +8282,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/PRIUS_PHEV/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 PRIUS PHEV 完整規配表；售價、尺寸、電池與純電里程"
+      "sourceType": "TOYOTA TAIWAN 官方 PRIUS PHEV 完整規配表；售價、尺寸、電池與純電里程",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-prius-phev-platinum-2026",
@@ -7931,7 +8304,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/PRIUS_PHEV/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 PRIUS PHEV 完整規配表；售價、尺寸、電池與純電里程"
+      "sourceType": "TOYOTA TAIWAN 官方 PRIUS PHEV 完整規配表；售價、尺寸、電池與純電里程",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-sienna-hybrid-flagship-2026",
@@ -7952,7 +8326,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/SIENNA/fullsepc.aspx",
       "origin": "進口（美國生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 SIENNA 完整規配表；售價、尺寸及油電系統"
+      "sourceType": "TOYOTA TAIWAN 官方 SIENNA 完整規配表；售價、尺寸及油電系統",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-sienna-hybrid-platinum-2026",
@@ -7973,7 +8348,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/SIENNA/fullsepc.aspx",
       "origin": "進口（美國生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 SIENNA 完整規配表；售價、尺寸及油電系統"
+      "sourceType": "TOYOTA TAIWAN 官方 SIENNA 完整規配表；售價、尺寸及油電系統",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-alphard-hybrid-2026",
@@ -7994,7 +8370,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/ALPHARD/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALPHARD 完整規配表；售價、尺寸及油電系統"
+      "sourceType": "TOYOTA TAIWAN 官方 ALPHARD 完整規配表；售價、尺寸及油電系統",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-alphard-phev-2026",
@@ -8015,7 +8392,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/ALPHARD/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 ALPHARD 完整規配表；售價、尺寸及 PHEV 系統"
+      "sourceType": "TOYOTA TAIWAN 官方 ALPHARD 完整規配表；售價、尺寸及 PHEV 系統",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-land-cruiser-overland-explorer-2026",
@@ -8036,7 +8414,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/LANDCRUISER/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 LAND CRUISER 完整規配表；價格、尺寸、柴油動力及越野傳動"
+      "sourceType": "TOYOTA TAIWAN 官方 LAND CRUISER 完整規配表；價格、尺寸、柴油動力及越野傳動",
+      "engineConfig": "直列四缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "id": "toyota-land-cruiser-overland-extreme-2026",
@@ -8057,7 +8436,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/LANDCRUISER/fullsepc.aspx",
       "origin": "進口（日本生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 LAND CRUISER 完整規配表；價格、尺寸、柴油動力及越野傳動"
+      "sourceType": "TOYOTA TAIWAN 官方 LAND CRUISER 完整規配表；價格、尺寸、柴油動力及越野傳動",
+      "engineConfig": "直列四缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "id": "toyota-vios-classic-2026",
@@ -8078,7 +8458,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/VIOS/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 VIOS 完整規配表；價格、尺寸、動力與傳動"
+      "sourceType": "TOYOTA TAIWAN 官方 VIOS 完整規配表；價格、尺寸、動力與傳動",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-vios-deluxe-2026",
@@ -8099,7 +8480,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/VIOS/fullsepc.aspx",
       "origin": "國產（台灣生產）",
-      "sourceType": "TOYOTA TAIWAN 官方 VIOS 完整規配表；價格、尺寸、動力與傳動"
+      "sourceType": "TOYOTA TAIWAN 官方 VIOS 完整規配表；價格、尺寸、動力與傳動",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "hyundai-santa-fe-glth-a-2027",
@@ -8120,7 +8502,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/news-in-595.html",
       "origin": "進口（韓國生產）",
-      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁"
+      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-santa-fe-glth-b-2027",
@@ -8141,7 +8524,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/news-in-595.html",
       "origin": "進口（韓國生產）",
-      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁"
+      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-santa-fe-glth-c-premium-2027",
@@ -8162,7 +8546,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/news-in-595.html",
       "origin": "進口（韓國生產）",
-      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁"
+      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-santa-fe-glth-calligraphy-2027",
@@ -8183,7 +8568,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/news-in-595.html",
       "origin": "進口（韓國生產）",
-      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁"
+      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-santa-fe-glth-calligraphy-6seat-2027",
@@ -8204,7 +8590,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/news-in-595.html",
       "origin": "進口（韓國生產）",
-      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁"
+      "sourceType": "Hyundai Taiwan 官方 2026 年末 SANTA FE 車型售價公告；尺寸與動力依官方車型頁",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-tucson-l-premium-a-hybrid-2026",
@@ -8225,7 +8612,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/customize/pre-a",
       "origin": "國產（台灣生產）",
-      "sourceType": "Hyundai Taiwan 官方 TUCSON L 26.5 年式客製頁；售價、動力與車型"
+      "sourceType": "Hyundai Taiwan 官方 TUCSON L 26.5 年式客製頁；售價、動力與車型",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-tucson-l-premium-b-hybrid-2026",
@@ -8246,7 +8634,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/customize/pre-b",
       "origin": "國產（台灣生產）",
-      "sourceType": "Hyundai Taiwan 官方 TUCSON L 26.5 年式客製頁；售價、動力與車型"
+      "sourceType": "Hyundai Taiwan 官方 TUCSON L 26.5 年式客製頁；售價、動力與車型",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-tucson-l-premium-c-hybrid-2026",
@@ -8267,7 +8656,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/customize/pre-b",
       "origin": "國產（台灣生產）",
-      "sourceType": "Hyundai Taiwan 官方 TUCSON L 26.5 年式客製頁；售價、動力與車型"
+      "sourceType": "Hyundai Taiwan 官方 TUCSON L 26.5 年式客製頁；售價、動力與車型",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-tucson-l-premium-plus-hybrid-2026",
@@ -8288,7 +8678,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/Tucson-L/customize",
       "origin": "國產（台灣生產）",
-      "sourceType": "Hyundai Taiwan 官方 TUCSON L 客製頁；售價、動力與車型"
+      "sourceType": "Hyundai Taiwan 官方 TUCSON L 客製頁；售價、動力與車型",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-tucson-l-glth-c-hybrid-2026",
@@ -8309,7 +8700,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/customize/tucson-l-glth-c",
       "origin": "國產（台灣生產）",
-      "sourceType": "Hyundai Taiwan 官方 TUCSON L 客製頁；售價、動力與車型"
+      "sourceType": "Hyundai Taiwan 官方 TUCSON L 客製頁；售價、動力與車型",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sportage-xline-4wd-2026",
@@ -8330,7 +8722,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/TheSportage_spec_2605.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告"
+      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "kia-sportage-hybrid-trendy-2026",
@@ -8351,7 +8744,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/TheSportage_spec_2605.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告"
+      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sportage-hybrid-apex-2026",
@@ -8372,7 +8766,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/TheSportage_spec_2605.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告"
+      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sportage-hybrid-signature-2026",
@@ -8393,7 +8788,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/TheSportage_spec_2605.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告"
+      "sourceType": "Kia Taiwan 2026 Sportage 官方規格表及台灣售價公告",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sorento-hybrid-trendy-7seat-2026",
@@ -8414,7 +8810,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/ThenewSorento_2606.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告"
+      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sorento-hybrid-apex-7seat-2026",
@@ -8435,7 +8832,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/ThenewSorento_2606.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告"
+      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sorento-hybrid-apex-6seat-2026",
@@ -8456,7 +8854,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/ThenewSorento_2606.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告；六人座為 Apex 選配配置"
+      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告；六人座為 Apex 選配配置",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sorento-hybrid-signature-7seat-2026",
@@ -8477,7 +8876,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/ThenewSorento_2606.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告"
+      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-sorento-hybrid-signature-6seat-2026",
@@ -8498,7 +8898,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/ThenewSorento_2606.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告；六人座為 Signature 選配配置"
+      "sourceType": "Kia Taiwan 2026 Sorento 官方規格表及售價公告；六人座為 Signature 選配配置",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-carnival-trendy-2026",
@@ -8519,7 +8920,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/Carnival_spec_2608.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁"
+      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-carnival-apex-7seat-2026",
@@ -8540,7 +8942,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/Carnival_spec_2608.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁"
+      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-carnival-apex-8seat-2026",
@@ -8561,7 +8964,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/Carnival_spec_2608.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁"
+      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-carnival-signature-7seat-2026",
@@ -8582,7 +8986,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/Carnival_spec_2608.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁"
+      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "kia-carnival-signature-8seat-2026",
@@ -8603,7 +9008,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/content/dam/kwcms/tw/zh/pdf/specification/2026/Carnival_spec_2608.pdf",
       "origin": "進口（韓國生產）",
-      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁"
+      "sourceType": "Kia Taiwan 2026 Carnival 官方規格配備表及車型售價頁",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "id": "volvo-xc60-b5-awd-plus-2026",
@@ -8624,7 +9030,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/volvo/xc60/7177/overall",
       "origin": "進口（瑞典品牌，海外生產）",
-      "sourceType": "U-CAR 2026 XC60 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格"
+      "sourceType": "U-CAR 2026 XC60 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volvo-xc60-b5-awd-ultra-2026",
@@ -8645,7 +9052,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/volvo/xc60/7177/overall",
       "origin": "進口（瑞典品牌，海外生產）",
-      "sourceType": "U-CAR 2026 XC60 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格"
+      "sourceType": "U-CAR 2026 XC60 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volvo-xc90-b5-awd-plus-2026",
@@ -8666,7 +9074,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/Volvo/XC90/7344/overall",
       "origin": "進口（瑞典品牌，海外生產）",
-      "sourceType": "U-CAR 2026 XC90 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格"
+      "sourceType": "U-CAR 2026 XC90 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "volvo-xc90-b5-awd-ultra-2026",
@@ -8687,7 +9096,8 @@
       "checked": "2026-12-26",
       "source": "https://newcar.u-car.com.tw/Volvo/XC90/7344/overall",
       "origin": "進口（瑞典品牌，海外生產）",
-      "sourceType": "U-CAR 2026 XC90 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格"
+      "sourceType": "U-CAR 2026 XC90 車型規格與台灣建議售價；Volvo Taiwan 官方 B5 AWD 規格",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "kia-ev6-light-2026",
@@ -8708,7 +9118,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/tw/showroom/ev6/features.html",
       "sourceType": "Kia Taiwan 官方車型頁及 2026 規格配備表；NEDC 純電續航 485 km",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-ev6-air-2026",
@@ -8729,7 +9140,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/tw/showroom/ev6/features.html",
       "sourceType": "Kia Taiwan 官方車型頁及 2026 規格配備表；NEDC 純電續航 667 km",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "kia-ev6-gtline-2026",
@@ -8750,7 +9162,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/tw/showroom/ev6/features.html",
       "sourceType": "Kia Taiwan 官方車型頁及 2026 規格配備表；NEDC 純電續航 667 km；GT-line 專屬外觀與配備",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "nissan-x-trail-pure-2026",
@@ -8771,7 +9184,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/cars/spec/x-trail",
       "sourceType": "Nissan Taiwan 官方規格表及車型頁；1.5 VC-Turbo 輕油電；售價為建議售價",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "nissan-x-trail-precision-2026",
@@ -8792,7 +9206,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/cars/spec/x-trail",
       "sourceType": "Nissan Taiwan 官方規格表及車型頁；1.5 VC-Turbo 輕油電；售價為建議售價",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "nissan-x-trail-extreme-2026",
@@ -8813,7 +9228,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/cars/spec/x-trail",
       "sourceType": "Nissan Taiwan 官方規格表及車型頁；1.5 VC-Turbo 輕油電；售價為建議售價",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "nissan-x-trail-epower-2026",
@@ -8834,7 +9250,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/cars/x-trail%20e-power",
       "sourceType": "Nissan Taiwan 官方車型頁及 2026/09 新車新聞稿；單一旗艦車型；NEDC 平均油耗 17.5 km/L",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "nissan-kicks-initial-2026",
@@ -8855,7 +9272,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "nissan-kicks-initial-air-2026",
@@ -8876,7 +9294,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "nissan-kicks-prosper-2026",
@@ -8897,7 +9316,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "nissan-kicks-extreme-2026",
@@ -8918,7 +9338,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "nissan-sentra-initial-2026",
@@ -8939,7 +9360,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "nissan-sentra-prosper-2026",
@@ -8960,7 +9382,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "nissan-sentra-extreme-2026",
@@ -8981,7 +9404,8 @@
       "checked": "2026-12-26",
       "source": "https://new.nissan.com.tw/nissan/news/press/2333",
       "sourceType": "Nissan Taiwan 官方 2026/10 MOMIJI 新聞稿；1.6L 自然進氣；建議售價（不含限時優惠）",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "汽缸配置待確認・汽油"
     },
     {
       "id": "mitsubishi-outlander-elegant-2026",
@@ -9003,7 +9427,8 @@
       "source": "https://www.mitsubishi-motors.com.tw/outlander",
       "sourceType": "中華三菱官方 ALL NEW OUTLANDER 規格配備表；176 PS、28.5 kg-m、三車型售價及驅動配置",
       "origin": "進口（日本原裝）",
-      "notes": "5 人座；前輪驅動；平均油耗 14.2 km/L。"
+      "notes": "5 人座；前輪驅動；平均油耗 14.2 km/L。",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mitsubishi-outlander-select-2026",
@@ -9025,7 +9450,8 @@
       "source": "https://www.mitsubishi-motors.com.tw/outlander",
       "sourceType": "中華三菱官方 ALL NEW OUTLANDER 規格配備表；176 PS、28.5 kg-m、三車型售價及驅動配置",
       "origin": "進口（日本原裝）",
-      "notes": "5 人座；前輪驅動；平均油耗 14.2 km/L。"
+      "notes": "5 人座；前輪驅動；平均油耗 14.2 km/L。",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mitsubishi-outlander-sawc-2026",
@@ -9047,7 +9473,8 @@
       "source": "https://www.mitsubishi-motors.com.tw/outlander",
       "sourceType": "中華三菱官方 ALL NEW OUTLANDER 規格配備表；176 PS、28.5 kg-m、三車型售價及驅動配置",
       "origin": "進口（日本原裝）",
-      "notes": "7 人座；S-AWC 四輪驅動；平均油耗 13.6 km/L。"
+      "notes": "7 人座；S-AWC 四輪驅動；平均油耗 13.6 km/L。",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "subaru-forester-27-il",
@@ -9068,7 +9495,8 @@
       "checked": "2026-12-26",
       "source": "https://news.u-car.com.tw/news/article/90136",
       "sourceType": "2027年式台灣總代理預售價；動力規格依 Subaru 官方 Forester 規格資料；現階段不含稍晚導入 Hybrid 車型",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "水平對臥四缸／直列四缸・自然進氣／Atkinson・汽油・Hybrid 油電"
     },
     {
       "id": "subaru-forester-27-is",
@@ -9089,7 +9517,8 @@
       "checked": "2026-12-26",
       "source": "https://news.u-car.com.tw/news/article/90136",
       "sourceType": "2027年式台灣總代理預售價；動力規格依 Subaru 官方 Forester 規格資料；現階段不含稍晚導入 Hybrid 車型",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "水平對臥四缸／直列四缸・自然進氣／Atkinson・汽油・Hybrid 油電"
     },
     {
       "id": "kia-ev9-earth-rwd-2026",
@@ -9110,7 +9539,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/tw/showroom/ev9/features.html",
       "sourceType": "Kia Taiwan 官方車型頁；七人座；NEDC 純電續航最高 601 km",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・單馬達"
     },
     {
       "id": "kia-ev9-gtline-awd-2026",
@@ -9131,7 +9561,8 @@
       "checked": "2026-12-26",
       "source": "https://www.kia.com/tw/showroom/ev9/features.html",
       "sourceType": "Kia Taiwan 官方車型頁；七人座；NEDC 純電續航最高 562 km",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "hyundai-inster-ev400a-2026",
@@ -9152,7 +9583,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/inster",
       "sourceType": "Hyundai Taiwan 官方線上訂購與規格頁；NEDC 純電續航依官方車型頁標示",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-inster-ev400b-2026",
@@ -9173,7 +9605,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/inster",
       "sourceType": "Hyundai Taiwan 官方線上訂購與規格頁；NEDC 純電續航依官方車型頁標示",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-inster-ev450-2026",
@@ -9194,7 +9627,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/inster",
       "sourceType": "Hyundai Taiwan 官方線上訂購與規格頁；NEDC 純電續航 465 km（官方標示）",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "toyota-gr86-6mt-brembo-2026",
@@ -9215,7 +9649,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/GR86/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方完整規配表；6MT Brembo 車型"
+      "sourceType": "TOYOTA TAIWAN 官方完整規配表；6MT Brembo 車型",
+      "engineConfig": "水平對臥四缸／直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-gr86-6at-brembo-2026",
@@ -9236,7 +9671,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/GR86/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方完整規配表；6AT Brembo 車型"
+      "sourceType": "TOYOTA TAIWAN 官方完整規配表；6AT Brembo 車型",
+      "engineConfig": "水平對臥四缸／直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "toyota-gr-yaris-mt-2026",
@@ -9257,7 +9693,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/GR_YARIS/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方完整規配表；GR YARIS MT"
+      "sourceType": "TOYOTA TAIWAN 官方完整規配表；GR YARIS MT",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "id": "toyota-gr-yaris-at-2026",
@@ -9278,7 +9715,8 @@
       "checked": "2026-12-26",
       "source": "https://www.toyota.com.tw/showroom/GR_YARIS/fullsepc.aspx",
       "origin": "進口（海外生產）",
-      "sourceType": "TOYOTA TAIWAN 官方完整規配表；GR YARIS AT"
+      "sourceType": "TOYOTA TAIWAN 官方完整規配表；GR YARIS AT",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "id": "mazda-mx5-2026",
@@ -9299,7 +9737,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/news/news/20261217/",
       "sourceType": "MAZDA Taiwan 2027 年式官方接單公告（售價與鈦鋅綠新色）；動力、尺寸與配備依官方規格表 https://mazda.com.tw/globalassets/cars/mx-5/pdf/2026_mazda-mx-5_spec_12.pdf",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-mx5-rs-2026",
@@ -9320,7 +9759,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/news/news/20261217/",
       "sourceType": "MAZDA Taiwan 2027 年式官方接單公告（售價與鈦鋅綠新色）；RS 專屬 Bilstein 減震筒、RECARO 座椅及動力尺寸依官方規格表 https://mazda.com.tw/globalassets/cars/mx-5/pdf/2026_mazda-mx-5_spec_12.pdf",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mazda-mx5-rf-2026",
@@ -9341,7 +9781,8 @@
       "checked": "2026-12-26",
       "source": "https://www.mazda.com.tw/news/news/20261217/",
       "sourceType": "MAZDA Taiwan 2027 年式官方接單公告（售價與鈦鋅綠新色）；RF 電動硬頂、尺寸、6 速自排與動力依官方規格表 https://mazda.com.tw/globalassets/cars/mx-5/pdf/2026_mazda-mx-5_spec_12.pdf",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "honda-prelude-2027-standard",
@@ -9362,7 +9803,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/2026Prelude/",
       "sourceType": "Honda Taiwan 官方 2027 年式 PRELUDE 車型頁及規格表；建議售價 174.9 萬",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "honda-prelude-2027-special",
@@ -9383,7 +9825,8 @@
       "checked": "2026-12-26",
       "source": "https://www.honda-taiwan.com.tw/2026Prelude/",
       "sourceType": "Honda Taiwan 官方 PRELUDE 2027 年式／SPECIAL EDITION 規格表；176.9 萬為雙色特仕版售價，需以當期官方訂購公告為準",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "hyundai-custin-glt-a-2026",
@@ -9404,7 +9847,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/custin/customize",
       "sourceType": "Hyundai Taiwan 官方線上訂購頁；GLT-A／GLT-B 為 1.5T，GTL-C／GLT-D／ROYAL 為 2.0T；建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "hyundai-custin-glt-b-2026",
@@ -9425,7 +9869,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/custin/customize",
       "sourceType": "Hyundai Taiwan 官方線上訂購頁；GLT-A／GLT-B 為 1.5T，GTL-C／GLT-D／ROYAL 為 2.0T；建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "hyundai-custin-glt-c-2026",
@@ -9446,7 +9891,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/custin/customize",
       "sourceType": "Hyundai Taiwan 官方線上訂購頁；GLT-A／GLT-B 為 1.5T，GTL-C／GLT-D／ROYAL 為 2.0T；建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "hyundai-custin-glt-d-2026",
@@ -9467,7 +9913,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/custin/customize",
       "sourceType": "Hyundai Taiwan 官方線上訂購頁；GLT-A／GLT-B 為 1.5T，GTL-C／GLT-D／ROYAL 為 2.0T；建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "hyundai-custin-royal-2026",
@@ -9488,7 +9935,8 @@
       "checked": "2026-12-26",
       "source": "https://www.hyundai-motor.com.tw/clicktobuy/custin/customize",
       "sourceType": "Hyundai Taiwan 官方線上訂購頁；GLT-A／GLT-B 為 1.5T，GTL-C／GLT-D／ROYAL 為 2.0T；建議售價",
-      "origin": "進口（海外生產）"
+      "origin": "進口（海外生產）",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "ford-territory-15t-2026",
@@ -9509,7 +9957,8 @@
       "checked": "2026-12-26",
       "source": "https://www.fordlioho.com.tw/suv/territory/",
       "sourceType": "Ford Taiwan 官方車型頁；汽油渦輪車型，建議售價",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・Hybrid 油電"
     },
     {
       "id": "ford-territory-hybrid-beyond-2026",
@@ -9530,7 +9979,8 @@
       "checked": "2026-12-26",
       "source": "https://www.fordlioho.com.tw/suv/territory/",
       "sourceType": "Ford Taiwan 官方車型頁；Per4mance Hybrid 油電車型，建議售價",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "ford-territory-hybrid-red-beyond-2026",
@@ -9551,7 +10001,8 @@
       "checked": "2026-12-26",
       "source": "https://www.fordlioho.com.tw/suv/territory/",
       "sourceType": "Ford Taiwan 官方車型頁；Red Beyond 限定外觀套件油電車型，建議售價",
-      "origin": "國產（台灣組裝）"
+      "origin": "國產（台灣組裝）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "audi-rs5-sedan",
@@ -9574,7 +10025,8 @@
       "origin": "進口（海外生產）",
       "sourceType": "Audi Taiwan 官方 RS 5 車型頁及台灣上市資料；動力、價格、尺寸與軸距交叉核對",
       "status": "正式在售",
-      "notes": "25.9 kWh 電池；台灣能源署 WLTP 純電續航 73 km。"
+      "notes": "25.9 kWh 電池；台灣能源署 WLTP 純電續航 73 km。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "audi-rs5-avant",
@@ -9597,7 +10049,8 @@
       "origin": "進口（海外生產）",
       "sourceType": "Audi Taiwan 官方 RS 5 車型頁及台灣上市資料；動力、價格、尺寸與軸距交叉核對",
       "status": "正式在售",
-      "notes": "25.9 kWh 電池；Avant 純電續航數據依台灣正式公告更新。"
+      "notes": "25.9 kWh 電池；Avant 純電續航數據依台灣正式公告更新。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "bmw-3-series-touring",
@@ -9618,7 +10071,8 @@
       "checked": "2026-12-26",
       "source": "https://c.8891.com.tw/m/category?id=5868",
       "origin": "進口",
-      "sourceType": "8891 2026 台灣新車資料列有 BMW 3-Series Touring，價格區間 199–375 萬元；各動力規格待官方車型頁核對"
+      "sourceType": "8891 2026 台灣新車資料列有 BMW 3-Series Touring，價格區間 199–375 萬元；各動力規格待官方車型頁核對",
+      "engineConfig": "汽缸配置待確認・柴油・Hybrid 油電"
     },
     {
       "id": "volvo-ex90",
@@ -9639,7 +10093,8 @@
       "checked": "2026-12-26",
       "source": "https://www.auto-online.com.tw/news/group/4?f=40",
       "origin": "進口",
-      "sourceType": "汽車線上 2026-09-30 報導：Volvo EX90 在台上市，六／七人座，售價 295 萬元起；最高輸出 680 hp"
+      "sourceType": "汽車線上 2026-09-30 報導：Volvo EX90 在台上市，六／七人座，售價 295 萬元起；最高輸出 680 hp",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "porsche-cayenne-coupe-electric",
@@ -9660,7 +10115,8 @@
       "checked": "2026-12-26",
       "source": "https://www.auto-online.com.tw/news/group/4?f=10",
       "origin": "進口",
-      "sourceType": "汽車線上 2026-10-23 報導：Porsche Cayenne Electric 車系在台上市；同系列 Coupé 車型納入，售價與細部規格待台灣官方報價表補齊"
+      "sourceType": "汽車線上 2026-10-23 報導：Porsche Cayenne Electric 車系在台上市；同系列 Coupé 車型納入，售價與細部規格待台灣官方報價表補齊",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "volvo-ec40",
@@ -9681,7 +10137,8 @@
       "checked": "2026-12-26",
       "source": "https://c.8891.com.tw/m/articledetails/1/21469?from=feature",
       "origin": "進口",
-      "sourceType": "8891 2026-03-06 台灣 26 年式售價資料：EC40 Plus Single motor 179 萬、Ultra Twin motor 199 萬"
+      "sourceType": "8891 2026-03-06 台灣 26 年式售價資料：EC40 Plus Single motor 179 萬、Ultra Twin motor 199 萬",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "mercedes-benz-cla-shooting-brake",
@@ -9702,7 +10159,8 @@
       "checked": "2026-12-26",
       "source": "https://c.8891.com.tw/m/articledetails/1/21879?from=feature",
       "origin": "進口",
-      "sourceType": "8891 2026-05-29 台灣上市資料：三車型售價 194／227／199 萬；引擎、馬力、扭力及驅動配置依報導整理"
+      "sourceType": "8891 2026-05-29 台灣上市資料：三車型售價 194／227／199 萬；引擎、馬力、扭力及驅動配置依報導整理",
+      "engineConfig": "純電動・單馬達"
     },
     {
       "id": "peugeot-208",
@@ -9723,7 +10181,8 @@
       "checked": "2026-12-26",
       "source": "https://c.8891.com.tw/m/articledetails/1/22230?from=feature",
       "origin": "進口",
-      "sourceType": "8891 2026-07-20 台灣上市資料：單一車型售價 99.8 萬；1.2T 輕油電、綜效 145 hp、引擎扭力 23.5 kg-m"
+      "sourceType": "8891 2026-07-20 台灣上市資料：單一車型售價 99.8 萬；1.2T 輕油電、綜效 145 hp、引擎扭力 23.5 kg-m",
+      "engineConfig": "直列三缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "nissan-qashqai-e-power-q-2026",
@@ -9745,7 +10204,8 @@
       "source": "https://new.nissan.com.tw/nissan/cars/qashqai",
       "sourceType": "Nissan Taiwan 官方 QASHQAI 車款規格頁（動力、馬力、扭力、尺寸、油耗）；2026/12/28 官方上市新聞稿（售價及配備）",
       "origin": "進口（海外生產）",
-      "notes": "2026/12/28正式上市，建議售價124.9萬元。第三代e-POWER：1.5L ZR15DDTe專用發電引擎，馬達直接驅動車輪；馬達扭力Standard 31.7 kg-m／Sport 33.6 kg-m（原廠另標示330 Nm）；馬達馬力190／205 PS，WLTC平均油耗22.5 km/L。配備ProPILOT、ICC全速域跟車、LKA車道維持、3D AVM 360度環景與BOSE音響。"
+      "notes": "2026/12/28正式上市，建議售價124.9萬元。第三代e-POWER：1.5L ZR15DDTe專用發電引擎，馬達直接驅動車輪；馬達扭力Standard 31.7 kg-m／Sport 33.6 kg-m（原廠另標示330 Nm）；馬達馬力190／205 PS，WLTC平均油耗22.5 km/L。配備ProPILOT、ICC全速域跟車、LKA車道維持、3D AVM 360度環景與BOSE音響。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "bentley-torcal-2028-standard",
@@ -9767,7 +10227,8 @@
       "source": "https://www.bentleymotors.com/en/models/torcal/torcal.html",
       "sourceType": "Bentley 原廠 Torcal 技術資料；台灣售價與發表資訊參考 2026-12-17 台灣上市報導",
       "origin": "進口（英國品牌，海外生產；台灣預計 2027 年第四季起交車）",
-      "notes": "台灣於 2026-12-16 發表，2028 年式；113 kWh 電池、800V 架構，官方公布續航最高 600 km，400 kW 直流快充 10–80% 約 16 分鐘。Torcal S 台灣獨立售價尚未見正式公布，不應以標準版加價推算。"
+      "notes": "台灣於 2026-12-16 發表，2028 年式；113 kWh 電池、800V 架構，官方公布續航最高 600 km，400 kW 直流快充 10–80% 約 16 分鐘。Torcal S 台灣獨立售價尚未見正式公布，不應以標準版加價推算。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "bentley-torcal-2028-s",
@@ -9789,7 +10250,8 @@
       "sourceType": "Bentley 原廠 Torcal 技術資料；台灣售價與發表資訊參考 2026-12-17 台灣上市報導",
       "origin": "進口（英國品牌，海外生產；台灣預計 2027 年第四季起交車）",
       "notes": "台灣於 2026-12-16 發表，2028 年式；113 kWh 電池、800V 架構，官方公布續航最高 600 km，400 kW 直流快充 10–80% 約 16 分鐘。Torcal S 台灣獨立售價尚未見正式公布，不應以標準版加價推算。",
-      "priceValue": null
+      "priceValue": null,
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "BMW",
@@ -9811,7 +10273,8 @@
       "priceValue": null,
       "power": "211 PS（含 48V 複合動力）",
       "torque": "330 Nm（約 33.6 kg-m）",
-      "drive": "後輪驅動"
+      "drive": "後輪驅動",
+      "engineConfig": "直列六缸／直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -9833,7 +10296,8 @@
       "priceValue": null,
       "power": "211 PS（含 48V 複合動力）",
       "torque": "330 Nm（約 33.6 kg-m）",
-      "drive": "後輪驅動"
+      "drive": "後輪驅動",
+      "engineConfig": "直列六缸／直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -9855,7 +10319,8 @@
       "priceValue": null,
       "power": "426 PS（含 48V 複合動力）",
       "torque": "540 Nm（約 55.1 kg-m）",
-      "drive": "xDrive 智慧型可變四輪驅動"
+      "drive": "xDrive 智慧型可變四輪驅動",
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "brand": "BMW",
@@ -9877,7 +10342,8 @@
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261228-bmw-3-series.html",
       "sourceType": "BMW Taiwan 官方 2026/12/28 預售公告；WLTP 續航及動力數據依原廠公告",
       "origin": "進口（德國品牌，海外生產）",
-      "notes": "預售中；86.9 kWh 電池，WLTP 最高續航 710 km；預計 2027 年第一季末上市。"
+      "notes": "預售中；86.9 kWh 電池，WLTP 最高續航 710 km；預計 2027 年第一季末上市。",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "brand": "BMW",
@@ -9899,7 +10365,8 @@
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261228-bmw-3-series.html",
       "sourceType": "BMW Taiwan 官方 2026/12/28 預售公告；WLTP 續航及動力數據依原廠公告",
       "origin": "進口（德國品牌，海外生產）",
-      "notes": "預售中；86.9 kWh 電池，WLTP 最高續航 710 km；預計 2027 年第一季末上市。"
+      "notes": "預售中；86.9 kWh 電池，WLTP 最高續航 710 km；預計 2027 年第一季末上市。",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "brand": "BMW",
@@ -9921,7 +10388,8 @@
       "source": "https://www.bmw.com.tw/zh/news/press/2026/20261228-bmw-3-series.html",
       "sourceType": "BMW Taiwan 官方 2026/12/28 預售公告；WLTP 續航及動力數據依原廠公告",
       "origin": "進口（德國品牌，海外生產）",
-      "notes": "預售中；113.4 kWh 電池，WLTP 最高續航 912 km；預計 2027 年第一季末上市。"
+      "notes": "預售中；113.4 kWh 電池，WLTP 最高續航 912 km；預計 2027 年第一季末上市。",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "mercedes-glb-200-electric-2027",
@@ -9944,7 +10412,8 @@
       "sourceType": "台灣賓士官方上市資料；售價、58 kWh 電池與 WLTP 續航已公布，馬力與扭力待完整規格表確認",
       "origin": "進口（海外生產）",
       "status": "正式上市；預計 2027 年第二季起交車",
-      "range": "430 km（WLTP）"
+      "range": "430 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glb-250-electric-progressive-2027",
@@ -9967,7 +10436,8 @@
       "sourceType": "台灣賓士官方上市資料；售價、電池容量、動力與 WLTP 續航",
       "origin": "進口（海外生產）",
       "status": "正式上市；預計 2027 年第二季起交車",
-      "range": "633 km（WLTP）"
+      "range": "633 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glb-250-electric-amgline-2027",
@@ -9990,7 +10460,8 @@
       "sourceType": "台灣賓士官方上市資料；售價、電池容量、動力與 WLTP 續航",
       "origin": "進口（海外生產）",
       "status": "正式上市",
-      "range": "633 km（WLTP）"
+      "range": "633 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glb-200-2027",
@@ -10012,7 +10483,8 @@
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/the-new-glb-20261119.html",
       "sourceType": "台灣賓士官方上市資料；售價、引擎、馬力與變速箱",
       "origin": "進口（海外生產）",
-      "status": "正式上市"
+      "status": "正式上市",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "mercedes-glb-200-amgline-2027",
@@ -10034,7 +10506,8 @@
       "source": "https://www.mercedes-benz.com.tw/passengercars/brand/news-events/new-cars/the-new-glb-20261119.html",
       "sourceType": "台灣賓士官方上市資料；售價、引擎、馬力與變速箱",
       "origin": "進口（海外生產）",
-      "status": "正式上市"
+      "status": "正式上市",
+      "engineConfig": "直列四缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "hyundai-kona-hybrid-glh-a-2026",
@@ -10057,7 +10530,8 @@
       "sourceType": "Hyundai Taiwan 官方 KONA Hybrid 車型規格；GLH-A 售價與配置以官方上市公告為準",
       "origin": "進口（海外生產）",
       "status": "正式在售",
-      "fuelEconomy": "24.5 km/L"
+      "fuelEconomy": "24.5 km/L",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "hyundai-kona-hybrid-glh-b-2026",
@@ -10080,7 +10554,8 @@
       "sourceType": "Hyundai Taiwan 官方 KONA Hybrid 車型規格；GLH-B 售價與配置以官方上市公告為準",
       "origin": "進口（海外生產）",
       "status": "正式在售",
-      "fuelEconomy": "25.3 km/L"
+      "fuelEconomy": "25.3 km/L",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glc-250-electric-avantgarde-2027",
@@ -10103,7 +10578,8 @@
       "sourceType": "台灣賓士官方 GLC electric 上市新聞稿及完整技術規格",
       "origin": "進口（海外生產）",
       "status": "正式上市；GLC 250 預計 2027 年第二季起交車",
-      "range": "650 km（WLTP）"
+      "range": "650 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glc-250-electric-amgline-2027",
@@ -10126,7 +10602,8 @@
       "sourceType": "台灣賓士官方 GLC electric 上市新聞稿及完整技術規格",
       "origin": "進口（海外生產）",
       "status": "正式上市；GLC 250 預計 2027 年第二季起交車",
-      "range": "650 km（WLTP）"
+      "range": "650 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glc-300-4matic-electric-amgline-2027",
@@ -10149,7 +10626,8 @@
       "sourceType": "台灣賓士官方 GLC electric 上市新聞稿及完整技術規格",
       "origin": "進口（海外生產）",
       "status": "正式上市；GLC 250 預計 2027 年第二季起交車",
-      "range": "616 km（WLTP）"
+      "range": "616 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mercedes-glc-400-4matic-electric-amgline-2027",
@@ -10172,7 +10650,8 @@
       "sourceType": "台灣賓士官方 GLC electric 上市新聞稿及完整技術規格",
       "origin": "進口（海外生產）",
       "status": "正式上市；GLC 250 預計 2027 年第二季起交車",
-      "range": "715 km（WLTP）"
+      "range": "715 km（WLTP）",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "mitsubishi-xforce-qs360",
@@ -10194,7 +10673,8 @@
       "source": "https://www.mitsubishi-motors.com.tw/xforce",
       "sourceType": "中華三菱官方 XFORCE 車型規格表；售價依台灣上市價格公告",
       "origin": "國產（中華汽車楊梅廠生產）",
-      "status": "正式在售"
+      "status": "正式在售",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mitsubishi-xforce-qs370",
@@ -10216,7 +10696,8 @@
       "source": "https://www.mitsubishi-motors.com.tw/xforce",
       "sourceType": "中華三菱官方 XFORCE 車型規格表；售價依台灣上市價格公告",
       "origin": "國產（中華汽車楊梅廠生產）",
-      "status": "正式在售"
+      "status": "正式在售",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mitsubishi-xforce-qs380",
@@ -10238,7 +10719,8 @@
       "source": "https://www.mitsubishi-motors.com.tw/xforce",
       "sourceType": "中華三菱官方 XFORCE 車型規格表；售價依台灣上市價格公告",
       "origin": "國產（中華汽車楊梅廠生產）",
-      "status": "正式在售"
+      "status": "正式在售",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mg-zs-27-player",
@@ -10261,7 +10743,8 @@
       "sourceType": "MG Taiwan 官方 2026/11 ZS 玩家 COOL 版新聞；27年式車型與規格另參考 U-CAR 車型資料",
       "origin": "國產（台灣生產）",
       "status": "正式在售",
-      "notes": "標準配備；Level 2 ADAS"
+      "notes": "標準配備；Level 2 ADAS",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mg-zs-27-style",
@@ -10284,7 +10767,8 @@
       "sourceType": "MG Taiwan 官方 2026/11 ZS 玩家 COOL 版新聞；27年式車型與規格另參考 U-CAR 車型資料",
       "origin": "國產（台灣生產）",
       "status": "正式在售",
-      "notes": "升級配備版本；電動尾門等"
+      "notes": "升級配備版本；電動尾門等",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "mg-zs-27-player-cool",
@@ -10307,7 +10791,8 @@
       "sourceType": "MG Taiwan 官方 2026/11 ZS 玩家 COOL 版新聞；27年式車型與規格另參考 U-CAR 車型資料",
       "origin": "國產（台灣生產）",
       "status": "正式在售",
-      "notes": "雙前座通風座椅、電子後視鏡；優惠價另計"
+      "notes": "雙前座通風座椅、電子後視鏡；優惠價另計",
+      "engineConfig": "直列四缸・自然進氣／Atkinson・汽油"
     },
     {
       "id": "luxgen-urx-neo-5lifestyle",
@@ -10329,7 +10814,8 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "luxgen-urx-neo-blackplus",
@@ -10351,7 +10837,8 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "luxgen-urx-neo-7lifestyle",
@@ -10373,7 +10860,8 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "luxgen-urx-neo-7lifestyleplus",
@@ -10395,7 +10883,8 @@
       "source": "https://newcar.u-car.com.tw/luxgen/urx%20neo/6909/overall",
       "sourceType": "U-CAR 台灣 URX Neo 各車型規格與售價資料",
       "origin": "國產（台灣組裝）",
-      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準"
+      "status": "現行販售／持續生產（原廠公開資訊）；各版本接單以經銷商為準",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "id": "mg-hs-20t-awd-2026",
@@ -10417,7 +10906,8 @@
       "source": "https://newcar.u-car.com.tw/mg/hs/6829/overall",
       "sourceType": "U-CAR 台灣 MG HS 車型規格資料；現行車型價格以台灣總代理公告為準",
       "origin": "國產（台灣生產）",
-      "status": "現行車型資料；接單狀態待原廠確認"
+      "status": "現行車型資料；接單狀態待原廠確認",
+      "engineConfig": "直列四缸・渦輪增壓・汽油"
     },
     {
       "brand": "Suzuki",
@@ -10440,7 +10930,8 @@
       "power": "174 PS（128 kW）",
       "torque": "19.6 kg-m（192.5 Nm）",
       "drive": "前輪驅動",
-      "notes": "官方標示 NEDC 純電行程 516 km；電能消耗 131 Wh/km。"
+      "notes": "官方標示 NEDC 純電行程 516 km；電能消耗 131 Wh/km。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Suzuki",
@@ -10463,7 +10954,8 @@
       "power": "約 240 PS（前 128 kW＋後 47.6 kW）",
       "torque": "約 31.2 kg-m（前 192.5 Nm＋後 113.9 Nm）",
       "drive": "ALLGRIP-e 電子控制四輪驅動",
-      "notes": "官方標示 NEDC 純電行程 444 km；電能消耗 152 Wh/km。"
+      "notes": "官方標示 NEDC 純電行程 444 km；電能消耗 152 Wh/km。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "id": "nissan-x-trail-light-sensor-2026",
@@ -10485,7 +10977,8 @@
       "source": "https://new.nissan.com.tw/nissan/news/press/2348",
       "sourceType": "Nissan Taiwan 官方 2026/12/01 新聞稿；原廠確認光感版為精粋版既有電動尾門升級光標感應功能；車輛動力與尺寸沿用官方 X-TRAIL 規格表",
       "origin": "國產（台灣組裝）",
-      "notes": "建議售價109.9萬元起；以精粋版為基礎，既有足感應電動尾門升級為光標感應功能（配備價值1.5萬元）。2026/12/1–12/31活動優惠99.9萬元起，該優惠價包含符合資格之舊換新貨物稅補助及購車金，並非一般建議售價。1.5L VC-Turbo 204 PS、30.6 kg-m，CVT、前輪驅動；全車系標配ProPILOT。"
+      "notes": "建議售價109.9萬元起；以精粋版為基礎，既有足感應電動尾門升級為光標感應功能（配備價值1.5萬元）。2026/12/1–12/31活動優惠99.9萬元起，該優惠價包含符合資格之舊換新貨物稅補助及購車金，並非一般建議售價。1.5L VC-Turbo 204 PS、30.6 kg-m，CVT、前輪驅動；全車系標配ProPILOT。",
+      "engineConfig": "汽缸配置待確認・渦輪增壓・汽油"
     },
     {
       "id": "bmw-x5-40-xdrive-excellence-2027",
@@ -10508,7 +11001,8 @@
       "origin": "進口（海外生產）",
       "status": "預售／待正式上市",
       "notes": "新世代首波燃油編成之一；Excellence 豪華套件，21 吋輪圈。國內預計 2027-01-15 發表，售價尚未公布；不可沿用舊世代 X5 車身尺寸。",
-      "priceValue": null
+      "priceValue": null,
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "bmw-x5-40-xdrive-m-sport-2027",
@@ -10531,7 +11025,8 @@
       "origin": "進口（海外生產）",
       "status": "預售／待正式上市",
       "notes": "新世代首波燃油編成之一；M Sport 空力套件、M 運動化電子懸吊及 21 吋 M 輪圈。國內預計 2027-01-15 發表，售價尚未公布。",
-      "priceValue": null
+      "priceValue": null,
+      "engineConfig": "直列六缸・渦輪增壓・汽油・48V／輕油電"
     },
     {
       "id": "bmw-ix5-60-xdrive-excellence-2027",
@@ -10554,7 +11049,8 @@
       "sourceType": "U-CAR 2026-12-01 經銷端預售價格與規格資訊；以汎德正式公告為準",
       "origin": "進口（海外生產）",
       "status": "預售／待正式上市",
-      "notes": "預售價 398 萬元；800V 高壓平台，WLTP 續航約 845–850 km（依資料來源標示），0–100 km/h 約 4.6 秒，支援 V2L。Excellence 版本採標準舒適型電子懸吊及 22 吋空氣力學輪圈。"
+      "notes": "預售價 398 萬元；800V 高壓平台，WLTP 續航約 845–850 km（依資料來源標示），0–100 km/h 約 4.6 秒，支援 V2L。Excellence 版本採標準舒適型電子懸吊及 22 吋空氣力學輪圈。",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "bmw-ix5-60-xdrive-m-sport-2027",
@@ -10577,7 +11073,8 @@
       "sourceType": "U-CAR 2026-12-01 經銷端預售價格與規格資訊；以汎德正式公告為準",
       "origin": "進口（海外生產）",
       "status": "預售／待正式上市",
-      "notes": "預售價 428 萬元；800V 高壓平台，WLTP 續航約 845–850 km（依資料來源標示），0–100 km/h 約 4.6 秒，支援 V2L。M Sport 專屬空力套件、M 運動化電子懸吊及 22 吋 M 空氣力學輪圈。"
+      "notes": "預售價 428 萬元；800V 高壓平台，WLTP 續航約 845–850 km（依資料來源標示），0–100 km/h 約 4.6 秒，支援 V2L。M Sport 專屬空力套件、M 運動化電子懸吊及 22 吋 M 空氣力學輪圈。",
+      "engineConfig": "純電動・雙馬達"
     },
     {
       "id": "landrover-discovery-d250-landmark-2027",
@@ -10599,7 +11096,8 @@
       "source": "https://www.landrover.tw/content/dam/lrdx/pdfs/Taiwan/27MY_Discovery_Spec_Brochure_16DEC.pdf",
       "origin": "進口（英國品牌，海外生產）",
       "sourceType": "Land Rover Taiwan 2027 年式官方規格型錄",
-      "notes": "Landmark 入門限定編成；塔斯曼藍專屬車色、21 吋深灰輪圈、滑動式全景天窗與中央扶手冰箱。台灣版配備以官方型錄為準。"
+      "notes": "Landmark 入門限定編成；塔斯曼藍專屬車色、21 吋深灰輪圈、滑動式全景天窗與中央扶手冰箱。台灣版配備以官方型錄為準。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "id": "landrover-discovery-d250-tempest-2027",
@@ -10621,7 +11119,8 @@
       "source": "https://www.landrover.tw/content/dam/lrdx/pdfs/Taiwan/27MY_Discovery_Spec_Brochure_16DEC.pdf",
       "origin": "進口（英國品牌，海外生產）",
       "sourceType": "Land Rover Taiwan 2027 年式官方規格型錄",
-      "notes": "Tempest 旗艦限定編成；專屬 Petra Copper 銅色外觀細節、霧面防護膜與 22 吋輪圈，搭配 Windsor 皮革座艙。"
+      "notes": "Tempest 旗艦限定編成；專屬 Petra Copper 銅色外觀細節、霧面防護膜與 22 吋輪圈，搭配 Windsor 皮革座艙。",
+      "engineConfig": "直列六缸・渦輪增壓・柴油・48V／輕油電"
     },
     {
       "brand": "Opel",
@@ -10643,7 +11142,8 @@
       "dimensions": "4,151 × 1,790 × 1,523 mm",
       "wheelbase": "2,557 mm",
       "source": "https://www.opel.tw/cars/mokka-models/mokka/overview.html",
-      "notes": "台灣官網公布各等級售價；車身尺碼依 U-CAR 台灣規格資料。"
+      "notes": "台灣官網公布各等級售價；車身尺碼依 U-CAR 台灣規格資料。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10665,7 +11165,8 @@
       "dimensions": "4,151 × 1,790 × 1,523 mm",
       "wheelbase": "2,557 mm",
       "source": "https://www.opel.tw/cars/mokka-models/mokka/overview.html",
-      "notes": "台灣官網公布各等級售價；車身尺碼依 U-CAR 台灣規格資料。"
+      "notes": "台灣官網公布各等級售價；車身尺碼依 U-CAR 台灣規格資料。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10687,7 +11188,8 @@
       "dimensions": "4,151 × 1,790 × 1,523 mm",
       "wheelbase": "2,557 mm",
       "source": "https://www.opel.tw/cars/mokka-models/mokka/overview.html",
-      "notes": "台灣官網公布各等級售價；車身尺碼依 U-CAR 台灣規格資料。"
+      "notes": "台灣官網公布各等級售價；車身尺碼依 U-CAR 台灣規格資料。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10709,7 +11211,8 @@
       "dimensions": "4,151 × 1,790 × 1,523 mm",
       "wheelbase": "2,561 mm",
       "source": "https://www.opel.tw/cars/mokka-models/Mokka-Electric/overview.html",
-      "notes": "台灣官網售價 139.9 萬；NEDC 續航 399 km，WLTP 318–324 km。馬達數據參考台灣市場 Mokka-e 規格。"
+      "notes": "台灣官網售價 139.9 萬；NEDC 續航 399 km，WLTP 318–324 km。馬達數據參考台灣市場 Mokka-e 規格。",
+      "engineConfig": "純電動・馬達配置依編成"
     },
     {
       "brand": "Opel",
@@ -10731,7 +11234,8 @@
       "dimensions": "4,374 × 1,860 × 1,441 mm",
       "wheelbase": "2,675 mm",
       "source": "https://www.opel.tw/cars/astra-models/astra/hatchback/overview.html",
-      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。"
+      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10753,7 +11257,8 @@
       "dimensions": "4,374 × 1,860 × 1,441 mm",
       "wheelbase": "2,675 mm",
       "source": "https://www.opel.tw/cars/astra-models/astra/hatchback/overview.html",
-      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。"
+      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10775,7 +11280,8 @@
       "dimensions": "4,374 × 1,860 × 1,441 mm",
       "wheelbase": "2,675 mm",
       "source": "https://www.opel.tw/cars/astra-models/astra/hatchback/overview.html",
-      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。"
+      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10797,7 +11303,8 @@
       "dimensions": "4,374 × 1,860 × 1,441 mm",
       "wheelbase": "2,675 mm",
       "source": "https://www.opel.tw/cars/astra-models/astra/hatchback/overview.html",
-      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。"
+      "notes": "台灣官網現行規格與建議售價；不同等級主要差異為輪圈、座艙及安全配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10819,7 +11326,8 @@
       "dimensions": "4,650 × 1,905 × 1,665 mm",
       "wheelbase": "2,784 mm",
       "source": "https://www.opel.tw/cars/grandland-models/grandland/overview.html",
-      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。"
+      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10841,7 +11349,8 @@
       "dimensions": "4,650 × 1,905 × 1,665 mm",
       "wheelbase": "2,784 mm",
       "source": "https://www.opel.tw/cars/grandland-models/grandland/overview.html",
-      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。"
+      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10863,7 +11372,8 @@
       "dimensions": "4,650 × 1,905 × 1,665 mm",
       "wheelbase": "2,784 mm",
       "source": "https://www.opel.tw/cars/grandland-models/grandland/overview.html",
-      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。"
+      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10885,7 +11395,8 @@
       "dimensions": "4,650 × 1,905 × 1,665 mm",
       "wheelbase": "2,784 mm",
       "source": "https://www.opel.tw/cars/grandland-models/grandland/overview.html",
-      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。"
+      "notes": "台灣官網列示 1.2 PureTech 動力；不同等級主要差異為輪圈、車室與配備。",
+      "engineConfig": "直列三缸・渦輪增壓・汽油"
     },
     {
       "brand": "Opel",
@@ -10907,7 +11418,8 @@
       "dimensions": "4,670 × 1,848 × 1,818 mm",
       "wheelbase": "2,975 mm",
       "source": "https://www.opel.tw/cars/combo-models/combo-life/overview.html",
-      "notes": "長軸五人座；建議售價 126.9 萬。"
+      "notes": "長軸五人座；建議售價 126.9 萬。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Opel",
@@ -10929,7 +11441,8 @@
       "dimensions": "4,670 × 1,848 × 1,818 mm",
       "wheelbase": "2,975 mm",
       "source": "https://www.opel.tw/cars/combo-models/combo-life/overview.html",
-      "notes": "長軸七人座；建議售價 133.9 萬。"
+      "notes": "長軸七人座；建議售價 133.9 萬。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Opel",
@@ -10951,7 +11464,8 @@
       "dimensions": "4,670 × 1,848 × 1,846 mm",
       "wheelbase": "2,975 mm",
       "source": "https://news.u-car.com.tw/news/article/90145",
-      "notes": "建議售價 168.8 萬；上市優惠價 165 萬另列，依適用資格可申請相關稅賦優惠。車高含福祉套件。"
+      "notes": "建議售價 168.8 萬；上市優惠價 165 萬另列，依適用資格可申請相關稅賦優惠。車高含福祉套件。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     },
     {
       "brand": "Toyota",
@@ -10973,7 +11487,8 @@
       "source": "https://www.toyotacv.com.tw/car.aspx?7=",
       "sourceType": "台灣總代理官方車型頁／規格表",
       "origin": "進口（日本製造）",
-      "notes": "原廠露營車版本，依官方車型頁規格。"
+      "notes": "原廠露營車版本，依官方車型頁規格。",
+      "engineConfig": "直列四缸・渦輪增壓・柴油"
     }
   ]
 }
