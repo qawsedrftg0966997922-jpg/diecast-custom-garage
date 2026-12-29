@@ -4125,7 +4125,7 @@
       "power": "280 PS / 2,400 rpm",
       "torque": "84 kg-m / 1,500 rpm",
       "drive": "4×2 後輪驅動",
-      "dimensions": "8650 × 2,490 × 2,740 mm",
+      "dimensions": "8650 × 2,490 × 2,745 mm",
       "wheelbase": "5080 mm"
     },
     {
@@ -4147,7 +4147,7 @@
       "power": "280 PS / 2,400 rpm",
       "torque": "84 kg-m / 1,500 rpm",
       "drive": "4×2 後輪驅動",
-      "dimensions": "9700 × 2,490 × 2,740 mm",
+      "dimensions": "9700 × 2,490 × 2,745 mm",
       "wheelbase": "5830 mm"
     },
     {
@@ -4191,7 +4191,7 @@
       "power": "280 PS / 2,400 rpm",
       "torque": "84 kg-m / 1,500 rpm",
       "drive": "4×2 後輪驅動",
-      "dimensions": "10450 × 2,490 × 2,740 mm",
+      "dimensions": "10450 × 2,490 × 2,750 mm",
       "wheelbase": "6450 mm"
     }
   ]
