@@ -2239,6 +2239,26 @@
       "trim": "42R 320 Leaf 中型卡車",
       "power": "320 hp",
       "drive": "4×2"
+    },
+    {
+      "id": "scania-p430-b6x4nz-xt-2027",
+      "brand": "Scania",
+      "model": "P 系列 Super XT",
+      "trim": "P430 B6X4NZ XT 工程卡車",
+      "price": "洽詢報價",
+      "body": "重型工程卡車／6×4 底盤",
+      "fuel": "柴油",
+      "engine": "Super 11 公升直列五缸渦輪增壓柴油引擎",
+      "power": "430 hp",
+      "torque": "原廠資料未列明此配置扭力",
+      "gearbox": "Scania Opticruise 14 檔自手排（Super 11 動力系統）",
+      "drive": "6×4",
+      "dimensions": "依底盤軸距及工程車體打造配置",
+      "wheelbase": "依訂製底盤配置",
+      "checked": "2026-12-29",
+      "source": "https://www.scania.com/tw/zh/home/about-scania/newsroom/news/latest/2027-scania-super.html",
+      "origin": "進口（Scania 台灣導入）",
+      "sourceType": "Scania 台灣 2026-05-29 官方上市資訊：2027 年式 Super 11 公升車系、430 hp 動力及首波 XT P430 B6X4NZ 工程車；未公開之價格、扭力與尺寸不臆測"
     }
   ]
 }
