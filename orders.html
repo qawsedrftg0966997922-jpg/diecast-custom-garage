@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>DCG｜會員訂單中心</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#191919;--line:#343434;--gold:#d7b66d;--muted:#a9a9a9;--red:#d98c80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eee;font-family:Arial,"Noto Sans TC",sans-serif;line-height:1.6}
+a{color:var(--gold)}main{width:min(1120px,calc(100% - 28px));margin:28px auto 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:22px}
+.brand{font-weight:800;letter-spacing:.16em;color:var(--gold);font-size:22px}.sub{color:var(--muted);font-size:12px;letter-spacing:.12em}
+.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+button,.btn{border:1px solid var(--gold);background:var(--gold);color:#171717;border-radius:8px;padding:10px 15px;font-weight:700;text-decoration:none;cursor:pointer}
+button.secondary,.btn.secondary{background:transparent;color:var(--gold)}button.danger{background:transparent;border-color:#945e56;color:#e8a39a}button:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;margin:16px 0}
+h1{font-size:25px;margin:4px 0 8px}h2{font-size:17px;color:var(--gold);margin:0 0 12px}
+p{margin:7px 0}.muted{color:var(--muted);font-size:13px}.status{color:var(--gold);min-height:24px;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:grid;gap:5px;color:#cfcfcf;font-size:13px}
+input,select{width:100%;background:#101010;border:1px solid #484848;border-radius:7px;color:#eee;padding:11px;font:inherit;min-width:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:#111;border:1px solid #303030;border-radius:9px;padding:13px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:21px;color:var(--gold)}
+.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #333;vertical-align:middle}th{color:var(--gold);font-weight:700}
+.inline-actions{display:flex;gap:6px;flex-wrap:wrap}.inline-actions button{padding:6px 9px;font-size:12px}
+.pill{display:inline-block;border:1px solid #6f603c;border-radius:99px;color:var(--gold);padding:2px 9px;font-size:12px}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.notice{border-left:3px solid var(--gold);padding:10px 13px;background:#211e17;border-radius:4px;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:700px){main{width:min(100% - 20px,1120px);margin-top:14px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:14px}h1{font-size:21px}.brand{font-size:19px}}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.actions>*{flex:1}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><div class="brand">DCG</div><div class="sub">DIECAST CUSTOM GARAGE · MEMBER ORDER CENTER</div></div>
+ <div class="actions"><a class="btn secondary" href="budget.html">返回預算計算器</a><button id="logout" class="secondary hidden">登出</button></div>
+</header>
+<section id="authGate" class="card hidden">
+ <h1>會員專屬訂單中心</h1>
+ <p>請先註冊或登入 DCG 會員，訂單與收款紀錄會依會員帳號分開保存。</p>
+ <div class="actions"><a class="btn" href="login.html?next=orders.html">註冊／登入 DCG 會員</a></div>
+</section>
+<div id="app" class="hidden">
+ <section class="card">
+  <div class="sub">SIGNED-IN ACCOUNT</div><h1>我的訂單管理</h1>
+  <p id="accountLine" class="muted"></p>
+  <div class="stats">
+   <div class="stat"><small>訂單總數</small><strong id="statCount">0</strong></div>
+   <div class="stat"><small>有效訂單金額</small><strong id="statRevenue">NT$ 0</strong></div>
+   <div class="stat"><small>已收款</small><strong id="statPaid">NT$ 0</strong></div>
+   <div class="stat"><small>待收款</small><strong id="statDue">NT$ 0</strong></div>
+  </div>
+ </section>
+ <section class="card">
+  <h2>建立新訂單</h2>
+  <div class="grid">
+   <label>訂單編號（可留空自動產生）<input id="orderNo" maxlength="40" placeholder="DCG-001"></label>
+   <label>客戶名稱<input id="customer" maxlength="80" placeholder="客戶／暱稱"></label>
+   <label>車款／專案<input id="project" maxlength="120" placeholder="例如：1:64 改裝專案"></label>
+   <label>訂單金額 NT$<input id="amount" type="number" min="0" step="1" value="0"></label>
+   <label>初始收款 NT$<input id="paid" type="number" min="0" step="1" value="0"></label>
+   <label>訂單狀態<select id="status"><option>待確認</option><option>已報價</option><option>已收訂</option><option>施工中</option><option>待驗收</option><option>已完成</option><option>已取消</option></select></label>
+   <label>預計交件日期<input id="due" type="date"></label>
+   <label>預估成本 NT$<input id="cost" type="number" min="0" step="1" value="0"></label>
+  </div>
+  <div class="actions" style="margin-top:14px"><button id="createOrder">建立訂單</button><button id="importOld" class="secondary">匯入此裝置舊訂單</button><button id="exportCsv" class="secondary">匯出訂單 CSV</button></div>
+  <p id="orderMessage" class="status" role="status"></p>
+  <p class="muted">舊訂單匯入只會讀取目前瀏覽器的 DCG 工作室資料，並寫入目前登入的會員帳號。請只在自己的帳號下執行。</p>
+ </section>
+ <section class="card">
+  <h2>訂單清單</h2><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"><tr><td colspan="7">載入中……</td></tr></tbody></table></div>
+ </section>
+ <section class="card">
+  <h2>收款與退款紀錄</h2>
+  <div class="grid">
+   <label>對應訂單<select id="paymentOrder"></select></label>
+   <label>金額 NT$<input id="paymentAmount" type="number" min="1" step="1"></label>
+   <label>類型<select id="paymentType"><option value="訂金">訂金</option><option value="尾款">尾款</option><option value="追加款">追加款</option><option value="退款">退款</option></select></label>
+   <label>收款方式<select id="paymentMethod"><option>現金</option><option>銀行轉帳</option><option>行動支付</option><option>信用卡</option><option>平台代收</option><option>其他</option></select></label>
+   <label>交易日期<input id="paymentDate" type="date"></label>
+   <label>備註<input id="paymentNote" maxlength="160" placeholder="例如：第二期尾款"></label>
+  </div>
+  <div class="actions" style="margin-top:14px"><button id="addPayment">新增金流紀錄</button></div>
+  <p id="paymentMessage" class="status" role="status"></p>
+  <div id="paymentsList" class="muted"></div>
+ </section>
+ <section class="card">
+  <h2>蝦皮賣場連結</h2>
+  <div class="notice">目前為「賣場資料預備」階段，尚未取得 Shopee Open Platform 授權，因此不會假裝已連線或同步訂單。</div>
+  <div class="grid" style="margin-top:14px">
+   <label>蝦皮賣場名稱<input id="shopName" maxlength="100" placeholder="尚未開設可先留空"></label>
+   <label>Shop ID<input id="shopId" maxlength="40" placeholder="取得賣家 Shop ID 後填寫"></label>
+   <label>站點<select id="shopRegion"><option value="TW">台灣</option><option value="SG">新加坡</option><option value="MY">馬來西亞</option><option value="TH">泰國</option><option value="PH">菲律賓</option><option value="VN">越南</option><option value="BR">巴西</option></select></label>
+  </div>
+  <div class="actions" style="margin-top:14px"><button id="saveShop" class="secondary">儲存賣場資料</button><a class="btn secondary" href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform</a></div>
+  <p id="shopStatus" class="status" role="status">尚未設定賣場資料。</p>
+  <p class="muted">儲存賣場名稱與 Shop ID 不等於完成授權。正式串接還需要建立 API 應用、OAuth 授權回呼及 Supabase Edge Function；Access Token／Refresh Token 只會放在後端安全環境，不會放進網頁程式碼。</p>
+ </section>
+</div>
+<p id="globalMessage" class="status" role="status"></p>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const $=id=>document.getElementById(id);
+const money=n=>'NT$ '+Math.round(Number(n)||0).toLocaleString('zh-TW');
+let user=null,orders=[],payments=[],shop=null;
+const statuses=['待確認','已報價','已收訂','施工中','待驗收','已完成','已取消'];
+const setText=(id,value)=>$(id).textContent=value;
+async function start(){
+ const {data,error}=await supabase.auth.getUser();
+ if(error||!data.user){$('authGate').classList.remove('hidden');return}
+ user=data.user;$('app').classList.remove('hidden');$('logout').classList.remove('hidden');
+ setText('accountLine','已登入：'+(user.email||user.id)+'｜訂單資料僅此會員可讀取');
+ $('paymentDate').value=new Date().toISOString().slice(0,10);
+ await loadAll();
+}
+async function loadAll(){
+ setText('globalMessage','正在載入會員雲端資料……');
+ const [o,p,c]=await Promise.all([
+  supabase.from('dcg_workshop_orders').select('*').order('created_at',{ascending:false}),
+  supabase.from('dcg_workshop_payments').select('*').order('paid_at',{ascending:false}),
+  supabase.from('dcg_marketplace_connections').select('*').eq('platform','shopee').maybeSingle()
+ ]);
+ if(o.error||p.error){setText('globalMessage','載入失敗：'+(o.error?.message||p.error?.message));return}
+ orders=o.data||[];payments=p.data||[];shop=c.data||null;
+ render();renderShop();setText('globalMessage','雲端資料已載入。');
+}
+function render(){
+ const active=orders.filter(o=>o.status!=='已取消');
+ const revenue=active.reduce((a,o)=>a+Number(o.amount||0),0);
+ const paid=active.reduce((a,o)=>a+Number(o.paid||0),0);
+ setText('statCount',String(orders.length));setText('statRevenue',money(revenue));setText('statPaid',money(paid));setText('statDue',money(Math.max(0,revenue-paid)));
+ const body=$('ordersBody');body.replaceChildren();
+ if(!orders.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='目前沒有訂單，建立第一筆訂單吧。';tr.append(td);body.append(tr)}
+ orders.forEach(o=>{
+  const tr=document.createElement('tr');
+  [o.order_no,o.customer+'／'+o.project,money(o.amount),money(o.paid)+'／'+money(Math.max(0,Number(o.amount)-Number(o.paid))),o.status,o.due_date||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
+  const td=document.createElement('td'),tools=document.createElement('div');tools.className='inline-actions';
+  const edit=document.createElement('button');edit.className='secondary';edit.textContent='編輯';edit.onclick=()=>editOrder(o);
+  const cancel=document.createElement('button');cancel.className='danger';cancel.textContent=o.status==='已取消'?'已取消':'取消訂單';cancel.disabled=o.status==='已取消';cancel.onclick=()=>cancelOrder(o);
+  tools.append(edit,cancel);td.append(tools);tr.append(td);body.append(tr);
+ });
+ const sel=$('paymentOrder'),old=sel.value;sel.replaceChildren();
+ orders.filter(o=>o.status!=='已取消').forEach(o=>{const op=document.createElement('option');op.value=o.id;op.textContent=o.order_no+'｜'+o.customer+'｜'+o.project;sel.append(op)});
+ if(orders.some(o=>o.id===old))sel.value=old;
+ const list=$('paymentsList');list.replaceChildren();
+ if(!payments.length){list.textContent='尚無收款紀錄。'}
+ payments.slice(0,100).forEach(p=>{const row=document.createElement('div');row.style.padding='8px 0';row.style.borderBottom='1px solid #333';row.textContent=(p.paid_at||'')+'｜'+p.order_no+'｜'+p.customer+'｜'+p.payment_type+'｜'+p.method+'｜'+(p.payment_type==='退款'?'-':'＋')+money(p.amount)+'｜'+(p.note||'');list.append(row)});
+}
+async function editOrder(o){
+ const amount=prompt('更新訂單金額',String(o.amount));if(amount===null)return;
+ const cost=prompt('更新預估成本',String(o.cost||0));if(cost===null)return;
+ const status=prompt('更新狀態（待確認／已報價／已收訂／施工中／待驗收／已完成／已取消）',o.status);if(status===null)return;
+ const due=prompt('更新交件日期 YYYY-MM-DD（可留空）',o.due_date||'');if(due===null)return;
+ const a=Number(amount),c=Number(cost);if(!Number.isFinite(a)||a<0||a<Number(o.paid)||!Number.isFinite(c)||c<0||!statuses.includes(status)){alert('資料格式錯誤，或訂單金額低於已收款。');return}
+ const {error}=await supabase.from('dcg_workshop_orders').update({amount:a,cost:c,status,due_date:due||null,updated_at:new Date().toISOString()}).eq('id',o.id);
+ if(error){alert('更新失敗：'+error.message);return}await loadAll();
+}
+async function cancelOrder(o){if(!confirm('將訂單 '+o.order_no+' 標記為已取消？原金流紀錄會保留。'))return;const {error}=await supabase.from('dcg_workshop_orders').update({status:'已取消',updated_at:new Date().toISOString()}).eq('id',o.id);if(error){alert('取消失敗：'+error.message);return}await loadAll()}
+$('createOrder').onclick=async()=>{
+ const amount=Number($('amount').value)||0,paid=Number($('paid').value)||0,cost=Number($('cost').value)||0;
+ if(paid>amount)return alert('初始收款不可高於訂單金額');
+ const orderNo=$('orderNo').value.trim()||'DCG-'+Date.now().toString().slice(-8);
+ const payload={user_id:user.id,order_no:orderNo,customer:$('customer').value.trim()||'未填客戶',project:$('project').value.trim()||'未命名專案',amount,paid:0,cost,status:$('status').value,due_date:$('due').value||null};
+ const {data,error}=await supabase.from('dcg_workshop_orders').insert(payload).select().single();
+ if(error){setText('orderMessage','建立失敗：'+error.message);return}
+ if(paid>0){
+  const {error:payError}=await supabase.from('dcg_workshop_payments').insert({user_id:user.id,order_id:data.id,order_no:data.order_no,customer:data.customer,project:data.project,payment_type:'訂金',method:'未指定',amount:paid,paid_at:new Date().toISOString().slice(0,10),note:'建立訂單時帶入的初始已收款'});
+  if(payError){setText('orderMessage','訂單已建立，但初始收款寫入失敗：'+payError.message);await loadAll();return}
+  const {error:updateError}=await supabase.from('dcg_workshop_orders').update({paid,updated_at:new Date().toISOString()}).eq('id',data.id);
+  if(updateError){setText('orderMessage','訂單已建立，初始收款已記錄，但金額摘要更新失敗：'+updateError.message);await loadAll();return}
+ }
+ ['orderNo','customer','project'].forEach(id=>$(id).value='');['amount','paid','cost'].forEach(id=>$(id).value='0');$('due').value='';
+ setText('orderMessage','訂單已保存至你的 DCG 會員雲端帳號。');await loadAll();
+};
+$('addPayment').onclick=async()=>{
+ const order=orders.find(o=>o.id===$('paymentOrder').value),amount=Number($('paymentAmount').value),type=$('paymentType').value;
+ if(!order)return alert('請先建立並選擇有效訂單');
+ if(!Number.isSafeInteger(amount)||amount<1)return alert('金額必須是大於 0 的整數');
+ const current=payments.filter(p=>p.order_id===order.id).reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount),0);
+ if(type==='退款'&&amount>current)return alert('退款不可超過此訂單目前淨收款 '+money(current));
+ if(type!=='退款'&&current+amount>Number(order.amount))return alert('本次收款超過未收餘額 '+money(Math.max(0,Number(order.amount)-current)));
+ const payload={user_id:user.id,order_id:order.id,order_no:order.order_no,customer:order.customer,project:order.project,payment_type:type,method:$('paymentMethod').value,amount,paid_at:$('paymentDate').value||new Date().toISOString().slice(0,10),note:$('paymentNote').value.trim()};
+ const {error}=await supabase.from('dcg_workshop_payments').insert(payload);
+ if(error){setText('paymentMessage','新增失敗：'+error.message);return}
+ const newPaid=current+(type==='退款'?-amount:amount);
+ const {error:updateError}=await supabase.from('dcg_workshop_orders').update({paid:Math.max(0,newPaid),updated_at:new Date().toISOString()}).eq('id',order.id);
+ if(updateError){setText('paymentMessage','金流已保存，但訂單摘要更新失敗：'+updateError.message);await loadAll();return}
+ $('paymentAmount').value='';$('paymentNote').value='';setText('paymentMessage','金流紀錄已保存。');await loadAll();
+};
+$('importOld').onclick=async()=>{
+ const raw=localStorage.getItem('dcg_studio_hub_v1');if(!raw)return alert('這個裝置沒有找到舊版工作室資料。');
+ let legacy;try{legacy=JSON.parse(raw)}catch{return alert('舊版資料格式無法讀取。')}
+ if(!Array.isArray(legacy.orders)||!legacy.orders.length)return alert('舊版資料中沒有訂單。');
+ if(!confirm('將此裝置的 '+legacy.orders.length+' 筆舊訂單匯入目前登入的會員帳號？請確認這些資料屬於你。'))return;
+ let imported=0,skipped=0,failed=[];
+ for(const old of legacy.orders){
+  const no=String(old.no||'').trim();if(!no){skipped++;continue}
+  const exists=orders.find(o=>o.order_no===no);if(exists){skipped++;continue}
+  const {data,error}=await supabase.from('dcg_workshop_orders').insert({user_id:user.id,order_no:no,customer:String(old.customer||''),project:String(old.project||''),amount:Number(old.amount)||0,paid:0,cost:Number(old.cost)||0,status:statuses.includes(old.status)?old.status:'待確認',due_date:old.due||null,created_at:old.createdAt||new Date().toISOString()}).select().single();
+  if(error){failed.push(no+'：'+error.message);continue}
+  const oldPayments=(legacy.payments||[]).filter(p=>p.orderNo===no);
+  for(const p of oldPayments){
+   const {error:pe}=await supabase.from('dcg_workshop_payments').insert({user_id:user.id,order_id:data.id,order_no:no,customer:String(p.customer||old.customer||''),project:String(p.project||old.project||''),payment_type:String(p.type||'既有收款'),method:String(p.method||'舊資料匯入'),amount:Math.max(1,Math.round(Number(p.amount)||0)),paid_at:(String(p.date||'').slice(0,10).match(/^\d{4}-\d{2}-\d{2}$/)?String(p.date).slice(0,10):new Date().toISOString().slice(0,10)),note:String(p.note||'由舊版工作室資料匯入')});
+   if(pe)failed.push(no+' 金流：'+pe.message);
+  }
+  imported++;
+ }
+ await loadAll();setText('orderMessage','舊訂單匯入完成：成功 '+imported+' 筆，略過 '+skipped+' 筆'+(failed.length?'；有 '+failed.length+' 項需檢查。':'。')+(failed.length?' '+failed.slice(0,2).join('；'):''));
+};
+$('exportCsv').onclick=()=>{
+ const rows=[['訂單編號','客戶','專案','金額','已收','狀態','交件日期','成本'],...orders.map(o=>[o.order_no,o.customer,o.project,o.amount,o.paid,o.status,o.due_date||'',o.cost])];
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DCG會員訂單.csv';a.click();URL.revokeObjectURL(url);
+};
+function renderShop(){
+ $('shopName').value=shop?.shop_name||'';$('shopId').value=shop?.shop_id||'';$('shopRegion').value=shop?.region||'TW';
+ setText('shopStatus',shop?.connection_status==='connected'?'已完成官方授權（仍需驗證同步狀態）。':shop?.shop_id?'已保存賣場資料；尚未完成 API 授權與訂單同步。':'尚未設定賣場資料。');
+}
+$('saveShop').onclick=async()=>{
+ const shopName=$('shopName').value.trim(),shopId=$('shopId').value.trim();
+ if(!shopName&&!shopId){return alert('請先輸入賣場名稱或 Shop ID。')}
+ const {data,error}=await supabase.from('dcg_marketplace_connections').upsert({user_id:user.id,platform:'shopee',shop_name:shopName||null,shop_id:shopId||null,region:$('shopRegion').value,connection_status:'pending',updated_at:new Date().toISOString()}).select().single();
+ if(error){setText('shopStatus','儲存失敗：'+error.message);return}
+ shop=data;renderShop();setText('shopStatus','賣場基本資料已保存；目前仍未授權 Shopee API，不能同步訂單或庫存。');
+};
+$('logout').onclick=async()=>{await supabase.auth.signOut();location.replace('login.html?next=orders.html')};
+await start();
+</script>
+</body>
+</html>
