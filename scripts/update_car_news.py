@@ -31,7 +31,7 @@ QUERIES = [
     'Taiwan new car launch price 2026 automotive',
     'pickup truck van commercial vehicle new model 2026',
     'concept car prototype production announcement 2026',
-    // CARNEWS / 一手車訊：獨立定向搜尋，補足台灣新車上市、試駕與品牌新聞
+    # CARNEWS / 一手車訊：獨立定向搜尋，補足台灣新車上市、試駕與品牌新聞
     'site:carnews.com/newcars/ 新車 發表 OR 上市 OR 改款',
     'site:carnews.com/feature_story/newcar/ 新車 超跑 豪華車',
     'site:carnews.com/newcars/news/ 車廠 新車 台灣 售價',
@@ -122,7 +122,7 @@ NEWS_TERMS = [
     "concept", "prototype", "preorder", "pre-order", "on sale",
     "start production", "production begins", "發表", "首發", "全球首發",
     "亮相", "揭曉", "新車", "改款", "小改款", "大改款", "上市",
-    "預售", "預購", "量產", "發售", "新世代", "換代"
+    "預售", "預購", "量產", "發售", "新世代", "換代", "試駕", "導入", "預告"
 ]
 NOISE_TERMS = [
     "earnings call", "reliability ranking", "most reliable", "comparison results",
