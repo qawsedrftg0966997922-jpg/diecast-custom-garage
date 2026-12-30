@@ -54,7 +54,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 const SUPABASE_URL = 'https://fevdtmokwtvgqhwrnotu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
 const SITE_URL = 'https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
-const NEXT_PAGE = new URLSearchParams(window.location.search).get('next') === 'admin.html' ? 'admin.html' : 'member.html';
+const requestedNext = new URLSearchParams(window.location.search).get('next');
+const NEXT_PAGE = ['admin.html', 'ai-center.html'].includes(requestedNext) ? requestedNext : 'member.html';
 const NEXT_URL = SITE_URL + NEXT_PAGE;
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
