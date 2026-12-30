@@ -546,6 +546,12 @@ def main():
             item.get("title", "") + " " + item.get("summary", ""),
             item.get("link", "")
         )
+        # Reclassify retained records too, so older headlines inherit the same rules.
+        item["brand"] = brand(item.get("title", ""))
+        item["event_type"] = event_type(
+            item.get("title", "") + " " + item.get("summary", ""),
+            item.get("link", "")
+        )
 
     # Normalize CARNEWS attribution for both direct RSS links and resolved redirects.
     for item in items:
