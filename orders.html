@@ -40,6 +40,14 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 @media(max-width:900px){.orders-layout{grid-template-columns:1fr}.shopee-guide{position:static}}
 .notice{border-left:3px solid var(--gold);padding:10px 13px;background:#211e17;border-radius:4px;font-size:13px}
 .hidden{display:none!important}
+.modal-backdrop{position:fixed;inset:0;z-index:1000;background:#000b;display:grid;place-items:center;padding:14px}
+.modal-panel{width:min(720px,100%);max-height:min(86vh,850px);overflow:auto;background:#191919;border:1px solid #6f603c;border-radius:14px;padding:20px;box-shadow:0 20px 70px #000}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.detail-item{background:#111;border:1px solid #303030;border-radius:8px;padding:11px;min-width:0}
+.detail-item small{display:block;color:var(--muted)}.detail-item strong{display:block;overflow-wrap:anywhere}
+.detail-payments{border-top:1px solid #333;margin-top:14px;padding-top:12px}
+@media(max-width:480px){.modal-panel{padding:14px}.detail-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){main{width:min(100% - 20px,1120px);margin-top:14px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:14px}h1{font-size:21px}.brand{font-size:19px}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.actions>*{flex:1}.stat strong{font-size:18px}}
 </style>
@@ -91,6 +99,12 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   </div>
   <p id="orderResultCount" class="muted"></p><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
  </section>
+ <div id="orderDetailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <section class="modal-panel">
+   <div class="modal-head"><div><div class="sub">ORDER DETAILS</div><h2 id="detailTitle">訂單詳情</h2></div><button id="closeOrderDetail" class="secondary" type="button">關閉</button></div>
+   <div id="orderDetailContent"></div>
+  </section>
+ </div>
  <section class="card">
   <h2>收款與退款紀錄</h2>
   <div class="grid">
@@ -188,9 +202,10 @@ function render(){
   const tr=document.createElement('tr');
   [o.order_no,o.customer+'／'+o.project,money(o.amount),money(o.paid)+'／'+money(Math.max(0,Number(o.amount)-Number(o.paid))),o.status,o.due_date||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
   const td=document.createElement('td'),tools=document.createElement('div');tools.className='inline-actions';
+  const detail=document.createElement('button');detail.className='secondary';detail.textContent='詳情';detail.onclick=()=>showOrderDetails(o);
   const edit=document.createElement('button');edit.className='secondary';edit.textContent='編輯';edit.onclick=()=>editOrder(o);
   const cancel=document.createElement('button');cancel.className='danger';cancel.textContent=o.status==='已取消'?'已取消':'取消訂單';cancel.disabled=o.status==='已取消';cancel.onclick=()=>cancelOrder(o);
-  tools.append(edit,cancel);td.append(tools);tr.append(td);body.append(tr);
+  tools.append(detail,edit,cancel);td.append(tools);tr.append(td);body.append(tr);
  });
  const sel=$('paymentOrder'),old=sel.value;sel.replaceChildren();
  orders.filter(o=>o.status!=='已取消').forEach(o=>{const op=document.createElement('option');op.value=o.id;op.textContent=o.order_no+'｜'+o.customer+'｜'+o.project;sel.append(op)});
@@ -198,6 +213,22 @@ function render(){
  const list=$('paymentsList');list.replaceChildren();
  if(!payments.length){list.textContent='尚無收款紀錄。'}
  payments.slice(0,100).forEach(p=>{const row=document.createElement('div');row.style.padding='8px 0';row.style.borderBottom='1px solid #333';row.textContent=(p.paid_at||'')+'｜'+p.order_no+'｜'+p.customer+'｜'+p.payment_type+'｜'+p.method+'｜'+(p.payment_type==='退款'?'-':'＋')+money(p.amount)+'｜'+(p.note||'');list.append(row)});
+}
+function showOrderDetails(o){
+ const modal=$('orderDetailModal'),content=$('orderDetailContent');
+ const related=payments.filter(p=>p.order_id===o.id).sort((a,b)=>String(b.paid_at||'').localeCompare(String(a.paid_at||'')));
+ const net=related.reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount||0),0);
+ const balance=Math.max(0,Number(o.amount||0)-net);
+ const fields=[['客戶',o.customer||'—'],['車款／專案',o.project||'—'],['訂單金額',money(o.amount)],['淨收款',money(net)],['待收餘額',money(balance)],['預估成本',money(o.cost)],['預估毛利',money(Number(o.amount||0)-Number(o.cost||0))],['狀態',o.status||'—'],['預計交件',o.due_date||'未設定'],['建立日期',o.created_at?new Date(o.created_at).toLocaleString('zh-TW'):'—']];
+ content.replaceChildren();
+ const grid=document.createElement('div');grid.className='detail-grid';
+ fields.forEach(([label,value])=>{const item=document.createElement('div');item.className='detail-item';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value;item.append(small,strong);grid.append(item)});
+ content.append(grid);
+ const section=document.createElement('div');section.className='detail-payments';
+ const heading=document.createElement('h2');heading.textContent='此訂單金流明細';section.append(heading);
+ if(!related.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='目前沒有收款或退款紀錄。';section.append(empty)}
+ related.forEach(p=>{const row=document.createElement('p');row.className='muted';row.textContent=(p.paid_at||'日期未記錄')+'｜'+p.payment_type+'｜'+p.method+'｜'+(p.payment_type==='退款'?'−':'＋')+money(p.amount)+(p.note?'｜'+p.note:'');section.append(row)});
+ content.append(section);modal.classList.remove('hidden');$('closeOrderDetail').focus();
 }
 async function editOrder(o){
  const amount=prompt('更新訂單金額',String(o.amount));if(amount===null)return;
@@ -301,6 +332,9 @@ $('copyShopeeCallback').onclick=async()=>{
  try{await navigator.clipboard.writeText(value);setText('shopStatus','回呼網址已複製。');}
  catch{setText('shopStatus','無法自動複製，請手動選取回呼網址。');}
 };
+$('closeOrderDetail').onclick=()=>$('orderDetailModal').classList.add('hidden');
+$('orderDetailModal').addEventListener('click',e=>{if(e.target===$('orderDetailModal'))$('orderDetailModal').classList.add('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('orderDetailModal').classList.add('hidden')});
 $('orderSearch').addEventListener('input',render);
 $('orderFilter').addEventListener('change',render);
 $('logout').onclick=async()=>{await supabase.auth.signOut();location.replace('login.html?next=orders.html')};
