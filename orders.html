@@ -100,13 +100,14 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
    <label>Shop ID<input id="shopId" maxlength="40" placeholder="取得 Shop ID 後填寫"></label>
    <label>站點<select id="shopRegion"><option value="TW">台灣</option><option value="SG">新加坡</option><option value="MY">馬來西亞</option><option value="TH">泰國</option><option value="PH">菲律賓</option><option value="VN">越南</option><option value="BR">巴西</option></select></label>
   </div>
-  <div class="actions" style="margin-top:14px"><button id="saveShop" class="secondary">儲存賣場資料</button></div>
+  <div class="actions" style="margin-top:14px"><button id="saveShop" class="secondary">儲存賣場資料</button><button id="startShopeeAuth">開始蝦皮官方授權</button></div>
   <p id="shopStatus" class="status" role="status">尚未設定賣場資料。</p>
   <div class="guide-links">
    <a href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform ↗</a>
    <a href="https://seller.shopee.tw/" target="_blank" rel="noopener noreferrer">蝦皮賣家中心 ↗</a>
   </div>
-  <p class="muted" style="margin-top:12px">目前只會儲存賣場基本資料，不代表已完成 API 授權，也不會開始同步。待 DCG 完成 OAuth 回呼與 Edge Function 後，才會顯示正式連線狀態。</p>
+  <div class="guide-note" style="margin-top:14px"><strong>Open Platform 回呼網址（請登記在 App 設定）</strong><p id="shopeeCallbackUrl" style="word-break:break-all">https://fevdtmokwtvgqhwrnotu.supabase.co/functions/v1/shopee-oauth-callback</p><button id="copyShopeeCallback" class="secondary" type="button">複製回呼網址</button></div>
+  <p class="muted" style="margin-top:12px">按下「開始蝦皮官方授權」後，DCG 會建立短效一次性狀態並導向 Shopee。需先在 Supabase Edge Function Secrets 設定 Partner ID、Partner Key 及回呼網址；完成授權後只保存憑證，不會立即同步訂單或庫存。</p>
  </aside>
 </div></div>
 <p id="globalMessage" class="status" role="status"></p>
@@ -231,7 +232,9 @@ $('exportCsv').onclick=()=>{
 };
 function renderShop(){
  $('shopName').value=shop?.shop_name||'';$('shopId').value=shop?.shop_id||'';$('shopRegion').value=shop?.region||'TW';
- setText('shopStatus',shop?.shop_id||shop?.shop_name?'已保存賣場基本資料；Shopee 官方 OAuth/API 尚未授權，仍不能同步訂單或庫存。':'尚未設定賣場資料；Shopee 官方 OAuth/API 尚未授權。');
+ if(shop?.connection_status==='connected')setText('shopStatus','Shopee 官方授權已完成（Shop ID：'+(shop.shop_id||'已授權')+'）；目前尚未啟用訂單／商品／庫存同步。');
+ else if(shop?.shop_id||shop?.shop_name)setText('shopStatus','已保存賣場基本資料；尚未完成 Shopee 官方 OAuth 授權。');
+ else setText('shopStatus','尚未設定賣場資料，也尚未授權 Shopee API。');
 }
 $('saveShop').onclick=async()=>{
  const shopName=$('shopName').value.trim(),shopId=$('shopId').value.trim();
@@ -239,6 +242,21 @@ $('saveShop').onclick=async()=>{
  const {data,error}=await supabase.from('dcg_marketplace_connections').upsert({user_id:user.id,platform:'shopee',shop_name:shopName||null,shop_id:shopId||null,region:$('shopRegion').value,connection_status:'pending',updated_at:new Date().toISOString()}).select().single();
  if(error){setText('shopStatus','儲存失敗：'+error.message);return}
  shop=data;renderShop();setText('shopStatus','賣場基本資料已保存；目前仍未授權 Shopee API，不能同步訂單或庫存。');
+};
+$('startShopeeAuth').onclick=async()=>{
+ $('startShopeeAuth').disabled=true;setText('shopStatus','正在建立安全授權連結……');
+ try{
+  const {data,error}=await supabase.functions.invoke('shopee-oauth-start',{body:{}});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  if(!data?.authorization_url)throw new Error('後端沒有回傳蝦皮授權網址。');
+  location.assign(data.authorization_url);
+ }catch(error){setText('shopStatus','無法開始授權：'+(error?.message||'請檢查 Supabase 後端設定。'));$('startShopeeAuth').disabled=false;}
+};
+$('copyShopeeCallback').onclick=async()=>{
+ const value=$('shopeeCallbackUrl').textContent;
+ try{await navigator.clipboard.writeText(value);setText('shopStatus','回呼網址已複製。');}
+ catch{setText('shopStatus','無法自動複製，請手動選取回呼網址。');}
 };
 $('logout').onclick=async()=>{await supabase.auth.signOut();location.replace('login.html?next=orders.html')};
 await start();
