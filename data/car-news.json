@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 08:53（台灣時間）",
+  "updated": "2026-12-30 08:54（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -791,8 +791,8 @@
       "brand": "Ferrari",
       "type": "上市／價格",
       "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": "",
+      "image": "https://www.carnews.com/wp-content/uploads/2021/12/FERRARI-1.png",
+      "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊"
     },
     {
@@ -826,18 +826,18 @@
       "source_type": "台灣汽車媒體／一手車訊"
     },
     {
-      "title": "Ferrari 12Cilindri Spider 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
-      "title_zh": "Ferrari 12Cilindri Spider 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
-      "summary": "Ferrari 12Cilindri Spider 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
-      "summary_zh": "Ferrari 12Cilindri Spider 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
-      "link": "https://www.carnews.com/hub/ferrari-12cilindri-spider/",
+      "title": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） - carnews.com",
+      "title_zh": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） - carnews.com",
+      "summary": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） carnews.com",
+      "summary_zh": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） carnews.com",
+      "link": "https://www.carnews.com/hub/aston-martin-dbx/",
       "source": "車訊網 CARNEWS",
       "date": "2026-12-24 08:00",
-      "brand": "Ferrari",
+      "brand": "Aston Martin",
       "type": "上市／價格",
       "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": "",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/10/01_Aston-Martin-DBX-GT-edited.jpg",
+      "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊"
     },
     {
@@ -852,21 +852,6 @@
       "type": "上市／價格",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/09/20250926_suzuki_evitara_61-1.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊"
-    },
-    {
-      "title": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） - carnews.com",
-      "title_zh": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） - carnews.com",
-      "summary": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） carnews.com",
-      "summary_zh": "Aston Martin DBX 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） carnews.com",
-      "link": "https://www.carnews.com/hub/aston-martin-dbx/",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-24 08:00",
-      "brand": "Aston Martin",
-      "type": "上市／價格",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/10/01_Aston-Martin-DBX-GT-edited.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊"
     },
