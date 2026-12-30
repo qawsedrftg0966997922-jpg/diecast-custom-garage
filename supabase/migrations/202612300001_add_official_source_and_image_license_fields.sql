@@ -132,3 +132,15 @@ set edition_type='原廠限量',
     image_checked_at=now()
 where brand='Hobby Japan'
   and product_number in ('HJ641006R','HJ641006S','HJ641006RW','HJ641006CRW','HJ641006RMR');
+
+-- Correct Para64 source classification: Paragon Model Store product pages
+-- are not the manufacturer's official product pages. Keep them as references,
+-- but do not count them as verified manufacturer-official URLs.
+update public.dcg_model_catalog
+set official_source_url=null,
+    image_license_status='待確認',
+    image_license_note='原先連結為 Paragon Model Store 商店頁，並非已核實的 JADITOYS／PARA64 原廠產品頁；保留 source_url 作為參考，官方產品來源待確認。',
+    image_checked_at=now()
+where brand='Para64'
+  and product_number in ('PA-55797','PA-55798')
+  and official_source_url like 'https://paragonmodelstore.com/products/%';
