@@ -38,6 +38,16 @@ QUERIES = [
     'site:carnews.com/feature_story/newcar/ 新世代 OR 小改款 OR 大改款',
     'site:carnews.com/ 一手車訊 汽車 試駕 新車',
     'site:carnews.com/ 車廠正式發表 汽車新車 台灣',
+    # Taiwan-market launches and local distributor announcements, searched separately
+    # so domestic pricing and availability are not drowned out by global reveal stories.
+    'site:carnews.com 台灣上市 售價 新車 Luxgen OR CMC OR MG OR Skoda OR Ford',
+    'site:carnews.com 台灣新車上市 Toyota OR Lexus OR Honda OR Nissan OR Mazda OR Subaru',
+    'site:carnews.com 台灣新車上市 Hyundai OR Kia OR Volkswagen OR Mercedes-Benz OR BMW OR Audi',
+    'site:carnews.com 台灣新車上市 Volvo OR Peugeot OR Citroen OR Opel OR Renault OR Suzuki',
+    'site:carnews.com 台灣商用車 卡車 貨車 新車發表 OR 上市',
+    'site:carnews.com 電動車 油電車 台灣上市 售價 新車',
+    'site:carnews.com 豪華車 超跑 新車發表 台灣上市 售價',
+    'site:carnews.com MPV 七人座 廂型車 新車上市 台灣',
 ]
 
 def clean(value):
@@ -126,7 +136,12 @@ def brand(text):
         "Zeekr","Nio","蔚來","Li Auto","理想","Aito","問界","Xpeng","小鵬",
         "Geely","吉利","Chery","奇瑞","Ford","Chevrolet","Cadillac","Tesla",
         "Lucid","Rivian","Volvo","Polestar","Kia","Renault","Peugeot","Fiat",
-        "Dodge","Jeep","Ram","GMC","Isuzu","Ford"
+        "Dodge","Jeep","Ram","GMC","Isuzu","Ford","Luxgen","納智捷","CMC","MG","Škoda","Skoda",
+        "Citroën","Citroen","Opel","Peugeot","Renault","Dacia","SEAT","Cupra","Alfa Romeo",
+        "Lancia","DS Automobiles","Genesis","Infiniti","Acura","Buick","Lincoln","Chrysler",
+        "Hino","FUSO","Mitsubishi Fuso","UD Trucks","Scania","DAF","MAN","Iveco","KGM","SsangYong",
+        "VinFast","Tata","Mahindra","Omoda","Jaecoo","Deepal","Avatr","Aion","GAC","Changan",
+        "Leapmotor","XPeng","Xpeng","Ora","Wey","Tank","Hongqi","紅旗","小米汽車","Xiaomi"
     ]
     for name in names:
         if name.lower() in low:
@@ -162,6 +177,22 @@ def is_relevant(title, summary):
     has_vehicle = any(term in combined for term in VEHICLE_TERMS)
     has_news = any(term in combined for term in NEWS_TERMS)
     return has_vehicle and has_news
+
+def market_region(text, link=""):
+    combined = (text or "").lower()
+    host = (urllib.parse.urlparse(link).hostname or "").lower()
+    taiwan_markers = [
+        "台灣", "臺灣", "國內上市", "台灣上市", "台灣市場", "台灣售價",
+        "台灣總代理", "台灣導入", "國內發表", "台灣發表", "新台幣", "萬元起",
+    ]
+    if any(marker in combined for marker in taiwan_markers):
+        return "台灣市場"
+    if host.endswith("carnews.com") and any(marker in combined for marker in ["日本", "美國", "歐洲", "中國", "韓國"]):
+        return "海外市場"
+    if any(marker in combined for marker in ["日本市場", "美國市場", "歐洲市場", "中國市場", "韓國市場", "海外上市"]):
+        return "海外市場"
+    return "全球／市場未明"
+
 
 def valid_image_url(candidate):
     candidate = html.unescape((candidate or "").strip())
@@ -377,7 +408,7 @@ def main():
         if host.endswith("carnews.com"):
             item["source"] = "車訊網 CARNEWS"
             item["source_type"] = "台灣汽車媒體／一手車訊"
-            item["market"] = "台灣／海外車訊"
+            item["market"] = market_region(item.get("title","")+" "+item.get("summary",""), item.get("link",""))
             item["status"] = "媒體報導／待官方核實"
 
     # CARNEWS cleanup: keep actual automotive news/test-drive articles.
