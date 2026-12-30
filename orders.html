@@ -23,6 +23,21 @@ label{display:grid;gap:5px;color:#cfcfcf;font-size:13px}
 input,select{width:100%;background:#101010;border:1px solid #484848;border-radius:7px;color:#eee;padding:11px;font:inherit;min-width:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{background:#111;border:1px solid #303030;border-radius:9px;padding:13px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:21px;color:var(--gold)}
+.due-overview{margin-top:16px;padding-top:14px;border-top:1px solid #303030}
+.overview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.overview-head h2{margin:0}
+.overview-status{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.status-chip{border:1px solid #4b4435;border-radius:99px;padding:5px 10px;color:#d8c28d;font-size:12px;background:#171510}
+.status-chip strong{color:#fff;margin-left:4px}
+.overview-deliveries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.due-card{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#111;border:1px solid #303030;border-radius:8px;padding:10px;text-align:left;color:#eee;width:100%}
+.due-card:hover{border-color:var(--gold)}
+.due-card.overdue{border-color:#945e56}
+.due-card.soon{border-color:#806b3e}
+.due-card small{display:block;color:var(--muted);font-size:11px}
+.due-card strong{display:block;overflow-wrap:anywhere;font-size:13px}
+.due-empty{color:var(--muted);font-size:13px;padding:10px 0}
+@media(max-width:520px){.overview-deliveries{grid-template-columns:1fr}}
 .tablewrap{overflow-x:auto}.order-filters{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:0 0 12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
 @media(max-width:430px){.order-filters{grid-template-columns:1fr}}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #333;vertical-align:middle}th{color:var(--gold);font-weight:700}
 .inline-actions{display:flex;gap:6px;flex-wrap:wrap}.inline-actions button{padding:6px 9px;font-size:12px}
@@ -83,6 +98,11 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
    <div class="stat"><small>有效訂單金額</small><strong id="statRevenue">NT$ 0</strong></div>
    <div class="stat"><small>已收款</small><strong id="statPaid">NT$ 0</strong></div>
    <div class="stat"><small>待收款</small><strong id="statDue">NT$ 0</strong></div>
+  </div>
+  <div class="due-overview" id="dueOverview">
+   <div class="overview-head"><h2>交件與進度總覽</h2><span class="muted" id="overviewCaption">依交件日期整理</span></div>
+   <div class="overview-status" id="statusOverview"></div>
+   <div class="overview-deliveries" id="dueList"></div>
   </div>
  </section>
  <section class="card">
@@ -225,11 +245,25 @@ async function loadAll(){
  orders=o.data||[];payments=p.data||[];shop=c.data||null;
  render();renderShop();setText('globalMessage','雲端資料已載入。');
 }
+function renderDueOverview(){
+ const active=orders.filter(o=>o.status!=='已取消'&&o.status!=='已完成');
+ const statusBox=$('statusOverview');statusBox.replaceChildren();
+ const counts=[['進行中',active.length],...statuses.filter(s=>s!=='已取消').map(s=>[s,orders.filter(o=>o.status===s).length])];
+ counts.forEach(([name,count])=>{const chip=document.createElement('span');chip.className='status-chip';chip.textContent=name+' ';const strong=document.createElement('strong');strong.textContent=String(count);chip.append(strong);statusBox.append(chip)});
+ const today=new Date();today.setHours(0,0,0,0);
+ const upcoming=active.filter(o=>o.due_date).map(o=>{const date=new Date(o.due_date+'T00:00:00');return {...o,days:Math.round((date.getTime()-today.getTime())/86400000)}}).sort((a,b)=>a.days-b.days);
+ const due=upcoming.filter(o=>o.days<=7).slice(0,8);
+ setText('overviewCaption','逾期 '+upcoming.filter(o=>o.days<0).length+' 筆・7 天內到期 '+upcoming.filter(o=>o.days>=0&&o.days<=7).length+' 筆');
+ const list=$('dueList');list.replaceChildren();
+ if(!due.length){const empty=document.createElement('div');empty.className='due-empty';empty.textContent='目前沒有逾期或 7 天內到期的有效訂單。';list.append(empty);return}
+ due.forEach(o=>{const btn=document.createElement('button');btn.type='button';btn.className='due-card'+(o.days<0?' overdue':o.days<=3?' soon':'');const left=document.createElement('span');const title=document.createElement('strong');title.textContent=o.order_no+'｜'+o.customer;const meta=document.createElement('small');meta.textContent=(o.project||'未命名專案')+' · '+o.due_date;left.append(title,meta);const right=document.createElement('span');right.className='pill';right.textContent=o.days<0?'逾期 '+Math.abs(o.days)+' 天':o.days===0?'今天到期':'剩 '+o.days+' 天';btn.append(left,right);btn.onclick=()=>showOrderDetails(o);list.append(btn)});
+}
 function render(){
  const active=orders.filter(o=>o.status!=='已取消');
  const revenue=active.reduce((a,o)=>a+Number(o.amount||0),0);
  const paid=active.reduce((a,o)=>a+Number(o.paid||0),0);
  setText('statCount',String(orders.length));setText('statRevenue',money(revenue));setText('statPaid',money(paid));setText('statDue',money(Math.max(0,revenue-paid)));
+ renderDueOverview();
  const body=$('ordersBody');body.replaceChildren();
  const term=($('orderSearch')?.value||'').trim().toLocaleLowerCase();
  const state=$('orderFilter')?.value||'';
