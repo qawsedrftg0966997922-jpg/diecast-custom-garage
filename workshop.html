@@ -24,6 +24,7 @@
 import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
 const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
 const $=id=>document.getElementById(id);let user=null,works=[],profiles=[],photos=[],likes=[],comments=[],filter='latest';
+function prefillCatalogModel(){const p=new URLSearchParams(location.search);if(p.get('fromCatalog')!=='1')return;const brand=p.get('brand')||'',model=p.get('model')||'',number=p.get('number')||'',scale=p.get('scale')||'1:64';if(brand&&[...$('brand').options].some(o=>o.value===brand))$('brand').value=brand;else if(brand){$('brand').add(new Option(brand,brand));$('brand').value=brand;}if(scale&&[...$('scale').options].some(o=>o.value===scale))$('scale').value=scale;$('baseModel').value=[model,number?'編號 '+number:''].filter(Boolean).join('／');$('title').value=(brand+' '+model+' 改裝計畫').trim().slice(0,120);message('pageMsg','已從品牌車款資料庫帶入基礎車款；接下來只需記錄你的改裝內容與照片。');$('workForm').scrollIntoView({behavior:'smooth',block:'start'});}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const fmt=s=>{const d=new Date(s);return Number.isNaN(d.getTime())?'時間未提供':d.toLocaleString('zh-TW')};const safeImageUrl=value=>{try{const u=new URL(value);return u.protocol==='https:'?u.href:''}catch{return ''}};
 function message(id,s){$(id).textContent=s||''}
 async function upload(file,uploadedPaths=[]){if(!file)return '';if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw new Error('照片僅支援 JPG、PNG、WebP，每張不可超過 5MB。');const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';const path=user.id+'/'+crypto.randomUUID()+'.'+ext;const {error}=await supabase.storage.from('dcg-community-media').upload(path,file,{upsert:false});if(error)throw error;uploadedPaths.push(path);return supabase.storage.from('dcg-community-media').getPublicUrl(path).data.publicUrl}
@@ -85,5 +86,5 @@ $('workList').addEventListener('submit',async e=>{
  catch(error){message('pageMsg','留言失敗：'+(error.message||'請稍後再試。'))}
  finally{button.disabled=false}
 });
-try{await load()}catch(e){$('workList').innerHTML='<div class="empty">作品資料暫時無法載入。</div>';message('pageMsg',e.message)}
+try{await load();prefillCatalogModel()}catch(e){$('workList').innerHTML='<div class="empty">作品資料暫時無法載入。</div>';message('pageMsg',e.message)}
 </script><script src="./dcg-menu.js" defer></script></body></html>
