@@ -27,6 +27,16 @@ input,select{width:100%;background:#101010;border:1px solid #484848;border-radiu
 .inline-actions{display:flex;gap:6px;flex-wrap:wrap}.inline-actions button{padding:6px 9px;font-size:12px}
 .pill{display:inline-block;border:1px solid #6f603c;border-radius:99px;color:var(--gold);padding:2px 9px;font-size:12px}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.orders-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr);gap:18px;align-items:start}
+.orders-main{min-width:0}
+.shopee-guide{position:sticky;top:16px;min-width:0}
+.guide-step{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #303030}
+.guide-num{width:30px;height:30px;border:1px solid #8d7547;border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:800}
+.guide-step strong{display:block;color:#eee;margin-bottom:3px}
+.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.guide-links a{display:inline-flex;border:1px solid #6f603c;border-radius:7px;padding:8px 10px;text-decoration:none;font-size:13px}
+.guide-note{background:#211e17;border:1px solid #57482d;border-radius:9px;padding:12px;font-size:13px;margin:12px 0}
+@media(max-width:900px){.orders-layout{grid-template-columns:1fr}.shopee-guide{position:static}}
 .notice{border-left:3px solid var(--gold);padding:10px 13px;background:#211e17;border-radius:4px;font-size:13px}
 .hidden{display:none!important}
 @media(max-width:700px){main{width:min(100% - 20px,1120px);margin-top:14px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:14px}h1{font-size:21px}.brand{font-size:19px}}
@@ -45,7 +55,8 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
  <div class="actions"><a class="btn" href="login.html?next=orders.html">註冊／登入 DCG 會員</a></div>
 </section>
 <div id="app" class="hidden">
- <section class="card">
+ <div class="orders-layout"><div class="orders-main">
+<section class="card">
   <div class="sub">SIGNED-IN ACCOUNT</div><h1>我的訂單管理</h1>
   <p id="accountLine" class="muted"></p>
   <div class="stats">
@@ -72,25 +83,32 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   <p class="muted">舊訂單匯入只會讀取目前瀏覽器的 DCG 工作室資料，並寫入目前登入的會員帳號。請只在自己的帳號下執行。</p>
  </section>
  <section class="card">
-  <h2>訂單清單</h2><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"><tr><td colspan="7">載入中……</td></tr></tbody></table></div>
- </section>
- <section class="card">
-  <h2>收款與退款紀錄</h2>
-  <div class="grid">
-   <label>對應訂單<select id="paymentOrder"></select></label>
-   <label>金額 NT$<input id="paymentAmount" type="number" min="1" step="1"></label>
-   <label>類型<select id="paymentType"><option value="訂金">訂金</option><option value="尾款">尾款</option><option value="追加款">追加款</option><option value="退款">退款</option></select></label>
-   <label>收款方式<select id="paymentMethod"><option>現金</option><option>銀行轉帳</option><option>行動支付</option><option>信用卡</option><option>平台代收</option><option>其他</option></select></label>
-   <label>交易日期<input id="paymentDate" type="date"></label>
-   <label>備註<input id="paymentNote" maxlength="160" placeholder="例如：第二期尾款"></label>
+  <h2>訂單清單</h2><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"><tr><td colspan </div>
+ <aside class="card shopee-guide" aria-labelledby="shopeeGuideTitle">
+  <div class="sub">SHOPEE OPEN PLATFORM · SETUP GUIDE</div>
+  <h2 id="shopeeGuideTitle">如何連結蝦皮賣場</h2>
+  <p class="muted">先完成賣場資料登記，再依下列步驟申請官方 API 授權。真正的 API 連線要等 DCG 後端授權功能完成後才能啟用。</p>
+  <div class="guide-step"><span class="guide-num">1</span><div><strong>準備蝦皮賣場</strong><p class="muted">確認你能登入賣家中心，並準備賣場名稱、Shop ID 與站點（台灣選 TW）。</p></div></div>
+  <div class="guide-step"><span class="guide-num">2</span><div><strong>申請 Open Platform 開發者帳號</strong><p class="muted">前往 Shopee Open Platform，以電子郵件註冊開發者帳號。這是開發者平台帳號，不等同蝦皮賣家帳號。</p></div></div>
+  <div class="guide-step"><span class="guide-num">3</span><div><strong>完成開發者資料並建立 App</strong><p class="muted">依平台要求填寫開發者資訊、建立應用程式，設定 DCG 的授權回呼網址及需要的 API 權限。能否申請及可使用哪些 API，以 Shopee 審核和帳號資格為準。</p></div></div>
+  <div class="guide-step"><span class="guide-num">4</span><div><strong>由 DCG 發起賣場授權</strong><p class="muted">正式串接後，DCG 後端會依 Shopee 規格產生授權連結；你登入蝦皮並確認授權，授權資料會回傳 DCG 後端。</p></div></div>
+  <div class="guide-step"><span class="guide-num">5</span><div><strong>測試並申請正式環境</strong><p class="muted">先完成測試，再依平台規定申請上線。通過後才可依核准權限逐步同步訂單、商品或庫存。</p></div></div>
+  <div class="guide-note"><strong>安全提醒</strong><br>不要把蝦皮密碼、Partner Key、Access Token 或 Refresh Token 貼在聊天或網頁欄位。敏感憑證必須保存在 DCG 後端安全環境，不能放在前端程式碼。</div>
+  <h2>登記賣場資料</h2>
+  <div class="grid" style="grid-template-columns:1fr;margin-top:12px">
+   <label>蝦皮賣場名稱<input id="shopName" maxlength="100" placeholder="輸入你的賣場名稱"></label>
+   <label>Shop ID<input id="shopId" maxlength="40" placeholder="取得 Shop ID 後填寫"></label>
+   <label>站點<select id="shopRegion"><option value="TW">台灣</option><option value="SG">新加坡</option><option value="MY">馬來西亞</option><option value="TH">泰國</option><option value="PH">菲律賓</option><option value="VN">越南</option><option value="BR">巴西</option></select></label>
   </div>
-  <div class="actions" style="margin-top:14px"><button id="addPayment">新增金流紀錄</button></div>
-  <p id="paymentMessage" class="status" role="status"></p>
-  <div id="paymentsList" class="muted"></div>
- </section>
- <section class="card">
-  <h2>蝦皮賣場連結</h2>
-  <div class="notice">目前為「賣場資料預備」階段，尚未取得 Shopee Open Platform 授權，因此不會假裝已連線或同步訂單。</div>
+  <div class="actions" style="margin-top:14px"><button id="saveShop" class="secondary">儲存賣場資料</button></div>
+  <p id="shopStatus" class="status" role="status">尚未設定賣場資料。</p>
+  <div class="guide-links">
+   <a href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform ↗</a>
+   <a href="https://seller.shopee.tw/" target="_blank" rel="noopener noreferrer">蝦皮賣家中心 ↗</a>
+  </div>
+  <p class="muted" style="margin-top:12px">目前只會儲存賣場基本資料，不代表已完成 API 授權，也不會開始同步。待 DCG 完成 OAuth 回呼與 Edge Function 後，才會顯示正式連線狀態。</p>
+ </aside>
+</div>授權，因此不會假裝已連線或同步訂單。</div>
   <div class="grid" style="margin-top:14px">
    <label>蝦皮賣場名稱<input id="shopName" maxlength="100" placeholder="尚未開設可先留空"></label>
    <label>Shop ID<input id="shopId" maxlength="40" placeholder="取得賣家 Shop ID 後填寫"></label>
