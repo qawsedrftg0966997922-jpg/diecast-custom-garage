@@ -398,11 +398,21 @@ $('importOld').onclick=async()=>{
  }
  await loadAll();setText('orderMessage','舊訂單匯入完成：成功 '+imported+' 筆，略過 '+skipped+' 筆'+(failed.length?'；有 '+failed.length+' 項需檢查。':'。')+(failed.length?' '+failed.slice(0,2).join('；'):''));
 };
+function csvCell(value){
+ let text=String(value??'');
+ if(typeof value==='string'&&/^[\\s\\u0000-\\u001f]*[=+\\-@]/.test(text))text="'"+text;
+ return '"'+text.replace(/"/g,'""')+'"';
+}
+function downloadCsv(rows,filename){
+ const content='\\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\\r\\n');
+ const blob=new Blob([content],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
 $('exportCsv').onclick=()=>{
  const rows=[['訂單編號','客戶','專案','金額','已收','狀態','交件日期','成本'],...orders.map(o=>[o.order_no,o.customer,o.project,o.amount,o.paid,o.status,o.due_date||'',o.cost])];
- const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DCG會員訂單.csv';a.click();URL.revokeObjectURL(url);
+ downloadCsv(rows,'DCG會員訂單.csv');
 };
 function renderShop(){
  $('shopName').value=shop?.shop_name||'';$('shopId').value=shop?.shop_id||'';$('shopRegion').value=shop?.region||'TW';
@@ -440,9 +450,7 @@ $('copyShopeeCallback').onclick=async()=>{
 $('exportPaymentsCsv').onclick=()=>{
  const pTerm=($('paymentSearch').value||'').trim().toLocaleLowerCase(),pType=$('paymentFilter').value||'';
  const rows=[['日期','訂單編號','客戶','專案','類型','方式','金額','備註'],...payments.filter(p=>(!pType||p.payment_type===pType)&&(!pTerm||[p.order_no,p.customer,p.project,p.note,p.method].some(v=>String(v||'').toLocaleLowerCase().includes(pTerm)))).map(p=>[p.paid_at,p.order_no,p.customer,p.project,p.payment_type,p.method,(p.payment_type==='退款'?-1:1)*Number(p.amount||0),p.note||''])];
- const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
- const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DCG會員金流明細.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ downloadCsv(rows,'DCG會員金流明細.csv');
 };
 $('paymentSearch').addEventListener('input',render);
 $('paymentFilter').addEventListener('change',render);
