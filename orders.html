@@ -108,17 +108,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   </div>
   <p class="muted" style="margin-top:12px">目前只會儲存賣場基本資料，不代表已完成 API 授權，也不會開始同步。待 DCG 完成 OAuth 回呼與 Edge Function 後，才會顯示正式連線狀態。</p>
  </aside>
-</div>授權，因此不會假裝已連線或同步訂單。</div>
-  <div class="grid" style="margin-top:14px">
-   <label>蝦皮賣場名稱<input id="shopName" maxlength="100" placeholder="尚未開設可先留空"></label>
-   <label>Shop ID<input id="shopId" maxlength="40" placeholder="取得賣家 Shop ID 後填寫"></label>
-   <label>站點<select id="shopRegion"><option value="TW">台灣</option><option value="SG">新加坡</option><option value="MY">馬來西亞</option><option value="TH">泰國</option><option value="PH">菲律賓</option><option value="VN">越南</option><option value="BR">巴西</option></select></label>
-  </div>
-  <div class="actions" style="margin-top:14px"><button id="saveShop" class="secondary">儲存賣場資料</button><a class="btn secondary" href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform</a></div>
-  <p id="shopStatus" class="status" role="status">尚未設定賣場資料。</p>
-  <p class="muted">儲存賣場名稱與 Shop ID 不等於完成授權。正式串接還需要建立 API 應用、OAuth 授權回呼及 Supabase Edge Function；Access Token／Refresh Token 只會放在後端安全環境，不會放進網頁程式碼。</p>
- </section>
-</div>
+</div></div>
 <p id="globalMessage" class="status" role="status"></p>
 </main>
 <script type="module">
