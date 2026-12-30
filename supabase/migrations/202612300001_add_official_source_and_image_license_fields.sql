@@ -43,3 +43,36 @@ set image_license_note = case
 end
 where brand in ('Mini GT','KAIDOHOUSE x MINI GT','Tarmac Works','INNO64')
   and image_license_note is null;
+
+
+-- Verified official product-page backfill for AR Box, Kyosho and POP RACE.
+update public.dcg_model_catalog
+set official_source_url=source_url,
+    image_license_note=coalesce(image_license_note,'AR Box 官方產品頁；圖片是否可複製或熱連結仍須依品牌授權確認。')
+where brand='AR Box' and official_source_url is null
+  and (source_url like 'https://armodel.com.cn/%' or source_url like 'https://www.armodel.com.cn/%');
+
+update public.dcg_model_catalog
+set official_source_url=source_url,
+    image_license_note=coalesce(image_license_note,'Kyosho 官方產品頁；圖片未取得明確授權前不複製或熱連結。')
+where brand='Kyosho' and official_source_url is null
+  and (source_url like 'https://dc.kyosho.com/%' or source_url like 'https://rc.kyosho.com/%' or source_url like 'https://kyoshoamerica.com/%');
+
+update public.dcg_model_catalog
+set official_source_url=source_url,
+    image_license_note=coalesce(image_license_note,'POP RACE 官方產品頁；圖片未取得明確授權前不複製或熱連結。')
+where brand='POP RACE' and official_source_url is null
+  and (source_url like 'https://www.poprace.net/%' or source_url like 'https://poprace.net/%' or source_url like 'https://poprace.jp/%' or source_url like 'https://www.poprace.jp/%');
+
+-- Product pages are link-only until image reuse permission is explicitly confirmed.
+update public.dcg_model_catalog
+set image_license_status='僅可連結官方來源',
+    image_license_note=coalesce(image_license_note,'僅保留品牌官方產品頁連結；未取得圖片授權，不複製、不下載後上傳、不熱連結圖片。')
+where official_source_url is not null
+  and btrim(official_source_url)<>''
+  and image_license_status='待確認';
+
+-- LCD Models: no matching official product-page source has been verified yet.
+update public.dcg_model_catalog
+set image_license_note=coalesce(image_license_note,'尚未核實可直接對應型號的品牌官方產品頁；目前來源為第三方零售／收藏資料，不標記為官方。')
+where brand='LCD Models' and image_license_note is null;
