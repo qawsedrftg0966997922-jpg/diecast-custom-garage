@@ -260,6 +260,8 @@ async function uploadWorkshopPhotos(){
     const mime=prepared.mime;
     if(prepared.size>15728640){skipped++;failed.push((work.name||'作品')+'：轉檔後照片超過 15MB');continue}
     const path=session.user.id+'/'+work.cloudKey+'/'+slot+'.'+cloudExt[mime];
+    const {data:existingRow,error:lookupError}=await workshopSupabase.from('dcg_workshop_photos').select('storage_path').eq('user_id',session.user.id).eq('work_key',work.cloudKey).eq('photo_slot',slot).maybeSingle();
+    if(lookupError){failed.push((work.name||'作品')+'：無法讀取舊雲端紀錄（'+lookupError.message+'）');continue}
     setCloudBusy(true,'正在備份 '+(work.name||'未命名作品')+'（'+slot+'）……');
     const {error:uploadError}=await workshopSupabase.storage.from('dcg-workshop-photos').upload(path,prepared.blob,{contentType:mime,upsert:true});
     if(uploadError){failed.push((work.name||'作品')+'：'+uploadError.message);continue}
@@ -269,6 +271,10 @@ async function uploadWorkshopPhotos(){
       mime_type:mime,file_size:prepared.size,storage_path:path,updated_at:new Date().toISOString()
     },{onConflict:'user_id,work_key,photo_slot'});
     if(rowError){failed.push((work.name||'作品')+'：雲端索引寫入失敗（'+rowError.message+'）');continue}
+    if(existingRow?.storage_path&&existingRow.storage_path!==path){
+      const {error:removeOldError}=await workshopSupabase.storage.from('dcg-workshop-photos').remove([existingRow.storage_path]);
+      if(removeOldError)failed.push((work.name||'作品')+'：舊格式雲端照片未能清理（'+removeOldError.message+'）');
+    }
     uploaded++;
    }
   }
