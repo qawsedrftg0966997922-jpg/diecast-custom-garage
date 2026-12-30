@@ -48,6 +48,18 @@ QUERIES = [
     'site:carnews.com 電動車 油電車 台灣上市 售價 新車',
     'site:carnews.com 豪華車 超跑 新車發表 台灣上市 售價',
     'site:carnews.com MPV 七人座 廂型車 新車上市 台灣',
+    # Taiwan automotive desks: prioritize domestic launch, pricing and verified product news.
+    'site:sicar.com.tw/news/domestic 新車上市 售價 發表 台灣',
+    'site:cars.tvbs.com.tw/car-news/local-news 新車上市 售價 台灣',
+    'site:news.u-car.com.tw 台灣新車上市 發表 售價 2026',
+    'site:auto-online.com.tw/news 新車上市 台灣 售價 規格',
+    'site:allmycar.com.tw/index.php/roll-out 新車上市 台灣',
+    # Manufacturer newsroom signals: separate official announcements from media reporting.
+    'site:media.mercedes-benz.com new model press release 2026',
+    'site:press.bmwgroup.com new model launch 2026',
+    'site:global.toyota/en/newsroom new model 2026',
+    'site:global.honda/en/newsroom new model launch 2026',
+    'site:media.stellantis.com new vehicle launch 2026',
 ]
 
 def clean(value):
@@ -198,6 +210,33 @@ def market_region(text, link=""):
     if any(marker in combined for marker in ["日本市場", "美國市場", "歐洲市場", "中國市場", "韓國市場", "海外上市"]):
         return "海外市場"
     return "全球／市場未明"
+
+
+OFFICIAL_SOURCE_DOMAINS = (
+    "media.mercedes-benz.com", "group-media.mercedes-benz.com",
+    "press.bmwgroup.com", "bmwgroup.com", "global.toyota",
+    "global.honda", "hondanews.com", "media.stellantis.com",
+    "media.ford.com", "media.volvocars.com", "media.audi.com",
+    "newsroom.porsche.com", "press.bentleymotors.com",
+    "media.lamborghini.com", "newsroom.mazda.com",
+    "hyundai.com", "kia.com",
+)
+
+OFFICIAL_SOURCE_NAMES = (
+    "mercedes-benz media", "bmw group press", "bmw pressclub",
+    "toyota newsroom", "toyota global newsroom", "honda newsroom",
+    "hyundai motor group", "hyundai newsroom", "ford media center",
+    "volkswagen newsroom", "stellantis media", "porsche newsroom",
+    "audi media", "mazda newsroom", "kia global media",
+)
+
+def is_official_source(source, link):
+    source_text = (source or "").lower()
+    host = (urllib.parse.urlparse(link or "").hostname or "").lower()
+    if any(name in source_text for name in OFFICIAL_SOURCE_NAMES):
+        return True
+    return any(host == domain or host.endswith("." + domain)
+               for domain in OFFICIAL_SOURCE_DOMAINS)
 
 
 def valid_image_url(candidate):
@@ -357,9 +396,7 @@ def main():
                 continue
             links.add(link); titles.add(key)
             full = title + " " + summary
-            # Treat publisher RSS items as reporting unless clearly published by a manufacturer's own newsroom.
-            official_publishers = ["mercedes-benz media", "bmw group press", "toyota newsroom", "hyundai motor group", "hyundai newsroom", "ford media center", "volkswagen newsroom", "stellantis media"]
-            status = "車廠官方來源" if any(x in source.lower() for x in official_publishers) else "媒體報導／待官方核實"
+            status = "車廠官方來源" if is_official_source(source, link) else "媒體報導／待官方核實"
             image_url = extract_image(node)
             items.append({
                 "title": title,
@@ -427,6 +464,24 @@ def main():
     if unresolved_google:
         print(f"Removed {len(unresolved_google)} unresolved Google News redirects.")
     items = [item for item in items if item not in unresolved_google]
+
+    # Re-evaluate source provenance after redirect resolution, then label every
+    # story's market instead of leaving non-CARNEWS items unclassified.
+    for item in items:
+        host = (urllib.parse.urlparse(item.get("link", "")).hostname or "").lower()
+        if host.endswith("carnews.com"):
+            item["source"] = "車訊網 CARNEWS"
+            item["source_type"] = "台灣汽車媒體／一手車訊"
+            item["status"] = "媒體報導／待官方核實"
+        elif is_official_source(item.get("source", ""), item.get("link", "")):
+            item["status"] = "車廠官方來源"
+            item["source_type"] = "車廠官方新聞室"
+        else:
+            item["source_type"] = item.get("source_type") or "汽車媒體／新聞來源"
+        item["market"] = market_region(
+            item.get("title", "") + " " + item.get("summary", ""),
+            item.get("link", "")
+        )
 
     # Normalize CARNEWS attribution for both direct RSS links and resolved redirects.
     for item in items:
