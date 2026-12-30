@@ -114,3 +114,21 @@ set official_source_url='https://paragonmodelstore.com/products/1-64-porsche-911
     image_license_note='PARA64／Paragon 官方商店產品頁；僅保留原廠商品連結，未取得圖片重製、下載或熱連結授權。',
     image_checked_at=now()
 where brand='Para64' and product_number='PA-55798' and official_source_url is null;
+
+-- Hobby Japan NSX (NA1) release: production quantities transcribed from
+-- the official 2019-07-31 product announcement (生産予定数).
+update public.dcg_model_catalog
+set edition_type='原廠限量',
+    limited_quantity=case product_number
+      when 'HJ641006R' then 1990
+      when 'HJ641006S' then 1350
+      when 'HJ641006RW' then 1992
+      when 'HJ641006CRW' then 1230
+      when 'HJ641006RMR' then 1969
+    end,
+    notes=concat_ws(E'\\n',nullif(notes,''),'依 Hobby JAPAN 2019-07-31 官方商品公告所列「生產予定數」補登；此數字為公告預定生產量。'),
+    image_license_status='僅可連結官方來源',
+    image_license_note='官方 PDF 可作商品資料查證來源；未取得圖片授權前僅連結原始頁面，不下載、轉載或熱連結圖片。',
+    image_checked_at=now()
+where brand='Hobby Japan'
+  and product_number in ('HJ641006R','HJ641006S','HJ641006RW','HJ641006CRW','HJ641006RMR');
