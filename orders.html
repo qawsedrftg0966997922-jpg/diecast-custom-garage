@@ -239,7 +239,7 @@ function renderShop(){
 $('saveShop').onclick=async()=>{
  const shopName=$('shopName').value.trim(),shopId=$('shopId').value.trim();
  if(!shopName&&!shopId){return alert('請先輸入賣場名稱或 Shop ID。')}
- const {data,error}=await supabase.from('dcg_marketplace_connections').upsert({user_id:user.id,platform:'shopee',shop_name:shopName||null,shop_id:shopId||null,region:$('shopRegion').value,connection_status:'pending',updated_at:new Date().toISOString()}).select().single();
+ const {data,error}=await supabase.from('dcg_marketplace_connections').upsert({user_id:user.id,platform:'shopee',shop_name:shopName||null,shop_id:shopId||null,region:$('shopRegion').value,connection_status:shop?.connection_status==='connected'?'connected':'pending',updated_at:new Date().toISOString()}).select().single();
  if(error){setText('shopStatus','儲存失敗：'+error.message);return}
  shop=data;renderShop();setText('shopStatus','賣場基本資料已保存；目前仍未授權 Shopee API，不能同步訂單或庫存。');
 };
