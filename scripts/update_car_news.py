@@ -161,13 +161,16 @@ def brand(text):
         "Lancia","DS Automobiles","Genesis","Infiniti","Acura","Buick","Lincoln","Chrysler",
         "Hino","FUSO","Mitsubishi Fuso","UD Trucks","Scania","DAF","MAN","Iveco","KGM","SsangYong",
         "VinFast","Tata","Mahindra","Omoda","Jaecoo","Deepal","Avatr","Aion","GAC","Changan",
-        "Leapmotor","XPeng","Xpeng","Ora","Wey","Tank","Hongqi","紅旗","小米汽車","Xiaomi"
+        "Leapmotor","XPeng","Xpeng","Ora","Wey","Tank","Hongqi","紅旗","小米汽車","Xiaomi",
+        "Caterham","Lotus","Smart","Alpine","Morgan","Abarth","Voyah","IM Motors","Great Wall Motor"
     ]
     # Match longer marque names first (e.g. Mitsubishi Fuso before Mitsubishi)
     # and use word boundaries for Latin names to avoid accidental substrings.
     for name in sorted(names, key=len, reverse=True):
         if re.fullmatch(r"[A-Za-z0-9 .&'’/-]+", name):
-            pattern = r"(?<![a-z0-9])" + re.escape(name.lower()) + r"(?![a-z0-9])"
+            # Permit model digits immediately after a marque (Mazda3, BMW i3)
+            # while still preventing matches inside unrelated words.
+            pattern = r"(?<![a-z])" + re.escape(name.lower()) + r"(?![a-z])"
             if re.search(pattern, low):
                 return name
         elif name.lower() in low:
@@ -207,9 +210,13 @@ def is_relevant(title, summary):
 def market_region(text, link=""):
     combined = (text or "").lower()
     host = (urllib.parse.urlparse(link).hostname or "").lower()
+    # Only explicit Taiwan sales / distribution signals count as Taiwan-market news.
+    # Currency conversions or passing mentions of Taiwan must not relabel overseas launches.
     taiwan_markers = [
-        "台灣", "臺灣", "國內上市", "台灣上市", "台灣市場", "台灣售價",
-        "台灣總代理", "台灣導入", "國內發表", "台灣發表", "新台幣", "萬元起",
+        "台灣上市", "臺灣上市", "國內上市", "正式在台上市", "在台上市",
+        "台灣市場", "台灣售價", "台灣總代理", "台灣導入", "導入台灣",
+        "國內發表", "台灣發表", "台灣開賣", "台灣販售", "台灣接單",
+        "台灣引進", "台灣預售", "台灣上市時間",
     ]
     if any(marker in combined for marker in taiwan_markers):
         return "台灣市場"
