@@ -160,3 +160,54 @@ where not exists (
  select 1 from public.dcg_model_catalog d
  where d.brand=v.brand and d.product_number=v.product_number
 );
+
+
+-- Verified PARA64 1:64 catalogue additions from JADITOYS official catalogue.
+-- Keep LHD/RHD SKU variants separate; product photos remain link-only pending explicit permission.
+insert into public.dcg_model_catalog
+(brand,product_name,product_number,series,scale,color_version,source_name,source_url,official_source_url,notes,status,image_url,image_license_status,image_license_note,image_checked_at)
+select v.brand,v.product_name,v.product_number,v.series,v.scale,v.color_version,v.source_name,v.source_url,v.source_url,v.notes,'approved','',
+       '僅可連結官方來源','僅提供原廠型錄連結；未取得圖片重製、下載或熱連結授權，不將型錄圖片匯入 DCG。',now()
+from (values
+('Para64','Audi RS e-tron GT','PA-55331','PARA64 1:64','1:64','Daytona Grey LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Daytona Grey，型號 PA-55331（LHD）。'),
+('Para64','Audi RS e-tron GT','PA-65331','PARA64 1:64','1:64','Daytona Grey RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Daytona Grey，型號 PA-55331（RHD）。'),
+('Para64','Audi RS e-tron GT','PA-55332','PARA64 1:64','1:64','Turbo Red LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Turbo Red，型號 PA-55332（LHD）。'),
+('Para64','Audi RS e-tron GT','PA-65332','PARA64 1:64','1:64','Turbo Red RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Turbo Red，型號 PA-55332（RHD）。'),
+('Para64','Audi RS e-tron GT','PA-55333','PARA64 1:64','1:64','Kemora Grey LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Kemora Grey，型號 PA-55333（LHD）。'),
+('Para64','Audi RS e-tron GT','PA-65333','PARA64 1:64','1:64','Kemora Grey RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Kemora Grey，型號 PA-55333（RHD）。'),
+('Para64','Audi RS e-tron GT','PA-55334','PARA64 1:64','1:64','Tactical Green LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Tactical Green，型號 PA-55334（LHD）。'),
+('Para64','Audi RS e-tron GT','PA-65334','PARA64 1:64','1:64','Tactical Green RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Tactical Green，型號 PA-55334（RHD）。'),
+('Para64','Audi RS e-tron GT','PA-55335','PARA64 1:64','1:64','Ascari Blue LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Ascari Blue，型號 PA-55335（LHD）。'),
+('Para64','Audi RS e-tron GT','PA-65335','PARA64 1:64','1:64','Ascari Blue RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Ascari Blue，型號 PA-55335（RHD）。'),
+('Para64','Audi RS e-tron GT','PA-55336','PARA64 1:64','1:64','Ibis White LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Ibis White，型號 PA-55336（LHD）。'),
+('Para64','Audi RS e-tron GT','PA-65336','PARA64 1:64','1:64','Ibis White RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-audi','JADITOYS／PARA64 官方型錄列示 Audi RS e-tron GT Ibis White，型號 PA-55336（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55301','PARA64 1:64','1:64','Obsidian Black LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Obsidian Black，型號 PA-55301（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65301','PARA64 1:64','1:64','Obsidian Black RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Obsidian Black，型號 PA-55301（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55303','PARA64 1:64','1:64','Obsidian Black / Kalahari Gold LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Obsidian Black / Kalahari Gold，型號 PA-55303（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65303','PARA64 1:64','1:64','Obsidian Black / Kalahari Gold RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Obsidian Black / Kalahari Gold，型號 PA-55303（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55304','PARA64 1:64','1:64','Obsidian Black / Rubellite Red LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Obsidian Black / Rubellite Red，型號 PA-55304（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65304','PARA64 1:64','1:64','Obsidian Black / Rubellite Red RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Obsidian Black / Rubellite Red，型號 PA-55304（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55305','PARA64 1:64','1:64','Red LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Red，型號 PA-55305（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65305','PARA64 1:64','1:64','Red RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Red，型號 PA-55305（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55306','PARA64 1:64','1:64','Black over White LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Black over White，型號 PA-55306（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65306','PARA64 1:64','1:64','Black over White RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Black over White，型號 PA-55306（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55307','PARA64 1:64','1:64','Nardo Grey LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Nardo Grey，型號 PA-55307（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65307','PARA64 1:64','1:64','Nardo Grey RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Nardo Grey，型號 PA-55307（RHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-55308','PARA64 1:64','1:64','Purple LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Purple，型號 PA-55308（LHD）。'),
+('Para64','2020 Mercedes-Maybach GLS 600','PA-65308','PARA64 1:64','1:64','Purple RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-mercedes','JADITOYS／PARA64 官方型錄列示 2020 Mercedes-Maybach GLS 600 Purple，型號 PA-55308（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55311','PARA64 1:64','1:64','French Vanilla LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 French Vanilla，型號 PA-55311（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-65311','PARA64 1:64','1:64','French Vanilla RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 French Vanilla，型號 PA-55311（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55312','PARA64 1:64','1:64','Silver Pearl LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Silver Pearl，型號 PA-55312（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-65312','PARA64 1:64','1:64','Silver Pearl RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Silver Pearl，型號 PA-55312（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55313','PARA64 1:64','1:64','Merlot Red LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Merlot Red，型號 PA-55313（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-65313','PARA64 1:64','1:64','Merlot Red RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Merlot Red，型號 PA-55313（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55314','PARA64 1:64','1:64','Vintage Gold LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Vintage Gold，型號 PA-55314（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-65314','PARA64 1:64','1:64','Vintage Gold RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Vintage Gold，型號 PA-55314（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55315','PARA64 1:64','1:64','Graphite Grey LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Graphite Grey，型號 PA-55315（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-65315','PARA64 1:64','1:64','Graphite Grey RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Graphite Grey，型號 PA-55315（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55316','PARA64 1:64','1:64','Sandy Taupe LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Sandy Taupe，型號 PA-55316（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-65316','PARA64 1:64','1:64','Sandy Taupe RHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 Sandy Taupe，型號 PA-55316（RHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55318','PARA64 1:64','1:64','International Red Cross LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 International Red Cross，型號 PA-55318（LHD）。'),
+('Para64','2014 Toyota Land Cruiser LC76','PA-55319','PARA64 1:64','1:64','United Nations LHD','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-toyota','JADITOYS／PARA64 官方型錄列示 2014 Toyota Land Cruiser LC76 United Nations，型號 PA-55319（LHD）。')
+) as v(brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes)
+where not exists (select 1 from public.dcg_model_catalog d where d.brand=v.brand and d.product_number=v.product_number);
