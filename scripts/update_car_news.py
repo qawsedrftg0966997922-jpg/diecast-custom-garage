@@ -31,6 +31,11 @@ QUERIES = [
     'Taiwan new car launch price 2026 automotive',
     'pickup truck van commercial vehicle new model 2026',
     'concept car prototype production announcement 2026',
+    // CARNEWS / 一手車訊：獨立定向搜尋，補足台灣新車上市、試駕與品牌新聞
+    'site:carnews.com/newcars/ 新車 發表 OR 上市 OR 改款 when:7d',
+    'site:carnews.com/feature_story/newcar/ 新車 超跑 豪華車 when:7d',
+    'site:carnews.com/newcars/news/ 車廠 新車 台灣 售價 when:7d',
+    'site:carnews.com/ 一手車訊 試駕 新車 when:7d',
 ]
 
 def clean(value):
@@ -330,16 +335,31 @@ def main():
         carried += 1
 
     items.sort(key=lambda x: x["date"], reverse=True)
-    # Resolve Google News redirects for items without a trustworthy RSS image.
-    # Keep concurrency low because this uses an undocumented Google endpoint.
-    missing = [item for item in items if not item.get("image")]
+    # Resolve every Google News redirect, not only image-less stories:
+    # the article card must open the original publisher page rather than Google News.
+    google_items = [item for item in items if "news.google." in (urllib.parse.urlparse(item["link"]).hostname or "")]
     with ThreadPoolExecutor(max_workers=3) as pool:
-        resolved = list(pool.map(lambda row: resolve_google_news_url(row["link"]), missing))
-    for item, publisher_url in zip(missing, resolved):
+        resolved = list(pool.map(lambda row: resolve_google_news_url(row["link"]), google_items))
+    for item, publisher_url in zip(google_items, resolved):
         if publisher_url:
             item["link"] = publisher_url
-            item["source"] = urllib.parse.urlparse(publisher_url).hostname or item["source"]
-    # Fetch Open Graph / Twitter images from the actual publisher pages.
+            host = (urllib.parse.urlparse(publisher_url).hostname or "").lower()
+            item["source"] = "車訊網 CARNEWS" if host.endswith("carnews.com") else host
+            if host.endswith("carnews.com"):
+                item["source_type"] = "台灣汽車媒體／一手車訊"
+    # Deduplicate again by the resolved publisher URL and normalized headline.
+    deduped, seen_urls, seen_titles = [], set(), set()
+    for item in items:
+        url_key = item.get("link", "").split("#", 1)[0].rstrip("/")
+        headline_key = title_key(item.get("title_zh") or item.get("title", ""), item.get("source", ""))
+        if (url_key and url_key in seen_urls) or (headline_key and headline_key in seen_titles):
+            continue
+        if url_key: seen_urls.add(url_key)
+        if headline_key: seen_titles.add(headline_key)
+        deduped.append(item)
+    items = deduped
+    # Fetch Open Graph / Twitter images from the actual publisher pages when RSS has no image.
+    missing = [item for item in items if not item.get("image")]
     with ThreadPoolExecutor(max_workers=5) as pool:
         for item, image_url in zip(missing, pool.map(lambda row: page_image(row["link"]) if not row["link"].startswith("https://news.google.") else "", missing)):
             if image_url:
