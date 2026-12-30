@@ -55,7 +55,7 @@ const SUPABASE_URL = 'https://fevdtmokwtvgqhwrnotu.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
 const SITE_URL = 'https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
 const requestedNext = new URLSearchParams(window.location.search).get('next');
-const NEXT_PAGE = ['admin.html', 'ai-center.html'].includes(requestedNext) ? requestedNext : 'member.html';
+const NEXT_PAGE = ['admin.html', 'ai-center.html', 'orders.html'].includes(requestedNext) ? requestedNext : 'member.html';
 const NEXT_URL = SITE_URL + NEXT_PAGE;
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const $ = id => document.getElementById(id);
@@ -95,10 +95,10 @@ $('signupButton').addEventListener('click',async()=>{
   if(!strongPassword.test(values.password)){message.textContent='新會員密碼至少 12 個字元，並包含大寫、小寫、數字及特殊符號。';return;}
   setBusy(true,'正在建立會員資料……');
   try{
-    const {data,error}=await supabase.auth.signUp({email:values.email,password:values.password,options:{emailRedirectTo:SITE_URL+'member.html'}});
+    const {data,error}=await supabase.auth.signUp({email:values.email,password:values.password,options:{emailRedirectTo:NEXT_URL}});
     if(error)throw error;
     message.textContent=data.session?'註冊成功，正在進入會員專區……':'註冊申請已送出！請開啟電子郵件中的驗證信完成註冊，再回到本網站登入。';
-    if(data.session)window.location.replace(SITE_URL+'member.html');else setBusy(false);
+    if(data.session)window.location.replace(NEXT_URL);else setBusy(false);
   }catch(error){message.textContent=friendlyError(error,'註冊');setBusy(false);}
 });
 $('googleButton').addEventListener('click',async()=>{
