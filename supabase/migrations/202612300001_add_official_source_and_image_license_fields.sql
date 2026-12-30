@@ -98,3 +98,19 @@ set official_source_url=source_url,
 where brand='Johnny Lightning'
   and source_url ~* '^https?://(www\\.)?round2corp\\.com/product/'
   and official_source_url is null;
+
+
+-- Exact product matches verified against the PARA64 / Paragon official store.
+update public.dcg_model_catalog
+set official_source_url='https://paragonmodelstore.com/products/1-64-porsche-911-carrera-rsr-3-0-sahara-beige',
+    image_license_status='僅可連結官方來源',
+    image_license_note='PARA64／Paragon 官方商店產品頁；僅保留原廠商品連結，未取得圖片重製、下載或熱連結授權。',
+    image_checked_at=now()
+where brand='Para64' and product_number='PA-55797' and official_source_url is null;
+
+update public.dcg_model_catalog
+set official_source_url='https://paragonmodelstore.com/products/1-64-porsche-911-carrera-3-0-rsr-aurora-racing',
+    image_license_status='僅可連結官方來源',
+    image_license_note='PARA64／Paragon 官方商店產品頁；僅保留原廠商品連結，未取得圖片重製、下載或熱連結授權。',
+    image_checked_at=now()
+where brand='Para64' and product_number='PA-55798' and official_source_url is null;
