@@ -66,24 +66,77 @@ footer{padding:32px 0;color:#89847b;font-size:12px}
 </style>
 <script type="application/ld+json">
 {
- "@context":"https://schema.org",
- "@type":"WebSite",
- "name":"Diecast Custom Garage",
- "alternateName":"壓鑄定制車庫",
- "url":"https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/home.html",
- "inLanguage":"zh-Hant-TW",
- "description":"1:64 模型車改裝與收藏交流平台，分享改裝教學、作品展示、工具材料與最新模型車情報。"
-}
-</script>
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebPage",
- "name":"1:64 模型車改裝教學與收藏交流",
- "url":"https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/home.html",
- "description":"分享 1:64 模型車改裝教學、Tomica 改裝、Mini GT 與 AR Box 收藏、工具材料及改裝作品。",
- "inLanguage":"zh-Hant-TW",
- "isPartOf":{"@type":"WebSite","name":"Diecast Custom Garage","url":"https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/home.html"}
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/#website",
+      "name": "Diecast Custom Garage (DCG)",
+      "alternateName": "壓鑄定制車庫",
+      "url": "https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/home.html",
+      "inLanguage": "zh-Hant",
+      "description": "專為 1:64 壓鑄模型車玩家打造的改裝教學、工具清單、預算計算器、收藏管理與交流平台。"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/home.html#faq",
+      "url": "https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/home.html",
+      "inLanguage": "zh-Hant",
+      "isPartOf": {
+        "@id": "https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/#website"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1:64 模型車新手改裝，Tomica 和 Mini GT 哪個比較好上手？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "建議從 Tomica 開始。多數經典款採用較直覺的底部鉚釘與結構，鑽孔拆解、打磨與重塗的容錯率較高；Mini GT、Tarmac Works 或 INNO64 原廠細節與微型零件較精密，更適合先練熟無損拆裝、換輪圈與微調車高，再進階做全車重塗。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "拆 1:64 底盤鉚釘時怎麼避免刮傷車殼或鑽歪？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "先用中心衝或尖錐在鉚釘正中央定出淺坑，再以低轉速搭配合適尺寸的微型鑽頭鑽掉帽緣，避免一次鑽到底。車殼建議墊在泡棉或軟布上固定並配戴護目鏡；若想保留可逆性，可改用對應規格的自攻螺絲回鎖。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1:64 改裝預算大概怎麼抓？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "單純換胎圈與微調車高通常只需較低的零件成本；若加上脫漆劑、底漆、色漆、亮光漆、水貼與耗材，單台成本會明顯提高。建議先使用 DCG 的改裝預算計算器試算零件與耗材再動工。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "換 1:64 輪圈要注意哪些尺寸與相容問題？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "除了直徑需符合輪拱比例外，還要留意輪軸寬度、煞車碟盤是否卡框，以及降車高後是否會磨到輪拱內側。改裝前先量測原廠軸距並做乾組測試，可降低修整底盤的風險。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "收藏 1:64 模型車有哪些常見的保存與防潮重點？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "避免長時間陽光直射以防漆面退色或塑膠脆化，並將展櫃放在濕度相對穩定的環境。吊卡或盒裝可搭配防塵收納，並透過 DCG 的收藏清單記錄版本、入手價與改裝狀態。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "DCG 適合哪些玩家參與？沒有改裝作品也能加入嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "歡迎新手與資深玩家加入。即使沒有改裝作品，也能瀏覽新車速報與車型資料庫、建立收藏清單、參與投票與交流論壇討論。"
+          }
+        }
+      ]
+    }
+  ]
 }
 </script>
 </head>
@@ -144,9 +197,12 @@ footer{padding:32px 0;color:#89847b;font-size:12px}
  <section id="faq">
   <div class="wrap faq">
    <div class="section-tag">FAQ</div><h2>常見問題</h2>
-   <details><summary>DCG 是什麼網站？</summary><p>DCG 是 Diecast Custom Garage 的縮寫，提供 1:64 壓鑄模型車改裝、收藏資訊與玩家交流內容。</p></details>
-   <details><summary>這裡主要討論哪些模型車？</summary><p>以 1:64 比例模型車為主，包含 Tomica、Mini GT、AR Box，以及其他模型車品牌。</p></details>
-   <details><summary>新手可以加入交流嗎？</summary><p>歡迎新手與資深玩家加入，分享收藏、詢問工具材料，並交流模型車改裝經驗。</p></details>
+   <details><summary>1:64 模型車新手改裝，Tomica 和 Mini GT 哪個比較好上手？</summary><p>建議從 Tomica 開始。多數經典款採用較直覺的底部鉚釘與結構，鑽孔拆解、打磨與重塗的容錯率較高；Mini GT、Tarmac Works 或 INNO64 原廠細節與微型零件較精密，更適合先練熟無損拆裝、換輪圈與微調車高，再進階做全車重塗。</p></details>
+   <details><summary>拆 1:64 底盤鉚釘時怎麼避免刮傷車殼或鑽歪？</summary><p>先用中心衝或尖錐在鉚釘正中央定出淺坑，再以低轉速搭配合適尺寸的微型鑽頭鑽掉帽緣，避免一次鑽到底。車殼建議墊在泡棉或軟布上固定並配戴護目鏡；若想保留可逆性，可改用對應規格的自攻螺絲回鎖。</p></details>
+   <details><summary>1:64 改裝預算大概怎麼抓？</summary><p>單純換胎圈與微調車高通常只需較低的零件成本；若加上脫漆劑、底漆、色漆、亮光漆、水貼與耗材，單台成本會明顯提高。建議先使用 DCG 的<a href="budget.html">改裝預算計算器</a>試算零件與耗材再動工。</p></details>
+   <details><summary>換 1:64 輪圈要注意哪些尺寸與相容問題？</summary><p>除了直徑需符合輪拱比例外，還要留意輪軸寬度、煞車碟盤是否卡框，以及降車高後是否會磨到輪拱內側。改裝前先量測原廠軸距並做乾組測試，可降低修整底盤的風險。</p></details>
+   <details><summary>收藏 1:64 模型車有哪些常見的保存與防潮重點？</summary><p>避免長時間陽光直射以防漆面退色或塑膠脆化，並將展櫃放在濕度相對穩定的環境。吊卡或盒裝可搭配防塵收納，並透過 DCG 的<a href="collection.html">收藏清單</a>記錄版本、入手價與改裝狀態。</p></details>
+   <details><summary>DCG 適合哪些玩家參與？沒有改裝作品也能加入嗎？</summary><p>歡迎新手與資深玩家加入。即使沒有改裝作品，也能瀏覽新車速報與車型資料庫、建立收藏清單、參與投票與交流論壇討論。</p></details>
   </div>
  </section>
 </main>
