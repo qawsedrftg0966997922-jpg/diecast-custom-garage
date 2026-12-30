@@ -337,7 +337,7 @@ async function editOrder(o){
  const due=prompt('更新交件日期 YYYY-MM-DD（可留空）',o.due_date||'');if(due===null)return;
  const a=Number(amount.trim()),c=Number(cost.trim());
  const ledgerNet=payments.filter(p=>p.order_id===o.id).reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount||0),0);
- const validDate=!due||(/^\\d{4}-\\d{2}-\\d{2}$/.test(due)&&!Number.isNaN(new Date(due+'T00:00:00').getTime())&&new Date(due+'T00:00:00').toISOString().slice(0,10)===due);
+ const dateParts=due?due.split('-').map(Number):[];const parsedDate=due&&dateParts.length===3?new Date(dateParts[0],dateParts[1]-1,dateParts[2]):null;const validDate=!due||(/^\\d{4}-\\d{2}-\\d{2}$/.test(due)&&parsedDate&&parsedDate.getFullYear()===dateParts[0]&&parsedDate.getMonth()===dateParts[1]-1&&parsedDate.getDate()===dateParts[2]);
  if(!Number.isSafeInteger(a)||a<0||a<Math.max(0,ledgerNet)||!Number.isSafeInteger(c)||c<0||!statuses.includes(status)||!validDate){
   alert('資料格式錯誤：金額與成本須為非負整數，訂單金額不可低於金流淨收款，交件日期須為有效日期。');return;
  }
