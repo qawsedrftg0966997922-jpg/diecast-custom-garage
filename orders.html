@@ -407,7 +407,7 @@ $('exportPaymentsCsv').onclick=()=>{
  const pTerm=($('paymentSearch').value||'').trim().toLocaleLowerCase(),pType=$('paymentFilter').value||'';
  const rows=[['日期','訂單編號','客戶','專案','類型','方式','金額','備註'],...payments.filter(p=>(!pType||p.payment_type===pType)&&(!pTerm||[p.order_no,p.customer,p.project,p.note,p.method].some(v=>String(v||'').toLocaleLowerCase().includes(pTerm)))).map(p=>[p.paid_at,p.order_no,p.customer,p.project,p.payment_type,p.method,(p.payment_type==='退款'?-1:1)*Number(p.amount||0),p.note||''])];
  const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});charset=utf-8'});
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DCG會員金流明細.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('paymentSearch').addEventListener('input',render);
