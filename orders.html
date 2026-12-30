@@ -83,7 +83,23 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   <p class="muted">舊訂單匯入只會讀取目前瀏覽器的 DCG 工作室資料，並寫入目前登入的會員帳號。請只在自己的帳號下執行。</p>
  </section>
  <section class="card">
-  <h2>訂單清單</h2><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"><tr><td colspan </div>
+  <h2>訂單清單</h2><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+ </section>
+ <section class="card">
+  <h2>收款與退款紀錄</h2>
+  <div class="grid">
+   <label>所屬訂單<select id="paymentOrder"></select></label>
+   <label>收款類型<select id="paymentType"><option>訂金</option><option>尾款</option><option>追加款</option><option>退款</option></select></label>
+   <label>金額 NT$<input id="paymentAmount" type="number" min="1" step="1" placeholder="輸入金額"></label>
+   <label>收款方式<select id="paymentMethod"><option>現金</option><option>銀行轉帳</option><option>行動支付</option><option>蝦皮</option><option>其他</option></select></label>
+   <label>日期<input id="paymentDate" type="date"></label>
+   <label>備註<input id="paymentNote" maxlength="200" placeholder="可留空"></label>
+  </div>
+  <div class="actions" style="margin-top:14px"><button id="addPayment">新增收款／退款</button></div>
+  <p id="paymentMessage" class="status" role="status"></p>
+  <hr><h2>金流明細</h2><div id="paymentsList" class="muted">尚無收款紀錄。</div>
+ </section>
+ </div>
  <aside class="card shopee-guide" aria-labelledby="shopeeGuideTitle">
   <div class="sub">SHOPEE OPEN PLATFORM · SETUP GUIDE</div>
   <h2 id="shopeeGuideTitle">如何連結蝦皮賣場</h2>
@@ -102,8 +118,13 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   </div>
   <div class="actions" style="margin-top:14px"><button id="saveShop" class="secondary">儲存賣場資料</button><button id="startShopeeAuth">開始蝦皮官方授權</button></div>
   <p id="shopStatus" class="status" role="status">尚未設定賣場資料。</p>
+  <h2 style="margin-top:18px">蝦皮官方網站與 API 文件</h2>
+  <p class="muted">以下連結可直接開啟。API 文件以 Shopee 官方平台及官方發布的串接／授權 PDF 為準；舊版 v1/v2 文件供理解目前 DCG v2 授權骨架，實際可用規格仍以你的 App 後台文件為準。</p>
   <div class="guide-links">
-   <a href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform ↗</a>
+   <a href="https://open.shopee.com/" target="_blank" rel="noopener noreferrer">Shopee Open Platform／API 官方入口 ↗</a>
+   <a href="https://open.shopee.com/myconsole/management/app?from=header" target="_blank" rel="noopener noreferrer">開發者 App 管理／Partner ID ↗</a>
+   <a href="https://cdngarenanow-a.akamaihd.net/shopee/seller/seller_cms/3a486040f6e64972f6dd53128a79f0dc/%5BTW%5D%5BOpen%20API%5DAPI%E4%B8%B2%E6%8E%A5%E8%AA%AA%E6%98%8E%E4%BA%8B%E9%A0%85%20%282020_09%29_newnew.pdf" target="_blank" rel="noopener noreferrer">官方 API 串接說明 PDF ↗</a>
+   <a href="https://cdngarenanow-a.akamaihd.net/shopee/seller/seller_cms/c575929f948611337e1249564c2b8ff6/%5BTW%5D%5BOpen%20API%5DAPI%20v1_v2%E6%8E%88%E6%AC%8A%E6%96%B9%E6%B3%95%20%282020_09%29_newnew.pdf" target="_blank" rel="noopener noreferrer">官方 v1／v2 賣場授權流程 PDF ↗</a>
    <a href="https://seller.shopee.tw/" target="_blank" rel="noopener noreferrer">蝦皮賣家中心 ↗</a>
   </div>
   <div class="guide-note" style="margin-top:14px"><strong>Open Platform 回呼網址（請登記在 App 設定）</strong><p id="shopeeCallbackUrl" style="word-break:break-all">https://fevdtmokwtvgqhwrnotu.supabase.co/functions/v1/shopee-oauth-callback</p><button id="copyShopeeCallback" class="secondary" type="button">複製回呼網址</button></div>
