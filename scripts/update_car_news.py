@@ -52,6 +52,19 @@ def title_key(title, source=""):
         value = re.sub(r"\s*[-–—|｜:]\s*" + re.escape(source_name) + r"\s*$", "", value, flags=re.I)
     return re.sub(r"[^a-z0-9\u3400-\u9fff]+", "", value)
 
+def canonical_link_key(link):
+    try:
+        parsed = urllib.parse.urlsplit(link)
+        host = (parsed.hostname or "").lower()
+        path = parsed.path.rstrip("/")
+        ignored = {"fbclid", "gclid", "ref", "source"}
+        query = [(key, value) for key, value in urllib.parse.parse_qsl(parsed.query, keep_blank_values=True)
+                 if not key.lower().startswith("utm_") and key.lower() not in ignored]
+        return urllib.parse.urlunsplit(("https", host, path, urllib.parse.urlencode(sorted(query)), ""))
+    except Exception:
+        return (link or "").split("#", 1)[0].rstrip("/")
+
+
 def translate_zh(text):
     global _translation_count, _translation_disabled
     if not text or re.search(r"[\u3400-\u9fff]", text):
