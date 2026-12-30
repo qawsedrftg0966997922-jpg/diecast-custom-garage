@@ -32,10 +32,12 @@ QUERIES = [
     'pickup truck van commercial vehicle new model 2026',
     'concept car prototype production announcement 2026',
     # CARNEWS / 一手車訊：獨立定向搜尋，補足台灣新車上市、試駕與品牌新聞
-    'site:carnews.com/newcars/ 新車 發表 OR 上市 OR 改款',
-    'site:carnews.com/feature_story/newcar/ 新車 超跑 豪華車',
-    'site:carnews.com/newcars/news/ 車廠 新車 台灣 售價',
-    'site:carnews.com/ 一手車訊 試駕 新車',
+    'site:carnews.com/newcars/ 新車發表 OR 新車上市 OR 新車改款',
+    'site:carnews.com/newcars/news/ 台灣新車 售價 規格 發表',
+    'site:carnews.com/feature_story/newcar/ 新車試駕 OR 豪華車 OR 超跑',
+    'site:carnews.com/feature_story/newcar/ 新世代 OR 小改款 OR 大改款',
+    'site:carnews.com/ 一手車訊 汽車 試駕 新車',
+    'site:carnews.com/ 車廠正式發表 汽車新車 台灣',
 ]
 
 def clean(value):
@@ -94,6 +96,9 @@ def category(text):
     return "新車發表"
 
 def brand(text):
+    low = text.lower()
+    if re.search(r"\\bvw\\b", low):
+        return "Volkswagen"
     names = [
         "Mercedes-Maybach","Mercedes-Benz","Rolls-Royce","Aston Martin","Land Rover",
         "Volkswagen","Hyundai","Genesis","Lamborghini","Ferrari","McLaren","Porsche",
@@ -104,7 +109,6 @@ def brand(text):
         "Lucid","Rivian","Volvo","Polestar","Kia","Renault","Peugeot","Fiat",
         "Dodge","Jeep","Ram","GMC","Isuzu","Ford"
     ]
-    low = text.lower()
     for name in names:
         if name.lower() in low:
             return name
@@ -347,6 +351,27 @@ def main():
             item["source"] = "車訊網 CARNEWS" if host.endswith("carnews.com") else host
             if host.endswith("carnews.com"):
                 item["source_type"] = "台灣汽車媒體／一手車訊"
+
+    # CARNEWS cleanup: keep actual automotive news/test-drive articles.
+    # Evergreen model hubs and motorcycle-only stories are not new-car news.
+    def keep_carnews_article(item):
+        parsed = urllib.parse.urlparse(item.get("link", ""))
+        host = (parsed.hostname or "").lower()
+        if not host.endswith("carnews.com"):
+            return True
+        path = parsed.path.lower()
+        blocked = ("/hub/", "/motorcycle/", "/usedcar/", "/used-car/",
+                   "/motorcycle-news/", "/scooter/")
+        if any(part in path for part in blocked):
+            return False
+        allowed = (path.startswith("/newcars/") or
+                   path.startswith("/feature_story/newcar/") or
+                   path.startswith("/news/"))
+        return allowed
+
+    before_carnews_filter = len(items)
+    items = [item for item in items if keep_carnews_article(item)]
+    print(f"CARNEWS article filter: {before_carnews_filter - len(items)} non-news/hub items removed.")
     # Deduplicate again by the resolved publisher URL and normalized headline.
     deduped, seen_urls, seen_titles = [], set(), set()
     for item in items:
