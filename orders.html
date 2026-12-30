@@ -58,6 +58,9 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .modal-backdrop{position:fixed;inset:0;z-index:1000;background:#000b;display:grid;place-items:center;padding:14px}
 .modal-panel{width:min(720px,100%);max-height:min(86vh,850px);overflow:auto;background:#191919;border:1px solid #6f603c;border-radius:14px;padding:20px;box-shadow:0 20px 70px #000}
 .modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.edit-grid label{min-width:0}
+@media(max-width:480px){.edit-grid{grid-template-columns:1fr}}
 .detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
 .detail-item{background:#111;border:1px solid #303030;border-radius:8px;padding:11px;min-width:0}
 .detail-item small{display:block;color:var(--muted)}.detail-item strong{display:block;overflow-wrap:anywhere}
@@ -133,6 +136,21 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   <section class="modal-panel">
    <div class="modal-head"><div><div class="sub">ORDER DETAILS</div><h2 id="detailTitle">訂單詳情</h2></div><button id="closeOrderDetail" class="secondary" type="button">關閉</button></div>
    <div id="orderDetailContent"></div>
+  </section>
+ </div>
+ <div id="orderEditModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <section class="modal-panel">
+   <div class="modal-head"><div><div class="sub">EDIT ORDER</div><h2 id="editTitle">編輯訂單</h2></div><button id="closeOrderEdit" class="secondary" type="button">關閉</button></div>
+   <form id="orderEditForm">
+    <div class="edit-grid">
+     <label>訂單金額 NT$<input id="editAmount" type="number" min="0" step="1" required></label>
+     <label>預估成本 NT$<input id="editCost" type="number" min="0" step="1" required></label>
+     <label>訂單狀態<select id="editStatus" required></select></label>
+     <label>預計交件日期<input id="editDue" type="date"></label>
+    </div>
+    <p id="editOrderMessage" class="status" role="status"></p>
+    <div class="actions"><button id="saveOrderEdit" type="submit">儲存變更</button><button id="cancelOrderEdit" class="secondary" type="button">取消</button></div>
+   </form>
   </section>
  </div>
  <section class="card">
@@ -330,21 +348,51 @@ function showOrderDetails(o){
  related.forEach(p=>{const row=document.createElement('p');row.className='muted';row.textContent=(p.paid_at||'日期未記錄')+'｜'+p.payment_type+'｜'+p.method+'｜'+(p.payment_type==='退款'?'−':'＋')+money(p.amount)+(p.note?'｜'+p.note:'');section.append(row)});
  content.append(section);modal.classList.remove('hidden');$('closeOrderDetail').focus();
 }
-async function editOrder(o){
- const amount=prompt('更新訂單金額（NT$，請輸入整數）',String(o.amount));if(amount===null)return;
- const cost=prompt('更新預估成本（NT$，請輸入整數）',String(o.cost||0));if(cost===null)return;
- const status=prompt('更新狀態（待確認／已報價／已收訂／施工中／待驗收／已完成／已取消）',o.status);if(status===null)return;
- const due=prompt('更新交件日期 YYYY-MM-DD（可留空）',o.due_date||'');if(due===null)return;
- const a=Number(amount.trim()),c=Number(cost.trim());
- const ledgerNet=payments.filter(p=>p.order_id===o.id).reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount||0),0);
- const dateParts=due?due.split('-').map(Number):[];const parsedDate=due&&dateParts.length===3?new Date(dateParts[0],dateParts[1]-1,dateParts[2]):null;const validDate=!due||(/^\\d{4}-\\d{2}-\\d{2}$/.test(due)&&parsedDate&&parsedDate.getFullYear()===dateParts[0]&&parsedDate.getMonth()===dateParts[1]-1&&parsedDate.getDate()===dateParts[2]);
- if(!Number.isSafeInteger(a)||a<0||a<Math.max(0,ledgerNet)||!Number.isSafeInteger(c)||c<0||!statuses.includes(status)||!validDate){
-  alert('資料格式錯誤：金額與成本須為非負整數，訂單金額不可低於金流淨收款，交件日期須為有效日期。');return;
- }
- const {error}=await supabase.from('dcg_workshop_orders').update({amount:a,cost:c,status,due_date:due||null,updated_at:new Date().toISOString()}).eq('id',o.id);
- if(error){alert('更新失敗：'+error.message);return}
- await loadAll();
+let editingOrderId=null;
+function editOrder(o){
+ editingOrderId=o.id;
+ $('editAmount').value=String(o.amount??0);
+ $('editCost').value=String(o.cost??0);
+ $('editDue').value=o.due_date||'';
+ const statusSelect=$('editStatus');statusSelect.replaceChildren();
+ statuses.forEach(status=>{const option=document.createElement('option');option.value=status;option.textContent=status;statusSelect.append(option)});
+ statusSelect.value=statuses.includes(o.status)?o.status:'待確認';
+ setText('editOrderMessage','金額不可低於目前金流淨收款；日期可留空。');
+ $('orderEditModal').classList.remove('hidden');
+ $('editAmount').focus();
 }
+function closeOrderEdit(){
+ $('orderEditModal').classList.add('hidden');
+ editingOrderId=null;
+ $('saveOrderEdit').disabled=false;
+ $('saveOrderEdit').textContent='儲存變更';
+}
+$('closeOrderEdit').onclick=closeOrderEdit;
+$('cancelOrderEdit').onclick=closeOrderEdit;
+$('orderEditModal').addEventListener('click',e=>{if(e.target===$('orderEditModal'))closeOrderEdit()});
+$('orderEditForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if(!editingOrderId||$('saveOrderEdit').disabled)return;
+ const o=orders.find(item=>item.id===editingOrderId);if(!o)return;
+ const amountText=$('editAmount').value.trim(),costText=$('editCost').value.trim(),due=$('editDue').value,status=$('editStatus').value;
+ const a=Number(amountText),c=Number(costText);
+ const ledgerNet=payments.filter(p=>p.order_id===o.id).reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount||0),0);
+ const dateParts=due?due.split('-').map(Number):[];
+ const parsedDate=due&&dateParts.length===3?new Date(dateParts[0],dateParts[1]-1,dateParts[2]):null;
+ const validDate=!due||(/^\\d{4}-\\d{2}-\\d{2}$/.test(due)&&parsedDate&&parsedDate.getFullYear()===dateParts[0]&&parsedDate.getMonth()===dateParts[1]-1&&parsedDate.getDate()===dateParts[2]);
+ if(!/^\\d+$/.test(amountText)||!Number.isSafeInteger(a)||a<0||a<Math.max(0,ledgerNet)||!/^\\d+$/.test(costText)||!Number.isSafeInteger(c)||c<0||!statuses.includes(status)||!validDate){
+  setText('editOrderMessage','資料格式錯誤：金額與成本須為非負整數，訂單金額不可低於金流淨收款，交件日期須為有效日期。');return;
+ }
+ const save=$('saveOrderEdit');save.disabled=true;save.textContent='儲存中……';setText('editOrderMessage','正在保存變更，請勿重複點擊。');
+ try{
+  const {error}=await supabase.from('dcg_workshop_orders').update({amount:a,cost:c,status,due_date:due||null,updated_at:new Date().toISOString()}).eq('id',o.id);
+  if(error)throw error;
+  closeOrderEdit();await loadAll();
+ }catch(error){
+  setText('editOrderMessage','更新失敗：'+(error?.message||'請稍後再試。'));
+  save.disabled=false;save.textContent='重新儲存';
+ }
+});
 async function cancelOrder(o){if(!confirm('將訂單 '+o.order_no+' 標記為已取消？原金流紀錄會保留。'))return;const {error}=await supabase.from('dcg_workshop_orders').update({status:'已取消',updated_at:new Date().toISOString()}).eq('id',o.id);if(error){alert('取消失敗：'+error.message);return}await loadAll()}
 $('createOrder').onclick=async()=>{
  const amount=Number($('amount').value)||0,paid=Number($('paid').value)||0,cost=Number($('cost').value)||0;
@@ -462,7 +510,7 @@ $('paymentSearch').addEventListener('input',render);
 $('paymentFilter').addEventListener('change',render);
 $('closeOrderDetail').onclick=()=>$('orderDetailModal').classList.add('hidden');
 $('orderDetailModal').addEventListener('click',e=>{if(e.target===$('orderDetailModal'))$('orderDetailModal').classList.add('hidden')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('orderDetailModal').classList.add('hidden')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ $('orderDetailModal').classList.add('hidden');if(!$('orderEditModal').classList.contains('hidden'))closeOrderEdit();}});
 $('orderSearch').addEventListener('input',render);
 $('orderFilter').addEventListener('change',render);
 $('logout').onclick=async()=>{await supabase.auth.signOut();location.replace('login.html?next=orders.html')};
