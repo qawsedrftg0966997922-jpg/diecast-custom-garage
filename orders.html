@@ -117,7 +117,15 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   </div>
   <div class="actions" style="margin-top:14px"><button id="addPayment">新增收款／退款</button></div>
   <p id="paymentMessage" class="status" role="status"></p>
-  <hr><h2>金流明細</h2><div id="paymentsList" class="muted">尚無收款紀錄。</div>
+  <hr><h2>金流明細</h2>
+  <div class="order-filters">
+   <label>搜尋金流<input id="paymentSearch" type="search" placeholder="訂單編號、客戶、備註"></label>
+   <label>金流類型<select id="paymentFilter"><option value="">全部類型</option><option>訂金</option><option>尾款</option><option>追加款</option><option>退款</option></select></label>
+  </div>
+  <div class="actions" style="margin:10px 0"><button id="exportPaymentsCsv" class="secondary" type="button">匯出金流 CSV</button></div>
+  <p id="paymentResultCount" class="muted"></p>
+  <div id="paymentAudit" class="notice hidden" role="status"></div>
+  <div id="paymentsList" class="muted">尚無收款紀錄。</div>
  </section>
  </div>
  <aside class="card shopee-guide" aria-labelledby="shopeeGuideTitle">
@@ -211,8 +219,14 @@ function render(){
  orders.filter(o=>o.status!=='已取消').forEach(o=>{const op=document.createElement('option');op.value=o.id;op.textContent=o.order_no+'｜'+o.customer+'｜'+o.project;sel.append(op)});
  if(orders.some(o=>o.id===old))sel.value=old;
  const list=$('paymentsList');list.replaceChildren();
- if(!payments.length){list.textContent='尚無收款紀錄。'}
- payments.slice(0,100).forEach(p=>{const row=document.createElement('div');row.style.padding='8px 0';row.style.borderBottom='1px solid #333';row.textContent=(p.paid_at||'')+'｜'+p.order_no+'｜'+p.customer+'｜'+p.payment_type+'｜'+p.method+'｜'+(p.payment_type==='退款'?'-':'＋')+money(p.amount)+'｜'+(p.note||'');list.append(row)});
+ const pTerm=($('paymentSearch')?.value||'').trim().toLocaleLowerCase(),pType=$('paymentFilter')?.value||'';
+ const shownPayments=payments.filter(p=>(!pType||p.payment_type===pType)&&(!pTerm||[p.order_no,p.customer,p.project,p.note,p.method].some(v=>String(v||'').toLocaleLowerCase().includes(pTerm))));
+ setText('paymentResultCount','顯示 '+shownPayments.length+'／'+payments.length+' 筆金流紀錄');
+ if(!shownPayments.length){list.textContent=payments.length?'沒有符合條件的金流紀錄。':'尚無收款紀錄。'}
+ shownPayments.slice(0,200).forEach(p=>{const row=document.createElement('div');row.style.padding='8px 0';row.style.borderBottom='1px solid #333';row.textContent=(p.paid_at||'')+'｜'+p.order_no+'｜'+p.customer+'｜'+p.payment_type+'｜'+p.method+'｜'+(p.payment_type==='退款'?'−':'＋')+money(p.amount)+'｜'+(p.note||'');list.append(row)});
+ const mismatches=orders.filter(o=>{const ledger=payments.filter(p=>p.order_id===o.id).reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount||0),0);return Math.round(ledger)!==Math.round(Number(o.paid||0))});
+ const audit=$('paymentAudit');audit.classList.toggle('hidden',mismatches.length===0);
+ if(mismatches.length){audit.textContent='帳務核對提醒：有 '+mismatches.length+' 筆訂單的收款摘要與金流明細不一致。請逐筆開啟訂單詳情核對；系統不會自動改寫帳務。';}
 }
 function showOrderDetails(o){
  const modal=$('orderDetailModal'),content=$('orderDetailContent');
@@ -332,6 +346,15 @@ $('copyShopeeCallback').onclick=async()=>{
  try{await navigator.clipboard.writeText(value);setText('shopStatus','回呼網址已複製。');}
  catch{setText('shopStatus','無法自動複製，請手動選取回呼網址。');}
 };
+$('exportPaymentsCsv').onclick=()=>{
+ const pTerm=($('paymentSearch').value||'').trim().toLocaleLowerCase(),pType=$('paymentFilter').value||'';
+ const rows=[['日期','訂單編號','客戶','專案','類型','方式','金額','備註'],...payments.filter(p=>(!pType||p.payment_type===pType)&&(!pTerm||[p.order_no,p.customer,p.project,p.note,p.method].some(v=>String(v||'').toLocaleLowerCase().includes(pTerm)))).map(p=>[p.paid_at,p.order_no,p.customer,p.project,p.payment_type,p.method,(p.payment_type==='退款'?-1:1)*Number(p.amount||0),p.note||''])];
+ const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const blob=new Blob(['\\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\\r\\n')],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DCG會員金流明細.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('paymentSearch').addEventListener('input',render);
+$('paymentFilter').addEventListener('change',render);
 $('closeOrderDetail').onclick=()=>$('orderDetailModal').classList.add('hidden');
 $('orderDetailModal').addEventListener('click',e=>{if(e.target===$('orderDetailModal'))$('orderDetailModal').classList.add('hidden')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('orderDetailModal').classList.add('hidden')});
