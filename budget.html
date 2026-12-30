@@ -54,7 +54,7 @@
 <details class="advanced-fees" open><summary>訂單管理中心 <span>客戶／付款／施工狀態</span></summary><div class="grid three advanced-grid"><label>訂單編號<input id="ordNo" maxlength="40" placeholder="可自訂；留空自動產生"></label><label>客戶<input id="ordCustomer" maxlength="50"></label><label>車款／專案<input id="ordProject" maxlength="80"></label><label>訂單金額 NT$<input id="ordAmount" type="number" min="0" value="0"></label><label>已收款 NT$<input id="ordPaid" type="number" min="0" value="0"></label><label>狀態<select id="ordStatus"><option>待確認</option><option>已報價</option><option>已收訂</option><option>施工中</option><option>待驗收</option><option>已完成</option><option>已取消</option></select></label><label>交件日期<input id="ordDue" type="date"></label></div><div class="actions"><button id="ordAdd">建立訂單</button><button id="ordFromQuote" class="secondary">由目前報價建立訂單</button></div><div class="tablewrap"><table><thead><tr><th>訂單</th><th>客戶／車款</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件</th><th>操作</th></tr></thead><tbody id="ordRows"></tbody></table></div></details>
 <details class="advanced-fees"><summary>財務儀表板 <span>營收／成本／毛利</span></summary><div class="summary" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="stat"><small>訂單總額</small><strong id="finRevenue">NT$ 0</strong></div><div class="stat"><small>已收款</small><strong id="finPaid">NT$ 0</strong></div><div class="stat"><small>未收款</small><strong id="finDue">NT$ 0</strong></div><div class="stat"><small>材料庫存估值</small><strong id="finStock">NT$ 0</strong></div><div class="stat"><small>訂單預估成本</small><strong id="finCost">NT$ 0</strong></div><div class="stat"><small>預估毛利</small><strong id="finProfit">NT$ 0</strong></div></div><p class="muted">財務統計以此管理中心內的訂單及庫存資料計算；未建立訂單前不會將目前報價自動當成營收。</p></details>
 <details class="advanced-fees"><summary>供應商與採購管理 <span>聯絡資訊／採購紀錄</span></summary><div class="grid three advanced-grid"><label>供應商名稱<input id="supName" maxlength="70"></label><label>聯絡方式<input id="supContact" maxlength="100"></label><label>備註<input id="supNote" maxlength="160"></label><label>採購品項<input id="buyItem" maxlength="70"></label><label>數量<input id="buyQty" type="number" min="1" value="1"></label><label>採購金額 NT$<input id="buyAmount" type="number" min="0" value="0"></label></div><div class="actions"><button id="supAdd">新增供應商</button><button id="buyAdd" class="secondary">記錄採購並更新庫存</button></div><div id="supRows" class="history-list"></div><div id="buyRows" class="history-list"></div></details>
-<details class="advanced-fees"><summary>作品展示中心 <span>施工前／中／後照片連結</span></summary><div class="grid three advanced-grid"><label>作品名稱<input id="workName" maxlength="80"></label><label>車款<input id="workCar" maxlength="80"></label><label>展示狀態<select id="workStatus"><option>施工中</option><option>已完成</option><option>精選作品</option></select></label><label>施工前照片網址<input id="workBefore" type="url" placeholder="https://..."></label><label>施工中照片網址<input id="workDuring" type="url" placeholder="https://..."></label><label>完工照片網址<input id="workAfter" type="url" placeholder="https://..."></label><label>施工前照片（從裝置選取）<input id="workBeforeFile" type="file" accept="image/*"></label><label>施工中照片（從裝置選取）<input id="workDuringFile" type="file" accept="image/*"></label><label>完工照片（從裝置選取）<input id="workAfterFile" type="file" accept="image/*"></label></div><div class="actions"><button id="workAdd">新增作品紀錄</button></div><div id="workRows" class="history-list"></div><p class="muted">可直接從手機、平板或電腦選取照片，照片會保存在此瀏覽器的裝置儲存區；再用「下載」或「分享」存入相簿、硬碟或雲端。單張上限 15MB。清除瀏覽器資料前，請先下載或備份照片。</p></details>
+<details class="advanced-fees"><summary>作品展示中心 <span>施工前／中／後照片連結</span></summary><div class="grid three advanced-grid"><label>作品名稱<input id="workName" maxlength="80"></label><label>車款<input id="workCar" maxlength="80"></label><label>展示狀態<select id="workStatus"><option>施工中</option><option>已完成</option><option>精選作品</option></select></label><label>施工前照片網址<input id="workBefore" type="url" placeholder="https://..."></label><label>施工中照片網址<input id="workDuring" type="url" placeholder="https://..."></label><label>完工照片網址<input id="workAfter" type="url" placeholder="https://..."></label><label>施工前照片（從裝置選取）<input id="workBeforeFile" type="file" accept="image/*"></label><label>施工中照片（從裝置選取）<input id="workDuringFile" type="file" accept="image/*"></label><label>完工照片（從裝置選取）<input id="workAfterFile" type="file" accept="image/*"></label></div><div class="actions"><button id="workAdd">新增作品紀錄</button></div><div id="workRows" class="history-list"></div><div class="actions"><button id="workCloudUpload" class="secondary">☁️ 備份本機照片至雲端</button><button id="workCloudRestore" class="secondary">從雲端還原照片</button></div><p id="workCloudStatus" class="status" role="status">雲端備份需要先登入 DCG 會員；照片只會存入自己的私人空間。</p><p class="muted">照片會先保存在目前裝置，也可手動備份到 DCG 私人雲端。單張上限 15MB；雲端照片僅登入的本人可讀取。JSON 管理備份不包含照片檔案。</p></details>
 <details class="advanced-fees"><summary>保固與售後管理 <span>保固期限／處理狀態</span></summary><div class="grid three advanced-grid"><label>客戶<input id="warCustomer" maxlength="50"></label><label>作品／訂單編號<input id="warProject" maxlength="80"></label><label>保固到期日<input id="warUntil" type="date"></label><label>問題描述<input id="warIssue" maxlength="160"></label><label>處理狀態<select id="warStatus"><option>待處理</option><option>處理中</option><option>已完成</option><option>不在保固範圍</option></select></label></div><div class="actions"><button id="warAdd">新增售後紀錄</button></div><div id="warRows" class="history-list"></div></details>
 <details class="advanced-fees"><summary>施工排程日曆 <span>依交件日期排序</span></summary><div id="calendarRows" class="history-list"></div></details>
 <details class="advanced-fees"><summary>報價版本比較與客戶確認 <span>保留報價歷程</span></summary><div class="actions"><button id="quoteVersionSave">保存目前報價版本</button><button id="customerConfirm" class="secondary">記錄客戶已確認</button></div><div id="quoteVersionRows" class="history-list"></div><p id="confirmStatus" class="status" role="status">客戶確認僅記錄在本機，不具電子簽章或法律身分驗證效力。</p></details>
@@ -189,7 +189,7 @@ $('ordAdd').onclick=()=>{let amount=Math.max(0,Number($('ordAmount').value)||0),
 $('ordFromQuote').onclick=()=>{fields();let t=sum();if(!s.name&&!s.customer&&!s.items.length&&!t.total)return alert('目前報價內容是空的，請先填寫車款或費用明細');let orderAmount=s.salePrice>0?s.salePrice:t.total;save();hub.orders.unshift({no:'DCG-'+Date.now().toString().slice(-8),customer:s.customer||'未填客戶',project:s.name||'1:64 改裝專案',amount:orderAmount,paid:Math.min(orderAmount,s.deposit),status:s.projectStatus||'待確認',due:s.dueDate||'',cost:t.total,createdAt:new Date().toISOString()});hubSave();hubRender();$('confirmStatus').textContent='已將目前報價轉為訂單；成本以當前估算成本帶入，可在訂單編輯中調整。'};
 $('supAdd').onclick=()=>{let name=$('supName').value.trim();if(!name)return alert('請輸入供應商名稱');hub.suppliers.push({name,contact:$('supContact').value.trim(),note:$('supNote').value.trim()});hubSave();hubRender();$('supName').value='';$('supContact').value='';$('supNote').value=''};
 $('buyAdd').onclick=()=>{let item=$('buyItem').value.trim(),qty=Number($('buyQty').value),amount=Number($('buyAmount').value);if(!item||!Number.isInteger(qty)||qty<1||!Number.isFinite(amount)||amount<0)return alert('請檢查採購品項、數量與金額');let stock=hub.inventory.find(x=>x.name.toLowerCase()===item.toLowerCase());if(stock){let oldQty=stock.qty;stock.cost=((oldQty*stock.cost)+amount)/(oldQty+qty);stock.qty+=qty}else hub.inventory.push({name:item,category:'採購',qty,min:0,cost:amount/qty,supplier:$('supName').value.trim()});hub.purchases.unshift({date:new Date().toLocaleDateString('zh-TW'),item,qty,amount,supplier:$('supName').value.trim()});hubSave();hubRender();$('buyItem').value='';$('buyQty').value='1';$('buyAmount').value='0'};
-$('workAdd').onclick=async()=>{let name=$('workName').value.trim();if(!name)return alert('請輸入作品名稱');let urls=['workBefore','workDuring','workAfter'].map(id=>$(id).value.trim());if(urls.some(u=>u&&!/^https?:\/\//i.test(u)))return alert('照片網址請使用 http 或 https');try{const selected=['workBeforeFile','workDuringFile','workAfterFile'].map(id=>$(id).files[0]||null);for(const file of selected){if(file&&!file.type.startsWith('image/'))return alert('請選擇圖片檔');if(file&&file.size>15*1024*1024)return alert('單張照片請小於 15MB，避免手機儲存空間負擔')}const ids=await storeWorkPhotos(selected);hub.works.unshift({name,car:$('workCar').value.trim(),status:$('workStatus').value,before:urls[0],during:urls[1],after:urls[2],photoIds:ids});hubSave();hubRender();['workBeforeFile','workDuringFile','workAfterFile'].forEach(id=>$(id).value='');['workBefore','workDuring','workAfter','workName','workCar'].forEach(id=>$(id).value='')}catch(e){alert('照片保存失敗：'+e.message+'。請確認瀏覽器允許網站使用儲存空間。')}};
+$('workAdd').onclick=async()=>{let name=$('workName').value.trim();if(!name)return alert('請輸入作品名稱');let urls=['workBefore','workDuring','workAfter'].map(id=>$(id).value.trim());if(urls.some(u=>u&&!/^https?:\/\//i.test(u)))return alert('照片網址請使用 http 或 https');try{const selected=['workBeforeFile','workDuringFile','workAfterFile'].map(id=>$(id).files[0]||null);for(const file of selected){if(file&&!file.type.startsWith('image/'))return alert('請選擇圖片檔');if(file&&file.size>15*1024*1024)return alert('單張照片請小於 15MB，避免手機儲存空間負擔')}const ids=await storeWorkPhotos(selected);hub.works.unshift({cloudKey:crypto.randomUUID?crypto.randomUUID():'work-'+Date.now()+'-'+Math.random().toString(36).slice(2),name,car:$('workCar').value.trim(),status:$('workStatus').value,before:urls[0],during:urls[1],after:urls[2],photoIds:ids});hubSave();hubRender();['workBeforeFile','workDuringFile','workAfterFile'].forEach(id=>$(id).value='');['workBefore','workDuring','workAfter','workName','workCar'].forEach(id=>$(id).value='')}catch(e){alert('照片保存失敗：'+e.message+'。請確認瀏覽器允許網站使用儲存空間。')}};
 $('warAdd').onclick=()=>{let issue=$('warIssue').value.trim();if(!issue)return alert('請輸入售後問題');hub.warranties.unshift({customer:$('warCustomer').value.trim(),project:$('warProject').value.trim(),until:$('warUntil').value,issue,status:$('warStatus').value});hubSave();hubRender()};
 $('quoteVersionSave').onclick=()=>{fields();let t=sum();hub.quoteVersions.unshift({date:new Date().toLocaleString('zh-TW'),car:s.name,total:t.total,items:JSON.parse(JSON.stringify(s.items)),confirmed:false});hub.quoteVersions=hub.quoteVersions.slice(0,50);hubSave();hubRender();$('confirmStatus').textContent='已保存報價版本，可供日後比較。'};
 $('customerConfirm').onclick=()=>{if(!hub.quoteVersions.length)return alert('請先保存報價版本');hub.quoteVersions[0].confirmed=true;hub.quoteVersions[0].confirmedAt=new Date().toISOString();hub.customerConfirmedAt=hub.quoteVersions[0].confirmedAt;hubSave();hubRender();$('confirmStatus').textContent='已記錄客戶確認時間：'+new Date(hub.customerConfirmedAt).toLocaleString('zh-TW')+'（本機紀錄）'};
@@ -203,4 +203,89 @@ const oldCheckout=$('checkout').onclick;$('checkout').onclick=()=>{oldCheckout()
 
 hubLoad();hubRender();
 try{let p=JSON.parse(localStorage.getItem(key)||'null');if(p&&Array.isArray(p.items))s={name:String(p.name||''),brand:String(p.brand||''),customer:String(p.customer||''),limit:Math.max(0,Number(p.limit)||0),projectStatus:String(p.projectStatus||'待確認'),startDate:String(p.startDate||''),dueDate:String(p.dueDate||''),progressNote:String(p.progressNote||''),labor:Math.max(0,Number(p.labor)||0),other:Math.max(0,Number(p.other??p.otherFee)||0),discount:Math.max(0,Number(p.discount)||0),salePrice:Math.max(0,Number(p.salePrice)||0),targetMargin:Math.min(99.9,Math.max(0,Number(p.targetMargin??30))),designFee:Math.max(0,Number(p.designFee)||0),assemblyFee:Math.max(0,Number(p.assemblyFee)||0),packShippingFee:Math.max(0,Number(p.packShippingFee??((Number(p.packagingFee)||0)+(Number(p.shippingFee)||0)))||0),packagingFee:0,shippingFee:0,platformFee:Math.max(0,Number(p.platformFee)||0),rushFee:Math.max(0,Number(p.rushFee)||0),warrantyFee:Math.max(0,Number(p.warrantyFee)||0),taxRate:Math.min(100,Math.max(0,Number(p.taxRate)||0)),deposit:Math.max(0,Number(p.deposit)||0),monthlyCap:Math.max(0,Number(p.monthlyCap)||0),modCap:Math.max(0,Number(p.modCap)||0),collectCap:Math.max(0,Number(p.collectCap)||0),toolCap:Math.max(0,Number(p.toolCap)||0),displayCap:Math.max(0,Number(p.displayCap)||0),logisticsCap:Math.max(0,Number(p.logisticsCap)||0),items:p.items.filter(x=>x&&typeof x.name==='string'&&Number(x.qty)>0&&Number(x.price)>=0).map(x=>({name:x.name,category:String(x.category||'其他'),qty:Number(x.qty),price:Number(x.price)}))}}catch{}render();
+</script><script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const cloudStatus=document.getElementById('workCloudStatus');
+const cloudUploadButton=document.getElementById('workCloudUpload');
+const cloudRestoreButton=document.getElementById('workCloudRestore');
+const workshopSupabase=createClient(
+ 'https://fevdtmokwtvgqhwrnotu.supabase.co',
+ 'sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj'
+);
+const cloudSlots=['before','during','after'];
+const cloudSlotIndex={before:0,during:1,after:2};
+const cloudExt={ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp' };
+function setCloudBusy(busy,message){cloudUploadButton.disabled=busy;cloudRestoreButton.disabled=busy;cloudStatus.textContent=message}
+async function requireWorkshopSession(){
+ const {data,error}=await workshopSupabase.auth.getSession();
+ if(error)throw error;
+ if(!data.session){cloudStatus.textContent='請先登入 DCG 會員，再使用雲端照片備份。';return null}
+ return data.session;
+}
+async function uploadWorkshopPhotos(){
+ const session=await requireWorkshopSession();if(!session)return;
+ setCloudBusy(true,'正在檢查本機作品照片……');
+ try{
+  let uploaded=0,skipped=0,failed=[];
+  for(const work of hub.works){
+   if(!Array.isArray(work.photoIds)||!work.photoIds.some(Boolean))continue;
+   if(!work.cloudKey)work.cloudKey=crypto.randomUUID?crypto.randomUUID():'work-'+Date.now()+'-'+Math.random().toString(36).slice(2);
+   for(const slot of cloudSlots){
+    const index=cloudSlotIndex[slot],photoId=work.photoIds[index];if(!photoId)continue;
+    const photo=await getWorkPhoto(photoId);if(!photo||!photo.blob){failed.push((work.name||'未命名作品')+'：找不到本機照片');continue}
+    const mime=photo.type||photo.blob.type||'';
+    if(!cloudExt[mime]){skipped++;failed.push((work.name||'作品')+'：'+(photo.name||'照片')+' 格式不支援，請使用 JPG／PNG／WebP');continue}
+    if(photo.size>15728640){skipped++;failed.push((work.name||'作品')+'：照片超過 15MB');continue}
+    const path=session.user.id+'/'+work.cloudKey+'/'+slot+'.'+cloudExt[mime];
+    setCloudBusy(true,'正在備份 '+(work.name||'未命名作品')+'（'+slot+'）……');
+    const {error:uploadError}=await workshopSupabase.storage.from('dcg-workshop-photos').upload(path,photo.blob,{contentType:mime,upsert:true});
+    if(uploadError){failed.push((work.name||'作品')+'：'+uploadError.message);continue}
+    const {error:rowError}=await workshopSupabase.from('dcg_workshop_photos').upsert({
+      user_id:session.user.id,work_key:work.cloudKey,work_name:String(work.name||'').slice(0,160),
+      photo_slot:slot,file_name:String(photo.name||('work-'+slot+'.'+cloudExt[mime])).slice(0,255),
+      mime_type:mime,file_size:Number(photo.size||photo.blob.size),storage_path:path,updated_at:new Date().toISOString()
+    },{onConflict:'user_id,work_key,photo_slot'});
+    if(rowError){failed.push((work.name||'作品')+'：雲端索引寫入失敗（'+rowError.message+'）');continue}
+    uploaded++;
+   }
+  }
+  hubSave();hubRender();
+  cloudStatus.textContent='雲端備份完成：成功 '+uploaded+' 張'+(skipped?'，略過 '+skipped+' 張':'')+(failed.length?'；需要處理 '+failed.length+' 項':'')+'。'+(failed.length?failed.slice(0,3).join('；'):'');
+ }catch(error){cloudStatus.textContent='雲端備份未完成：'+(error.message||'未知錯誤')}
+ finally{cloudUploadButton.disabled=false;cloudRestoreButton.disabled=false}
+}
+async function restoreWorkshopPhotos(){
+ const session=await requireWorkshopSession();if(!session)return;
+ setCloudBusy(true,'正在讀取你的雲端照片清單……');
+ try{
+  const {data:rows,error}=await workshopSupabase.from('dcg_workshop_photos').select('*').order('updated_at',{ascending:false});
+  if(error)throw error;
+  if(!rows||!rows.length){cloudStatus.textContent='雲端目前沒有你的工作室照片備份。';return}
+  let restored=0,failed=[];
+  for(const row of rows){
+   const slotIndex=cloudSlotIndex[row.photo_slot];if(slotIndex===undefined)continue;
+   setCloudBusy(true,'正在還原 '+(row.work_name||'未命名作品')+'（'+row.photo_slot+'）……');
+   const {data:blob,error:downloadError}=await workshopSupabase.storage.from('dcg-workshop-photos').download(row.storage_path);
+   if(downloadError||!blob){failed.push((row.work_name||'作品')+'：'+(downloadError?.message||'下載失敗'));continue}
+   let work=hub.works.find(item=>item.cloudKey===row.work_key);
+   if(!work){work={cloudKey:row.work_key,name:row.work_name||'雲端還原作品',car:'',status:'雲端還原',before:'',during:'',after:'',photoIds:[null,null,null]};hub.works.unshift(work)}
+   if(!Array.isArray(work.photoIds))work.photoIds=[null,null,null];
+   const oldId=work.photoIds[slotIndex];
+   const file=new File([blob],row.file_name||('work-'+row.photo_slot),{type:row.mime_type||blob.type});
+   const ids=await storeWorkPhotos([file]);
+   work.photoIds[slotIndex]=ids[0];
+   if(oldId&&oldId!==ids[0])try{await deleteWorkPhotos([oldId])}catch{}
+   restored++;
+  }
+  hubSave();hubRender();
+  cloudStatus.textContent='雲端還原完成：成功 '+restored+' 張'+(failed.length?'；失敗 '+failed.length+' 張：'+failed.slice(0,3).join('；'):'')+'。照片已放回目前裝置的作品紀錄。';
+ }catch(error){cloudStatus.textContent='雲端還原未完成：'+(error.message||'未知錯誤')}
+ finally{cloudUploadButton.disabled=false;cloudRestoreButton.disabled=false}
+}
+cloudUploadButton.addEventListener('click',uploadWorkshopPhotos);
+cloudRestoreButton.addEventListener('click',restoreWorkshopPhotos);
+workshopSupabase.auth.getSession().then(({data,error})=>{
+ if(error)cloudStatus.textContent='登入狀態暫時無法確認；請重新整理或重新登入。';
+ else if(data.session)cloudStatus.textContent='已登入 DCG 會員。可將本機作品照片備份到私人雲端，或從雲端還原。';
+}).catch(()=>{cloudStatus.textContent='登入狀態暫時無法確認；請重新整理頁面後再試。'});
 </script><script src="./dcg-menu.js" defer></script></body></html>
