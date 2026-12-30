@@ -43,6 +43,7 @@
 <div class="layout"><div>
 <section class="panel"><h2>01｜專案資料</h2><div class="grid"><label>模型車款<input id="car" maxlength="80" placeholder="例如：Nissan GT-R R35"></label><label>品牌／比例<input id="brand" maxlength="60" placeholder="Mini GT／1:64"></label><label>客戶／暱稱<input id="customer" maxlength="50" placeholder="可留空"></label><label>預算上限<input id="limit" type="number" min="0" placeholder="不設定可留空"></label><label>施工狀態<select id="projectStatus"><option value="待確認">待確認</option><option value="已報價">已報價</option><option value="已收訂">已收訂</option><option value="施工中">施工中</option><option value="待驗收">待驗收</option><option value="已完成">已完成</option><option value="已取消">已取消</option></select></label><label>預計開工日<input id="startDate" type="date"></label><label>預計交件日<input id="dueDate" type="date"></label><label style="grid-column:1/-1">施工備註<input id="progressNote" maxlength="300" placeholder="例如：已完成拆解，等待底盤零件到貨"></label></div><div id="progressPanel" class="analysis-box" aria-live="polite"></div></section>
 <section class="panel"><h2>02｜新增材料與零件</h2><div class="grid four"><label>品項名稱<input id="name" maxlength="80" placeholder="例如：深唇鋁圈"></label><label>分類<select id="category"><option>模型車本體</option><option>輪圈／輪胎</option><option>車身套件</option><option>底盤／懸吊</option><option>塗料／烤漆</option><option>內裝細節</option><option>燈具／透明件</option><option>工具／耗材</option><option>配件／零件</option><option>維修／翻新</option><option>展示櫃／收納</option><option>場景／底座</option><option>貼紙／客製印刷</option><option>國內運費</option><option>海外運費／關稅</option><option>代購／手續費</option><option>包裝／耗材</option><option>其他</option></select></label><label>數量<input id="qty" type="number" min="1" max="9999" value="1"></label><label>單價 NT$<input id="price" type="number" min="0" placeholder="0"></label></div><div class="actions"><button id="add">＋ 加入明細</button></div><p id="formStatus" class="status" role="status"></p></section>
+<section class="panel" id="bomAiPanel"><h2>AI｜改裝 BOM 智慧分析</h2><p class="muted">直接分析目前已填寫的車款、零件明細與費用，不必重新輸入。第一次使用請先設定 Cloudflare Worker 網址。</p><label>Cloudflare Worker API 網址<input id="bomAiEndpoint" type="url" inputmode="url" placeholder="https://dcg-bom-ai.你的帳號.workers.dev"></label><div class="actions"><button type="button" id="bomAiSave" class="secondary">儲存 API 網址</button><button type="button" id="bomAiSummary">AI 清單摘要</button><button type="button" id="bomAiCompat" class="secondary">相容性檢查</button></div><p id="bomAiStatus" class="status" role="status" aria-live="polite">尚未設定 API 網址；完成 Cloudflare 部署後即可啟用。</p><div id="bomAiResult" class="analysis-box" hidden></div></section>
 <section class="panel"><h2>03｜施工費用與折扣</h2><div class="grid three"><label>施工人工 NT$<input id="labor" type="number" min="0" value="0"></label><label>設計／繪圖費 NT$<input id="designFee" type="number" min="0" value="0"></label><label>材料及其他費用 NT$<input id="other" type="number" min="0" value="0"></label><label>包裝／運費 NT$<input id="packShippingFee" type="number" min="0" value="0"></label><label>折扣 NT$<input id="discount" type="number" min="0" value="0"></label><label>已收訂金 NT$<input id="deposit" type="number" min="0" value="0"></label></div><details class="advanced-fees"><summary>進階費用設定 <span>需要時再展開</span></summary><div class="grid three advanced-grid"><label>組裝／調校費 NT$<input id="assemblyFee" type="number" min="0" value="0"></label><label>急件處理費 NT$<input id="rushFee" type="number" min="0" value="0"></label><label>平台／交易手續費 NT$<input id="platformFee" type="number" min="0" value="0"></label><label>保固／售後預留 NT$<input id="warrantyFee" type="number" min="0" value="0"></label><label>稅率（％）<input id="taxRate" type="number" min="0" max="100" step="0.1" value="0"></label></div></details><p class="muted">常用費用直接填寫；較少使用的項目收在進階設定中。稅額與尚需收款會自動計算。</p><div id="paymentSummary" class="analysis-box" aria-live="polite"></div></section><section class="panel"><h2>04｜收藏與財務預算</h2><div class="grid three"><label>每月收藏額度 NT$<input id="monthlyCap" type="number" min="0" value="0" placeholder="設定每月上限"></label><label>改裝預算 NT$<input id="modCap" type="number" min="0" value="0" placeholder="分類預算"></label><label>收藏購買預算 NT$<input id="collectCap" type="number" min="0" value="0" placeholder="分類預算"></label><label>工具設備預算 NT$<input id="toolCap" type="number" min="0" value="0" placeholder="分類預算"></label><label>展示場景預算 NT$<input id="displayCap" type="number" min="0" value="0" placeholder="分類預算"></label><label>物流客製預算 NT$<input id="logisticsCap" type="number" min="0" value="0" placeholder="分類預算"></label></div><div class="actions"><button id="saveProject" class="secondary">保存專案版本</button><button id="showHistory" class="secondary">查看歷史紀錄</button></div><div id="budgetAnalysis" class="analysis-box" aria-live="polite"></div><div id="historyList" class="history-list" hidden></div><p class="muted">分類預算會依明細自動歸類；每月支出以本專案目前明細作為估算，歷史版本保存在此裝置。</p></section>
 <section class="panel"><h2>05｜報價與成本分析</h2><div id="costBreakdown" class="cost-breakdown"></div><div class="actions"><button id="quote" class="secondary">產生報價摘要</button><button id="exportExcel" class="secondary">匯出試算表 CSV</button></div><p id="quoteStatus" class="status" role="status"></p></section>
 <section class="panel"><h2>05A｜接單售價與利潤試算</h2><div class="grid three"><label>預計接單售價 NT$<input id="salePrice" type="number" min="0" value="0" placeholder="輸入預計收款"></label><label>目標利潤率（％）<input id="targetMargin" type="number" min="0" max="99.9" step="0.1" value="30"></label><label>預估成本 NT$<input id="profitCost" type="text" readonly value="NT$ 0"></label></div><div id="profitSummary" class="analysis-box" aria-live="polite"></div><p class="muted">利潤試算僅供內部估價；預估成本採本專案全部材料、人工、附加費與稅額，不會把內部利潤資料放進客戶報價單。</p></section><section class="panel"><h2>06｜費用明細</h2><div class="tablewrap"><table><thead><tr><th>品項</th><th>分類</th><th class="num">數量</th><th class="num">單價</th><th class="num">小計</th><th>操作</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty">尚未新增項目</td></tr></tbody></table></div><div class="actions"><button id="csv">匯出 CSV</button><button id="backup" class="secondary">JSON 備份</button><button id="import" class="secondary">匯入備份</button><input id="file" type="file" accept=".json,application/json" hidden><button id="clear" class="danger">清空專案</button></div><p id="status" class="status" role="status">資料自動儲存在目前裝置。</p></section>
@@ -213,6 +214,87 @@ $('hubImport').onclick=()=>$('hubFile').click();
 $('hubFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{if(f.size>2097152)throw Error('檔案超過 2 MB');let x=JSON.parse(await f.text()),h=x.hub||x;if(!h||typeof h!=='object')throw Error('格式不正確');['inventory','orders','payments','suppliers','purchases','movements','materialUses','works','warranties','quoteVersions','printLogs'].forEach(k=>{if(h[k]!==undefined&&!Array.isArray(h[k]))throw Error(k+' 格式錯誤')});hub={...hub,...h};hubSave();hubRender();let cleanupNote='';try{const removed=await cleanupOrphanWorkPhotos();if(removed)cleanupNote='已清理 '+removed+' 張未被作品引用的本機照片。'}catch(cleanErr){cleanupNote='提醒：部分舊照片未能自動清理（'+cleanErr.message+'）。'}alert('管理中心資料匯入完成。'+cleanupNote)}catch(err){alert('匯入失敗：'+err.message)}e.target.value=''};
 $('hubClear').onclick=async()=>{if(!confirm('確定清空管理中心全部資料與作品照片？此操作無法復原，請先備份。'))return;try{await clearWorkPhotoStore();hub={inventory:[],orders:[],payments:[],suppliers:[],purchases:[],movements:[],materialUses:[],works:[],warranties:[],quoteVersions:[],printLogs:[],paymentMigrationVersion:1,printer:{sound:'off',paper:'80mm',memo:''},customerConfirmedAt:''};hubSave();hubRender();alert('管理資料與本機作品照片已清空。')}catch(e){alert('清理照片失敗，為避免資料不一致，管理資料未清空：'+e.message)}};
 const oldCheckout=$('checkout').onclick;$('checkout').onclick=()=>{oldCheckout();hub.printLogs.unshift({date:new Date().toLocaleString('zh-TW'),no:$('rNo').textContent,total:sum().total,memo:hub.printer.memo||''});hub.printLogs=hub.printLogs.slice(0,100);hubSave();hubRender();if(hub.printer.sound==='on'){try{let C=window.AudioContext||window.webkitAudioContext;if(C){let a=new C(),o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.025;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+.07);o.onended=()=>a.close()}}catch{}}};
+
+
+// DCG BOM AI：把目前報價內容送往自有 Cloudflare Worker；API Key 永遠不放在前端。
+const bomAiEndpointInput=$('bomAiEndpoint');
+const bomAiStatus=$('bomAiStatus');
+const bomAiResult=$('bomAiResult');
+const bomAiStorageKey='dcg_bom_ai_worker_url_v1';
+try{bomAiEndpointInput.value=localStorage.getItem(bomAiStorageKey)||''}catch{}
+$('bomAiSave').addEventListener('click',()=>{
+ const raw=bomAiEndpointInput.value.trim();
+ if(!raw){localStorage.removeItem(bomAiStorageKey);bomAiStatus.textContent='已清除 API 網址。';return}
+ let url;
+ try{url=new URL(raw)}catch{bomAiStatus.textContent='網址格式不正確，請貼上完整的 HTTPS Worker 網址。';return}
+ if(url.protocol!=='https:'||url.username||url.password){bomAiStatus.textContent='只接受 HTTPS 網址，且不能包含帳號或密碼。';return}
+ localStorage.setItem(bomAiStorageKey,url.href.replace(/\/$/,''));
+ bomAiEndpointInput.value=url.href.replace(/\/$/,'');
+ bomAiStatus.textContent='API 網址已儲存在這台裝置的瀏覽器。';
+});
+function buildBomAiText(){
+ fields();
+ const t=sum();
+ const lines=[
+  'DCG 1:64 改裝 BOM 與預算資料',
+  '車款：'+(s.name||'未填'),
+  '品牌／比例：'+(s.brand||'未填'),
+  '專案狀態：'+(s.projectStatus||'未填'),
+  '零件明細：'
+ ];
+ if(!s.items.length)lines.push('（尚未新增零件）');
+ s.items.forEach((item,index)=>lines.push((index+1)+'. '+item.name+'｜分類：'+(item.category||'其他')+'｜數量：'+item.qty+'｜單價：NT$ '+item.price+'｜小計：NT$ '+(item.qty*item.price)));
+ lines.push(
+  '施工人工：NT$ '+s.labor,
+  '設計／繪圖：NT$ '+s.designFee,
+  '組裝／調校：NT$ '+s.assemblyFee,
+  '材料及其他：NT$ '+s.other,
+  '包裝／運費：NT$ '+s.packShippingFee,
+  '平台手續費：NT$ '+s.platformFee,
+  '急件處理：NT$ '+s.rushFee,
+  '保固預留：NT$ '+s.warrantyFee,
+  '折扣：NT$ '+s.discount,
+  '稅率：'+s.taxRate+'%',
+  '預估總額：NT$ '+t.total,
+  '預算上限：'+(s.limit?'NT$ '+s.limit:'未設定'),
+  '施工備註：'+(s.progressNote||'無')
+ );
+ return lines.join('\n');
+}
+async function runBomAi(mode){
+ const endpoint=(bomAiEndpointInput.value||'').trim();
+ let url;
+ try{url=new URL(endpoint)}catch{bomAiStatus.textContent='請先輸入並儲存 Cloudflare Worker API 網址。';bomAiEndpointInput.focus();return}
+ if(url.protocol!=='https:'){bomAiStatus.textContent='API 網址必須使用 HTTPS。';return}
+ const text=buildBomAiText();
+ if(text.length>2000){bomAiStatus.textContent='目前報價內容超過 AI 單次 2,000 字限制，請先精簡備註或項目。';return}
+ const buttons=[$('bomAiSummary'),$('bomAiCompat'),$('bomAiSave')];
+ buttons.forEach(button=>button.disabled=true);
+ bomAiResult.hidden=true;
+ bomAiStatus.textContent='AI 正在分析目前的改裝清單，請稍候……';
+ try{
+  const response=await fetch(url.href,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode,bomText:text})});
+  let data={};try{data=await response.json()}catch{}
+  if(!response.ok||!data.ok)throw new Error(data.message||data.error||('HTTP '+response.status));
+  bomAiResult.replaceChildren();
+  const heading=document.createElement('strong');
+  heading.textContent=mode==='compat_check'?'相容性檢查結果':'改裝清單摘要';
+  heading.style.color='#e0c27b';
+  const body=document.createElement('p');
+  body.style.whiteSpace='pre-wrap';
+  body.textContent=data.reply||'AI 沒有回傳內容。';
+  bomAiResult.append(heading,body);
+  bomAiResult.hidden=false;
+  bomAiStatus.textContent='分析完成。請將 AI 建議視為輔助資訊，實際尺寸與零件相容性仍需核對。';
+ }catch(error){
+  const message=String(error?.message||error);
+  bomAiStatus.textContent=message.includes('Failed to fetch')
+   ?'連線失敗：請確認 Worker 已部署、網址正確，且 Cloudflare CORS 已允許 DCG 網域。'
+   :'AI 分析未完成：'+message;
+ }finally{buttons.forEach(button=>button.disabled=false)}
+}
+$('bomAiSummary').addEventListener('click',()=>runBomAi('summary'));
+$('bomAiCompat').addEventListener('click',()=>runBomAi('compat_check'));
 
 hubLoad();if(!$('payDate').value)$('payDate').value=new Date().toISOString().slice(0,10);hubRender();$('finMonth').onchange=()=>hubRender();
 try{let p=JSON.parse(localStorage.getItem(key)||'null');if(p&&Array.isArray(p.items))s={name:String(p.name||''),brand:String(p.brand||''),customer:String(p.customer||''),limit:Math.max(0,Number(p.limit)||0),projectStatus:String(p.projectStatus||'待確認'),startDate:String(p.startDate||''),dueDate:String(p.dueDate||''),progressNote:String(p.progressNote||''),labor:Math.max(0,Number(p.labor)||0),other:Math.max(0,Number(p.other??p.otherFee)||0),discount:Math.max(0,Number(p.discount)||0),salePrice:Math.max(0,Number(p.salePrice)||0),targetMargin:Math.min(99.9,Math.max(0,Number(p.targetMargin??30))),designFee:Math.max(0,Number(p.designFee)||0),assemblyFee:Math.max(0,Number(p.assemblyFee)||0),packShippingFee:Math.max(0,Number(p.packShippingFee??((Number(p.packagingFee)||0)+(Number(p.shippingFee)||0)))||0),packagingFee:0,shippingFee:0,platformFee:Math.max(0,Number(p.platformFee)||0),rushFee:Math.max(0,Number(p.rushFee)||0),warrantyFee:Math.max(0,Number(p.warrantyFee)||0),taxRate:Math.min(100,Math.max(0,Number(p.taxRate)||0)),deposit:Math.max(0,Number(p.deposit)||0),monthlyCap:Math.max(0,Number(p.monthlyCap)||0),modCap:Math.max(0,Number(p.modCap)||0),collectCap:Math.max(0,Number(p.collectCap)||0),toolCap:Math.max(0,Number(p.toolCap)||0),displayCap:Math.max(0,Number(p.displayCap)||0),logisticsCap:Math.max(0,Number(p.logisticsCap)||0),items:p.items.filter(x=>x&&typeof x.name==='string'&&Number(x.qty)>0&&Number(x.price)>=0).map(x=>({name:x.name,category:String(x.category||'其他'),qty:Number(x.qty),price:Number(x.price)}))}}catch{}render();
