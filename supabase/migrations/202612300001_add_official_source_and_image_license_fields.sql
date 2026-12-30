@@ -284,3 +284,17 @@ from (values
 ('Para64','2001 Honda Civic Type R (EP3)','PA-66351','PARA64 1:64','1:64','Silk Cut','JADITOYS / PARA64 官方型錄','https://jadi-modelcraft.com/1%3A64-honda','官方型錄列示 2001 Honda Civic Type R (EP3)，型號 PA-66351。')
 ) as v(brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes)
 where not exists(select 1 from public.dcg_model_catalog d where d.brand=v.brand and d.product_number=v.product_number);
+
+
+-- Normalize the right-hand-drive Honda SKU values and their descriptive notes.
+update public.dcg_model_catalog
+set product_number='PA-6'||substr(product_number,5),
+    notes=regexp_replace(notes,'PA-55([0-9]{3}) RHD','PA-65\\1 RHD','g'),
+    updated_at=now()
+where brand='Para64' and product_number like '65-55%';
+update public.dcg_model_catalog
+set notes=regexp_replace(notes,'PA-55([0-9]{3}) RHD','PA-65\\1 RHD','g'),
+    updated_at=now()
+where brand='Para64' and color_version like '%RHD'
+  and product_number like 'PA-65%'
+  and notes ~ 'PA-55[0-9]{3} RHD';
