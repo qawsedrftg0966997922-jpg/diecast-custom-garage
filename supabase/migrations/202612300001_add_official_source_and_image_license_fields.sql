@@ -289,11 +289,11 @@ where not exists(select 1 from public.dcg_model_catalog d where d.brand=v.brand 
 -- Normalize the right-hand-drive Honda SKU values and their descriptive notes.
 update public.dcg_model_catalog
 set product_number='PA-6'||substr(product_number,5),
-    notes=regexp_replace(notes,'PA-55([0-9]{3}) RHD','PA-65\\1 RHD','g'),
+    notes=regexp_replace(notes,'PA-55([0-9]{3}) RHD','PA-65\1 RHD','g'),
     updated_at=now()
 where brand='Para64' and product_number like '65-55%';
 update public.dcg_model_catalog
-set notes=regexp_replace(notes,'PA-55([0-9]{3}) RHD','PA-65\\1 RHD','g'),
+set notes=regexp_replace(notes,'PA-55([0-9]{3}) RHD','PA-65\1 RHD','g'),
     updated_at=now()
 where brand='Para64' and color_version like '%RHD'
   and product_number like 'PA-65%'
