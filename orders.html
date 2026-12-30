@@ -163,7 +163,27 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   </div>
   <p class="muted" style="margin-top:12px">按下「開始蝦皮官方授權」後，DCG 會建立短效一次性狀態並導向 Shopee。完成授權後只保存憑證，不會立即同步訂單或庫存。</p>
  </aside>
-</div></div>
+</div>
+<section class="card" id="shopeeIntegration">
+ <div class="sub">SHOPEE INTEGRATION CENTER</div>
+ <h2>蝦皮整合控制台</h2>
+ <p class="muted">所有模組已在 DCG 預留並開啟介面。因目前尚無蝦皮賣場，資料同步會在完成賣場授權後才可執行；不會顯示虛構的商品或訂單。</p>
+ <div class="stats">
+  <div class="stat"><small>連線狀態</small><strong id="spConnState">未連線</strong></div>
+  <div class="stat"><small>商品同步</small><strong id="spProductState">待授權</strong></div>
+  <div class="stat"><small>訂單同步</small><strong id="spOrderState">待授權</strong></div>
+  <div class="stat"><small>庫存同步</small><strong id="spStockState">待授權</strong></div>
+ </div>
+ <div class="grid" style="margin-top:14px">
+  <div class="detail-item"><strong>商品管理</strong><p class="muted">預留商品名稱、圖片、售價、商品編號及上下架狀態查詢。</p><button class="secondary" type="button" disabled data-shopee-action>授權後查看商品</button></div>
+  <div class="detail-item"><strong>訂單管理</strong><p class="muted">預留訂單編號、買家訂單狀態、金額、成立日期及明細查詢。</p><button class="secondary" type="button" disabled data-shopee-action>授權後查看訂單</button></div>
+  <div class="detail-item"><strong>庫存管理</strong><p class="muted">預留商品規格庫存、可售數量及同步差異檢查。</p><button class="secondary" type="button" disabled data-shopee-action>授權後查看庫存</button></div>
+  <div class="detail-item"><strong>同步紀錄</strong><p class="muted">預留同步時間、成功／失敗狀態、錯誤原因及重新同步紀錄。</p><button class="secondary" type="button" disabled data-shopee-action>授權後查看紀錄</button></div>
+ </div>
+ <div class="guide-note" id="shopeeModuleNotice" role="status">目前為「功能已啟用、等待賣場授權」狀態。建立賣場並完成官方 API 授權後，才會開放真實資料讀取與同步。</div>
+ <p class="muted">提醒：實際可讀取的商品、訂單、庫存欄位，仍取決於 Shopee 核准的 App 權限與 API 版本。</p>
+</section>
+</div>
 <p id="globalMessage" class="status" role="status"></p>
 </main>
 <script type="module">
@@ -320,6 +340,11 @@ $('exportCsv').onclick=()=>{
 };
 function renderShop(){
  $('shopName').value=shop?.shop_name||'';$('shopId').value=shop?.shop_id||'';$('shopRegion').value=shop?.region||'TW';
+ const connected=shop?.connection_status==='connected';
+ setText('spConnState',connected?'已連線':'未連線');
+ ['spProductState','spOrderState','spStockState'].forEach(id=>setText(id,connected?'待首次同步':'待授權'));
+ document.querySelectorAll('[data-shopee-action]').forEach(btn=>{btn.disabled=!connected;});
+ setText('shopeeModuleNotice',connected?'賣場已授權。同步模組已開放介面；待接入並驗證 Shopee 核准 API 後，才能讀取真實商品、訂單與庫存。':'所有整合模組介面已啟用，目前等待賣場授權。建立賣場並完成官方 API 授權後，才會開放真實資料讀取與同步。');
  if(shop?.connection_status==='connected')setText('shopStatus','Shopee 官方授權已完成（Shop ID：'+(shop.shop_id||'已授權')+'）；目前尚未啟用訂單／商品／庫存同步。');
  else if(shop?.shop_id||shop?.shop_name)setText('shopStatus','已保存賣場基本資料；尚未完成 Shopee 官方 OAuth 授權。');
  else setText('shopStatus','尚未設定賣場資料，也尚未授權 Shopee API。');
