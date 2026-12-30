@@ -107,7 +107,12 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
    <a href="https://seller.shopee.tw/" target="_blank" rel="noopener noreferrer">蝦皮賣家中心 ↗</a>
   </div>
   <div class="guide-note" style="margin-top:14px"><strong>Open Platform 回呼網址（請登記在 App 設定）</strong><p id="shopeeCallbackUrl" style="word-break:break-all">https://fevdtmokwtvgqhwrnotu.supabase.co/functions/v1/shopee-oauth-callback</p><button id="copyShopeeCallback" class="secondary" type="button">複製回呼網址</button></div>
-  <p class="muted" style="margin-top:12px">按下「開始蝦皮官方授權」後，DCG 會建立短效一次性狀態並導向 Shopee。需先在 Supabase Edge Function Secrets 設定 Partner ID、Partner Key 及回呼網址；完成授權後只保存憑證，不會立即同步訂單或庫存。</p>
+  <div class="guide-note"><strong>Supabase 後端需要設定 3 個環境變數</strong>
+  <ul><li><code>SHOPEE_PARTNER_ID</code>：Open Platform App 的 Partner ID</li><li><code>SHOPEE_PARTNER_KEY</code>：App 的 Partner Key（機密）</li><li><code>SHOPEE_REDIRECT_URI</code>：上方顯示的 DCG 回呼網址</li></ul>
+  <p>設定位置：Supabase 專案 → Edge Functions → Secrets。請勿把 Partner Key 貼在 DCG 網頁或聊天訊息。</p>
+  <a href="https://supabase.com/dashboard/project/fevdtmokwtvgqhwrnotu/functions/secrets" target="_blank" rel="noopener noreferrer">開啟 DCG Supabase Secrets 設定 ↗</a>
+  </div>
+  <p class="muted" style="margin-top:12px">按下「開始蝦皮官方授權」後，DCG 會建立短效一次性狀態並導向 Shopee。完成授權後只保存憑證，不會立即同步訂單或庫存。</p>
  </aside>
 </div></div>
 <p id="globalMessage" class="status" role="status"></p>
