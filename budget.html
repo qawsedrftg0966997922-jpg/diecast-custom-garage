@@ -263,7 +263,8 @@ async function uploadWorkshopPhotos(){
     try{prepared=await prepareCloudImage(photo)}catch(convertError){skipped++;failed.push((work.name||'作品')+'：'+convertError.message);continue}
     const mime=prepared.mime;
     if(prepared.size>15728640){skipped++;failed.push((work.name||'作品')+'：轉檔後照片超過 15MB');continue}
-    const path=session.user.id+'/'+work.cloudKey+'/'+slot+'.'+cloudExt[mime];
+    const uploadVersion=crypto.randomUUID?crypto.randomUUID():('v'+Date.now()+'-'+Math.random().toString(36).slice(2,8));
+    const path=session.user.id+'/'+work.cloudKey+'/'+slot+'-'+uploadVersion+'.'+cloudExt[mime];
     const {data:existingRow,error:lookupError}=await workshopSupabase.from('dcg_workshop_photos').select('storage_path').eq('user_id',session.user.id).eq('work_key',work.cloudKey).eq('photo_slot',slot).maybeSingle();
     if(lookupError){failed.push((work.name||'作品')+'：無法讀取舊雲端紀錄（'+lookupError.message+'）');continue}
     setCloudBusy(true,'正在備份 '+(work.name||'未命名作品')+'（'+slot+'）……');
@@ -311,6 +312,7 @@ async function restoreWorkshopPhotos(){
    const file=new File([blob],row.file_name||('work-'+row.photo_slot),{type:row.mime_type||blob.type});
    const ids=await storeWorkPhotos([file]);
    work.photoIds[slotIndex]=ids[0];
+   hubSave();hubRender();
    if(oldId&&oldId!==ids[0])try{await deleteWorkPhotos([oldId])}catch{}
    restored++;
   }
