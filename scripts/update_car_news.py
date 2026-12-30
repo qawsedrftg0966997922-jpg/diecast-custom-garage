@@ -144,14 +144,14 @@ def category(text):
         return "上市／價格"
     return "新車發表"
 
-def event_type(text):
+def event_type(text, link=""):
     t = (text or "").lower()
-    if any(x in t for x in ["台灣上市", "臺灣上市", "正式在台上市", "在台上市", "國內上市", "台灣開賣", "台灣導入", "導入台灣"]):
+    if any(x in t for x in ["台灣上市", "臺灣上市", "正式在台上市", "在台上市", "國內上市", "台灣開賣", "台灣導入", "導入台灣", "國內導入"]):
         return "台灣上市／導入"
-    if any(x in t for x in ["預售", "預購", "開放接單", "開放訂購", "啟動預售"]):
-        return "預售／接單"
     if any(x in t for x in ["國內首演", "國內首度亮相", "台灣首演", "國內亮相"]):
         return "台灣首演／亮相"
+    if any(x in t for x in ["預售", "預購", "開放接單", "開放訂購", "啟動預售"]):
+        return "預售／接單"
     if any(x in t for x in ["新年式", "年式更新", "model year", "年式車型"]):
         return "新年式／年式更新"
     if any(x in t for x in ["world premiere", "global debut", "全球首發", "全球發表", "全球亮相"]):
@@ -160,6 +160,13 @@ def event_type(text):
         return "售價公布"
     if any(x in t for x in ["recall", "召回", "召修"]):
         return "召回／安全公告"
+    if is_taiwan_media(link) and any(x in t for x in ["國內", "台灣", "臺灣", "台灣市場", "台灣售價", "總代理"]):
+        if any(x in t for x in ["首演", "首度亮相", "亮相", "發表時間公布"]):
+            return "台灣首演／亮相"
+        if any(x in t for x in ["上市", "開賣", "正式發表", "售價公布", "正式售價"]):
+            return "台灣上市／導入"
+    if is_taiwan_media(link) and "萬元" in t and any(x in t for x in ["上市", "開賣", "售價"]):
+        return "台灣上市／導入"
     return "新車動態"
 
 
@@ -226,23 +233,44 @@ def is_relevant(title, summary):
     has_news = any(term in combined for term in NEWS_TERMS)
     return has_vehicle and has_news
 
+TAIWAN_MEDIA_DOMAINS = (
+    "carnews.com", "news.u-car.com.tw", "sicar.com.tw",
+    "cars.tvbs.com.tw", "auto-online.com.tw", "allmycar.com.tw",
+)
+
+def is_taiwan_media(link):
+    host = (urllib.parse.urlparse(link or "").hostname or "").lower()
+    return any(host == domain or host.endswith("." + domain)
+               for domain in TAIWAN_MEDIA_DOMAINS)
+
+
 def market_region(text, link=""):
     combined = (text or "").lower()
     host = (urllib.parse.urlparse(link).hostname or "").lower()
-    # Only explicit Taiwan sales / distribution signals count as Taiwan-market news.
-    # Currency conversions or passing mentions of Taiwan must not relabel overseas launches.
     taiwan_markers = [
         "台灣上市", "臺灣上市", "國內上市", "正式在台上市", "在台上市",
         "台灣市場", "台灣售價", "台灣總代理", "台灣導入", "導入台灣",
         "國內發表", "台灣發表", "台灣開賣", "台灣販售", "台灣接單",
-        "台灣引進", "台灣預售", "台灣上市時間",
+        "台灣引進", "台灣預售", "台灣上市時間", "國內導入",
     ]
     if any(marker in combined for marker in taiwan_markers):
         return "台灣市場"
-    if host.endswith("carnews.com") and any(marker in combined for marker in ["日本", "美國", "歐洲", "中國", "韓國"]):
+    overseas_markers = [
+        "日本市場", "美國市場", "歐洲市場", "中國市場", "韓國市場",
+        "海外上市", "日本亮相", "日本發表", "美國上市", "歐洲上市",
+    ]
+    if any(marker in combined for marker in overseas_markers):
         return "海外市場"
-    if any(marker in combined for marker in ["日本市場", "美國市場", "歐洲市場", "中國市場", "韓國市場", "海外上市"]):
-        return "海外市場"
+    local_event = any(marker in combined for marker in [
+        "國內", "台灣", "臺灣", "總代理", "國產", "正式上市", "震撼上市",
+    ])
+    local_price_launch = "萬元" in combined and any(
+        marker in combined for marker in ["上市", "開賣", "售價", "發表"]
+    )
+    if is_taiwan_media(link) and (local_event or local_price_launch):
+        return "台灣市場"
+    if any(marker in combined for marker in ["日本", "美國", "歐洲", "中國", "韓國"]):
+        return "海外市場" if host.endswith("carnews.com") else "全球／市場未明"
     return "全球／市場未明"
 
 
@@ -440,9 +468,10 @@ def main():
                 "link": link,
                 "source": source or "Google News RSS",
                 "date": date,
-                "brand": brand(full),
+                # Headline-only attribution avoids confusing engine suppliers with the marque.
+                "brand": brand(title),
                 "type": category(full),
-                "event_type": event_type(full),
+                "event_type": event_type(full, link),
                 "status": status,
                 "image": image_url,
                 "image_source": "新聞來源 RSS" if image_url else ""
