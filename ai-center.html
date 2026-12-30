@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#101010">
-<title>雙 AI 協作中心｜Diecast Custom Garage</title>
+<title>雙 AI 網站優化中心｜Diecast Custom Garage</title>
 <style>
 :root{color-scheme:dark;--bg:#101010;--panel:#191919;--panel2:#211e18;--gold:#c5a45e;--gold2:#e0c27b;--text:#f4f1ea;--muted:#aaa49a;--line:#39342b;--blue:#9bcaff;--green:#b5e9b8}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#49391d33,transparent 38%),var(--bg);color:var(--text);font-family:"Noto Sans TC","Microsoft JhengHei",Arial,sans-serif;line-height:1.7}
@@ -26,19 +26,19 @@ button{border:1px solid var(--gold);background:var(--gold);color:#15120b;border-
 <body>
 <header><div class="wrap nav"><a class="brand" href="home.html">DIECAST CUSTOM GARAGE</a><div class="row"><a href="home.html">返回首頁</a><a href="admin.html">管理後台</a></div></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">DCG INTELLIGENCE WORKSPACE</div><h1>雙 AI 自動協作中心</h1><p>一個任務交給兩個 AI 獨立研究，再互相審查，最後整合成一份成果。任務紀錄只開放 DCG 管理員查看。</p></section>
+<section class="hero"><div class="eyebrow">DCG INTELLIGENCE WORKSPACE</div><h1>雙 AI 自動協作中心</h1><p>讓 ChatGPT 與 Gemini 一起檢查 DCG、提出改善構想、互相挑錯，再整合成可執行的網站優化方案。從發現問題到核准修改，所有成果都留下紀錄。</p></section>
 <div class="cards">
- <section class="ai-card openai"><h2><span style="color:var(--blue)">●</span> ChatGPT｜主控與整合</h2><p>獨立提出方案、審查 Gemini 的結果，負責最後整合。</p></section>
- <section class="ai-card gemini"><h2><span style="color:var(--green)">●</span> Gemini｜研究與驗證</h2><p>獨立研究、檢查 ChatGPT 的方案，提出修正與風險。</p></section>
+ <section class="ai-card openai"><h2><span style="color:var(--blue)">●</span> ChatGPT｜網站規劃與整合</h2><p>檢查程式架構、功能流程、手機體驗與資料品質，提出具體改善方案，最後整合雙方成果。</p></section>
+ <section class="ai-card gemini"><h2><span style="color:var(--green)">●</span> Gemini｜獨立研究與挑錯</h2><p>從不同角度重新檢查網站，找出遺漏、重複功能、潛在錯誤及更好的設計方式。</p></section>
 </div>
-<section class="panel"><h2>啟用前設定 API 金鑰</h2><p class="hint">目前已部署協作程式，但要真正呼叫兩個 AI，還需要在 Supabase 伺服器端設定以下兩個 Secret。請勿把金鑰貼在這個網頁、GitHub 或聊天訊息中。</p><ol class="hint"><li>在 Supabase Edge Function Secrets 新增 <code>OPENAI_API_KEY</code>，值為 OpenAI API 金鑰。</li><li>新增 <code>GEMINI_API_KEY</code>，值為 Google Gemini API 金鑰。</li><li>可選：新增 <code>OPENAI_MODEL</code> 與 <code>GEMINI_MODEL</code> 指定模型；未設定時使用伺服器預設值。</li></ol><p class="row"><a href="https://supabase.com/dashboard/project/fevdtmokwtvgqhwrnotu/functions/secrets" target="_blank" rel="noopener noreferrer">開啟 DCG Supabase Secrets 設定 ↗</a></p><p class="hint">OpenAI API 與 Gemini API 的用量通常分別計費；ChatGPT 或 Gemini 聊天服務訂閱不等於 API 額度。</p></section>
-<div id="access" class="panel"><h2>正在確認管理員權限…</h2><p class="hint">請使用 DCG 管理員帳號登入。</p></div>
+<section class="panel"><h2>首次使用｜AI 連線設定</h2><p class="hint">目前已部署協作程式，但要真正呼叫兩個 AI，還需要在 Supabase 伺服器端設定以下兩個 Secret。請勿把金鑰貼在這個網頁、GitHub 或聊天訊息中。</p><ol class="hint"><li>在 Supabase Edge Function Secrets 新增 <code>OPENAI_API_KEY</code>，值為 OpenAI API 金鑰。</li><li>新增 <code>GEMINI_API_KEY</code>，值為 Google Gemini API 金鑰。</li><li>可選：新增 <code>OPENAI_MODEL</code> 與 <code>GEMINI_MODEL</code> 指定模型；未設定時使用伺服器預設值。</li></ol><p class="row"><a href="https://supabase.com/dashboard/project/fevdtmokwtvgqhwrnotu/functions/secrets" target="_blank" rel="noopener noreferrer">開啟 DCG Supabase Secrets 設定 ↗</a></p><p class="hint">OpenAI API 與 Gemini API 的用量通常分別計費；ChatGPT 或 Gemini 聊天服務訂閱不等於 API 額度。</p></section>
+<section class="panel"><h2>協作流程</h2><div class="cards" style="margin:12px 0"><div class="ai-card"><h2>01｜各自體檢</h2><p>兩個 AI 讀取網站程式與資料，獨立找出問題及機會。</p></div><div class="ai-card"><h2>02｜互相審查</h2><p>檢查對方的分析，指出盲點、錯誤及可採納的建議。</p></div><div class="ai-card"><h2>03｜整合排序</h2><p>依重要性、成本、風險與實作難度排出優先順序。</p></div><div class="ai-card"><h2>04｜核准後實作</h2><p>把核准項目交給開發流程修改，測試通過後才部署。</p></div></div><p class="hint">安全原則：AI 可以提出修改方案及程式碼，但不會因為討論完成就直接覆蓋正式網站或刪改資料；每批修改都要先審核、測試及保留回復方式。</p></section>\n<div id="access" class="panel"><h2>正在確認管理員權限…</h2><p class="hint">請使用 DCG 管理員帳號登入。</p></div>
 <div id="workspace" class="hidden">
  <section class="panel">
-  <h2>建立協作任務</h2>
-  <div class="warning">每次任務預計執行 5 次模型 API 呼叫（雙方初稿、雙方交叉審查、ChatGPT 最終整合），會依 OpenAI 與 Google 的 API 定價產生費用。正式修改網站或資料庫前，仍應由管理員人工核准。</div>
+  <h2>交辦網站優化任務</h2>
+  <div class="warning">每次完整協作會執行 5 次模型 API 呼叫：雙方獨立分析、互相交叉審查、ChatGPT 最終整合。API 會依 OpenAI 與 Google 定價計費。AI 產出的是優化方案，不代表網站已經修改；正式變更仍需管理員核准、測試及部署。</div>
   <form id="taskForm">
-   <div class="field"><label for="title">任務名稱</label><input id="title" maxlength="160" minlength="3" placeholder="例如：批次核對 1:64 新品資料" required></div>
+   <div class="row" style="margin:14px 0"><button id="auditTemplate" class="secondary" type="button">全面檢查整個 DCG</button><button id="featureTemplate" class="secondary" type="button">尋找新功能與體驗優化</button><button id="dataTemplate" class="secondary" type="button">檢查車模與車輛資料庫</button></div>\n   <div class="field"><label for="title">任務名稱</label><input id="title" maxlength="160" minlength="3" placeholder="例如：批次核對 1:64 新品資料" required></div>
    <div class="field"><label for="prompt">任務內容與要求</label><textarea id="prompt" maxlength="12000" minlength="10" placeholder="請描述工作目標、資料範圍、輸出格式、查核標準與限制…" required></textarea><div class="hint">10–12,000 字。請勿貼入密碼、API 金鑰、會員個資或其他機密。</div></div>
   <div class="field"><label><input id="includeRepo" type="checkbox" checked style="width:auto;margin-right:8px">附上 DCG 最新 GitHub 程式碼快照（推薦網站體檢時開啟）</label><div class="hint">啟用後會讀取首頁、搜尋、收藏、品牌資料庫、乘用車／卡車資料庫、全站選單、自動檢查程式，以及乘用車／卡車／新聞 JSON 的資料品質摘要，讓兩個 AI 根據實際程式碼與資料提出建議。</div></div>
   <div class="row"><button id="auditTemplate" class="secondary" type="button">載入「DCG 全站優化體檢」任務</button></div>
@@ -118,8 +118,8 @@ $('taskForm').addEventListener('submit',async event=>{
 });
 $('refreshButton').addEventListener('click',loadHistory);
 $('auditTemplate').addEventListener('click',()=>{
- $('title').value='DCG 全站優化體檢｜第一輪';
- $('prompt').value='請對 DCG（Diecast Custom Garage）進行完整網站優化體檢。請先閱讀附上的 GitHub 程式碼快照，不要只提出通用建議。\\n\\n檢查範圍：首頁與導覽、手機版操作、全站搜尋、1:64 品牌車款資料庫、收藏管理、台灣乘用車資料庫、商用車／卡車資料庫、程式品質檢查流程。\\n\\n請輸出：\\n1. 已確認的問題（附檔名與程式碼依據；若無法確認請標示）。\\n2. 使用者體驗與手機版最值得改善的項目。\\n3. 資料完整性、重複資料、來源與更新流程風險。\\n4. 資安、權限、RLS、前端暴露資訊與錯誤處理風險；不可猜測資料庫政策。\\n5. 依使用者價值、影響範圍、實作難度、成本、風險評分，排出 P0／P1／P2。\\n6. 每項改善提供具體修改位置、實作步驟、驗收方式及可能副作用。\\n7. 提出 10 項值得新增的功能，但避免重複現有功能。\\n8. ChatGPT 與 Gemini 意見不一致時，逐項說明理由，不要為了整合而隱藏分歧。\\n\\n限制：繁體中文（台灣用語）；不虛構已測試結果；不建議直接破壞既有資料；不自動修改正式網站或資料庫；先提出可核實、可分批執行的優化方案。';
+ $('title').value='DCG 全站優化體檢｜雙 AI 聯合診斷';
+ $('prompt').value='請讓 ChatGPT 與 Gemini 對 DCG（Diecast Custom Garage）進行完整、深入、主動的網站體檢與優化腦力激盪。這不是一般問答，也不是只檢查有沒有錯誤；目標是讓兩個 AI 共同找出網站目前不足、值得新增的功能、可以簡化的操作，以及能讓 DCG 更完整、更好用、更專業的方向。請先閱讀附上的最新 GitHub 程式碼與資料摘要，所有建議都要對照現有網站，避免提出已經存在的功能。\\n\\n檢查範圍：首頁與導覽、手機與桌面版體驗、全站搜尋、1:64 品牌與車模資料庫、收藏管理、會員與管理員系統、改裝預算計算器、每日車模新聞、台灣乘用車資料庫、在售卡車資料庫、資料更新自動化、網站速度、無障礙、資安與備份。\\n\\n請依序完成：\\nA. ChatGPT 與 Gemini 先各自獨立檢查，不要先看對方答案。\\nB. 各自提出至少 10 個具體改善構想，說明解決什麼問題、使用者會得到什麼好處。\\nC. 互相審查對方構想，指出錯誤、盲點、重複項目、成本與安全風險，並提出更好的替代方案。\\nD. 整合成優先改善清單，分為 P0 必修、P1 高價值、P2 長期規劃；每項評估使用者價值、影響範圍、難度、成本、風險及依賴條件。\\nE. 對每個優先項目列出要修改的檔案／頁面／資料、建議實作方式、驗收標準、回復方式。\\nF. 提出一份可分批執行的開發路線圖，先做低風險高效益項目。\\nG. 明確列出雙方意見一致、意見不同、需要實際測試或人工確認的部分。\\n\\n限制：使用繁體中文與台灣用語；不得虛構已測試或已部署的結果；不得猜測未讀取的資料庫政策；不可建議直接刪除或覆蓋正式資料；不確定之處標示待驗證。最終成果必須能直接交給開發者逐項實作。';
  $('includeRepo').checked=true;
 });
 init();
