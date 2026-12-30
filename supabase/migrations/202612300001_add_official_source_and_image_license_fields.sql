@@ -19,19 +19,19 @@ comment on column public.dcg_model_catalog.image_checked_at is '最近一次核�
 update public.dcg_model_catalog
 set official_source_url = source_url
 where official_source_url is null
-  and source_url ~* '^https?://([^/]+\\.)?minigt\\.tsm-models\\.com/'
+  and source_url ~* '^https?://([^/]+\.)?minigt\.tsm-models\.com/'
   and brand in ('Mini GT','KAIDOHOUSE x MINI GT');
 
 update public.dcg_model_catalog
 set official_source_url = source_url
 where official_source_url is null
-  and source_url ~* '^https?://([^/]+\\.)?tarmacworks\\.com/'
+  and source_url ~* '^https?://([^/]+\.)?tarmacworks\.com/'
   and brand = 'Tarmac Works';
 
 update public.dcg_model_catalog
 set official_source_url = source_url
 where official_source_url is null
-  and source_url ~* '^https?://([^/]+\\.)?inno-models\\.com/'
+  and source_url ~* '^https?://([^/]+\.)?inno-models\.com/'
   and brand = 'INNO64';
 
 update public.dcg_model_catalog
