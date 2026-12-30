@@ -23,7 +23,8 @@ label{display:grid;gap:5px;color:#cfcfcf;font-size:13px}
 input,select{width:100%;background:#101010;border:1px solid #484848;border-radius:7px;color:#eee;padding:11px;font:inherit;min-width:0}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .stat{background:#111;border:1px solid #303030;border-radius:9px;padding:13px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:21px;color:var(--gold)}
-.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #333;vertical-align:middle}th{color:var(--gold);font-weight:700}
+.tablewrap{overflow-x:auto}.order-filters{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin:0 0 12px}table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
+@media(max-width:430px){.order-filters{grid-template-columns:1fr}}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #333;vertical-align:middle}th{color:var(--gold);font-weight:700}
 .inline-actions{display:flex;gap:6px;flex-wrap:wrap}.inline-actions button{padding:6px 9px;font-size:12px}
 .pill{display:inline-block;border:1px solid #6f603c;border-radius:99px;color:var(--gold);padding:2px 9px;font-size:12px}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
@@ -83,7 +84,12 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   <p class="muted">舊訂單匯入只會讀取目前瀏覽器的 DCG 工作室資料，並寫入目前登入的會員帳號。請只在自己的帳號下執行。</p>
  </section>
  <section class="card">
-  <h2>訂單清單</h2><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+  <h2>訂單清單</h2>
+  <div class="order-filters">
+   <label>搜尋訂單<input id="orderSearch" type="search" placeholder="搜尋編號、客戶或專案"></label>
+   <label>依狀態篩選<select id="orderFilter"><option value="">全部狀態</option><option>待確認</option><option>已報價</option><option>已收訂</option><option>施工中</option><option>待驗收</option><option>已完成</option><option>已取消</option></select></label>
+  </div>
+  <p id="orderResultCount" class="muted"></p><div class="tablewrap"><table><thead><tr><th>訂單編號</th><th>客戶／專案</th><th>金額</th><th>已收／未收</th><th>狀態</th><th>交件日期</th><th>操作</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
  </section>
  <section class="card">
   <h2>收款與退款紀錄</h2>
@@ -105,7 +111,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
   <h2 id="shopeeGuideTitle">如何連結蝦皮賣場</h2>
   <p class="muted">先完成賣場資料登記，再依下列步驟申請官方 API 授權。真正的 API 連線要等 DCG 後端授權功能完成後才能啟用。</p>
   <div class="guide-step"><span class="guide-num">1</span><div><strong>準備蝦皮賣場</strong><p class="muted">確認你能登入賣家中心，並準備賣場名稱、Shop ID 與站點（台灣選 TW）。</p></div></div>
-  <div class="guide-step"><span class="guide-num">2</span><div><strong>申請 Open Platform 開發者帳號</strong><p class="muted">前往 Shopee Open Platform，以電子郵件註冊開發者帳號。這是開發者平台帳號，不等同蝦皮賣家帳號。</p></div></div>
+  <div class="guide-step"><span class="guide-num">2</span><div><strong>先確認申請資格</strong><p class="muted">台灣 Shopee Open API 官方說明列出的申請對象包含商城賣家自行開發，以及第三方系統供應商；一般賣家不一定符合資格。請先查看資格說明，避免花時間建立帳號後才發現不能申請。</p><a href="https://cdngarenanow-a.akamaihd.net/shopee/seller/seller_cms/3a486040f6e64972f6dd53128a79f0dc/%5BTW%5D%5BOpen%20API%5DAPI%E4%B8%B2%E6%8E%A5%E8%AA%AA%E6%98%8E%E4%BA%8B%E9%A0%85%20%282020_09%29_newnew.pdf" target="_blank" rel="noopener noreferrer">查看台灣官方申請資格說明 ↗</a></div></div>
   <div class="guide-step"><span class="guide-num">3</span><div><strong>完成開發者資料並建立 App</strong><p class="muted">依平台要求填寫開發者資訊、建立應用程式，設定 DCG 的授權回呼網址及需要的 API 權限。能否申請及可使用哪些 API，以 Shopee 審核和帳號資格為準。</p></div></div>
   <div class="guide-step"><span class="guide-num">4</span><div><strong>由 DCG 發起賣場授權</strong><p class="muted">正式串接後，DCG 後端會依 Shopee 規格產生授權連結；你登入蝦皮並確認授權，授權資料會回傳 DCG 後端。</p></div></div>
   <div class="guide-step"><span class="guide-num">5</span><div><strong>測試並申請正式環境</strong><p class="muted">先完成測試，再依平台規定申請上線。通過後才可依核准權限逐步同步訂單、商品或庫存。</p></div></div>
@@ -173,8 +179,12 @@ function render(){
  const paid=active.reduce((a,o)=>a+Number(o.paid||0),0);
  setText('statCount',String(orders.length));setText('statRevenue',money(revenue));setText('statPaid',money(paid));setText('statDue',money(Math.max(0,revenue-paid)));
  const body=$('ordersBody');body.replaceChildren();
- if(!orders.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent='目前沒有訂單，建立第一筆訂單吧。';tr.append(td);body.append(tr)}
- orders.forEach(o=>{
+ const term=($('orderSearch')?.value||'').trim().toLocaleLowerCase();
+ const state=$('orderFilter')?.value||'';
+ const shown=orders.filter(o=>(!state||o.status===state)&&(!term||[o.order_no,o.customer,o.project].some(v=>String(v||'').toLocaleLowerCase().includes(term))));
+ setText('orderResultCount','顯示 '+shown.length+'／'+orders.length+' 筆訂單');
+ if(!shown.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=7;td.textContent=orders.length?'沒有符合條件的訂單。':'目前沒有訂單，建立第一筆訂單吧。';tr.append(td);body.append(tr)}
+ shown.forEach(o=>{
   const tr=document.createElement('tr');
   [o.order_no,o.customer+'／'+o.project,money(o.amount),money(o.paid)+'／'+money(Math.max(0,Number(o.amount)-Number(o.paid))),o.status,o.due_date||'—'].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.append(td)});
   const td=document.createElement('td'),tools=document.createElement('div');tools.className='inline-actions';
@@ -203,6 +213,8 @@ $('createOrder').onclick=async()=>{
  const amount=Number($('amount').value)||0,paid=Number($('paid').value)||0,cost=Number($('cost').value)||0;
  if(paid>amount)return alert('初始收款不可高於訂單金額');
  const orderNo=$('orderNo').value.trim()||'DCG-'+Date.now().toString().slice(-8);
+ if(orders.some(o=>String(o.order_no).toLowerCase()===orderNo.toLowerCase())){setText('orderMessage','訂單編號已存在，請更換編號，避免重複建立。');return}
+ if(!Number.isSafeInteger(amount)||amount<0||!Number.isSafeInteger(paid)||paid<0||!Number.isSafeInteger(cost)||cost<0){setText('orderMessage','金額與成本請輸入 0 或正整數。');return}
  const payload={user_id:user.id,order_no:orderNo,customer:$('customer').value.trim()||'未填客戶',project:$('project').value.trim()||'未命名專案',amount,paid:0,cost,status:$('status').value,due_date:$('due').value||null};
  const {data,error}=await supabase.from('dcg_workshop_orders').insert(payload).select().single();
  if(error){setText('orderMessage','建立失敗：'+error.message);return}
@@ -242,10 +254,15 @@ $('importOld').onclick=async()=>{
   const {data,error}=await supabase.from('dcg_workshop_orders').insert({user_id:user.id,order_no:no,customer:String(old.customer||''),project:String(old.project||''),amount:Number(old.amount)||0,paid:0,cost:Number(old.cost)||0,status:statuses.includes(old.status)?old.status:'待確認',due_date:old.due||null,created_at:old.createdAt||new Date().toISOString()}).select().single();
   if(error){failed.push(no+'：'+error.message);continue}
   const oldPayments=(legacy.payments||[]).filter(p=>p.orderNo===no);
+  let netPaid=0;
   for(const p of oldPayments){
-   const {error:pe}=await supabase.from('dcg_workshop_payments').insert({user_id:user.id,order_id:data.id,order_no:no,customer:String(p.customer||old.customer||''),project:String(p.project||old.project||''),payment_type:String(p.type||'既有收款'),method:String(p.method||'舊資料匯入'),amount:Math.max(1,Math.round(Number(p.amount)||0)),paid_at:(String(p.date||'').slice(0,10).match(/^\d{4}-\d{2}-\d{2}$/)?String(p.date).slice(0,10):new Date().toISOString().slice(0,10)),note:String(p.note||'由舊版工作室資料匯入')});
+   const pAmount=Math.max(1,Math.round(Number(p.amount)||0));
+   const pType=String(p.type||'既有收款');
+   const {error:pe}=await supabase.from('dcg_workshop_payments').insert({user_id:user.id,order_id:data.id,order_no:no,customer:String(p.customer||old.customer||''),project:String(p.project||old.project||''),payment_type:pType,method:String(p.method||'舊資料匯入'),amount:pAmount,paid_at:(String(p.date||'').slice(0,10).match(/^\d{4}-\d{2}-\d{2}$/)?String(p.date).slice(0,10):new Date().toISOString().slice(0,10)),note:String(p.note||'由舊版工作室資料匯入')});
    if(pe)failed.push(no+' 金流：'+pe.message);
+   else netPaid+=(pType==='退款'?-pAmount:pAmount);
   }
+  if(netPaid>0){const {error:ue}=await supabase.from('dcg_workshop_orders').update({paid:netPaid,updated_at:new Date().toISOString()}).eq('id',data.id);if(ue)failed.push(no+' 收款摘要：'+ue.message)}
   imported++;
  }
  await loadAll();setText('orderMessage','舊訂單匯入完成：成功 '+imported+' 筆，略過 '+skipped+' 筆'+(failed.length?'；有 '+failed.length+' 項需檢查。':'。')+(failed.length?' '+failed.slice(0,2).join('；'):''));
@@ -284,6 +301,8 @@ $('copyShopeeCallback').onclick=async()=>{
  try{await navigator.clipboard.writeText(value);setText('shopStatus','回呼網址已複製。');}
  catch{setText('shopStatus','無法自動複製，請手動選取回呼網址。');}
 };
+$('orderSearch').addEventListener('input',render);
+$('orderFilter').addEventListener('change',render);
 $('logout').onclick=async()=>{await supabase.auth.signOut();location.replace('login.html?next=orders.html')};
 await start();
 </script>
