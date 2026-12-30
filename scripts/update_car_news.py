@@ -200,8 +200,17 @@ def valid_image_url(candidate):
     host = (parsed.hostname or "").lower()
     if parsed.scheme != "https" or not host:
         return False
-    # Google News RSS may expose one generic preview image for unrelated stories.
+    # Google News may expose generic thumbnails; publisher assets that are
+    # clearly logos, avatars, icons or tracking pixels are not useful article photos.
     if host.endswith("googleusercontent.com") or host.endswith("gstatic.com"):
+        return False
+    path = parsed.path.lower()
+    if any(token in path for token in (
+        "logo", "favicon", "avatar", "icon", "placeholder", "default-image",
+        "default_thumb", "sprite", "tracking", "pixel", "spacer", "blank"
+    )):
+        return False
+    if any(token in candidate.lower() for token in ("1x1.gif", "pixel.gif", "blank.gif")):
         return False
     return True
 
