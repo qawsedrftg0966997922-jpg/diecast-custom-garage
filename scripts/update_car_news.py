@@ -32,10 +32,10 @@ QUERIES = [
     'pickup truck van commercial vehicle new model 2026',
     'concept car prototype production announcement 2026',
     // CARNEWS / 一手車訊：獨立定向搜尋，補足台灣新車上市、試駕與品牌新聞
-    'site:carnews.com/newcars/ 新車 發表 OR 上市 OR 改款 when:7d',
-    'site:carnews.com/feature_story/newcar/ 新車 超跑 豪華車 when:7d',
-    'site:carnews.com/newcars/news/ 車廠 新車 台灣 售價 when:7d',
-    'site:carnews.com/ 一手車訊 試駕 新車 when:7d',
+    'site:carnews.com/newcars/ 新車 發表 OR 上市 OR 改款',
+    'site:carnews.com/feature_story/newcar/ 新車 超跑 豪華車',
+    'site:carnews.com/newcars/news/ 車廠 新車 台灣 售價',
+    'site:carnews.com/ 一手車訊 試駕 新車',
 ]
 
 def clean(value):
@@ -113,8 +113,8 @@ def brand(text):
 VEHICLE_TERMS = [
     "car", "vehicle", "automobile", "suv", "sedan", "coupe", "crossover",
     "pickup", "truck", "van", "sports car", "supercar", "hypercar",
-    "motorcycle", "motorbike", "汽車", "新車", "車款", "車型", "車輛",
-    "休旅", "房車", "轎車", "跑車", "電動車", "概念車", "機車", "重機"
+    "motorcycle", "motorbike", "汽車", "新車", "車款", "車型", "車輛", "車系", "車廠",
+    "休旅", "房車", "轎車", "跑車", "電動車", "概念車", "機車", "重機", "汽車品牌"
 ]
 NEWS_TERMS = [
     "new ", "all-new", "unveil", "reveal", "launch", "announce", "debut",
