@@ -76,3 +76,25 @@ where official_source_url is not null
 update public.dcg_model_catalog
 set image_license_note=coalesce(image_license_note,'尚未核實可直接對應型號的品牌官方產品頁；目前來源為第三方零售／收藏資料，不標記為官方。')
 where brand='LCD Models' and image_license_note is null;
+
+
+-- Verified official source backfill for Hobby Japan and Johnny Lightning.
+-- Hobby Japan's own product notice PDF is hosted on hobbyjapan.co.jp.
+update public.dcg_model_catalog
+set official_source_url=source_url,
+    image_license_status='僅可連結官方來源',
+    image_license_note='Hobby Japan 官方發布的產品資料 PDF；目前僅提供原廠來源連結，不代表取得圖片重製、下載或熱連結授權。',
+    image_checked_at=now()
+where brand='Hobby Japan'
+  and source_url='https://hobbyjapan.co.jp/news/bin/info/pdf/news20190731_3.pdf'
+  and official_source_url is null;
+
+-- Round2 is the official Johnny Lightning brand owner / product publisher.
+update public.dcg_model_catalog
+set official_source_url=source_url,
+    image_license_status='僅可連結官方來源',
+    image_license_note='已核對為 Johnny Lightning 品牌官方 Round2 產品頁；目前僅提供原廠來源連結，不代表取得圖片重製、下載或熱連結授權。',
+    image_checked_at=now()
+where brand='Johnny Lightning'
+  and source_url ~* '^https?://(www\\.)?round2corp\\.com/product/'
+  and official_source_url is null;
