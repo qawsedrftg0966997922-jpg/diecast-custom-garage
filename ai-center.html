@@ -40,6 +40,8 @@ button{border:1px solid var(--gold);background:var(--gold);color:#15120b;border-
   <form id="taskForm">
    <div class="field"><label for="title">任務名稱</label><input id="title" maxlength="160" minlength="3" placeholder="例如：批次核對 1:64 新品資料" required></div>
    <div class="field"><label for="prompt">任務內容與要求</label><textarea id="prompt" maxlength="12000" minlength="10" placeholder="請描述工作目標、資料範圍、輸出格式、查核標準與限制…" required></textarea><div class="hint">10–12,000 字。請勿貼入密碼、API 金鑰、會員個資或其他機密。</div></div>
+  <div class="field"><label><input id="includeRepo" type="checkbox" checked style="width:auto;margin-right:8px">附上 DCG 最新 GitHub 程式碼快照（推薦網站體檢時開啟）</label><div class="hint">啟用後會讀取首頁、搜尋、收藏、品牌資料庫、乘用車／卡車資料庫、全站選單與自動檢查程式，讓兩個 AI 根據真實程式碼提出建議。</div></div>
+  <div class="row"><button id="auditTemplate" class="secondary" type="button">載入「DCG 全站優化體檢」任務</button></div>
    <div class="row"><button id="runButton" type="submit">開始雙 AI 協作</button><span id="taskStatus" class="status">等待任務</span></div>
   </form>
   <div id="notice" role="status" aria-live="polite"></div>
@@ -104,7 +106,7 @@ $('taskForm').addEventListener('submit',async event=>{
  if(title.length<3||prompt.length<10){$('notice').textContent='請填寫有效的任務名稱與內容。';return;}
  $('runButton').disabled=true;$('refreshButton').disabled=true;$('taskStatus').textContent='雙 AI 執行中';$('notice').textContent='ChatGPT 與 Gemini 正在獨立研究，接著會互相審查並整合。請勿關閉此頁面。';
  try{
-  const {data,error}=await supabase.functions.invoke('dcg-dual-ai',{body:{title,prompt}});
+  const {data,error}=await supabase.functions.invoke('dcg-dual-ai',{body:{title,prompt,include_repo:$('includeRepo').checked}});
   if(error) throw error;
   if(!data?.ok) throw new Error(data?.error||'任務執行失敗');
   $('taskStatus').textContent='協作完成';$('notice').textContent='任務完成！已保存兩份初稿、兩份交叉審查與最終整合成果。';
@@ -115,6 +117,11 @@ $('taskForm').addEventListener('submit',async event=>{
  }finally{$('runButton').disabled=false;$('refreshButton').disabled=false;}
 });
 $('refreshButton').addEventListener('click',loadHistory);
+$('auditTemplate').addEventListener('click',()=>{
+ $('title').value='DCG 全站優化體檢｜第一輪';
+ $('prompt').value='請對 DCG（Diecast Custom Garage）進行完整網站優化體檢。請先閱讀附上的 GitHub 程式碼快照，不要只提出通用建議。\\n\\n檢查範圍：首頁與導覽、手機版操作、全站搜尋、1:64 品牌車款資料庫、收藏管理、台灣乘用車資料庫、商用車／卡車資料庫、程式品質檢查流程。\\n\\n請輸出：\\n1. 已確認的問題（附檔名與程式碼依據；若無法確認請標示）。\\n2. 使用者體驗與手機版最值得改善的項目。\\n3. 資料完整性、重複資料、來源與更新流程風險。\\n4. 資安、權限、RLS、前端暴露資訊與錯誤處理風險；不可猜測資料庫政策。\\n5. 依使用者價值、影響範圍、實作難度、成本、風險評分，排出 P0／P1／P2。\\n6. 每項改善提供具體修改位置、實作步驟、驗收方式及可能副作用。\\n7. 提出 10 項值得新增的功能，但避免重複現有功能。\\n8. ChatGPT 與 Gemini 意見不一致時，逐項說明理由，不要為了整合而隱藏分歧。\\n\\n限制：繁體中文（台灣用語）；不虛構已測試結果；不建議直接破壞既有資料；不自動修改正式網站或資料庫；先提出可核實、可分批執行的優化方案。';
+ $('includeRepo').checked=true;
+});
 init();
 </script>
 </main>
