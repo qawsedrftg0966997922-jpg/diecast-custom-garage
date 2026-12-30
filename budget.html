@@ -444,7 +444,8 @@ async function restoreWorkshopPhotos(){
  }catch(error){cloudStatus.textContent='雲端還原未完成：'+(error.message||'未知錯誤')}
  finally{cloudUploadButton.disabled=false;cloudRestoreButton.disabled=false}
 }
-document.getElementById('workCloudStats').addEventListener('click',refreshWorkshopCloudStats);\ncloudUploadButton.addEventListener('click',uploadWorkshopPhotos);
+document.getElementById('workCloudStats').addEventListener('click',refreshWorkshopCloudStats);
+cloudUploadButton.addEventListener('click',uploadWorkshopPhotos);
 cloudRestoreButton.addEventListener('click',restoreWorkshopPhotos);
 workshopSupabase.auth.getSession().then(({data,error})=>{
  if(error)cloudStatus.textContent='登入狀態暫時無法確認；請重新整理或重新登入。';
