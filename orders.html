@@ -117,6 +117,8 @@ async function start(){
  setText('accountLine','已登入：'+(user.email||user.id)+'｜訂單資料僅此會員可讀取');
  $('paymentDate').value=new Date().toISOString().slice(0,10);
  await loadAll();
+ const draftText=localStorage.getItem('dcg_member_order_draft');
+ if(draftText){try{const d=JSON.parse(draftText);$('orderNo').value=d.order_no||'';$('customer').value=d.customer||'';$('project').value=d.project||'';$('amount').value=String(Number(d.amount)||0);$('paid').value=String(Number(d.paid)||0);$('cost').value=String(Number(d.cost)||0);$('status').value=statuses.includes(d.status)?d.status:'待確認';$('due').value=d.due_date||'';setText('orderMessage','已從預算計算器帶入報價內容，確認後按「建立訂單」即可保存至會員帳號。');localStorage.removeItem('dcg_member_order_draft')}catch{localStorage.removeItem('dcg_member_order_draft')}}
 }
 async function loadAll(){
  setText('globalMessage','正在載入會員雲端資料……');
@@ -220,7 +222,7 @@ $('exportCsv').onclick=()=>{
 };
 function renderShop(){
  $('shopName').value=shop?.shop_name||'';$('shopId').value=shop?.shop_id||'';$('shopRegion').value=shop?.region||'TW';
- setText('shopStatus',shop?.connection_status==='connected'?'已完成官方授權（仍需驗證同步狀態）。':shop?.shop_id?'已保存賣場資料；尚未完成 API 授權與訂單同步。':'尚未設定賣場資料。');
+ setText('shopStatus',shop?.shop_id||shop?.shop_name?'已保存賣場基本資料；Shopee 官方 OAuth/API 尚未授權，仍不能同步訂單或庫存。':'尚未設定賣場資料；Shopee 官方 OAuth/API 尚未授權。');
 }
 $('saveShop').onclick=async()=>{
  const shopName=$('shopName').value.trim(),shopId=$('shopId').value.trim();
