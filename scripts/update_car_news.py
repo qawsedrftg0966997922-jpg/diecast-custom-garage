@@ -143,8 +143,14 @@ def brand(text):
         "VinFast","Tata","Mahindra","Omoda","Jaecoo","Deepal","Avatr","Aion","GAC","Changan",
         "Leapmotor","XPeng","Xpeng","Ora","Wey","Tank","Hongqi","紅旗","小米汽車","Xiaomi"
     ]
-    for name in names:
-        if name.lower() in low:
+    # Match longer marque names first (e.g. Mitsubishi Fuso before Mitsubishi)
+    # and use word boundaries for Latin names to avoid accidental substrings.
+    for name in sorted(names, key=len, reverse=True):
+        if re.fullmatch(r"[A-Za-z0-9 .&'’/-]+", name):
+            pattern = r"(?<![a-z0-9])" + re.escape(name.lower()) + r"(?![a-z0-9])"
+            if re.search(pattern, low):
+                return name
+        elif name.lower() in low:
             return name
     return "綜合／其他"
 
