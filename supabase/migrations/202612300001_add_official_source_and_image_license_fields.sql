@@ -144,3 +144,19 @@ set official_source_url=null,
 where brand='Para64'
   and product_number in ('PA-55797','PA-55798')
   and official_source_url like 'https://paragonmodelstore.com/products/%';
+
+-- Additional Hobby Japan HJ64 releases verified through retailer product
+-- records. These are reference sources only, not manufacturer-official pages.
+insert into public.dcg_model_catalog
+  (brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes,status,image_url,image_license_status)
+select v.brand,v.product_name,v.product_number,v.series,v.scale,v.color_version,
+       v.source_name,v.source_url,v.notes,'approved','', '待確認'
+from (values
+ ('Hobby Japan','Toyota Land Cruiser 250 ZX First Edition RHD','HJ641081ABK','HJ64','1:64','Black','Yodobashi 商品頁','https://www.yodobashi.com/product/100000001009472990/','商品頁列出型號 HJ641081ABK；附可磁吸替換的圓燈／方燈前格柵。此來源為零售商頁，非原廠產品頁。'),
+ ('Hobby Japan','Toyota Land Cruiser 250 ZX First Edition RHD','HJ641081APW','HJ64','1:64','Platinum White Pearl Mica','Yodobashi 商品頁','https://www.yodobashi.com/product/100000001009472989/','商品頁列出型號 HJ641081APW；附可磁吸替換的圓燈／方燈前格柵。此來源為零售商頁，非原廠產品頁。'),
+ ('Hobby Japan','Honda Prelude 2025','HJ641085BK','HJ64','1:64','Crystal Black Pearl','HobbySearch 商品頁','https://www.1999.co.jp/eng/11239068','商品頁列出型號 HJ641085BK、1/64 比例及車色 Crystal Black Pearl。此來源為零售商頁，非原廠產品頁。')
+) as v(brand,product_name,product_number,series,scale,color_version,source_name,source_url,notes)
+where not exists (
+ select 1 from public.dcg_model_catalog d
+ where d.brand=v.brand and d.product_number=v.product_number
+);
