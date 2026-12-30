@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30 20:28（台灣時間）",
+  "updated": "2026-12-30 20:30（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -16,7 +16,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_nissan_kicks_.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "海神歸位 Maserati Tridente Concept｜CARNEWS - 車訊網",
@@ -32,21 +32,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/maserati-tridente-concept-cover.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
-    },
-    {
-      "title": "運動化外觀造型，Honda小改款Fit e:HEV預告公布，2027年1月6日發表、1月9日店頭上市 - U-CAR新聞",
-      "title_zh": "運動化外觀造型，Honda小改款Fit e:HEV預告公布，2027年1月6日發表、1月9日店頭上市 - U-CAR新聞",
-      "summary": "運動化外觀造型，Honda小改款Fit e:HEV預告公布，2027年1月6日發表、1月9日店頭上市 U-CAR新聞",
-      "summary_zh": "運動化外觀造型，Honda小改款Fit e:HEV預告公布，2027年1月6日發表、1月9日店頭上市 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/news/article/90628",
-      "source": "news.u-car.com.tw",
-      "date": "2026-12-29 22:36",
-      "brand": "Honda",
-      "type": "油電／混合動力",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90628.jpg",
-      "image_source": "新聞原文頁面圖片"
+      "market": "全球／市場未明"
     },
     {
       "title": "NISSAN QASHQAI跨世代124.9萬元震撼上市｜CARNEWS - 車訊網",
@@ -62,7 +48,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/nissan-qashqai-e-power-launch-2027-cover.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "電能致敬 VW ID. Polo GTI Clubsport Concept｜CARNEWS - 車訊網",
@@ -78,7 +64,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/vw-id-polo-gti-clubsport-concept-cover.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
+    },
+    {
+      "title": "Mitsubishi Delica廂車售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "title_zh": "Mitsubishi Delica廂車售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "summary": "Mitsubishi Delica廂車售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "summary_zh": "Mitsubishi Delica廂車售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA1SUxqYVprbC1FN21iZEYxdWpzM3BNcVJlNXhubEc2UF93SjNUdFRzcVJLWE1uNDhhaWpGZEFObTJPYnFRRzBUUTcwTEpIZldVNnhBOHlmUDVyQQ?oc=5",
+      "source": "www.carnews.com",
+      "date": "2026-12-29 08:00",
+      "brand": "Mitsubishi",
+      "type": "上市／價格",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Mazda CX-5大改款後更寬敞！台灣全車系標配四驅，94.9萬元起｜CARNEWS - 車訊網",
@@ -94,7 +94,7 @@
       "image": "",
       "image_source": "",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "Nissan第14代Skyline自排取消排檔桿！改橫列按鍵、6速手排回歸，日本亮相｜CARNEWS - 車訊網",
@@ -110,7 +110,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_nissan_skyline_001.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Honda下一代「“第7代”4WD SUV」2027年投入北美！搭載全新開發油電系統＆行路表現進化的「新型CR-V」日本導入時間或在2028年左右｜CARNEWS - 車訊網",
@@ -126,7 +126,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261113_Honda-CR-V_001.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "新車361萬日圓（約新台幣75.9萬元）的Toyota新款「『FR』跑車」好厲害！配備“黑×紅”內裝＆鋁合金運動踏板的頂規「GR86 RZ」是什麼樣的車？｜CARNEWS - 車訊網",
@@ -142,7 +142,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/eca82a55fbd50d0e288d3792a81f591f.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "Mazda將首度公開「CX-5 Trekking」！嶄新橘色點綴×車頂架也上身提升戶外感的客製車款將於TAS27亮相｜CARNEWS - 車訊網",
@@ -158,7 +158,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_mazda_cx5_trekking_00.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Toyota Land Cruiser FJ換上經典40系復古風！淡綠車身配圓燈，2027東京改裝車展亮相｜CARNEWS - 車訊網",
@@ -174,7 +174,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261225_toyota_landcruiser_000.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS - 車訊網",
@@ -190,7 +190,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/11/20261118_honda_freed_0000.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Subaru全新「小型『渦輪』SUV」日本亮相！搭載1.8升引擎＆採用Jimny級離地高度…全新Crosstrek tb是什麼樣的車款？ - 車訊網",
@@ -206,7 +206,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/3059ec5591180f8919dc754fa095bf37.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Bugatti邁向油電新世代 頂級超跑不只拚馬力 - CARLINK鏈車網",
@@ -223,6 +223,20 @@
       "image_source": "新聞原文頁面圖片"
     },
     {
+      "title": "Bentley Continental GTC 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "title_zh": "Bentley Continental GTC 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "summary": "Bentley Continental GTC 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "summary_zh": "Bentley Continental GTC 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5rOVN1ZFAzNERLRXpRdFFUdFJPTFRub3VlbGlfYUszQjc1VEo5TmdCSXEyVC1GVzlaY2ZZc1pyazR3OGxJRUU3M1EyTVRzNjFBb0NReHlfWkh6cjc5UzVJdmZn?oc=5",
+      "source": "www.carnews.com",
+      "date": "2026-12-28 08:00",
+      "brand": "Bentley",
+      "type": "上市／價格",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
+    },
+    {
       "title": "Lexus LBX日本小改款差在哪？紐柏林調校、HUD全車標配，台灣現在買或再等｜CARNEWS - 車訊網",
       "title_zh": "Lexus LBX日本小改款差在哪？紐柏林調校、HUD全車標配，台灣現在買或再等｜CARNEWS - 車訊網",
       "summary": "Lexus LBX日本小改款差在哪？紐柏林調校、HUD全車標配，台灣現在買或再等｜CARNEWS 車訊網",
@@ -236,7 +250,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261120_LEXUS_LBX_000-1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "Lamborghini Revuelto SV 日本首次公開亮相！綜效1065匹、限量1963輛，東京改裝車展預計可上車拍照｜CARNEWS - 車訊網",
@@ -252,7 +266,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_SV_YG_1-1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "AUTOBACS參展2027東京改裝車展！《西部警察》致敬電影改裝車、GR86等21輛亮相｜CARNEWS - 車訊網",
@@ -268,23 +282,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/autobacs_tokyo_auto_salon_2027-1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Toyota「“3人座”Century」受矚目！採用前後開啟的「滑門」＆“雙門Coupe”，以副駕駛座為主角的CENTURY Concept Model是什麼？｜CARNEWS - 車訊網",
       "title_zh": "Toyota「“3人座”Century」受矚目！採用前後開啟的「滑門」＆“雙門Coupe”，以副駕駛座為主角的CENTURY Concept Model是什麼？｜CARNEWS - 車訊網",
       "summary": "Toyota「“3人座”Century」受矚目！採用前後開啟的「滑門」＆“雙門Coupe”，以副駕駛座為主角的CENTURY Concept Model是什麼？｜CARNEWS 車訊網",
       "summary_zh": "Toyota「“3人座”Century」受矚目！採用前後開啟的「滑門」＆“雙門Coupe”，以副駕駛座為主角的CENTURY Concept Model是什麼？｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/958494",
-      "source": "車訊網 CARNEWS",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54Z0dYRVhGbzFmaUhmRnJhSF9pb09mTU9tdzExcWc3NFRzdUQ5MUFTOVh1SktvWHpUT2o4c1ZOdm94RUlndXEwR1dvV2p4YlIyRUo1RjI4M1VCUWRXaHRSXw?oc=5",
+      "source": "車訊網",
       "date": "2026-12-27 17:01",
       "brand": "Toyota",
       "type": "概念車／原型車",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/CENTURY_049.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "極速320公里以上！Toyota全新「“V8雙渦輪”雙座跑車」即將上市承襲Lexus「LFA」精神的「GR GT」堅持超厲害｜CARNEWS - 車訊網",
@@ -300,7 +312,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20260217_TOYOTA_GR-GT-001.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Toyota Prius改款日本預測！2028年車頭更銳利，19吋PHEV純電續航挑戰90公里｜CARNEWS - 車訊網",
@@ -316,7 +328,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/8f6657124be43babb7e8e53e8367d605.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Mazda3 2027年式墨西哥發表！保固3年拉長到6年，前兩次定保含在車價｜CARNEWS - 車訊網",
@@ -332,7 +344,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/3667bb357c4c30a36f4c1b07e1f150af.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Lexus LS小改款差在哪？日本V6雙渦輪退場、車身再補強，澳洲版換LEXUS字標｜CARNEWS - 車訊網",
@@ -345,10 +357,10 @@
       "brand": "Lexus",
       "type": "改款／更新",
       "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": "",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261218_LEXUS_LS_004.jpg",
+      "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Audi Nuvolari奪年度量產車設計獎！萬轉V8油電綜效1001匹、限量499輛，美國售價70萬美元起｜CARNEWS - 車訊網",
@@ -364,7 +376,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_Audi_YG_nasi.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Camry重返日本對上小改款Accord！日本起價低約新台幣34.7萬元，油耗、車格與輔助比一比｜CARNEWS - 車訊網",
@@ -380,7 +392,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261204_toyota_camry_002.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "奢華大器 小改款BMW 7系列磅礡登場｜CARNEWS - 車訊網",
@@ -396,7 +408,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/bmw-7-series-lci-cover.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Honda Civic Type R迎30週年！HRC版全球首發、小改款同步登上東京改裝車展｜CARNEWS - 車訊網",
@@ -412,7 +424,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20260222_honda_tas_R_002.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Subaru Levorg（台灣名WRX Wagon）2.4升渦輪半年就回歸！日本開放預購，AWD控制升級｜CARNEWS - 車訊網",
@@ -428,23 +440,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_SUBARU_LEVORG-STI-Sport-EX_000.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "「新車900萬日圓（約新台幣189萬元）」的超高級「輕自動車」即將登場！搭載Suzuki製660cc「渦輪引擎」的「正統跑車」 Caterham SEVEN參展改裝車展｜CARNEWS - 車訊網",
       "title_zh": "「新車900萬日圓（約新台幣189萬元）」的超高級「輕自動車」即將登場！搭載Suzuki製660cc「渦輪引擎」的「正統跑車」 Caterham SEVEN參展改裝車展｜CARNEWS - 車訊網",
       "summary": "「新車900萬日圓（約新台幣189萬元）」的超高級「輕自動車」即將登場！搭載Suzuki製660cc「渦輪引擎」的「正統跑車」 Caterham SEVEN參展改裝車展｜CARNEWS 車訊網",
       "summary_zh": "「新車900萬日圓（約新台幣189萬元）」的超高級「輕自動車」即將登場！搭載Suzuki製660cc「渦輪引擎」的「正統跑車」 Caterham SEVEN參展改裝車展｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/956997",
-      "source": "車訊網 CARNEWS",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0xNDJqeEx5Um9SR29KMk5MOTNpcHlCc0Q2US1nUXJPTTlYQUZzR1hSeEdMNTVVdzFYaV9wYjlPOE9aZGtFRHQ2U19ObnBFQVBOT3pGMUdCSFFnblFJck82Nw?oc=5",
+      "source": "車訊網",
       "date": "2026-12-26 11:13",
       "brand": "Suzuki",
       "type": "性能／跑車",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20260219_super7_006.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Toyota Sienta日本小改款約45萬新台幣起！台灣熟悉的小MPV，新世代不導入｜CARNEWS - 車訊網",
@@ -460,23 +470,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/19371d1854958bcedf7018edd4488816.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS - 車訊網",
       "title_zh": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS - 車訊網",
       "summary": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS 車訊網",
       "summary_zh": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/956890",
-      "source": "車訊網 CARNEWS",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vd0lBVG5ldzU1cVVMTmg1WnlBUjRCQ1VxbEdhTjVSdHlGbTNxTWVod24wYndWQVBNdXY5eXJEb1NrQzZwUDNLOTVuMmtXWGhiTlMxMEgwR09DTG5jQkhYbQ?oc=5",
+      "source": "車訊網",
       "date": "2026-12-26 06:54",
       "brand": "Subaru",
       "type": "性能／跑車",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_wrxs4_YG_1.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "全長4.4m「Corolla Cross」尺寸的全新「3列座椅」車型好厲害！小型SUV「約570km」試駕揭曉Citroën「C3 Aircross」實力如何 - 車訊網",
@@ -486,13 +494,13 @@
       "link": "https://www.carnews.com/feature_story/newcar/956833",
       "source": "車訊網 CARNEWS",
       "date": "2026-12-26 05:37",
-      "brand": "綜合／其他",
+      "brand": "Citroën",
       "type": "SUV／跨界",
       "status": "媒體報導／待官方核實",
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261222_Citroen_C3AIRCROSS_0001.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "日產汽車大學校學生打造Silvia接班構想ARCA！Fairlady Z改造後驅跑車，2027東京改裝車展亮相｜CARNEWS - 車訊網",
@@ -508,7 +516,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/261222_nissan_daigaku_004.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "375匹狂暴電力 Subaru E-Outback震撼上市｜CARNEWS - 車訊網",
@@ -524,7 +532,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/subaru-e-outback-launch-cover.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Mazda3性能版朝市售邁進！SPIRIT RACING第2彈原型車，2027東京改裝車展亮相｜CARNEWS - 車訊網",
@@ -540,7 +548,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_mazda_spirit_racing_3_001-1-1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
+    },
+    {
+      "title": "2026年11月車市景氣訊號：新車降溫、中古車過戶轉強，為什麼車商卻喊收不到車？｜CARNEWS - 車訊網",
+      "title_zh": "2026年11月車市景氣訊號：新車降溫、中古車過戶轉強，為什麼車商卻喊收不到車？｜CARNEWS - 車訊網",
+      "summary": "2026年11月車市景氣訊號：新車降溫、中古車過戶轉強，為什麼車商卻喊收不到車？｜CARNEWS 車訊網",
+      "summary_zh": "2026年11月車市景氣訊號：新車降溫、中古車過戶轉強，為什麼車商卻喊收不到車？｜CARNEWS 車訊網",
+      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5FY1hFWk52RTZlTzBUeVpSWUJueG5kLWxFbk16MkJoNUVPakJHUmQ1djlBOV9rclhXUmZGMzczSjM1TF9wLVktYmRHN3Fzbm9QRFF2WEo3YWNmYWU3aUtRYkR5Y3RwVlQ4UGVYRQ?oc=5",
+      "source": "車訊網",
+      "date": "2026-12-25 11:54",
+      "brand": "綜合／其他",
+      "type": "新車發表",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Honda Civic Type R HRC版將全球首演！賽車技術下放，小改款同登2027東京改裝車展｜CARNEWS - 車訊網",
@@ -556,7 +578,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/2026_0119_civic_1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Nissan X-Trail 2026年9月日本小改款！G等級換19吋切削輪圈、X標配電動尾門，日本售價約85.9萬新台幣起｜CARNEWS - 車訊網",
@@ -572,7 +594,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/2260903_nissan_xtrail_top1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "日本新車180萬日圓（約新台幣37.9萬元）起的Honda全新「小型掀背車」大受矚目！採用「RS風運動化前臉」＆3輻式方向盤黑色內裝也很迷人的「Fit Z」是什麼樣的車款？｜CARNEWS - 車訊網",
@@ -588,21 +610,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261026_honda_fit_000.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
-    },
-    {
-      "title": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 - U-CAR試車",
-      "title_zh": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 - U-CAR試車",
-      "summary": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 U-CAR試車",
-      "summary_zh": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 U-CAR試車",
-      "link": "https://roadtest.u-car.com.tw/roadtest/article/90584",
-      "source": "roadtest.u-car.com.tw",
-      "date": "2026-12-24 18:54",
-      "brand": "Nissan",
-      "type": "新車發表",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/cartitleimage_90584.jpg",
-      "image_source": "新聞原文頁面圖片"
+      "market": "台灣市場"
     },
     {
       "title": "跨界潮旅再升級 Kia Stonic GT-Line限量上市｜CARNEWS - 車訊網",
@@ -618,7 +626,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/kia-stonic-gt-line-cover.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Mazda日本東京改裝車展2027公開SPIRIT RACING 3原型車！CX-5改裝車2台同場亮相｜CARNEWS - 車訊網",
@@ -634,23 +642,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_mazda_spirit_racing_3_0000-1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "全台首座導入新世代據點設計語彙 MAZDA 內湖展示暨服務中心正式啟用｜CARNEWS - 車訊網",
       "title_zh": "全台首座導入新世代據點設計語彙 MAZDA 內湖展示暨服務中心正式啟用｜CARNEWS - 車訊網",
       "summary": "全台首座導入新世代據點設計語彙 MAZDA 內湖展示暨服務中心正式啟用｜CARNEWS 車訊網",
       "summary_zh": "全台首座導入新世代據點設計語彙 MAZDA 內湖展示暨服務中心正式啟用｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/newcars/news/957900",
-      "source": "車訊網 CARNEWS",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1KTjNKTU45T2NIQkdTdWRPSTRyZU9NMTBWQzRrOEFXSTl3YlE3d1pCaTE3X0VyU3hFZnZHcHNlQkJFYjB6ZmVRaW80MkxZaEhDNGdCUkl3?oc=5",
+      "source": "車訊網",
       "date": "2026-12-24 14:18",
       "brand": "Mazda",
       "type": "新車發表",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/mazda-neihu-showroom-2026-cover.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Toyota Corolla Sport日本小改款！60週年特仕車用Prius同款黃，日本交車約5個月以上｜CARNEWS - 車訊網",
@@ -666,7 +672,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261214_toyota_corolla_sport_000.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Mazda2接班人是SUV？日本計畫2027年導入泰國產新CX-3，Vision X-Compact仍是概念車｜CARNEWS - 車訊網",
@@ -682,7 +688,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20260226_MAZDA-2-VISION-Compact_001.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Mazda CX-5 ADVENTURE將於東京改裝車展2027亮相！卡其車身搭粗紋胎與輔助燈，打造野性SUV｜CARNEWS - 車訊網",
@@ -698,7 +704,7 @@
       "image": "",
       "image_source": "",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "全球／市場未明"
     },
     {
       "title": "Alfa Romeo Junior限定車日本發售！連車頂都是Brera Red、搭載BEWITH音響，限量50台｜CARNEWS - 車訊網",
@@ -714,7 +720,49 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261218_BONAVENTURA_YG3.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
+    },
+    {
+      "title": "Aston Martin Vanquish Volante 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） - carnews.com",
+      "title_zh": "Aston Martin Vanquish Volante 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） - carnews.com",
+      "summary": "Aston Martin Vanquish Volante 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） carnews.com",
+      "summary_zh": "Aston Martin Vanquish Volante 總整理：售價、規格、試駕與二手行情｜2027 年式（台灣） carnews.com",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA4TnNOblIydkdJbzNYcDJxanQzRzRabTN3dHhBS293NlBKQmZITFV1S0V5blBMMmNlSWFJOFJsWTFkSjFUMmpmb3JtOWtBbVdIazNRcTNYVkk4NFZ0c2R2aUhSMzktckdhY0E?oc=5",
+      "source": "carnews.com",
+      "date": "2026-12-24 08:00",
+      "brand": "Aston Martin",
+      "type": "上市／價格",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
+    },
+    {
+      "title": "Hyundai Staria Van 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "title_zh": "Hyundai Staria Van 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "summary": "Hyundai Staria Van 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "summary_zh": "Hyundai Staria Van 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBPT1JoU3hPd3lwUjhicVRPcW9NaGxVUXdDUW9vcTh2aVZyaUlqaFp6R2hwRUVnelVFbUg1RTRteHlhYlQ0TWh6LURWUjEwbzdqTFhERWxtQUZyV28?oc=5",
+      "source": "www.carnews.com",
+      "date": "2026-12-24 08:00",
+      "brand": "Hyundai",
+      "type": "上市／價格",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
+    },
+    {
+      "title": "Citroen C5 Aircross 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "title_zh": "Citroen C5 Aircross 售價、規格、試駕與二手行情總整理（2026） - www.carnews.com",
+      "summary": "Citroen C5 Aircross 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "summary_zh": "Citroen C5 Aircross 售價、規格、試駕與二手行情總整理（2026） www.carnews.com",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sRXE5RlEwclAzLVVQNFBEVDZILVptS1Y5b0lubEN5bE1EMzhXWTR1MlRiZnA1SVJCTHp1UG9sei1Nci1EVGV5QXhPRVRwWjlOdExRRW9sZElpaDVH?oc=5",
+      "source": "www.carnews.com",
+      "date": "2026-12-24 08:00",
+      "brand": "Citroen",
+      "type": "上市／價格",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": ""
     },
     {
       "title": "Voyah Dream香港右駕版發表！第二排座椅可旋轉180度、純電續航最高650公里，香港售價約NT$478萬元起｜CARNEWS - 車訊網",
@@ -730,7 +778,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261217_DREAM_YG_1.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "台灣市場"
     },
     {
       "title": "Lexus RZ日本小改款：408匹馬力不變，新增引擎聲浪、價格全面調漲25萬日圓｜CARNEWS - 車訊網",
@@ -746,7 +794,7 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261203_lexus_rz_001.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Toyota Yaris 傳2027年底換代！日本預測換上鎚頭鯊車頭、1.5L四缸油電｜CARNEWS - 車訊網",
@@ -762,23 +810,21 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/6733eccb506129665e11dca0f9c4402c.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "market": "海外市場"
     },
     {
       "title": "Lexus LS 小改款澳洲發表！尾標換成「LEXUS」字樣、空氣懸吊重新調校，LS 500h 約NT$458萬元｜CARNEWS - 車訊網",
       "title_zh": "Lexus LS 小改款澳洲發表！尾標換成「LEXUS」字樣、空氣懸吊重新調校，LS 500h 約NT$458萬元｜CARNEWS - 車訊網",
       "summary": "Lexus LS 小改款澳洲發表！尾標換成「LEXUS」字樣、空氣懸吊重新調校，LS 500h 約NT$458萬元｜CARNEWS 車訊網",
       "summary_zh": "Lexus LS 小改款澳洲發表！尾標換成「LEXUS」字樣、空氣懸吊重新調校，LS 500h 約NT$458萬元｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/955053",
-      "source": "車訊網 CARNEWS",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5FR1FQNXFZaU9QU093NU5sWXJtMGR1dldiZDUzcWN5MG9KMW01RV9QMEdtUkRmbTV0YzRFZWJQMk9tcXY0ZGU5Yks4NWlXZmQ1NzVKVVpJYjNTdUczYlVFTQ?oc=5",
+      "source": "車訊網",
       "date": "2026-12-24 05:50",
       "brand": "Lexus",
       "type": "改款／更新",
       "status": "媒體報導／待官方核實",
       "image": "",
-      "image_source": "",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣／海外車訊"
+      "image_source": ""
     }
   ]
 }
