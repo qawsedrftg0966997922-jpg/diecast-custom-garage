@@ -31,15 +31,15 @@ button{border:1px solid var(--gold);background:var(--gold);color:#15120b;border-
  <section class="ai-card openai"><h2><span style="color:var(--blue)">●</span> ChatGPT｜網站規劃與整合</h2><p>檢查程式架構、功能流程、手機體驗與資料品質，提出具體改善方案，最後整合雙方成果。</p></section>
  <section class="ai-card gemini"><h2><span style="color:var(--green)">●</span> Gemini｜獨立研究與挑錯</h2><p>從不同角度重新檢查網站，找出遺漏、重複功能、潛在錯誤及更好的設計方式。</p></section>
 </div>
-<section class="panel"><h2>首次使用｜AI 連線設定</h2><p class="hint">目前已部署協作程式，但要真正呼叫兩個 AI，還需要在 Supabase 伺服器端設定以下兩個 Secret。請勿把金鑰貼在這個網頁、GitHub 或聊天訊息中。</p><ol class="hint"><li>在 Supabase Edge Function Secrets 新增 <code>OPENAI_API_KEY</code>，值為 OpenAI API 金鑰。</li><li>新增 <code>GEMINI_API_KEY</code>，值為 Google Gemini API 金鑰。</li><li>可選：新增 <code>OPENAI_MODEL</code> 與 <code>GEMINI_MODEL</code> 指定模型；未設定時使用伺服器預設值。</li></ol><p class="row"><a href="https://supabase.com/dashboard/project/fevdtmokwtvgqhwrnotu/functions/secrets" target="_blank" rel="noopener noreferrer">開啟 DCG Supabase Secrets 設定 ↗</a></p><p class="hint">OpenAI API 與 Gemini API 的用量通常分別計費；ChatGPT 或 Gemini 聊天服務訂閱不等於 API 額度。</p></section>
+<section class="panel"><h2>首次使用｜AI 連線設定</h2><p class="hint">免費優先模式只需要 Gemini API 金鑰；若日後要啟用完整雙 AI，再額外設定 OpenAI API 金鑰。請勿把金鑰貼在這個網頁、GitHub 或聊天訊息中。</p><ol class="hint"><li>必須設定 <code>GEMINI_API_KEY</code>，供免費優先模式使用（仍受 Google 免費額度限制）。</li><li>只有選擇完整雙 AI 時，才需要 <code>OPENAI_API_KEY</code>。</li><li>可選：新增 <code>OPENAI_MODEL</code> 與 <code>GEMINI_MODEL</code> 指定模型；未設定時使用伺服器預設值。</li></ol><p class="row"><a href="https://supabase.com/dashboard/project/fevdtmokwtvgqhwrnotu/functions/secrets" target="_blank" rel="noopener noreferrer">開啟 DCG Supabase Secrets 設定 ↗</a></p><p class="hint">OpenAI API 與 Gemini API 的用量通常分別計費；ChatGPT 或 Gemini 聊天服務訂閱不等於 API 額度。</p></section>
 <section class="panel"><h2>協作流程</h2><div class="cards" style="margin:12px 0"><div class="ai-card"><h2>01｜各自體檢</h2><p>兩個 AI 讀取網站程式與資料，獨立找出問題及機會。</p></div><div class="ai-card"><h2>02｜互相審查</h2><p>檢查對方的分析，指出盲點、錯誤及可採納的建議。</p></div><div class="ai-card"><h2>03｜整合排序</h2><p>依重要性、成本、風險與實作難度排出優先順序。</p></div><div class="ai-card"><h2>04｜核准後實作</h2><p>把核准項目交給開發流程修改，測試通過後才部署。</p></div></div><p class="hint">安全原則：AI 可以提出修改方案及程式碼，但不會因為討論完成就直接覆蓋正式網站或刪改資料；每批修改都要先審核、測試及保留回復方式。</p></section>\n<div id="access" class="panel"><h2>正在確認管理員權限…</h2><p class="hint">請使用 DCG 管理員帳號登入。</p></div>
 <div id="workspace" class="hidden">
  <section class="panel">
   <h2>交辦網站優化任務</h2>
-  <div class="warning">每次完整協作會執行 5 次模型 API 呼叫：雙方獨立分析、互相交叉審查、ChatGPT 最終整合。API 會依 OpenAI 與 Google 定價計費。AI 產出的是優化方案，不代表網站已經修改；正式變更仍需管理員核准、測試及部署。</div>
+  <div class="warning">免費優先模式只呼叫 Gemini API（初稿＋自我審查整合），不會呼叫 OpenAI API；仍可能受 Gemini 免費額度／速率限制。完整雙 AI 模式才會呼叫 OpenAI 與 Gemini API，可能產生費用。AI 產出的是優化方案，不代表網站已經修改；正式變更仍需管理員核准、測試及部署。</div>
   <form id="taskForm">
    <div class="row" style="margin:14px 0"><button id="auditTemplate" class="secondary" type="button">全面檢查整個 DCG</button><button id="featureTemplate" class="secondary" type="button">尋找新功能與體驗優化</button><button id="dataTemplate" class="secondary" type="button">檢查車模與車輛資料庫</button></div>\n   <div class="field"><label for="title">任務名稱</label><input id="title" maxlength="160" minlength="3" placeholder="例如：批次核對 1:64 新品資料" required></div>
-   <div class="field"><label for="prompt">任務內容與要求</label><textarea id="prompt" maxlength="12000" minlength="10" placeholder="請描述工作目標、資料範圍、輸出格式、查核標準與限制…" required></textarea><div class="hint">10–12,000 字。請勿貼入密碼、API 金鑰、會員個資或其他機密。</div></div>
+   <div class="field"><label for="prompt">任務內容與要求</label><textarea id="prompt" maxlength="12000" minlength="10" placeholder="請描述工作目標、資料範圍、輸出格式、查核標準與限制…" required></textarea><div class="hint">10–12,000 字。請勿貼入密碼、API 金鑰、會員個資或其他機密。</div></div>\n   <div class="field"><label for="aiMode">AI 執行模式</label><select id="aiMode"><option value="gemini_free" selected>免費優先｜只使用 Gemini（不呼叫 OpenAI API）</option><option value="dual">完整雙 AI｜ChatGPT + Gemini（可能產生 API 費用）</option></select><div class="hint">預設免費優先。只有你主動切換完整雙 AI，系統才會呼叫 OpenAI API。</div></div>
   <div class="field"><label><input id="includeRepo" type="checkbox" checked style="width:auto;margin-right:8px">附上 DCG 最新 GitHub 程式碼快照（推薦網站體檢時開啟）</label><div class="hint">啟用後會讀取首頁、搜尋、收藏、品牌資料庫、乘用車／卡車資料庫、全站選單、自動檢查程式，以及乘用車／卡車／新聞 JSON 的資料品質摘要，讓兩個 AI 根據實際程式碼與資料提出建議。</div></div>
    <div class="row"><button id="runButton" type="submit">開始雙 AI 協作</button><span id="taskStatus" class="status">等待任務</span></div>
   </form>
@@ -105,10 +105,10 @@ $('taskForm').addEventListener('submit',async event=>{
  if(title.length<3||prompt.length<10){$('notice').textContent='請填寫有效的任務名稱與內容。';return;}
  $('runButton').disabled=true;$('refreshButton').disabled=true;$('taskStatus').textContent='雙 AI 執行中';$('notice').textContent='ChatGPT 與 Gemini 正在獨立研究，接著會互相審查並整合。請勿關閉此頁面。';
  try{
-  const {data,error}=await supabase.functions.invoke('dcg-dual-ai',{body:{title,prompt,include_repo:$('includeRepo').checked}});
+  const aiMode=$('aiMode').value;\n  $('taskStatus').textContent=aiMode==='dual'?'雙 AI 執行中':'Gemini 免費優先執行中';$('notice').textContent=aiMode==='dual'?'正在執行完整雙 AI 協作；API 可能產生費用。':'免費優先模式已啟動：只呼叫 Gemini API，不會呼叫 OpenAI API。';\n  const {data,error}=await supabase.functions.invoke('dcg-dual-ai',{body:{title,prompt,include_repo:$('includeRepo').checked,ai_mode:aiMode}});
   if(error) throw error;
   if(!data?.ok) throw new Error(data?.error||'任務執行失敗');
-  $('taskStatus').textContent='協作完成';$('notice').textContent='任務完成！已保存兩份初稿、兩份交叉審查與最終整合成果。';
+  $('taskStatus').textContent='任務完成';$('notice').textContent=aiMode==='dual'?'完整雙 AI 任務完成，已保存雙方分析、交叉審查與整合成果。':'Gemini 免費優先任務完成，已保存單 AI 初稿、自我審查與整合成果。';
   $('taskForm').reset();await loadHistory();await loadTask(data.task_id);
  }catch(error){
   let detail=error?.message||String(error),requestId='',stage='';
