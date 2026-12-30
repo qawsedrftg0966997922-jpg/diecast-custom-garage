@@ -31,6 +31,7 @@ button{border:1px solid var(--gold);background:var(--gold);color:#15120b;border-
  <section class="ai-card openai"><h2><span style="color:var(--blue)">●</span> ChatGPT｜主控與整合</h2><p>獨立提出方案、審查 Gemini 的結果，負責最後整合。</p></section>
  <section class="ai-card gemini"><h2><span style="color:var(--green)">●</span> Gemini｜研究與驗證</h2><p>獨立研究、檢查 ChatGPT 的方案，提出修正與風險。</p></section>
 </div>
+<section class="panel"><h2>啟用前設定 API 金鑰</h2><p class="hint">目前已部署協作程式，但要真正呼叫兩個 AI，還需要在 Supabase 伺服器端設定以下兩個 Secret。請勿把金鑰貼在這個網頁、GitHub 或聊天訊息中。</p><ol class="hint"><li>在 Supabase Edge Function Secrets 新增 <code>OPENAI_API_KEY</code>，值為 OpenAI API 金鑰。</li><li>新增 <code>GEMINI_API_KEY</code>，值為 Google Gemini API 金鑰。</li><li>可選：新增 <code>OPENAI_MODEL</code> 與 <code>GEMINI_MODEL</code> 指定模型；未設定時使用伺服器預設值。</li></ol><p class="row"><a href="https://supabase.com/dashboard/project/fevdtmokwtvgqhwrnotu/functions/secrets" target="_blank" rel="noopener noreferrer">開啟 DCG Supabase Secrets 設定 ↗</a></p><p class="hint">OpenAI API 與 Gemini API 的用量通常分別計費；ChatGPT 或 Gemini 聊天服務訂閱不等於 API 額度。</p></section>
 <div id="access" class="panel"><h2>正在確認管理員權限…</h2><p class="hint">請使用 DCG 管理員帳號登入。</p></div>
 <div id="workspace" class="hidden">
  <section class="panel">
