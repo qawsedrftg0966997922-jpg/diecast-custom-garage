@@ -41,7 +41,6 @@ button{border:1px solid var(--gold);background:var(--gold);color:#15120b;border-
    <div class="row" style="margin:14px 0"><button id="auditTemplate" class="secondary" type="button">全面檢查整個 DCG</button><button id="featureTemplate" class="secondary" type="button">尋找新功能與體驗優化</button><button id="dataTemplate" class="secondary" type="button">檢查車模與車輛資料庫</button></div>\n   <div class="field"><label for="title">任務名稱</label><input id="title" maxlength="160" minlength="3" placeholder="例如：批次核對 1:64 新品資料" required></div>
    <div class="field"><label for="prompt">任務內容與要求</label><textarea id="prompt" maxlength="12000" minlength="10" placeholder="請描述工作目標、資料範圍、輸出格式、查核標準與限制…" required></textarea><div class="hint">10–12,000 字。請勿貼入密碼、API 金鑰、會員個資或其他機密。</div></div>
   <div class="field"><label><input id="includeRepo" type="checkbox" checked style="width:auto;margin-right:8px">附上 DCG 最新 GitHub 程式碼快照（推薦網站體檢時開啟）</label><div class="hint">啟用後會讀取首頁、搜尋、收藏、品牌資料庫、乘用車／卡車資料庫、全站選單、自動檢查程式，以及乘用車／卡車／新聞 JSON 的資料品質摘要，讓兩個 AI 根據實際程式碼與資料提出建議。</div></div>
-  <div class="row"><button id="auditTemplate" class="secondary" type="button">載入「DCG 全站優化體檢」任務</button></div>
    <div class="row"><button id="runButton" type="submit">開始雙 AI 協作</button><span id="taskStatus" class="status">等待任務</span></div>
   </form>
   <div id="notice" role="status" aria-live="polite"></div>
