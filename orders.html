@@ -331,13 +331,19 @@ function showOrderDetails(o){
  content.append(section);modal.classList.remove('hidden');$('closeOrderDetail').focus();
 }
 async function editOrder(o){
- const amount=prompt('更新訂單金額',String(o.amount));if(amount===null)return;
- const cost=prompt('更新預估成本',String(o.cost||0));if(cost===null)return;
+ const amount=prompt('更新訂單金額（NT$，請輸入整數）',String(o.amount));if(amount===null)return;
+ const cost=prompt('更新預估成本（NT$，請輸入整數）',String(o.cost||0));if(cost===null)return;
  const status=prompt('更新狀態（待確認／已報價／已收訂／施工中／待驗收／已完成／已取消）',o.status);if(status===null)return;
  const due=prompt('更新交件日期 YYYY-MM-DD（可留空）',o.due_date||'');if(due===null)return;
- const a=Number(amount),c=Number(cost);if(!Number.isFinite(a)||a<0||a<Number(o.paid)||!Number.isFinite(c)||c<0||!statuses.includes(status)){alert('資料格式錯誤，或訂單金額低於已收款。');return}
+ const a=Number(amount.trim()),c=Number(cost.trim());
+ const ledgerNet=payments.filter(p=>p.order_id===o.id).reduce((sum,p)=>sum+(p.payment_type==='退款'?-1:1)*Number(p.amount||0),0);
+ const validDate=!due||(/^\\d{4}-\\d{2}-\\d{2}$/.test(due)&&!Number.isNaN(new Date(due+'T00:00:00').getTime())&&new Date(due+'T00:00:00').toISOString().slice(0,10)===due);
+ if(!Number.isSafeInteger(a)||a<0||a<Math.max(0,ledgerNet)||!Number.isSafeInteger(c)||c<0||!statuses.includes(status)||!validDate){
+  alert('資料格式錯誤：金額與成本須為非負整數，訂單金額不可低於金流淨收款，交件日期須為有效日期。');return;
+ }
  const {error}=await supabase.from('dcg_workshop_orders').update({amount:a,cost:c,status,due_date:due||null,updated_at:new Date().toISOString()}).eq('id',o.id);
- if(error){alert('更新失敗：'+error.message);return}await loadAll();
+ if(error){alert('更新失敗：'+error.message);return}
+ await loadAll();
 }
 async function cancelOrder(o){if(!confirm('將訂單 '+o.order_no+' 標記為已取消？原金流紀錄會保留。'))return;const {error}=await supabase.from('dcg_workshop_orders').update({status:'已取消',updated_at:new Date().toISOString()}).eq('id',o.id);if(error){alert('取消失敗：'+error.message);return}await loadAll()}
 $('createOrder').onclick=async()=>{
