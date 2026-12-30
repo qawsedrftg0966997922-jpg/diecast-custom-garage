@@ -83,6 +83,12 @@ def category(text):
     t = text.lower()
     if any(x in t for x in ["concept", "prototype", "show car", "概念車", "原型車"]):
         return "概念車／原型車"
+    if any(x in t for x in ["heavy truck", "commercial vehicle", "light truck", "pickup", "卡車", "貨車", "商用車", "皮卡"]):
+        return "商用車／卡車"
+    if any(x in t for x in ["mpv", "minivan", "people mover", "minibus", "廂型車", "多功能休旅", "七人座"]):
+        return "MPV／廂型車"
+    if any(x in t for x in ["plug-in hybrid", "phev", "hybrid", "e:hev", "油電", "插電式", "油電混合"]):
+        return "油電／混合動力"
     if any(x in t for x in ["electric", " ev ", "battery", "電動", "純電"]):
         return "電動車"
     if any(x in t for x in ["facelift", "refresh", "改款", "小改款", "中期改款"]):
@@ -341,7 +347,7 @@ def main():
     items.sort(key=lambda x: x["date"], reverse=True)
     # Resolve every Google News redirect, not only image-less stories:
     # the article card must open the original publisher page rather than Google News.
-    google_items = [item for item in items if "news.google." in (urllib.parse.urlparse(item["link"]).hostname or "") and ("carnews" in (item.get("source", "") or "").lower() or not item.get("image"))]
+    google_items = [item for item in items if (urllib.parse.urlparse(item["link"]).hostname or "").lower() in ("news.google.com", "www.news.google.com")]
     with ThreadPoolExecutor(max_workers=3) as pool:
         resolved = list(pool.map(lambda row: resolve_google_news_url(row["link"]), google_items))
     for item, publisher_url in zip(google_items, resolved):
@@ -351,6 +357,15 @@ def main():
             item["source"] = "車訊網 CARNEWS" if host.endswith("carnews.com") else host
             if host.endswith("carnews.com"):
                 item["source_type"] = "台灣汽車媒體／一手車訊"
+
+    # Normalize CARNEWS attribution for both direct RSS links and resolved redirects.
+    for item in items:
+        host = (urllib.parse.urlparse(item.get("link", "")).hostname or "").lower()
+        if host.endswith("carnews.com"):
+            item["source"] = "車訊網 CARNEWS"
+            item["source_type"] = "台灣汽車媒體／一手車訊"
+            item["market"] = "台灣／海外車訊"
+            item["status"] = "媒體報導／待官方核實"
 
     # CARNEWS cleanup: keep actual automotive news/test-drive articles.
     # Evergreen model hubs and motorcycle-only stories are not new-car news.
@@ -375,7 +390,7 @@ def main():
     # Deduplicate again by the resolved publisher URL and normalized headline.
     deduped, seen_urls, seen_titles = [], set(), set()
     for item in items:
-        url_key = item.get("link", "").split("#", 1)[0].rstrip("/")
+        url_key = canonical_link_key(item.get("link", ""))
         headline_key = title_key(item.get("title_zh") or item.get("title", ""), item.get("source", ""))
         if (url_key and url_key in seen_urls) or (headline_key and headline_key in seen_titles):
             continue
