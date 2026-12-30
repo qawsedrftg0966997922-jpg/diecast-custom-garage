@@ -132,6 +132,14 @@ def category(text):
         return "性能／跑車"
     if any(x in t for x in ["suv", "crossover", "休旅"]):
         return "SUV／跨界"
+    if any(x in t for x in ["正式在台上市", "台灣上市", "臺灣上市", "國內上市", "正式登台", "台灣導入", "導入台灣"]):
+        return "台灣上市／導入"
+    if any(x in t for x in ["預售", "預購", "開放接單", "開放訂購", "啟動預售"]):
+        return "預售／接單"
+    if any(x in t for x in ["國內首演", "國內首度亮相", "台灣首演", "國內亮相"]):
+        return "台灣首演／亮相"
+    if any(x in t for x in ["新年式", "年式更新", "model year", "年式車型"]):
+        return "新年式／年式更新"
     if any(x in t for x in ["price", "pricing", "on sale", "order", "上市", "售價", "預售"]):
         return "上市／價格"
     return "新車發表"
