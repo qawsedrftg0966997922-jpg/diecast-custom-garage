@@ -144,6 +144,25 @@ def category(text):
         return "上市／價格"
     return "新車發表"
 
+def event_type(text):
+    t = (text or "").lower()
+    if any(x in t for x in ["台灣上市", "臺灣上市", "正式在台上市", "在台上市", "國內上市", "台灣開賣", "台灣導入", "導入台灣"]):
+        return "台灣上市／導入"
+    if any(x in t for x in ["預售", "預購", "開放接單", "開放訂購", "啟動預售"]):
+        return "預售／接單"
+    if any(x in t for x in ["國內首演", "國內首度亮相", "台灣首演", "國內亮相"]):
+        return "台灣首演／亮相"
+    if any(x in t for x in ["新年式", "年式更新", "model year", "年式車型"]):
+        return "新年式／年式更新"
+    if any(x in t for x in ["world premiere", "global debut", "全球首發", "全球發表", "全球亮相"]):
+        return "全球發表／首演"
+    if any(x in t for x in ["price announced", "pricing announced", "售價公布", "正式售價", "售價出爐"]):
+        return "售價公布"
+    if any(x in t for x in ["recall", "召回", "召修"]):
+        return "召回／安全公告"
+    return "新車動態"
+
+
 def brand(text):
     low = text.lower()
     if re.search(r"\bvw\b", low):
@@ -423,6 +442,7 @@ def main():
                 "date": date,
                 "brand": brand(full),
                 "type": category(full),
+                "event_type": event_type(full),
                 "status": status,
                 "image": image_url,
                 "image_source": "新聞來源 RSS" if image_url else ""
