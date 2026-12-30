@@ -337,7 +337,7 @@ def main():
     items.sort(key=lambda x: x["date"], reverse=True)
     # Resolve every Google News redirect, not only image-less stories:
     # the article card must open the original publisher page rather than Google News.
-    google_items = [item for item in items if "news.google." in (urllib.parse.urlparse(item["link"]).hostname or "")]
+    google_items = [item for item in items if "news.google." in (urllib.parse.urlparse(item["link"]).hostname or "") and ("carnews" in (item.get("source", "") or "").lower() or not item.get("image"))]
     with ThreadPoolExecutor(max_workers=3) as pool:
         resolved = list(pool.map(lambda row: resolve_google_news_url(row["link"]), google_items))
     for item, publisher_url in zip(google_items, resolved):
