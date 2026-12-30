@@ -47,6 +47,16 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .detail-item{background:#111;border:1px solid #303030;border-radius:8px;padding:11px;min-width:0}
 .detail-item small{display:block;color:var(--muted)}.detail-item strong{display:block;overflow-wrap:anywhere}
 .detail-payments{border-top:1px solid #333;margin-top:14px;padding-top:12px}
+.progress-wrap{margin:14px 0;padding:14px;background:#111;border:1px solid #303030;border-radius:9px}
+.progress-title{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.progress-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.progress-step{min-width:0;text-align:center;font-size:11px;color:#888}
+.progress-dot{height:7px;border-radius:99px;background:#393939;margin-bottom:7px}
+.progress-step.done .progress-dot{background:var(--gold)}
+.progress-step.current{color:var(--gold);font-weight:700}
+.due-alert{border:1px solid #6f603c;background:#211e17;color:#e7d2a4;border-radius:8px;padding:10px 12px;font-size:13px;margin:12px 0}
+.due-alert.overdue{border-color:#945e56;background:#251817;color:#efaaa0}
+.due-alert.ok{border-color:#3c654d;background:#142018;color:#a6d2b3}
 @media(max-width:480px){.modal-panel{padding:14px}.detail-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){main{width:min(100% - 20px,1120px);margin-top:14px}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.card{padding:14px}h1{font-size:21px}.brand{font-size:19px}}
 @media(max-width:430px){.grid{grid-template-columns:1fr}.actions>*{flex:1}.stat strong{font-size:18px}}
@@ -258,6 +268,28 @@ function showOrderDetails(o){
  const grid=document.createElement('div');grid.className='detail-grid';
  fields.forEach(([label,value])=>{const item=document.createElement('div');item.className='detail-item';const small=document.createElement('small');small.textContent=label;const strong=document.createElement('strong');strong.textContent=value;item.append(small,strong);grid.append(item)});
  content.append(grid);
+ const stages=['待確認','已報價','已收訂','施工中','待驗收','已完成'];
+ const progress=document.createElement('div');progress.className='progress-wrap';
+ const progressHead=document.createElement('div');progressHead.className='progress-title';
+ const progressLabel=document.createElement('strong');progressLabel.textContent='訂單進度';
+ const progressState=document.createElement('span');progressState.className='pill';progressState.textContent=o.status||'未設定';
+ progressHead.append(progressLabel,progressState);progress.append(progressHead);
+ if(o.status==='已取消'){
+  const cancelled=document.createElement('p');cancelled.className='muted';cancelled.textContent='此訂單已取消，原有收款與退款紀錄仍保留。';progress.append(cancelled);
+ }else{
+  const track=document.createElement('div');track.className='progress-track';
+  const current=Math.max(0,stages.indexOf(o.status));
+  stages.forEach((stage,index)=>{const step=document.createElement('div');step.className='progress-step'+(index<=current?' done':'')+(index===current?' current':'');const dot=document.createElement('div');dot.className='progress-dot';const name=document.createElement('span');name.textContent=stage;step.append(dot,name);track.append(step)});
+  progress.append(track);
+ }
+ content.append(progress);
+ if(o.due_date){
+  const due=new Date(o.due_date+'T00:00:00');const today=new Date();today.setHours(0,0,0,0);
+  const days=Math.round((due.getTime()-today.getTime())/86400000);
+  const alert=document.createElement('div');alert.className='due-alert'+(days<0&&o.status!=='已完成'&&o.status!=='已取消'?' overdue':(days>=0&&days<=3&&o.status!=='已完成'&&o.status!=='已取消'?'':' ok'));
+  alert.textContent=o.status==='已完成'?'交件狀態：已完成。':o.status==='已取消'?'交件提醒：訂單已取消。':days<0?'交件提醒：已逾期 '+Math.abs(days)+' 天，請確認進度。':days===0?'交件提醒：今天到期。':days<=3?'交件提醒：剩餘 '+days+' 天。':'交件日期：'+o.due_date+'（剩餘 '+days+' 天）';
+  content.append(alert);
+ }
  const section=document.createElement('div');section.className='detail-payments';
  const heading=document.createElement('h2');heading.textContent='此訂單金流明細';section.append(heading);
  if(!related.length){const empty=document.createElement('p');empty.className='muted';empty.textContent='目前沒有收款或退款紀錄。';section.append(empty)}
@@ -375,7 +407,7 @@ $('exportPaymentsCsv').onclick=()=>{
  const pTerm=($('paymentSearch').value||'').trim().toLocaleLowerCase(),pType=$('paymentFilter').value||'';
  const rows=[['日期','訂單編號','客戶','專案','類型','方式','金額','備註'],...payments.filter(p=>(!pType||p.payment_type===pType)&&(!pTerm||[p.order_no,p.customer,p.project,p.note,p.method].some(v=>String(v||'').toLocaleLowerCase().includes(pTerm)))).map(p=>[p.paid_at,p.order_no,p.customer,p.project,p.payment_type,p.method,(p.payment_type==='退款'?-1:1)*Number(p.amount||0),p.note||''])];
  const esc=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const blob=new Blob(['\\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\\r\\n')],{type:'text/csv;charset=utf-8'});
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.map(esc).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});charset=utf-8'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='DCG會員金流明細.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
 $('paymentSearch').addEventListener('input',render);
