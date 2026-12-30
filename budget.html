@@ -220,6 +220,23 @@ const workshopSupabase=createClient(
 const cloudSlots=['before','during','after'];
 const cloudSlotIndex={before:0,during:1,after:2};
 const cloudExt={ 'image/jpeg':'jpg','image/png':'png','image/webp':'webp' };
+async function prepareCloudImage(photo){
+ const originalType=photo.type||photo.blob.type||'';
+ if(cloudExt[originalType])return {blob:photo.blob,mime:originalType,size:Number(photo.size||photo.blob.size),name:photo.name||'work-photo.'+cloudExt[originalType]};
+ const objectUrl=URL.createObjectURL(photo.blob);
+ try{
+  const image=new Image();
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(new Error('此圖片格式無法由目前瀏覽器解碼，請先轉成 JPG 後再備份'));image.src=objectUrl});
+  const scale=Math.min(1,2560/Math.max(image.naturalWidth,image.naturalHeight));
+  const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+  const context=canvas.getContext('2d');if(!context)throw new Error('無法建立圖片轉檔畫布');
+  context.drawImage(image,0,0,canvas.width,canvas.height);
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.88));
+  if(!blob)throw new Error('圖片轉換失敗，請先轉成 JPG 後再備份');
+  const base=String(photo.name||'work-photo').replace(/\\.[^.]+$/,'');
+  return {blob,mime:'image/jpeg',size:blob.size,name:base+'.jpg'};
+ }finally{URL.revokeObjectURL(objectUrl)}
+}
 function setCloudBusy(busy,message){cloudUploadButton.disabled=busy;cloudRestoreButton.disabled=busy;cloudStatus.textContent=message}
 async function requireWorkshopSession(){
  const {data,error}=await workshopSupabase.auth.getSession();
@@ -238,17 +255,18 @@ async function uploadWorkshopPhotos(){
    for(const slot of cloudSlots){
     const index=cloudSlotIndex[slot],photoId=work.photoIds[index];if(!photoId)continue;
     const photo=await getWorkPhoto(photoId);if(!photo||!photo.blob){failed.push((work.name||'未命名作品')+'：找不到本機照片');continue}
-    const mime=photo.type||photo.blob.type||'';
-    if(!cloudExt[mime]){skipped++;failed.push((work.name||'作品')+'：'+(photo.name||'照片')+' 格式不支援，請使用 JPG／PNG／WebP');continue}
-    if(photo.size>15728640){skipped++;failed.push((work.name||'作品')+'：照片超過 15MB');continue}
+    let prepared;
+    try{prepared=await prepareCloudImage(photo)}catch(convertError){skipped++;failed.push((work.name||'作品')+'：'+convertError.message);continue}
+    const mime=prepared.mime;
+    if(prepared.size>15728640){skipped++;failed.push((work.name||'作品')+'：轉檔後照片超過 15MB');continue}
     const path=session.user.id+'/'+work.cloudKey+'/'+slot+'.'+cloudExt[mime];
     setCloudBusy(true,'正在備份 '+(work.name||'未命名作品')+'（'+slot+'）……');
-    const {error:uploadError}=await workshopSupabase.storage.from('dcg-workshop-photos').upload(path,photo.blob,{contentType:mime,upsert:true});
+    const {error:uploadError}=await workshopSupabase.storage.from('dcg-workshop-photos').upload(path,prepared.blob,{contentType:mime,upsert:true});
     if(uploadError){failed.push((work.name||'作品')+'：'+uploadError.message);continue}
     const {error:rowError}=await workshopSupabase.from('dcg_workshop_photos').upsert({
       user_id:session.user.id,work_key:work.cloudKey,work_name:String(work.name||'').slice(0,160),
-      photo_slot:slot,file_name:String(photo.name||('work-'+slot+'.'+cloudExt[mime])).slice(0,255),
-      mime_type:mime,file_size:Number(photo.size||photo.blob.size),storage_path:path,updated_at:new Date().toISOString()
+      photo_slot:slot,file_name:String(prepared.name||('work-'+slot+'.'+cloudExt[mime])).slice(0,255),
+      mime_type:mime,file_size:prepared.size,storage_path:path,updated_at:new Date().toISOString()
     },{onConflict:'user_id,work_key,photo_slot'});
     if(rowError){failed.push((work.name||'作品')+'：雲端索引寫入失敗（'+rowError.message+'）');continue}
     uploaded++;
