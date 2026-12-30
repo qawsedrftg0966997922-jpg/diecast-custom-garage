@@ -111,7 +111,20 @@ $('taskForm').addEventListener('submit',async event=>{
   $('taskStatus').textContent='協作完成';$('notice').textContent='任務完成！已保存兩份初稿、兩份交叉審查與最終整合成果。';
   $('taskForm').reset();await loadHistory();await loadTask(data.task_id);
  }catch(error){
-  $('taskStatus').textContent='執行失敗';$('notice').textContent='錯誤：'+(error?.message||String(error))+'\n請確認 API 金鑰與 Edge Function 設定。';
+  let detail=error?.message||String(error),requestId='',stage='';
+  const context=error?.context;
+  if(context&&typeof context.clone==='function'){
+   try{
+    const payload=await context.clone().json();
+    detail=payload?.error||payload?.message||detail;
+    requestId=payload?.request_id||'';
+    stage=payload?.stage||'';
+   }catch{
+    try{detail=(await context.clone().text())||detail;}catch{}
+   }
+  }
+  $('taskStatus').textContent='執行失敗';
+  $('notice').textContent='錯誤：'+detail+(stage?'\\n故障階段：'+stage:'')+(requestId?'\\n診斷編號：'+requestId:'');
   await loadHistory();
  }finally{$('runButton').disabled=false;$('refreshButton').disabled=false;}
 });
