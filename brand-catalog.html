@@ -29,7 +29,7 @@ async function loadMyCollection(){
   if(error){myCollectionError=error.message;myCollectionLoaded=true;return;}
   rows=rows.concat(data||[]);if(!data||data.length<500)break;from+=500;
  }
- myCollectionRows=rows;myCollectionIndex=new Set(rows.map(c=>{const b=(c.brand||'').trim().toLowerCase();const n=(c.model_number||'').trim().toLowerCase();const name=(c.name||'').trim().toLowerCase();return b+'|'+(n?'#'+n:'name:'+name);}));myCollectionLoaded=true;
+ myCollectionRows=rows;myCollectionIndex=new Set(rows.flatMap(c=>{const b=(c.brand||'').trim().toLowerCase();const n=(c.model_number||'').trim().toLowerCase();const name=(c.name||'').trim().toLowerCase();const keys=[];if(n)keys.push(b+'|#'+n);if(name)keys.push(b+'|name:'+name);return keys;}));myCollectionLoaded=true;
 }
 function collectionMatch(x){
  if(!user||!myCollectionLoaded||myCollectionError)return false;
