@@ -411,6 +411,17 @@ def main():
             if host.endswith("carnews.com"):
                 item["source_type"] = "台灣汽車媒體／一手車訊"
 
+    # Never publish an unresolved Google News wrapper as if it were a publisher article.
+    # These opaque URLs can hide evergreen spec hubs or unrelated landing pages.
+    unresolved_google = [
+        item for item in items
+        if (urllib.parse.urlparse(item.get("link", "")).hostname or "").lower()
+        in ("news.google.com", "www.news.google.com")
+    ]
+    if unresolved_google:
+        print(f"Removed {len(unresolved_google)} unresolved Google News redirects.")
+    items = [item for item in items if item not in unresolved_google]
+
     # Normalize CARNEWS attribution for both direct RSS links and resolved redirects.
     for item in items:
         host = (urllib.parse.urlparse(item.get("link", "")).hostname or "").lower()
