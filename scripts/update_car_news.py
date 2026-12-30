@@ -97,7 +97,7 @@ def category(text):
 
 def brand(text):
     low = text.lower()
-    if re.search(r"\\bvw\\b", low):
+    if re.search(r"\bvw\b", low):
         return "Volkswagen"
     names = [
         "Mercedes-Maybach","Mercedes-Benz","Rolls-Royce","Aston Martin","Land Rover",
