@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>會員登入｜Diecast Custom Garage</title>
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1c1c1c;--gold:#c5a45e;--gold2:#e0c27b;--text:#f5f1e8;--muted:#aaa49a;--line:#49433a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 0%,#49391d55,transparent 48%),var(--bg);color:var(--text);font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+.card{width:min(100%,410px);padding:29px 25px;background:var(--panel);border:1px solid #8e713e;border-radius:14px;text-align:center;box-shadow:0 14px 45px #0008}.brand{color:var(--gold2);font-weight:800;letter-spacing:1px;font-size:19px}h1{font-size:21px;margin:13px 0 7px}.sub{font-size:13px;color:var(--muted);margin:0 0 22px}
+label{display:block;text-align:left;font-size:12px;color:#c9c2b5;margin:10px 0 5px}input,button{width:100%;padding:13px;margin:5px 0;border-radius:7px;font-size:14px}input{background:#292929;color:white;border:1px solid #555}input:focus{outline:2px solid var(--gold)}button{border:0;background:var(--gold);color:#111;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.social{background:#fff;color:#222}.facebook{background:#1877f2;color:#fff}.outline{background:transparent;color:var(--gold2);border:1px solid #62543a}.helper{font-size:12px;color:var(--muted);line-height:1.6;text-align:left}#message{min-height:42px;color:#e5c879;font-size:13px;line-height:1.6;overflow-wrap:anywhere}.divider{border:0;border-top:1px solid #38332b;margin:15px 0}.back{display:inline-block;margin:10px 8px 0;color:var(--gold2);font-size:13px;text-decoration:none}
+</style></head><body><main class="card">
+<div class="brand">DIECAST CUSTOM GARAGE</div><h1>會員登入</h1><p class="sub">登入後即可使用 DCG 會員功能與雲端收藏。</p>
+<form id="loginForm" novalidate><label for="email">電子郵件</label><input id="email" type="email" autocomplete="email" placeholder="請輸入電子郵件" maxlength="254" required><label for="password">密碼</label><input id="password" type="password" autocomplete="current-password" placeholder="請輸入密碼" required><button id="loginButton" type="submit">登入 DCG 會員</button></form>
+<hr class="divider"><button id="googleButton" class="social" type="button">使用 Google 帳號登入</button><button id="facebookButton" class="facebook" type="button">使用 Facebook 登入</button><button id="resetButton" class="outline" type="button">忘記密碼</button>
+<p id="message" role="status" aria-live="polite">請使用註冊時的登入方式。</p>
+<a class="back" id="registerLink" href="register.html">還沒有帳號？立即註冊</a><a class="back" href="login.html">返回選擇頁</a>
+</main>
+<script type="module">
+import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const supabase=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj');
+const SITE='https://qawsedrftg0966997922-jpg.github.io/diecast-custom-garage/';
+const q=new URLSearchParams(location.search), next=q.get('next');
+const allowed=['admin.html','ai-center.html','orders.html','member.html','collection.html','community.html','workshop.html'];
+const target=allowed.includes(next)?next:'member.html', redirect=SITE+target;
+const $=id=>document.getElementById(id), msg=$('message');
+const buttons=[...document.querySelectorAll('button')];
+function busy(v,t){buttons.forEach(b=>b.disabled=v);if(t)msg.textContent=t}
+function errText(e){const s=(e?.message||'').toLowerCase();if(s.includes('invalid login'))return'電子郵件或密碼不正確。';if(s.includes('email not confirmed'))return'請先到信箱完成電子郵件驗證。';if(s.includes('rate limit'))return'操作太頻繁，請稍後再試。';return'目前無法完成操作，請稍後再試。'}
+$('registerLink').href='register.html'+(next?'?next='+encodeURIComponent(next):'');
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;if(!email||!password){msg.textContent='請輸入電子郵件及密碼。';return}busy(true,'正在登入……');try{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;location.replace(redirect)}catch(e){msg.textContent=errText(e);busy(false)}});
+async function oauth(provider,label){busy(true,'正在連接'+label+'……');try{const {error}=await supabase.auth.signInWithOAuth({provider,options:{redirectTo:redirect}});if(error)throw error}catch(e){msg.textContent=errText(e);busy(false)}}
+$('googleButton').addEventListener('click',()=>oauth('google','Google'));
+$('facebookButton').addEventListener('click',()=>oauth('facebook','Facebook'));
+$('resetButton').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){msg.textContent='請先輸入電子郵件，再按忘記密碼。';return}busy(true,'正在寄送密碼重設信……');try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:SITE+'update-password.html'});if(error)throw error;msg.textContent='如果此信箱已註冊，系統會寄出密碼重設信。'}catch(e){msg.textContent=errText(e)}busy(false)});
+try{const {data}=await supabase.auth.getSession();if(data.session)location.replace(redirect)}catch(e){}
+</script></body></html>
