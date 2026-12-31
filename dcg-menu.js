@@ -360,18 +360,24 @@
     document.head.appendChild(style);
     async function mount(){
       try{
-        const [evRes,stRes]=await Promise.all([
+        const [evRes,stRes,jsonRes]=await Promise.all([
           fetch(API+'/dcg_holiday_calendar?select=*&is_published=eq.true&order=priority.desc,start_date.asc',{headers}),
-          fetch(API+'/dcg_holiday_settings?select=*&id=eq.true',{headers})
+          fetch(API+'/dcg_holiday_settings?select=*&id=eq.true',{headers}),
+          fetch('./data/holiday-calendar.json',{cache:'no-store'})
         ]);
-        if(!evRes.ok)return;
-        const events=await evRes.json(),settings=stRes.ok?(await stRes.json())[0]:null;
+        const dbEvents=evRes.ok?await evRes.json():[];
+        const settings=stRes.ok?(await stRes.json())[0]:null;
+        let staticEvents=[];
+        if(jsonRes.ok){const calendar=await jsonRes.json();staticEvents=Array.isArray(calendar.events)?calendar.events:[]}
+        const events=[...dbEvents];
+        for(const item of staticEvents){if(!events.some(x=>x.holiday_key===item.holiday_key&&Number(x.year)===Number(item.year)))events.push(item)}
+        if(!events.length)return;
         const today=dateNow();
         let admin=false;
         try{const session=JSON.parse(localStorage.getItem('sb-fevdtmokwtvgqhwrnotu-auth-token')||'null');admin=session?.user?.app_metadata?.role==='admin'}catch(e){}
         if(settings?.manual_mode==='off'||settings?.auto_mode===false&&settings?.manual_mode==='auto')return;
         let event=null,preview=false;
-        if(admin&&settings?.preview_holiday_id){event=events.find(x=>x.id===settings.preview_holiday_id);preview=!!event}
+        if(admin&&settings?.preview_holiday_id){event=dbEvents.find(x=>x.id===settings.preview_holiday_id);preview=!!event}
         if(!event&&settings?.manual_mode==='on')event=events.find(x=>x.start_date<=today&&x.end_date>=today)||events.filter(x=>x.start_date>=today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0]||events[0];
         const active=events.find(x=>x.start_date<=today&&x.end_date>=today);
         if(!event&&settings?.auto_mode!==false)event=active||events.filter(x=>x.start_date>today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0];
