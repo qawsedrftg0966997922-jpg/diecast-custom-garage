@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 18:44（台灣時間）",
+  "updated": "2026-12-31 22:47（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -68,23 +68,6 @@
       "image": "",
       "image_source": "",
       "source_type": "台灣汽車媒體／一手車訊",
-      "market": "全球／市場未明"
-    },
-    {
-      "title": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro - CARLINK鏈車網",
-      "title_zh": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro - CARLINK鏈車網",
-      "summary": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro CARLINK鏈車網",
-      "summary_zh": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro CARLINK鏈車網",
-      "link": "https://www.lian-car.com/article/23164-audi-a4-allroad-quattro-launch",
-      "source": "www.lian-car.com",
-      "date": "2026-12-31 01:58",
-      "brand": "Audi",
-      "type": "新車發表",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://imgs.lian-car.com/images/uploaded/IMG20170423151219I11264U9.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
       "market": "全球／市場未明"
     },
     {
@@ -340,6 +323,23 @@
       "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_mazda_cx5_trekking_00.jpg",
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
+      "market": "全球／市場未明"
+    },
+    {
+      "title": "[U-EV]純電最高續航912公里、2027年第一季上市，大改款BMW 3 Series與純電i3同步預售 - U-CAR新聞",
+      "title_zh": "[U-EV]純電最高續航912公里、2027年第一季上市，大改款BMW 3 Series與純電i3同步預售 - U-CAR新聞",
+      "summary": "[U-EV]純電最高續航912公里、2027年第一季上市，大改款BMW 3 Series與純電i3同步預售 U-CAR新聞",
+      "summary_zh": "[U-EV]純電最高續航912公里、2027年第一季上市，大改款BMW 3 Series與純電i3同步預售 U-CAR新聞",
+      "link": "https://news.u-car.com.tw/article/90618",
+      "source": "news.u-car.com.tw",
+      "date": "2026-12-28 15:24",
+      "brand": "BMW",
+      "type": "電動車",
+      "event_type": "預售／接單",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90618.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
       "market": "全球／市場未明"
     },
     {
@@ -902,40 +902,6 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
-    },
-    {
-      "title": "日本新車180萬日圓（約新台幣37.9萬元）起的Honda全新「小型掀背車」大受矚目！採用「RS風運動化前臉」＆3輻式方向盤黑色內裝也很迷人的「Fit Z」是什麼樣的車款？｜CARNEWS - 車訊網",
-      "title_zh": "日本新車180萬日圓（約新台幣37.9萬元）起的Honda全新「小型掀背車」大受矚目！採用「RS風運動化前臉」＆3輻式方向盤黑色內裝也很迷人的「Fit Z」是什麼樣的車款？｜CARNEWS - 車訊網",
-      "summary": "日本新車180萬日圓（約新台幣37.9萬元）起的Honda全新「小型掀背車」大受矚目！採用「RS風運動化前臉」＆3輻式方向盤黑色內裝也很迷人的「Fit Z」是什麼樣的車款？｜CARNEWS 車訊網",
-      "summary_zh": "日本新車180萬日圓（約新台幣37.9萬元）起的Honda全新「小型掀背車」大受矚目！採用「RS風運動化前臉」＆3輻式方向盤黑色內裝也很迷人的「Fit Z」是什麼樣的車款？｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/955470",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-24 21:22",
-      "brand": "Honda",
-      "type": "新車發表",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261026_honda_fit_000.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "海外市場"
-    },
-    {
-      "title": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 - U-CAR試車",
-      "title_zh": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 - U-CAR試車",
-      "summary": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 U-CAR試車",
-      "summary_zh": "新世代增程動力架構，平均油耗23.08 km/L─Nissan Qashqai e-Power試駕 U-CAR試車",
-      "link": "https://roadtest.u-car.com.tw/roadtest/article/90584",
-      "source": "roadtest.u-car.com.tw",
-      "date": "2026-12-24 18:54",
-      "brand": "Nissan",
-      "type": "新車發表",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/cartitleimage_90584.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "全球／市場未明"
     }
   ]
 }
