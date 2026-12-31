@@ -305,13 +305,19 @@
   panel.appendChild(foot);
   const button = document.getElementById('dcgMenuToggle') || document.createElement('button');
   button.id = 'dcgMenuToggle';
-  button.style.cssText = 'display:grid!important;position:fixed!important;z-index:10002!important;left:12px!important;top:10px!important;width:44px!important;height:42px!important;place-content:center!important;gap:5px!important;padding:9px!important;background:#171511!important;color:#e0c27b!important;border:1px solid #8d713d!important;cursor:pointer!important;';
+  const isHomePage = document.body.classList.contains('dcg-homepage');
+  button.style.cssText = 'display:grid!important;position:'+(isHomePage?'absolute':'fixed')+'!important;z-index:10002!important;left:12px!important;top:10px!important;width:44px!important;height:42px!important;place-content:center!important;gap:5px!important;padding:9px!important;background:#171511!important;color:#e0c27b!important;border:1px solid #8d713d!important;cursor:pointer!important;';
   button.type = 'button';
   button.setAttribute('aria-label', '開啟網站目錄');
   button.setAttribute('aria-controls', 'dcgMenuPanel');
   button.setAttribute('aria-expanded', 'false');
   button.innerHTML = '<span></span><span></span><span></span>';
-  document.body.append(shade, panel, button);
+  document.body.append(shade, panel);
+  if (isHomePage) {
+    const homeNav = document.querySelector('header .nav');
+    if (homeNav) { homeNav.style.position = 'relative'; homeNav.prepend(button); }
+    else document.body.append(button);
+  } else document.body.append(button);
   let previousFocus = null;
   function setOpen(open) {
     button.setAttribute('aria-expanded', String(open));
