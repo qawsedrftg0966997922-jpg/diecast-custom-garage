@@ -26,4 +26,4 @@ async function oauth(provider,label){busy(true,'正在前往'+label+'帳號驗�
 $('googleButton').addEventListener('click',()=>oauth('google','Google'));
 $('facebookButton').addEventListener('click',()=>oauth('facebook','Facebook'));
 $('signupForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('email').value.trim(),password=$('password').value;const strong=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{12,}$/;if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.textContent='請輸入有效的電子郵件地址。';return}if(!strong.test(password)){msg.textContent='密碼至少 12 個字元，並包含大寫、小寫、數字及特殊符號。';return}busy(true,'正在建立 DCG 會員帳號……');try{const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:redirect}});if(error)throw error;if(data.session)location.replace(redirect);else{msg.textContent='註冊申請已送出！請到電子郵件收取驗證信，完成驗證後再登入。';busy(false)}}catch(e){msg.textContent=errText(e);busy(false)}});
-</script></body></html>
+</script><script src="./dcg-menu.js" defer></script></body></html>
