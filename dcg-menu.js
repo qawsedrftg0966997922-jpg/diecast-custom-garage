@@ -8,7 +8,7 @@
     { title: '四、進階收藏功能', links: [['價格紀錄、新品追蹤、AI 工具', 'features.html'], ['收藏完成度與排行榜', 'features.html#rank'], ['收藏匯出、備份與還原', 'collection.html#exportJson']] },
     { title: '五、車友交流功能', links: [['車友交流中心（動態／私訊／通知）', 'community.html'], ['改裝作品工坊（前後對比／排行榜）', 'workshop.html'], ['DCG 多元投票中心', 'voting.html'], ['公開收藏與分享連結', 'collection.html#shareArea'], ['車友個人收藏展示頁', 'showcase.html'], ['交換／二手交易', 'features.html#market'], ['改裝作品投稿', 'workshop.html'], ['車友交流論壇', 'https://diecastcustomgarage.freeflarum.com/'], ['Facebook 社團介紹與加入', 'facebook-community.html'], ['直接加入 DCG Facebook 社團', 'https://www.facebook.com/groups/1135650059267633?locale=zh_TW']] },
     { title: '六、帳號與使用體驗', links: [['會員專區與展示資料設定', 'member.html'], ['會員訂單中心／蝦皮賣場管理', 'orders.html'], ['我的個人展示頁', 'showcase.html'], ['登入／註冊（含 Google 登入入口）', 'login.html'], ['隱私與公開設定', 'collection.html#isPublic']] },
-    { title: '網站管理', links: [['雙 AI 協作中心（ChatGPT × Gemini）', 'ai-center.html'], ['管理員後台', 'admin.html']] },
+    { title: '網站管理', links: [['雙 AI 協作中心（ChatGPT × Gemini）', 'ai-center.html'], ['年度節慶管理', 'holiday-admin.html'], ['管理員後台', 'admin.html']] },
     { title: 'DCG 內容專區', links: [['改裝教學', 'guides.html'], ['改裝工具清單', 'toolkit.html'], ['改裝預算計算器', 'budget.html'], ['1:64 模型車情報', 'news.html'], ['全球新車速報', 'car-news.html'], ['台灣現行車型資料庫', 'car-spec.html']] }
   ];
   const style = document.createElement('style');
@@ -340,50 +340,49 @@
     }
   });
 
-  // DCG 年度節慶模式：依台灣官方行事曆日期自動顯示；節日期間套用主題，結束後自動還原。
+
+  // DCG 年度節慶模式
   (function initDcgHolidayMode(){
-    const API='https://fevdtmokwtvgqhwrnotu.supabase.co/rest/v1/dcg_holiday_calendar';
-    const PUBLIC_KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
-    const fallback=[{holiday_key:'lunar-new-year',year:2027,title:'農曆春節',start_date:'2027-02-04',end_date:'2027-02-10',theme_key:'lunar-new-year',subtitle:'新春限定｜模型車友一起迎新年',description:'DCG 春節限定主題、年節任務與車友活動即將登場。',source_url:'https://www.dgpa.gov.tw/information?pid=12983&uid=82',priority:100}];
-    const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
-    const daysBetween=(a,b)=>Math.max(0,Math.ceil((new Date(a+'T00:00:00+08:00')-new Date(b+'T00:00:00+08:00'))/86400000));
+    const API='https://fevdtmokwtvgqhwrnotu.supabase.co/rest/v1';
+    const KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
+    const headers={apikey:KEY,Authorization:'Bearer '+KEY};
+    const dateNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
     const style=document.createElement('style');
     style.textContent=`
-      #dcgHolidayRibbon{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(100deg,#211a12,#332619,#211a12);border-top:1px solid #8d713d;border-bottom:1px solid #8d713d;color:#f5e7c6;text-align:center;font-size:13px;line-height:1.5}
+      #dcgHolidayRibbon{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(100deg,#211a12,#332619,#211a12);border-block:1px solid #8d713d;color:#f5e7c6;text-align:center;font-size:13px;line-height:1.5}
       #dcgHolidayRibbon strong{color:#f1d18a}#dcgHolidayRibbon a{color:#f1d18a;text-decoration:underline;text-underline-offset:3px}
-      body.dcg-holiday-lunar{--dcg-holiday-red:#8f1d20}
-      body.dcg-holiday-lunar header{border-bottom-color:#b58a45}
+      body.dcg-holiday-lunar #dcgHolidayRibbon{background:linear-gradient(100deg,#681719,#9a2724,#681719);border-color:#d6b36b}
       body.dcg-holiday-lunar .hero{background-image:radial-gradient(ellipse at 50% 0%,rgba(150,35,34,.32),transparent 65%)}
       body.dcg-holiday-lunar main h1,body.dcg-holiday-lunar main h2{text-shadow:0 2px 16px rgba(174,43,35,.22)}
-      body.dcg-holiday-lunar #dcgHolidayRibbon{background:linear-gradient(100deg,#681719,#9a2724,#681719);border-color:#d6b36b}
-      @media(prefers-reduced-motion:no-preference){#dcgHolidayRibbon{animation:dcgHolidayAppear .5s ease both}@keyframes dcgHolidayAppear{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}}
+      body.dcg-holiday-national #dcgHolidayRibbon{background:linear-gradient(100deg,#152b47,#284a70,#152b47);border-color:#d6b36b}
+      @media(prefers-reduced-motion:no-preference){#dcgHolidayRibbon{animation:dcgHolidayAppear .45s ease both}@keyframes dcgHolidayAppear{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}}
     `;
     document.head.appendChild(style);
-    const mount=async()=>{
-      let rows=fallback;
+    async function mount(){
       try{
-        const response=await fetch(API+'?select=holiday_key,year,title,start_date,end_date,theme_key,subtitle,description,source_url,priority&is_published=eq.true&order=priority.desc,start_date.asc',{headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+PUBLIC_KEY}});
-        if(response.ok){const data=await response.json();if(Array.isArray(data)&&data.length)rows=data}
-      }catch(e){}
-      const today=localDate();
-      const active=rows.find(x=>x.start_date<=today&&x.end_date>=today);
-      const next=rows.filter(x=>x.start_date>today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0];
-      const event=active||next;
-      if(!event)return;
-      const ribbon=document.createElement('div');ribbon.id='dcgHolidayRibbon';
-      if(active){
-        document.body.classList.add('dcg-holiday-'+(active.theme_key||'festival'));
-        ribbon.innerHTML='<strong>🎊 '+active.title+'限定模式啟用中</strong><span>'+(active.subtitle||'DCG 節慶活動進行中')+'</span><a href="./holiday-center.html">進入活動中心</a>';
-      }else{
-        const days=daysBetween(event.start_date,today);
-        const start=new Date(event.start_date+'T00:00:00+08:00');
-        const dateLabel=(start.getMonth()+1)+'月'+start.getDate()+'日';
-        ribbon.innerHTML='<strong>🧧 DCG '+event.title+'活動準備中</strong><span>距離 '+dateLabel+' 開始還有 '+days+' 天</span><a href="./holiday-center.html">查看活動預告</a>';
-      }
-      const header=document.querySelector('header');
-      if(header&&header.parentNode)header.insertAdjacentElement('afterend',ribbon);
-      else document.body.insertBefore(ribbon,document.body.firstChild);
-    };
+        const [evRes,stRes]=await Promise.all([
+          fetch(API+'/dcg_holiday_calendar?select=*&is_published=eq.true&order=priority.desc,start_date.asc',{headers}),
+          fetch(API+'/dcg_holiday_settings?select=*&id=eq.true',{headers})
+        ]);
+        if(!evRes.ok)return;
+        const events=await evRes.json(),settings=stRes.ok?(await stRes.json())[0]:null;
+        const today=dateNow();
+        let admin=false;
+        try{const session=JSON.parse(localStorage.getItem('sb-fevdtmokwtvgqhwrnotu-auth-token')||'null');admin=session?.user?.app_metadata?.role==='admin'}catch(e){}
+        if(settings?.manual_mode==='off'||settings?.auto_mode===false&&settings?.manual_mode==='auto')return;
+        let event=null,preview=false;
+        if(admin&&settings?.preview_holiday_id){event=events.find(x=>x.id===settings.preview_holiday_id);preview=!!event}
+        if(!event&&settings?.manual_mode==='on')event=events.find(x=>x.start_date<=today&&x.end_date>=today)||events.filter(x=>x.start_date>=today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0]||events[0];
+        const active=events.find(x=>x.start_date<=today&&x.end_date>=today);
+        if(!event&&settings?.auto_mode!==false)event=active||events.filter(x=>x.start_date>today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0];
+        if(!event)return;
+        const isActive=preview||settings?.manual_mode==='on'||(active&&active.id===event.id);
+        const ribbon=document.createElement('div');ribbon.id='dcgHolidayRibbon';
+        if(isActive){document.body.classList.add('dcg-holiday-'+(event.theme_key||'festival'));ribbon.innerHTML='<strong>🎊 '+event.title+(preview?'｜管理員預覽':'限定模式啟用中')+'</strong><span>'+(event.subtitle||'DCG 節慶活動進行中')+'</span><a href="./holiday-center.html">進入活動中心</a>'}
+        else{const days=Math.max(0,Math.ceil((new Date(event.start_date+'T00:00:00+08:00')-new Date(today+'T00:00:00+08:00'))/86400000));const dt=new Date(event.start_date+'T00:00:00+08:00');ribbon.innerHTML='<strong>🧧 DCG '+event.title+'活動準備中</strong><span>距離 '+(dt.getMonth()+1)+'月'+dt.getDate()+'日開始還有 '+days+' 天</span><a href="./holiday-center.html">查看活動預告</a>'}
+        const header=document.querySelector('header');if(header?.parentNode)header.insertAdjacentElement('afterend',ribbon);else document.body.insertBefore(ribbon,document.body.firstChild);
+      }catch(e){console.warn('DCG holiday mode unavailable',e)}
+    }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
   })();
 })();
