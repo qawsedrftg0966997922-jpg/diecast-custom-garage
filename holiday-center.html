@@ -15,7 +15,7 @@ const s=createClient('https://fevdtmokwtvgqhwrnotu.supabase.co','sb_publishable_
 const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let event=null,user=null,tasks=[];
 async function init(){
- const[{data:{user:u}},{data:events,error}]=await Promise.all([s.auth.getUser(),s.from('dcg_holiday_calendar').select('*').eq('is_published',true).order('start_date')]);user=u;
+ const[{data:{user:u}},{data:dbEvents,error},staticRes]=await Promise.all([s.auth.getUser(),s.from('dcg_holiday_calendar').select('*').eq('is_published',true).order('start_date'),fetch('./data/holiday-calendar.json',{cache:'no-store'})]);user=u;const events=[...(dbEvents||[])];if(staticRes.ok){const calendar=await staticRes.json();for(const item of (calendar.events||[])){if(!events.some(x=>x.holiday_key===item.holiday_key&&Number(x.year)===Number(item.year)))events.push(item)}}
  if(error){$('eventTitle').textContent='目前無法載入節慶資料';return}
  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'});
  event=events.find(x=>x.start_date<=today&&x.end_date>=today)||events.find(x=>x.start_date>today)||events[0];
@@ -28,6 +28,7 @@ async function init(){
  await loadTasks();
 }
 async function loadTasks(){
+ if(!event.id){$('tasks').textContent='政府年度行事曆已自動更新；此節日的會員任務及投票活動將由管理員同步建立。';$('myPoints').textContent='— 分';$('memberStatus').textContent='此節日活動內容準備中。';return}
  const{data,error}=await s.from('dcg_holiday_tasks').select('*').eq('holiday_id',event.id).eq('is_published',true).order('created_at');
  if(error){$('tasks').textContent='任務載入失敗：'+error.message;return}tasks=data||[];
  let done=[];
@@ -37,6 +38,7 @@ async function loadTasks(){
  await loadVote();
 }
 async function loadVote(){
+ if(!event.id){$('voteBox').textContent='此年度活動的投票將在管理員建立活動後開放。';$('voteResults').textContent='';$('leaderboard').textContent='活動排行榜尚未開放。';return}
  const opts=['Tomica','Mini GT','INNO64','Tarmac Works','其他品牌'];
  if(!user){$('voteBox').innerHTML='請先登入會員，再參與春節限定票選。';}
  else{
