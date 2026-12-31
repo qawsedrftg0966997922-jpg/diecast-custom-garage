@@ -38,12 +38,16 @@ async function loadTasks(){
 }
 async function loadVote(){
  const opts=['Tomica','Mini GT','INNO64','Tarmac Works','其他品牌'];
- if(!user){$('voteBox').innerHTML='請先登入會員，再參與春節限定票選。'}
- const{data:mine}=await s.from('dcg_holiday_votes').select('choice').eq('holiday_id',event.id).eq('user_id',user.id).maybeSingle();
- if(mine){$('voteBox').textContent='你已投票：'+mine.choice+'。每位會員限投一次。';}
- else if(user){$('voteBox').innerHTML=opts.map(x=>'<label style="display:flex;gap:9px;align-items:center"><input type="radio" name="holidayVote" value="'+x+'" style="width:auto">'+x+'</label>').join('')+'<button id="castVote">送出投票</button>';$('castVote').onclick=async()=>{const choice=document.querySelector('input[name="holidayVote"]:checked')?.value;if(!choice){alert('請先選擇一個品牌。');return}const{error}=await s.from('dcg_holiday_votes').insert({holiday_id:event.id,user_id:user.id,choice});if(error)alert('投票失敗：'+error.message);else{alert('投票成功！');await loadVote()}}}
- const{data:votes,error}=await s.from('dcg_holiday_votes').select('choice').eq('holiday_id',event.id);if(!error&&votes){const tally={};votes.forEach(v=>tally[v.choice]=(tally[v.choice]||0)+1);$('voteResults').textContent='目前票數：'+Object.entries(tally).map(([k,v])=>k+' '+v+' 票').join('｜')||'尚無投票紀錄'}
- const{data:leaders, error:leaderError}=await s.rpc('dcg_get_holiday_leaderboard',{p_holiday_id:event.id});$('leaderboard').innerHTML=leaderError?'排行榜暫時無法載入。':(leaders?.length?leaders.map((x,i)=>'<div class="task">'+(i+1)+'. <b>'+esc(x.display_name)+'</b>｜'+x.total_points+' 分｜'+esc((x.badges||[]).join('、'))+'</div>').join(''):'目前尚無核准積分，完成任務並通過審核後就會登上排行榜。');
+ if(!user){$('voteBox').innerHTML='請先登入會員，再參與春節限定票選。';}
+ else{
+  const{data:mine}=await s.from('dcg_holiday_votes').select('choice').eq('holiday_id',event.id).eq('user_id',user.id).maybeSingle();
+  if(mine){$('voteBox').textContent='你已投票：'+mine.choice+'。每位會員限投一次。';}
+  else{$('voteBox').innerHTML=opts.map(x=>'<label style="display:flex;gap:9px;align-items:center"><input type="radio" name="holidayVote" value="'+x+'" style="width:auto">'+x+'</label>').join('')+'<button id="castVote">送出投票</button>';$('castVote').onclick=async()=>{const choice=document.querySelector('input[name="holidayVote"]:checked')?.value;if(!choice){alert('請先選擇一個品牌。');return}const{error}=await s.from('dcg_holiday_votes').insert({holiday_id:event.id,user_id:user.id,choice});if(error)alert('投票失敗：'+error.message);else{alert('投票成功！');await loadVote()}}}
+ }
+ const{data:votes,error}=await s.rpc('dcg_get_holiday_vote_results',{p_holiday_id:event.id});
+ $('voteResults').textContent=error?'投票統計暫時無法載入。':(votes?.length?'目前票數：'+votes.map(v=>v.choice+' '+v.vote_count+' 票').join('｜'):'目前尚無投票紀錄');
+ const{data:leaders,error:leaderError}=await s.rpc('dcg_get_holiday_leaderboard',{p_holiday_id:event.id});
+ $('leaderboard').innerHTML=leaderError?'排行榜暫時無法載入。':(leaders?.length?leaders.map((x,i)=>'<div class="task">'+(i+1)+'. <b>'+esc(x.display_name)+'</b>｜'+x.total_points+' 分｜'+esc((x.badges||[]).join('、'))+'</div>').join(''):'目前尚無核准積分，完成任務並通過審核後就會登上排行榜。');
 }
 init();
 </script><script src="./dcg-menu.js" defer></script></body></html>
