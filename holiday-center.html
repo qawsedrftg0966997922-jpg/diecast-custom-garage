@@ -18,7 +18,7 @@ async function init(){
  const[{data:{user:u}},{data:dbEvents,error},staticRes]=await Promise.all([s.auth.getUser(),s.from('dcg_holiday_calendar').select('*').eq('is_published',true).order('start_date'),fetch('./data/holiday-calendar.json',{cache:'no-store'})]);user=u;const events=[...(dbEvents||[])];if(staticRes.ok){const calendar=await staticRes.json();for(const item of (calendar.events||[])){if(!events.some(x=>x.holiday_key===item.holiday_key&&Number(x.year)===Number(item.year)))events.push(item)}}
  if(error){$('eventTitle').textContent='目前無法載入節慶資料';return}
  const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'});
- event=events.find(x=>x.start_date<=today&&x.end_date>=today)||events.find(x=>x.start_date>today)||events[0];
+ const active=events.find(x=>x.start_date<=today&&x.end_date>=today);const lunarPreview=active?.holiday_key==='new-year'?events.find(x=>x.holiday_key==='lunar-new-year'&&x.start_date>today):null;event=lunarPreview||active||events.find(x=>x.start_date>today)||events[0];
  if(!event){$('eventTitle').textContent='目前沒有已公布的節慶活動';return}
  $('eventTitle').textContent=event.title+'｜'+(event.subtitle||'DCG 限定活動');
  $('eventDate').textContent=event.start_date+' ～ '+event.end_date;
