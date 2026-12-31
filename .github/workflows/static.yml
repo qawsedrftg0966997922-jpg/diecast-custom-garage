@@ -9,6 +9,7 @@ on:
     workflows:
       - Update Global New Car News
       - Update 1-64 Diecast News
+      - Sync Taiwan Holiday Calendar
     types: [completed]
     branches: [main]
 
