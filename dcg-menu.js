@@ -1,5 +1,5 @@
 (() => {
-  if (document.getElementById('dcgMenuToggle')) return;
+  if (document.getElementById('dcgMenuPanel')) return;
   const groups = [
     { title: '網站總覽', links: [['首頁', 'home.html'], ['年度節慶活動中心', 'holiday-center.html'], ['全站搜尋', 'search.html']] },
     { title: '一、基本收藏管理', links: [['收藏清單與新增編輯', 'collection.html#carForm'], ['待入手願望清單', 'collection.html#wishlistTitle'], ['搜尋、篩選與排序', 'collection.html#listTitle'], ['收藏統計與品牌統計', 'collection.html#brandStatsTitle']] },
@@ -303,7 +303,7 @@
   foot.className = 'dcg-menu-foot';
   foot.textContent = 'DCG｜持續擴充模型車收藏、改裝與交流功能';
   panel.appendChild(foot);
-  const button = document.createElement('button');
+  const button = document.getElementById('dcgMenuToggle') || document.createElement('button');
   button.id = 'dcgMenuToggle';
   button.style.cssText = 'display:grid!important;position:fixed!important;z-index:10002!important;left:12px!important;top:10px!important;width:44px!important;height:42px!important;place-content:center!important;gap:5px!important;padding:9px!important;background:#171511!important;color:#e0c27b!important;border:1px solid #8d713d!important;cursor:pointer!important;';
   button.type = 'button';
