@@ -106,4 +106,4 @@ $('errorReportForm').addEventListener('submit',async e=>{
 });
 async function init(){const {data:{user:u},error}=await supabase.auth.getUser();if(error)throw error;user=u;$('postForm').classList.toggle('hidden',!user);$('loginHint').classList.toggle('hidden',!!user);$('eventForm').classList.toggle('hidden',!user);$('eventLogin').classList.toggle('hidden',!!user);$('myEmail').textContent=user?.email||'訪客';if(!user){$('messageList').innerHTML='<div class="empty">登入會員後查看私人訊息。</div>';$('notificationList').innerHTML='<div class="empty">登入會員後查看通知。</div>'}await loadProfiles();await Promise.all([loadFeed(),loadEvents(),loadAnnouncements()]);if(user)await Promise.all([loadStats(),loadMessages(),loadNotifications()]);const tab=location.hash.slice(1);if(['feed','members','messages','notifications','events'].includes(tab))showTab(tab)}
 try{await init()}catch(e){msg('globalMsg','載入時發生問題：'+e.message)}
-</script><script src="./dcg-menu.js" defer></script></body></html>
+</script><script src="./dcg-menu.js?v=20270101-2" defer></script></body></html>
