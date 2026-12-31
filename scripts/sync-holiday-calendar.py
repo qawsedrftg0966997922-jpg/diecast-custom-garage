@@ -85,6 +85,7 @@ def main():
             events = build(rows, year)
             if events:
                 fetched_any = True
+                by_key = {key: value for key, value in by_key.items() if int(value.get("year", 0)) != year}
                 for event in events:
                     by_key[event["holiday_key"]] = event
         except Exception as exc:
