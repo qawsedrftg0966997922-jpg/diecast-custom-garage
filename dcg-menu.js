@@ -305,6 +305,7 @@
   panel.appendChild(foot);
   const button = document.createElement('button');
   button.id = 'dcgMenuToggle';
+  button.style.cssText = 'display:grid!important;position:fixed!important;z-index:10002!important;left:12px!important;top:10px!important;width:44px!important;height:42px!important;place-content:center!important;gap:5px!important;padding:9px!important;background:#171511!important;color:#e0c27b!important;border:1px solid #8d713d!important;cursor:pointer!important;';
   button.type = 'button';
   button.setAttribute('aria-label', '開啟網站目錄');
   button.setAttribute('aria-controls', 'dcgMenuPanel');
