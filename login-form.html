@@ -30,4 +30,4 @@ $('googleButton').addEventListener('click',()=>oauth('google','Google'));
 $('facebookButton').addEventListener('click',()=>oauth('facebook','Facebook'));
 $('resetButton').addEventListener('click',async()=>{const email=$('email').value.trim();if(!email){msg.textContent='請先輸入電子郵件，再按忘記密碼。';return}busy(true,'正在寄送密碼重設信……');try{const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:SITE+'update-password.html'});if(error)throw error;msg.textContent='如果此信箱已註冊，系統會寄出密碼重設信。'}catch(e){msg.textContent=errText(e)}busy(false)});
 try{const {data}=await supabase.auth.getSession();if(data.session)location.replace(redirect)}catch(e){}
-</script></body></html>
+</script><script src="./dcg-menu.js" defer></script></body></html>
