@@ -359,6 +359,8 @@
     `;
     document.head.appendChild(style);
     async function mount(){
+      document.getElementById('dcgHolidayRibbon')?.remove();
+      [...document.body.classList].filter(x=>x.startsWith('dcg-holiday-')).forEach(x=>document.body.classList.remove(x));
       try{
         const [evRes,stRes,jsonRes]=await Promise.all([
           fetch(API+'/dcg_holiday_calendar?select=*&is_published=eq.true&order=priority.desc,start_date.asc',{headers}),
@@ -391,6 +393,6 @@
         const header=document.querySelector('header');if(header?.parentNode)header.insertAdjacentElement('afterend',ribbon);else document.body.insertBefore(ribbon,document.body.firstChild);
       }catch(e){console.warn('DCG holiday mode unavailable',e)}
     }
-    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+    if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>{mount();setInterval(mount,300000)},{once:true});else{mount();setInterval(mount,300000)}
   })();
 })();
