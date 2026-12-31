@@ -345,7 +345,7 @@
   (function initDcgHolidayMode(){
     const API='https://fevdtmokwtvgqhwrnotu.supabase.co/rest/v1';
     const KEY='sb_publishable_ltZibdKK-nsxt7YO11S7gQ_FAHgFVzj';
-    const headers={apikey:KEY,Authorization:'Bearer '+KEY};
+    const headers={apikey:KEY};
     const dateNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
     const style=document.createElement('style');
     style.textContent=`
