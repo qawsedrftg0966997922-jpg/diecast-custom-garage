@@ -58,4 +58,4 @@ function compare(){const ids=[...document.querySelectorAll(".pick:checked")].map
 ["q","brand","body","fuel","groupBy","priceRange","origin"].forEach(id=>$(id).addEventListener(id==="q"?"input":"change",render));$("reset").addEventListener("click",()=>{["q","brand","body","fuel","priceRange","origin"].forEach(id=>$(id).value="");$("groupBy").value="brand";render()});$("compareBtn").addEventListener("click",compare);
 document.querySelectorAll("th[data-sort]").forEach(th=>th.addEventListener("click",()=>{const k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1}render()}));
 fetch("./data/car-specs.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("load");return r.json()}).then(d=>{cars=Array.isArray(d.items)?d.items:[];[...new Set(cars.map(x=>x.brand).filter(Boolean))].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;$("brand").append(o)});render()}).catch(()=>{$("count").textContent="資料載入失敗，請重新整理頁面。"});
-</script><script src="./dcg-menu.js" defer></script></body></html>
+</script><script src="./dcg-menu.js?v=20270101-2" defer></script></body></html>
