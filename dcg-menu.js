@@ -351,9 +351,9 @@
     style.textContent=`
       #dcgHolidayRibbon{position:relative;z-index:20;display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;padding:10px 14px;background:linear-gradient(100deg,#211a12,#332619,#211a12);border-block:1px solid #8d713d;color:#f5e7c6;text-align:center;font-size:13px;line-height:1.5}
       #dcgHolidayRibbon strong{color:#f1d18a}#dcgHolidayRibbon a{color:#f1d18a;text-decoration:underline;text-underline-offset:3px}
-      body.dcg-holiday-lunar #dcgHolidayRibbon{background:linear-gradient(100deg,#681719,#9a2724,#681719);border-color:#d6b36b}
-      body.dcg-holiday-lunar .hero{background-image:radial-gradient(ellipse at 50% 0%,rgba(150,35,34,.32),transparent 65%)}
-      body.dcg-holiday-lunar main h1,body.dcg-holiday-lunar main h2{text-shadow:0 2px 16px rgba(174,43,35,.22)}
+      body.dcg-holiday-lunar-new-year #dcgHolidayRibbon{background:linear-gradient(100deg,#681719,#9a2724,#681719);border-color:#d6b36b}
+      body.dcg-holiday-lunar-new-year .hero{background-image:radial-gradient(ellipse at 50% 0%,rgba(150,35,34,.32),transparent 65%)}
+      body.dcg-holiday-lunar-new-year main h1,body.dcg-holiday-lunar-new-year main h2{text-shadow:0 2px 16px rgba(174,43,35,.22)}
       body.dcg-holiday-national #dcgHolidayRibbon{background:linear-gradient(100deg,#152b47,#284a70,#152b47);border-color:#d6b36b}
       @media(prefers-reduced-motion:no-preference){#dcgHolidayRibbon{animation:dcgHolidayAppear .45s ease both}@keyframes dcgHolidayAppear{from{opacity:0;transform:translateY(-7px)}to{opacity:1;transform:none}}}
     `;
@@ -380,7 +380,9 @@
         if(admin&&settings?.preview_holiday_id){event=dbEvents.find(x=>x.id===settings.preview_holiday_id);preview=!!event}
         if(!event&&settings?.manual_mode==='on')event=events.find(x=>x.start_date<=today&&x.end_date>=today)||events.filter(x=>x.start_date>=today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0]||events[0];
         const active=events.find(x=>x.start_date<=today&&x.end_date>=today);
-        if(!event&&settings?.auto_mode!==false)event=active||events.filter(x=>x.start_date>today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0];
+        const next=events.filter(x=>x.start_date>today).sort((a,b)=>a.start_date.localeCompare(b.start_date))[0];
+        const lunarPreview=active?.holiday_key==='new-year'?events.find(x=>x.holiday_key==='lunar-new-year'&&x.start_date>today):null;
+        if(!event&&settings?.auto_mode!==false)event=lunarPreview||active||next;
         if(!event)return;
         const isActive=preview||settings?.manual_mode==='on'||(active&&active.id===event.id);
         const ribbon=document.createElement('div');ribbon.id='dcgHolidayRibbon';
