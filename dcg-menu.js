@@ -396,7 +396,7 @@
         const isActive=preview||settings?.manual_mode==='on'||(active&&active.id===event.id);
         const ribbon=document.createElement('div');ribbon.id='dcgHolidayRibbon';
         if(isActive){document.body.classList.add('dcg-holiday-'+(event.theme_key||'festival'));ribbon.innerHTML='<strong>🎊 '+event.title+(preview?'｜管理員預覽':'限定模式啟用中')+'</strong><span>'+(event.subtitle||'DCG 節慶活動進行中')+'</span><a href="./holiday-center.html">進入活動中心</a>'}
-        else{const days=Math.max(0,Math.ceil((new Date(event.start_date+'T00:00:00+08:00')-new Date(today+'T00:00:00+08:00'))/86400000));const dt=new Date(event.start_date+'T00:00:00+08:00');ribbon.innerHTML='<strong>🧧 DCG '+event.title+'活動準備中</strong><span>距離 '+(dt.getMonth()+1)+'月'+dt.getDate()+'日開始還有 '+days+' 天</span><a href="./holiday-center.html">查看活動預告</a>'}
+        else{const days=Math.max(0,Math.ceil((new Date(event.start_date+'T00:00:00+08:00')-new Date(today+'T00:00:00+08:00'))/86400000));if(days>7)return;const dt=new Date(event.start_date+'T00:00:00+08:00');ribbon.innerHTML='<strong>🔔 DCG '+event.title+'即將到來</strong><span>距離 '+(dt.getMonth()+1)+'月'+dt.getDate()+'日開始還有 '+days+' 天，提前做好過節準備！</span><a href="./holiday-center.html">查看節慶預告</a>'}
         const header=document.querySelector('header');if(header?.parentNode)header.insertAdjacentElement('afterend',ribbon);else document.body.insertBefore(ribbon,document.body.firstChild);
       }catch(e){console.warn('DCG holiday mode unavailable',e)}
     }
