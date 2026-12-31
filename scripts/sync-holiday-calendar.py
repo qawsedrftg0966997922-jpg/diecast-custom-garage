@@ -91,10 +91,13 @@ def main():
             print(f"Calendar fetch {year} skipped: {exc}")
     if not fetched_any and not by_key:
         raise RuntimeError("No calendar data available; refusing to write an empty calendar")
+    new_events = sorted(by_key.values(), key=lambda e: (e["start_date"], -e.get("priority", 0)))
+    old_events = sorted(existing.get("events", []), key=lambda e: (e.get("start_date", ""), -e.get("priority", 0)))
+    changed = new_events != old_events
     result = {
-        "updated_at": date.today().isoformat(),
+        "updated_at": date.today().isoformat() if changed else existing.get("updated_at"),
         "source": SOURCE,
-        "events": sorted(by_key.values(), key=lambda e: (e["start_date"], -e.get("priority", 0)))
+        "events": new_events
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
