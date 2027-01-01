@@ -1,7 +1,7 @@
 {
   "market": "Taiwan",
   "category": "商用車／卡車／巴士",
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "items": [
     {
       "id": "toyota-hilux",
@@ -4193,6 +4193,28 @@
       "drive": "4×2 後輪驅動",
       "dimensions": "10450 × 2,490 × 2,750 mm",
       "wheelbase": "6450 mm"
+    },
+    {
+      "id": "cmc-et35-double-cab-2027-announced",
+      "brand": "CMC",
+      "model": "ET35 電動商用車",
+      "trim": "雙廂六人座（預告車型，預計2027年4月上市）",
+      "price": "尚未公布",
+      "body": "純電雙廂貨卡／六人座",
+      "fuel": "純電",
+      "engine": "純電動馬達（電池容量尚未公布）",
+      "power": "160 hp",
+      "torque": "30.6 kgf·m",
+      "gearbox": "尚未公布",
+      "drive": "尚未公布",
+      "dimensions": "尚未公布",
+      "wheelbase": "尚未公布",
+      "checked": "2027-01-01",
+      "source": "https://www.china-motor.com.tw/cmwspublished/workingarea/operate/26.11.19%E6%B3%95%E4%BA%BA%E8%AA%AA%E6%98%8E%E6%9C%83_F%203.pdf",
+      "sourceType": "中華汽車 2026 Q3 法人說明會第14頁；官方預告資料",
+      "origin": "國產（台灣研發／生產）",
+      "engineConfig": "純電動",
+      "notes": "預告車型，非已上市販售車款。官方資料：預計2027年4月上市、六人座、最大馬力160 hp、最大扭力30.6 kgf·m、CCS1快充20%至80%約35分鐘、Level 2 ADAS、駕駛座SRS。尺寸、電池容量、售價及驅動配置尚未公布。"
     }
   ]
 }
