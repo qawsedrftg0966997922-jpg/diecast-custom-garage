@@ -191,3 +191,31 @@
 - 本輪完成 OpenSEO 專案／SEO audit、Supabase schema／advisor／RLS policy／Edge Function 的只讀盤點。
 - 本輪沒有修改網站程式、資料庫結構、權限或 Auth 設定；沒有新增／刪除資料；沒有觸發部署。
 - 下一步優先：重新執行一次最新 SEO crawl（先確認 OpenSEO 額度／成本）；接著核實 Auth 安全設定與公開 RPC 的預期權限，再檢查 GitHub Actions 排程及網站頁面導覽。
+
+
+## 9. 2027-01-01 第三輪查核：新聞資料與首頁導覽（只讀）
+
+### 9.1 最新新聞資料檔核對
+- GitHub 最新 `data/car-news.json` 的更新時間欄位為 `2027-01-01 18:43（台灣時間）`，涵蓋 7 天。
+- 實際讀檔為 49 篇、16 個品牌、4 個來源網域；相同連結／標題重複筆數為 0。
+- 目前 2 篇新聞沒有圖片，皆為 Subaru／CARNEWS：
+  - `https://www.carnews.com/feature_story/newcar/959783`（2026-12-31）
+  - `https://www.carnews.com/feature_story/newcar/956890`（2026-12-26）
+- 本輪搜尋到的 Subaru 原廠圖片頁可作為一般車系圖片參考，但未能確認是上述兩則特定改良消息所使用的實車照片，因此沒有把可能不相符的圖片填入新聞資料。兩筆維持缺圖，等待原文可用圖片或明確授權來源。
+- 最新資料檔比上一份歷史基準 54 篇少 5 篇；目前不能只憑數量下降判定錯誤，需檢查新聞更新程式的篩選、保留舊聞及去重規則。
+
+### 9.2 首頁與共用手機導覽程式靜態檢查
+- `home.html` 有載入 `dcg-menu.js`，且首頁本身含有 `dcgMenuToggle` 按鈕；共用程式會建立側邊選單及遮罩。
+- 共用程式包含 Escape 關閉、焦點回復、Tab 焦點限制、手機導覽水平滑動及 reduced-motion 設定。
+- 首頁原始碼中沒有預先寫入 `dcgMenuPanel`，因此共用程式最前方的「若 panel 已存在就 return」判斷，在目前首頁原始碼下不會阻止初次建立選單。
+- 以上僅為原始碼靜態檢查，尚未用 iPhone Safari 實際點擊與檢查層級；先前使用者回報首頁選單消失／遮擋問題仍列為待實機驗證，未宣稱已修復。
+
+### 9.3 GitHub Actions 可查性限制
+- 已讀取 `.github/workflows/site-check.yml`：push、pull request、workflow_dispatch 會執行網站檢查、CSV 匯入測試、台灣車輛規格驗證及模型品牌一致性驗證。
+- 目前連接器提供的 GitHub Actions 介面可查指定 commit 的 workflow runs、job、logs，但沒有提供列出 repository 最近所有 runs 的清單動作；對最新 commit 查詢 push runs 回傳空集合。因此本輪不能據此確認最近 10 次執行，也不能確認新聞排程 workflow 的實際最近執行時間。
+- 尚未找到新聞排程 workflow 的確切檔案路徑，本輪沒有猜測檔名或修改排程。
+
+### 9.4 本輪變更與結論
+- 本輪完成新聞資料檔、首頁原始碼、共用選單程式及 site-check workflow 的靜態查核。
+- 本輪沒有修改網站程式、新聞資料、排程或資料庫；沒有新增／刪除資料；沒有觸發部署。
+- 下一步：取得完整 Actions run 清單或透過 GitHub Actions 頁面核對排程；確認新聞 49 篇的保留／篩選原因；補圖只採用與特定新聞內容相符且來源清楚的圖片；再安排 iPhone Safari 實測首頁選單。
