@@ -1,24 +1,7 @@
 {
-  "updated": "2027-01-01 18:43（台灣時間）",
+  "updated": "2027-01-01 22:45（台灣時間）",
   "coverage_days": 7,
   "items": [
-    {
-      "title": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 - U-CAR新聞",
-      "title_zh": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 - U-CAR新聞",
-      "summary": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 U-CAR新聞",
-      "summary_zh": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/news/article/90643",
-      "source": "news.u-car.com.tw",
-      "date": "2027-01-01 12:03",
-      "brand": "Hyundai",
-      "type": "新車發表",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90643.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "全球／市場未明"
-    },
     {
       "title": "Toyota Alphard現在訂還是等改款？日本傳2027年前臉刷新，兼看30系日本中古行情｜CARNEWS - 車訊網",
       "title_zh": "Toyota Alphard現在訂還是等改款？日本傳2027年前臉刷新，兼看30系日本中古行情｜CARNEWS - 車訊網",
@@ -105,23 +88,6 @@
       "market": "全球／市場未明"
     },
     {
-      "title": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro - CARLINK鏈車網",
-      "title_zh": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro - CARLINK鏈車網",
-      "summary": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro CARLINK鏈車網",
-      "summary_zh": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro CARLINK鏈車網",
-      "link": "https://www.lian-car.com/article/23164-audi-a4-allroad-quattro-launch",
-      "source": "www.lian-car.com",
-      "date": "2026-12-31 01:58",
-      "brand": "Audi",
-      "type": "新車發表",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://imgs.lian-car.com/images/uploaded/IMG20170423151219I11264U9.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "全球／市場未明"
-    },
-    {
       "title": "日本Nissan「最新小型SUV」褒貶不一！睽違約6年全面改款的進化，傳出「比想像中安靜」「加速順暢」的聲音…Kicks上市半年後看見的「車主真心話」是什麼？｜CARNEWS - 車訊網",
       "title_zh": "日本Nissan「最新小型SUV」褒貶不一！睽違約6年全面改款的進化，傳出「比想像中安靜」「加速順暢」的聲音…Kicks上市半年後看見的「車主真心話」是什麼？｜CARNEWS - 車訊網",
       "summary": "日本Nissan「最新小型SUV」褒貶不一！睽違約6年全面改款的進化，傳出「比想像中安靜」「加速順暢」的聲音…Kicks上市半年後看見的「車主真心話」是什麼？｜CARNEWS 車訊網",
@@ -137,6 +103,23 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
+    },
+    {
+      "title": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 - U-CAR新聞",
+      "title_zh": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 - U-CAR新聞",
+      "summary": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 U-CAR新聞",
+      "summary_zh": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 U-CAR新聞",
+      "link": "https://news.u-car.com.tw/article/90634",
+      "source": "news.u-car.com.tw",
+      "date": "2026-12-30 17:26",
+      "brand": "綜合／其他",
+      "type": "電動車",
+      "event_type": "新車動態",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90634.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
+      "market": "台灣市場"
     },
     {
       "title": "最大馬力800匹、2029年量產，HWA宣布將「重製」AMG Hammer - U-CAR新聞",
@@ -290,23 +273,6 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
-    },
-    {
-      "title": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power - U-CAR新聞",
-      "title_zh": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power - U-CAR新聞",
-      "summary": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power U-CAR新聞",
-      "summary_zh": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power U-CAR新聞",
-      "link": "https://news.u-car.com.tw/news/article/90619",
-      "source": "news.u-car.com.tw",
-      "date": "2026-12-28 21:19",
-      "brand": "Nissan",
-      "type": "預售／接單",
-      "event_type": "預售／接單",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90619.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "台灣市場"
     },
     {
       "title": "Honda下一代「“第7代”4WD SUV」2027年投入北美！搭載全新開發油電系統＆行路表現進化的「新型CR-V」日本導入時間或在2028年左右｜CARNEWS - 車訊網",
