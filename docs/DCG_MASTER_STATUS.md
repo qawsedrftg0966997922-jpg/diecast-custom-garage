@@ -167,3 +167,27 @@
 - 不刪除既有功能來換取表面簡化；變更前先檢查相依性。
 - 不逐項打斷使用者詢問；能批次查核就批次完成。
 - 所有面向使用繁體中文，保持 DCG 黑／灰／金色品牌調性。
+
+
+## 8. 2027-01-01 第二輪工具盤點（只讀查核）
+
+### 8.1 OpenSEO
+- DCG OpenSEO 專案已存在，語系 zh-TW，市場設定台灣；不重複建立專案。
+- Search Console 與 Google Analytics 目前尚未連接到此 OpenSEO 專案，因此目前不能用此專案回報實際 Google 點擊、曝光或查詢排名。
+- 最近一次完整 Site Audit：31/31 URLs 完成，audit ID：`2fc13e56-a29b-4e81-a997-b8fc88484e00`，未執行 Lighthouse。
+- 該次 audit 在 2027-01-01 07:12 完成；其後已有 meta description 修正紀錄，因此 audit 的 10 個缺少描述等問題可能已過時，不能直接視為目前仍存在。需要新一輪 crawl 才能確認。
+- 舊 audit 的其他觀察：8 個頁面在純 HTML 擷取下文字量偏少（可能是 JavaScript 動態內容）；feature-center 缺少 H1；orders 曾有兩個 H1。需在重新掃描後再判斷是否仍存在。
+
+### 8.2 Supabase 安全與效能顧問（2027-01-01 15:37 台灣時間）
+- Security Advisor：2 個 RLS enabled but no policy 的私有蝦皮 OAuth／憑證資料表。兩表名稱為 `dcg_private_shopee_credentials`、`dcg_private_shopee_oauth_states`，註解標明僅供 Service Role／Edge Functions 使用；無 policy 會使一般 API 角色無法存取，現階段不應為了消除提示而開放。
+- Security Advisor：2 個可由 anon 與 authenticated 執行的 SECURITY DEFINER 函式：`dcg_get_holiday_leaderboard(uuid)`、`dcg_get_holiday_vote_results(uuid)`。已讀取函式定義；兩者僅回傳已發布節日的公開排行榜／票數，且 leaderboard 只列公開會員資料。需確認公開顯示是否為預期產品行為，再決定是否收緊 EXECUTE 權限；本輪未修改權限。
+- Auth 警告：Email OTP 少於 8 位數、外洩密碼防護未啟用。這兩項需在 Supabase Auth 設定中確認影響後再調整；本輪未變更登入設定。
+- Performance Advisor 顯示 53 個未使用索引。網站資料量與流量可能仍低，未使用不代表多餘；本輪不刪索引，避免影響未來查詢。
+- Health Advisor：本次未回報項目。
+- Edge Functions：`dcg-dual-ai` ACTIVE v15、verify_jwt=true；`shopee-oauth-start` ACTIVE v4；`shopee-oauth-callback` ACTIVE v5；`shopee-token-refresh` ACTIVE v5。雙 AI v15 程式碼已確認免費優先模式會停用 OpenAI 呼叫；但仍需實際請求測試 Gemini、單 AI 備援及管理員權限。
+- 收藏資料表 `dcg_collections` 已啟用 RLS，政策允許本人或公開收藏讀取，並限制本人新增／修改／刪除；本輪僅檢查政策定義，未做多角色端到端測試。
+
+### 8.3 本輪變更與限制
+- 本輪完成 OpenSEO 專案／SEO audit、Supabase schema／advisor／RLS policy／Edge Function 的只讀盤點。
+- 本輪沒有修改網站程式、資料庫結構、權限或 Auth 設定；沒有新增／刪除資料；沒有觸發部署。
+- 下一步優先：重新執行一次最新 SEO crawl（先確認 OpenSEO 額度／成本）；接著核實 Auth 安全設定與公開 RPC 的預期權限，再檢查 GitHub Actions 排程及網站頁面導覽。
