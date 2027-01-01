@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01 12:54（台灣時間）",
+  "updated": "2027-01-01 18:43（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -137,23 +137,6 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
-    },
-    {
-      "title": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 - U-CAR新聞",
-      "title_zh": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 - U-CAR新聞",
-      "summary": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 U-CAR新聞",
-      "summary_zh": "精選車壇焦點，全方面收錄電動新車資訊，U-CAR《2027臺灣電動車年鑑》預告1月19日正式上架 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/article/90634",
-      "source": "news.u-car.com.tw",
-      "date": "2026-12-30 17:26",
-      "brand": "綜合／其他",
-      "type": "電動車",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90634.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "台灣市場"
     },
     {
       "title": "最大馬力800匹、2029年量產，HWA宣布將「重製」AMG Hammer - U-CAR新聞",
@@ -851,74 +834,6 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "全球／市場未明"
-    },
-    {
-      "title": "日產汽車大學校學生打造Silvia接班構想ARCA！Fairlady Z改造後驅跑車，2027東京改裝車展亮相｜CARNEWS - 車訊網",
-      "title_zh": "日產汽車大學校學生打造Silvia接班構想ARCA！Fairlady Z改造後驅跑車，2027東京改裝車展亮相｜CARNEWS - 車訊網",
-      "summary": "日產汽車大學校學生打造Silvia接班構想ARCA！Fairlady Z改造後驅跑車，2027東京改裝車展亮相｜CARNEWS 車訊網",
-      "summary_zh": "日產汽車大學校學生打造Silvia接班構想ARCA！Fairlady Z改造後驅跑車，2027東京改裝車展亮相｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/956606",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-25 18:26",
-      "brand": "綜合／其他",
-      "type": "性能／跑車",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/261222_nissan_daigaku_004.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "全球／市場未明"
-    },
-    {
-      "title": "375匹狂暴電力 Subaru E-Outback震撼上市｜CARNEWS - 車訊網",
-      "title_zh": "375匹狂暴電力 Subaru E-Outback震撼上市｜CARNEWS - 車訊網",
-      "summary": "375匹狂暴電力 Subaru E-Outback震撼上市｜CARNEWS 車訊網",
-      "summary_zh": "375匹狂暴電力 Subaru E-Outback震撼上市｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/newcars/news/957437",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-25 17:00",
-      "brand": "Subaru",
-      "type": "上市／價格",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/subaru-e-outback-launch-cover.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "台灣市場"
-    },
-    {
-      "title": "Mazda3性能版朝市售邁進！SPIRIT RACING第2彈原型車，2027東京改裝車展亮相｜CARNEWS - 車訊網",
-      "title_zh": "Mazda3性能版朝市售邁進！SPIRIT RACING第2彈原型車，2027東京改裝車展亮相｜CARNEWS - 車訊網",
-      "summary": "Mazda3性能版朝市售邁進！SPIRIT RACING第2彈原型車，2027東京改裝車展亮相｜CARNEWS 車訊網",
-      "summary_zh": "Mazda3性能版朝市售邁進！SPIRIT RACING第2彈原型車，2027東京改裝車展亮相｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/956558",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-25 17:00",
-      "brand": "Mazda",
-      "type": "概念車／原型車",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_mazda_spirit_racing_3_001-1-1.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "全球／市場未明"
-    },
-    {
-      "title": "2010台北車展－Honda：小改CR-V上市、Insight台灣首演 - U-CAR新聞",
-      "title_zh": "2010台北車展－Honda：小改CR-V上市、Insight台灣首演 - U-CAR新聞",
-      "summary": "2010台北車展－Honda：小改CR-V上市、Insight台灣首演 U-CAR新聞",
-      "summary_zh": "2010台北車展－Honda：小改CR-V上市、Insight台灣首演 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/news/article/11728?utm_source=aigc-subpage&utm_medium=reference&utm_campaign=aigc.u-car.com.tw&utm_content=answer-48492799",
-      "source": "news.u-car.com.tw",
-      "date": "2026-12-25 16:00",
-      "brand": "Honda",
-      "type": "台灣首演／亮相",
-      "event_type": "台灣首演／亮相",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_5_11728.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "台灣市場"
     }
   ]
 }
