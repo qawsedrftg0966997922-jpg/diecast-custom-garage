@@ -11511,7 +11511,8 @@
       "sourceType": "Volkswagen Taiwan MY2027 官方型錄（2026年10月版）",
       "origin": "進口（海外生產）",
       "engineConfig": "直列三缸・渦輪增壓・汽油",
-      "notes": "16 吋 Nottingham 鋁圈、8 吋數位儀表、LED 遠近光頭燈；全車系標配 ACC、Travel Assist、車道維持輔助。"
+      "notes": "16 吋 Nottingham 鋁圈、8 吋數位儀表、LED 遠近光頭燈；全車系標配 ACC、Travel Assist、車道維持輔助。",
+      "priceValue": null
     },
     {
       "id": "volkswagen-t-cross-230-tsi-tech-my2027",
@@ -11533,7 +11534,8 @@
       "sourceType": "Volkswagen Taiwan MY2027 官方型錄（2026年10月版）",
       "origin": "進口（海外生產）",
       "engineConfig": "直列三缸・渦輪增壓・汽油",
-      "notes": "17 吋 Manila 鋁圈、IQ.LIGHT LED Matrix 矩陣式頭燈、10.25 吋 Digital Cockpit Pro、雙區恆溫空調、倒車顯影。"
+      "notes": "17 吋 Manila 鋁圈、IQ.LIGHT LED Matrix 矩陣式頭燈、10.25 吋 Digital Cockpit Pro、雙區恆溫空調、倒車顯影。",
+      "priceValue": null
     },
     {
       "id": "volkswagen-t-cross-230-tsi-style-design-my2027",
@@ -11555,7 +11557,8 @@
       "sourceType": "Volkswagen Taiwan MY2027 官方型錄（2026年10月版）",
       "origin": "進口（海外生產）",
       "engineConfig": "直列三缸・渦輪增壓・汽油",
-      "notes": "18 吋 Koeln 鋁圈、IQ.LIGHT LED Matrix 矩陣式頭燈、專屬黑色後視鏡罩與後方深色隱私玻璃；增加車側盲點警示及後方橫向車流警示。"
+      "notes": "18 吋 Koeln 鋁圈、IQ.LIGHT LED Matrix 矩陣式頭燈、專屬黑色後視鏡罩與後方深色隱私玻璃；增加車側盲點警示及後方橫向車流警示。",
+      "priceValue": null
     }
   ]
 }
