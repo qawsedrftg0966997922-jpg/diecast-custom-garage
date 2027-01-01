@@ -1,7 +1,41 @@
 {
-  "updated": "2027-01-01 22:45（台灣時間）",
+  "updated": "2027-01-02 06:30（台灣時間）",
   "coverage_days": 7,
   "items": [
+    {
+      "title": "睽違13年大改款！Nissan新Skyline日本亮相，V6後驅配6速手排，台灣引進仍在評估｜CARNEWS - 車訊網",
+      "title_zh": "睽違13年大改款！Nissan新Skyline日本亮相，V6後驅配6速手排，台灣引進仍在評估｜CARNEWS - 車訊網",
+      "summary": "睽違13年大改款！Nissan新Skyline日本亮相，V6後驅配6速手排，台灣引進仍在評估｜CARNEWS 車訊網",
+      "summary_zh": "睽違13年大改款！Nissan新Skyline日本亮相，V6後驅配6速手排，台灣引進仍在評估｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/960208",
+      "source": "車訊網 CARNEWS",
+      "date": "2027-01-02 06:10",
+      "brand": "Nissan",
+      "type": "改款／更新",
+      "event_type": "台灣首演／亮相",
+      "status": "媒體報導／待官方核實",
+      "image": "",
+      "image_source": "",
+      "source_type": "台灣汽車媒體／一手車訊",
+      "market": "台灣市場"
+    },
+    {
+      "title": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 - U-CAR新聞",
+      "title_zh": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 - U-CAR新聞",
+      "summary": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 U-CAR新聞",
+      "summary_zh": "2027布魯塞爾車展：新世代Hyundai Tucson領銜、歐洲媒體搶先試駕 U-CAR新聞",
+      "link": "https://news.u-car.com.tw/news/article/90643",
+      "source": "news.u-car.com.tw",
+      "date": "2027-01-01 12:03",
+      "brand": "Hyundai",
+      "type": "新車發表",
+      "event_type": "新車動態",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90643.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
+      "market": "全球／市場未明"
+    },
     {
       "title": "Toyota Alphard現在訂還是等改款？日本傳2027年前臉刷新，兼看30系日本中古行情｜CARNEWS - 車訊網",
       "title_zh": "Toyota Alphard現在訂還是等改款？日本傳2027年前臉刷新，兼看30系日本中古行情｜CARNEWS - 車訊網",
@@ -85,6 +119,23 @@
       "image": "",
       "image_source": "",
       "source_type": "台灣汽車媒體／一手車訊",
+      "market": "全球／市場未明"
+    },
+    {
+      "title": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro - CARLINK鏈車網",
+      "title_zh": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro - CARLINK鏈車網",
+      "summary": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro CARLINK鏈車網",
+      "summary_zh": "陪你上山下海勇往直前。Audi在台發表A4 allroad quattro CARLINK鏈車網",
+      "link": "https://www.lian-car.com/article/23164-audi-a4-allroad-quattro-launch",
+      "source": "www.lian-car.com",
+      "date": "2026-12-31 01:58",
+      "brand": "Audi",
+      "type": "新車發表",
+      "event_type": "新車動態",
+      "status": "媒體報導／待官方核實",
+      "image": "https://imgs.lian-car.com/images/uploaded/IMG20170423151219I11264U9.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
       "market": "全球／市場未明"
     },
     {
@@ -269,10 +320,27 @@
       "type": "新車發表",
       "event_type": "新車動態",
       "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261221_nissan_skyline_001.jpg",
-      "image_source": "新聞原文頁面圖片",
+      "image": "",
+      "image_source": "",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
+    },
+    {
+      "title": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power - U-CAR新聞",
+      "title_zh": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power - U-CAR新聞",
+      "summary": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power U-CAR新聞",
+      "summary_zh": "較預售小幅調降1萬元，正式售價124.9萬元，裕隆日產正式發表Nissan Qashqai e-Power U-CAR新聞",
+      "link": "https://news.u-car.com.tw/news/article/90619",
+      "source": "news.u-car.com.tw",
+      "date": "2026-12-28 21:19",
+      "brand": "Nissan",
+      "type": "預售／接單",
+      "event_type": "預售／接單",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90619.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
+      "market": "台灣市場"
     },
     {
       "title": "Honda下一代「“第7代”4WD SUV」2027年投入北美！搭載全新開發油電系統＆行路表現進化的「新型CR-V」日本導入時間或在2028年左右｜CARNEWS - 車訊網",
@@ -343,23 +411,6 @@
       "market": "全球／市場未明"
     },
     {
-      "title": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS - 車訊網",
-      "title_zh": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS - 車訊網",
-      "summary": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS 車訊網",
-      "summary_zh": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/958635",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-28 11:10",
-      "brand": "Honda",
-      "type": "改款／更新",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/11/20261118_honda_freed_0000.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "海外市場"
-    },
-    {
       "title": "Toyota Land Cruiser FJ換上經典40系復古風！淡綠車身配圓燈，2027東京改裝車展亮相｜CARNEWS - 車訊網",
       "title_zh": "Toyota Land Cruiser FJ換上經典40系復古風！淡綠車身配圓燈，2027東京改裝車展亮相｜CARNEWS - 車訊網",
       "summary": "Toyota Land Cruiser FJ換上經典40系復古風！淡綠車身配圓燈，2027東京改裝車展亮相｜CARNEWS 車訊網",
@@ -375,6 +426,23 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "全球／市場未明"
+    },
+    {
+      "title": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS - 車訊網",
+      "title_zh": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS - 車訊網",
+      "summary": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS 車訊網",
+      "summary_zh": "Honda Freed日本小改款新增5人座、黑化版！能接手Sienta留下的空缺嗎？｜CARNEWS 車訊網",
+      "link": "https://www.carnews.com/feature_story/newcar/958635",
+      "source": "車訊網 CARNEWS",
+      "date": "2026-12-28 11:10",
+      "brand": "Honda",
+      "type": "改款／更新",
+      "event_type": "新車動態",
+      "status": "媒體報導／待官方核實",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/11/20261118_honda_freed_0000.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "台灣汽車媒體／一手車訊",
+      "market": "海外市場"
     },
     {
       "title": "Subaru全新「小型『渦輪』SUV」日本亮相！搭載1.8升引擎＆採用Jimny級離地高度…全新Crosstrek tb是什麼樣的車款？ - 車訊網",
@@ -783,23 +851,6 @@
       "image_source": "",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
-    },
-    {
-      "title": "全長4.4m「Corolla Cross」尺寸的全新「3列座椅」車型好厲害！小型SUV「約570km」試駕揭曉Citroën「C3 Aircross」實力如何 - 車訊網",
-      "title_zh": "全長4.4m「Corolla Cross」尺寸的全新「3列座椅」車型好厲害！小型SUV「約570km」試駕揭曉Citroën「C3 Aircross」實力如何 - 車訊網",
-      "summary": "全長4.4m「Corolla Cross」尺寸的全新「3列座椅」車型好厲害！小型SUV「約570km」試駕揭曉Citroën「C3 Aircross」實力如何 車訊網",
-      "summary_zh": "全長4.4m「Corolla Cross」尺寸的全新「3列座椅」車型好厲害！小型SUV「約570km」試駕揭曉Citroën「C3 Aircross」實力如何 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/956833",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-26 05:37",
-      "brand": "Citroën",
-      "type": "SUV／跨界",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261222_Citroen_C3AIRCROSS_0001.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "全球／市場未明"
     }
   ]
 }
