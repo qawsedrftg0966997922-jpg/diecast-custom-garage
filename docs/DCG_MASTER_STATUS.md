@@ -18,10 +18,10 @@
 
 | 模組 | 目前資料量 | 本次盤點狀態 |
 |---|---:|---|
-| 1:64 模型車目錄 | 3,254 筆 approved | 已驗證 |
-| 一般汽車規格 | 518 筆 | 已驗證 |
+| 1:64 模型車目錄 | 3,263 筆 approved | 2027-01-02 已重新驗證 |
+| 一般汽車規格 | 521 筆 | 2027-01-02 已重新驗證 |
 | 商用車規格 | 183 筆 | 已驗證 |
-| 全球汽車新聞 | 54 筆、16 個品牌 | 最近讀檔結果；需後續再次確認更新流程 |
+| 全球汽車新聞 | 41 篇、15 個品牌 | 2027-01-02 最新讀檔；更新流程待追查 |
 | 假日行事曆 | 11 筆，其中 11 筆 published | 歷史查核結果，需重查 |
 | 假日任務 | 13 筆 | 歷史查核結果，需重查 |
 | 假日投票 | 0 筆 | 歷史查核結果 |
@@ -33,7 +33,7 @@
 |---|---:|
 | Tomica Limited Vintage | 1,367 |
 | Mini GT | 409 |
-| Tomica | 233 |
+| Tomica | 242 |
 | Para64 | 215 |
 | Tarmac Works | 171 |
 | INNO64 | 124 |
@@ -45,7 +45,7 @@
 | Kyosho | 79 |
 | Bburago | 55 |
 | KAIDOHOUSE x MINI GT | 22 |
-| **合計** | **3,254** |
+| **合計** | **3,263** |
 
 - 最近一次重複檢查：approved 目錄中相同 brand + product_number 的重複群組為 0。
 - 最近查得模型車目錄只有 6 筆有非空圖片連結；圖片補齊是高優先待辦。
@@ -292,3 +292,41 @@
 - 已驗證：JSON 核心欄位、重複 ID、三個 GitHub Actions workflow 成功。
 - 尚未修改：模型車目錄、新聞、商用車資料、Supabase schema／RLS／Auth 設定、SMTP Body、手機導覽程式。
 - 下一批優先：擴充有官方來源的 1:64 商品與台灣新車規格；檢查 41 篇新聞的保留規則與圖片；完成全站 SEO crawl；逐一檢查收藏、合作賣家、抽獎、社群、改裝計算器、雙 AI、節慶模式與會員流程。
+
+
+## 2027-01-02 第六輪：2027 年 2 月 Tomica 新品與全站 SEO 盤點
+
+### 6.1 模型車目錄：新增 9 筆官方新品
+- Supabase dcg_model_catalog 新增 9 筆 approved，全部引用 Takara Tomy 官方 2027 年 2 月新品頁；品牌維持 Tomica，合作／通路欄位分開記錄。
+- 新增：Tomica No.27 Honda CR-V、No.98 Tesla Model S、Tomica Premium Racing Mazda 787B Test Car、Tomica REBORN Mitsubishi Colt Galant GTO、LAWSON 原創 Honda Prelude，以及 FamilyMart 原創 Mitsubishi Lancer Evolution IV、Honda NSX、Toyota GR Supra、Nissan GT-R。
+- FamilyMart 4 筆與 LAWSON 1 筆，共 5 筆標記為通路限定；合作／通路名稱分別存於 collaboration_partner、release_channel，未填寫未公布的限量數量。
+- No.27／No.98 使用 Tomica 標準比例不固定標示；Mazda 787B Test Car、Colt Galant GTO 保留「官方未公布比例」標示，不臆測比例。
+- 同時修正既有 Nissan Fairlady Z RZ34（Premium No.37）的比例：官方頁明列 1/60，資料由「比例不固定」更正為 1:60。
+- 目錄 approved 總量由 3,254 增至 **3,263**；Tomica 由 233 增至 **242**，仍為 14 品牌。相同 brand + 非空 product_number 重複群組 0。
+- 官方新品來源：https://www.takaratomy.co.jp/products/tomica/new/2702.htm 。
+- 圖片仍僅 6 筆有 URL，0 筆授權狀態為 verified；本輪未擅自搬用官方圖片或宣稱已取得圖片授權。
+
+### 6.2 一般汽車規格：CX-30 編成拆分
+- 2027 年式 Mazda CX-30 由 1 筆合併資料拆成 4 筆獨立編成，淨增加 3 筆，資料總量 521；價格、動力與尺寸依台灣馬自達官方新聞稿。
+- commit：7a2da2b0a715aeafb14fe63df1b1b7c536d71467；三個 Actions（品質檢查、台灣車輛資料驗證、Pages 部署）均成功。
+
+### 6.3 汽車新聞資料品質
+- 最新 data/car-news.json：41 篇、15 品牌；重複連結 0、必要欄位缺漏 0、缺圖 2 篇。
+- 目前缺圖仍保留待查，不以不相符的車系照片填補；新聞自動更新程式與保留舊聞規則仍待追查。
+
+### 6.4 全站 SEO crawl（2027-01-02）
+- OpenSEO 新一輪 crawl 完成 35 頁，audit ID：9f84419a-e150-479c-91e4-7181f71ea3fa；35 頁均成功讀取，未執行 Lighthouse。
+- Findings：12 個 missing meta description、10 個 thin-content、1 個 missing H1、1 個 multiple H1、2 個短 meta description；另有 13 個 noindex 頁面及 1 個 canonicalized page（資訊型提示）。
+- 12 個缺少描述的頁面多為登入、管理、訂單或會員私有頁，已有 noindex 設定；不應為消除爬蟲警告而把私有頁改成可索引。
+- 公開頁面值得優先處理的文字量問題：car-news.html（144 words）、giveaways.html（60）、holiday-center.html（98）、news-center.html（73）、news.html（116）、showcase.html（60）、vendors.html（61）、workshop.html（126）。部分頁面可能由 JavaScript 動態載入資料，需先確認實際使用者畫面再決定是否補靜態說明。
+- feature-center.html 缺 H1 但同時 noindex 且 canonical 指向 voting.html；orders.html 有兩個 H1 但屬 noindex 私有頁，暫列低優先修整，不改索引策略。
+- Search Console 與 Google Analytics 仍未連接 OpenSEO，故無法提供真實 Google 點擊、曝光或排名數據。
+
+### 6.5 Supabase 安全與郵件
+- 最新 Issues 仍有 2 個公開可執行 SECURITY DEFINER RPC（anon／authenticated 角色警告）、外洩密碼防護未啟用、Email OTP 長度低於 8 位數；未擅自更改權限或 Auth 設定。
+- 使用者回報自訂 SMTP 已填妥並儲存；Confirm sign up 主旨已修改並儲存。郵件 Body 及實際寄信／驗證連結仍待完成測試。
+
+### 6.6 本輪完成與下一批
+- 已修改：一般汽車規格 JSON；Supabase 模型車目錄新增 9 筆、修正 1 筆比例。
+- 已驗證：模型目錄 3,263 筆、14 品牌、重複群組 0；汽車規格 521 筆；三個 Actions 成功；SEO crawl 35 頁完成。
+- 下一批：擴充 Mini GT、TLV、Tarmac Works、INNO64、POP RACE、AR Box 等品牌的 2027 新品；補足有明確來源及可合法連結的圖片；改善公開動態頁面的可讀內容；逐項端到端測試會員、賣家、抽獎、收藏、社群、預算計算器、雙 AI 與節慶模式。
