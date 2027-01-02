@@ -19,4 +19,4 @@ if(b.dataset.giveaway){const r=await s.from('dcg_giveaways').update({review_stat
 if(b.dataset.vendorToggle){const r=await s.from('dcg_vendors').update({is_active:b.dataset.active==='true'}).eq('id',b.dataset.vendorToggle);if(r.error)throw r.error}
 await load()}catch(x){alert('操作失敗：'+x.message);b.disabled=false}});
 try{await load()}catch(e){$('status').textContent=e.message}
-</script><script src="dcg-menu.js" defer></script></body></html>
+</script><script src="dcg-menu.js?v=20270102-1" defer></script></body></html>
