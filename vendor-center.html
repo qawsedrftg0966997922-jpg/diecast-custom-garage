@@ -16,4 +16,4 @@ if(b.dataset.deleteGiveaway){if(!confirm('確定刪除此抽獎活動？'))retur
 if(b.dataset.deleteProduct){if(!confirm('確定刪除此商品？'))return;const r=await s.from('dcg_vendor_products').delete().eq('id',b.dataset.deleteProduct).eq('vendor_id',vendor.id);if(r.error)alert(r.error.message);else await loadItems()}
 });
 try{await init()}catch(e){note('status','載入失敗：'+e.message)}
-</script><script src="dcg-menu.js" defer></script></body></html>
+</script><script src="dcg-menu.js?v=20270102-1" defer></script></body></html>
