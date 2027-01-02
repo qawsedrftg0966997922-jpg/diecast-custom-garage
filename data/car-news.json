@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02 06:30（台灣時間）",
+  "updated": "2027-01-02 10:41（台灣時間）",
   "coverage_days": 7,
   "items": [
     {
@@ -52,6 +52,23 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
+    },
+    {
+      "title": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 - U-CAR新聞",
+      "title_zh": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 - U-CAR新聞",
+      "summary": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 U-CAR新聞",
+      "summary_zh": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 U-CAR新聞",
+      "link": "https://news.u-car.com.tw/news/article/90642",
+      "source": "news.u-car.com.tw",
+      "date": "2027-01-01 03:29",
+      "brand": "Porsche",
+      "type": "電動車",
+      "event_type": "新車動態",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90642.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
+      "market": "全球／市場未明"
     },
     {
       "title": "輪圈預計沿用現行款式、共4款車色可選擇，Honda小改款Fit e:HEV實車照曝光 - U-CAR新聞",
@@ -116,8 +133,8 @@
       "type": "預售／接單",
       "event_type": "預售／接單",
       "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": "",
+      "image": "https://www.carnews.com/wp-content/uploads/2026/12/20261223_wrxs4_YG_1.jpg",
+      "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "全球／市場未明"
     },
@@ -800,57 +817,6 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "台灣市場"
-    },
-    {
-      "title": "Toyota Previa起死回生重啟MPV級距新戰場？廣汽豐田釋出全新「子彈頭」造型新車預告 - U-CAR新聞",
-      "title_zh": "Toyota Previa起死回生重啟MPV級距新戰場？廣汽豐田釋出全新「子彈頭」造型新車預告 - U-CAR新聞",
-      "summary": "Toyota Previa起死回生重啟MPV級距新戰場？廣汽豐田釋出全新「子彈頭」造型新車預告 U-CAR新聞",
-      "summary_zh": "Toyota Previa起死回生重啟MPV級距新戰場？廣汽豐田釋出全新「子彈頭」造型新車預告 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/article/90606",
-      "source": "news.u-car.com.tw",
-      "date": "2026-12-26 10:38",
-      "brand": "Toyota",
-      "type": "MPV／廂型車",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90606.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "全球／市場未明"
-    },
-    {
-      "title": "[U-EV]鴻華先進Foxtron首批交付基隆市政府30輛Model T智慧電動公車，全臺10縣市導入規模達252輛 - U-CAR新聞",
-      "title_zh": "[U-EV]鴻華先進Foxtron首批交付基隆市政府30輛Model T智慧電動公車，全臺10縣市導入規模達252輛 - U-CAR新聞",
-      "summary": "[U-EV]鴻華先進Foxtron首批交付基隆市政府30輛Model T智慧電動公車，全臺10縣市導入規模達252輛 U-CAR新聞",
-      "summary_zh": "[U-EV]鴻華先進Foxtron首批交付基隆市政府30輛Model T智慧電動公車，全臺10縣市導入規模達252輛 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/article/90605",
-      "source": "news.u-car.com.tw",
-      "date": "2026-12-26 09:54",
-      "brand": "綜合／其他",
-      "type": "電動車",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90605.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "全球／市場未明"
-    },
-    {
-      "title": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS - 車訊網",
-      "title_zh": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS - 車訊網",
-      "summary": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS 車訊網",
-      "summary_zh": "Subaru改良版「“4WD”運動房車」日本開始先行預購！高性能“2.4升水平對臥渦輪引擎”＆CVT改良讓行路表現進化的「WRX S4」將於2027年春發表｜CARNEWS 車訊網",
-      "link": "https://www.carnews.com/feature_story/newcar/956890",
-      "source": "車訊網 CARNEWS",
-      "date": "2026-12-26 06:54",
-      "brand": "Subaru",
-      "type": "性能／跑車",
-      "event_type": "預售／接單",
-      "status": "媒體報導／待官方核實",
-      "image": "",
-      "image_source": "",
-      "source_type": "台灣汽車媒體／一手車訊",
-      "market": "海外市場"
     }
   ]
 }
