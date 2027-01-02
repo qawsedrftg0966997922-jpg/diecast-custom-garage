@@ -248,3 +248,47 @@
 - 商用車規格：**183 筆、13 個品牌**；同一組必填欄位逐筆檢查皆無空值；brand + model + trim 重複群組為 0。
 - 汽車新聞資料檔目前 **49 篇**，缺圖 2 篇，重複連結／標題群組 0；涵蓋 16 個品牌、4 個來源網域。來源網域清單：news.u-car.com.tw、車訊網 CARNEWS、www.lian-car.com、autos.yahoo.com.tw。
 - 上述為資料檔靜態檢查，沒有實際執行前端頁面或手機端操作測試，也沒有改動車輛規格與新聞資料檔。
+
+
+## 2027-01-02 第五輪整合優化（資料更新與部署驗證）
+
+### 5.1 一般汽車規格資料：2027 年式 Mazda CX-30 編成拆分
+- 原有 1 筆「CX-30」合併編成紀錄（20S Ace Edition／Premium／Signature／Air Edition），改為 4 筆獨立編成紀錄。
+- 新資料：20S Ace Edition（88.8 萬）、20S Premium（98.8 萬）、20S Signature（104.8 萬）、20S Air Edition（108.8 萬）。
+- 四筆均沿用官方新聞稿可確認的 1,998 c.c. SKYACTIV-G、165 PS、21.7 kg-m、6 速手自排、前輪驅動、車身尺寸與軸距；價格與編成以台灣馬自達 2027 年式官方新聞稿為準。
+- 資料量由 518 筆增加至 521 筆；本次是 1 筆合併紀錄拆成 4 筆獨立編成，淨增加 3 筆，不應誤報為 3 款全新車系。
+- 更新檔案：data/car-specs.json；commit：7a2da2b0a715aeafb14fe63df1b1b7c536d71467。
+- JSON 靜態檢查：ID 重複 0、核心規格欄位缺漏 0。
+
+### 5.2 1:64 模型車目錄與新商品收錄原則
+- Supabase dcg_model_catalog 目前仍為 3,254 筆 approved；相同 brand + 非空 product_number 的重複群組 0。
+- 本輪未把尚有比例標示矛盾的新 Tomica REBORN 商品直接列為 approved；需先確認是否符合 1:64 收錄標準，避免錯誤商品污染正式目錄。
+- 目前圖片覆蓋率仍為低優先改善項，需依可用官方圖片、授權及品牌來源逐批補齊；不可把未確認授權的官方圖片標記為 verified。
+
+### 5.3 新聞資料檢查
+- 最新 data/car-news.json 更新欄位為 2027-01-02 18:29（台灣時間）；實際讀取 41 篇、15 品牌。
+- 本輪已對新聞連結、必要欄位與缺圖做重新檢查；需以本輪工具結果為準，不沿用先前 49／54 篇舊基準。
+- 新聞更新程式及排程仍待追查；本輪沒有更改新聞資料或排程。
+
+### 5.4 GitHub Actions 與部署
+- commit 7a2da2b0a715aeafb14fe63df1b1b7c536d71467 觸發三個 workflow：
+  - DCG Site Quality Checks #659：成功。
+  - Deploy static content to Pages #1154：成功。
+  - Validate Taiwan vehicle data #103：成功。
+- 三個 workflow 的 job steps 均回報 success；此結果確認自動檢查及 Pages 部署工作成功，不等同 iPhone 實機逐頁／會員端到端測試。
+
+### 5.5 Supabase 與會員郵件
+- 2027-01-02 Supabase Issues 仍回報 2 個公開可執行 SECURITY DEFINER RPC（anon 與 authenticated 角色各有警告）、外洩密碼防護未啟用、Email OTP 少於 8 位數。尚未變更權限或 Auth 安全設定，以免未確認公開節日投票功能需求前造成中斷。
+- 使用者在 Supabase Dashboard 回報已完成自訂 SMTP 欄位設定並儲存；本輪無法透過現有 Supabase 工具讀取 SMTP 機密設定，故標示為「使用者回報已儲存，尚未端到端驗證」。
+- Confirm sign up 主旨已由使用者回報修改並儲存；Body 內文尚未確認完成，驗證信實際寄送、寄件者顯示及點擊驗證連結仍待測試。
+
+### 5.6 SEO 與手機版
+- OpenSEO 專案仍為既有 DCG 專案；Search Console、Google Analytics 尚未連接，不能宣稱已取得實際 Google 曝光／點擊數。
+- 本輪已啟動新一輪 50 頁上限的 site crawl，audit ID：9f84419a-e150-479c-91e4-7181f71ea3fa，啟動時仍在 crawling，結果待完成後讀取。
+- 手機選單程式已靜態讀取，仍需 iPhone Safari 實際測試首頁及內頁按鈕層級、選單開關與遮擋問題。
+
+### 5.7 本輪變更範圍與下一步
+- 已修改並部署：一般汽車規格 JSON（CX-30 編成拆分）。
+- 已驗證：JSON 核心欄位、重複 ID、三個 GitHub Actions workflow 成功。
+- 尚未修改：模型車目錄、新聞、商用車資料、Supabase schema／RLS／Auth 設定、SMTP Body、手機導覽程式。
+- 下一批優先：擴充有官方來源的 1:64 商品與台灣新車規格；檢查 41 篇新聞的保留規則與圖片；完成全站 SEO crawl；逐一檢查收藏、合作賣家、抽獎、社群、改裝計算器、雙 AI、節慶模式與會員流程。
