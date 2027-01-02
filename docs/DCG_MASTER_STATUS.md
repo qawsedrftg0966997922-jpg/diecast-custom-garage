@@ -18,7 +18,7 @@
 
 | 模組 | 目前資料量 | 本次盤點狀態 |
 |---|---:|---|
-| 1:64 模型車目錄 | 3,286 筆 approved | 2027-01-02 已重新驗證 |
+| 1:64 模型車目錄 | 3,302 筆 approved | 2027-01-02 已重新驗證 |
 | 一般汽車規格 | 521 筆 | 2027-01-02 已重新驗證 |
 | 商用車規格 | 183 筆 | 已驗證 |
 | 全球汽車新聞 | 41 篇、15 個品牌 | 2027-01-02 最新讀檔；更新流程待追查 |
@@ -458,3 +458,31 @@
 - 模型車圖片覆蓋仍只有 6／3,286 筆；本輪不以未確認授權的圖片填充。
 - 會員驗證信 Body 與實際寄信仍待使用者在 Supabase Dashboard 完成與測試。
 - 安全 Advisor 仍有 2 個私有憑證表無 policy（維持 Service Role 專用，不為消除提示而開放）、2 個公開可執行 SECURITY DEFINER 節慶 RPC，以及 Email OTP 長度和外洩密碼防護提醒；本輪未變更這些安全設定。
+
+
+## 2027-01-02 第十輪：多品牌 1:64 新品批次擴充
+
+### 10.1 本批實際新增 16 筆
+- Tarmac Works 新增 7 筆：T64-082-93CHA14 Ferrari 348 Challenge Italy 1993 Fabian Peroni；T64-090-SB LB-Silhouette Works GT Nissan R35 GT-R Type 2 Silver/Blue；T64-104-MG／T64-104-WH LB-ER34 Super Silhouette Skyline；T64-105-EG／T64-105-WH LB-Silhouette Works GT Nissan 35GT-RR；T64G-023-EVA01-B EVA RT Test Type-01 Nissan Silvia S15（MiJo Exclusives USA 通路版本）。
+- Mini GT 新增 1 筆：MGT01400 Honda Civic Type R FK8 10 Forward Toys"R"Us 10th Anniversary Edition（Championship White）。
+- Hobby Japan 新增 2 筆：HJS641068W Subaru WRX STI Type S Crystal White Pearl；HJS641068BL Subaru WRX STI Type S WR Blue Pearl。
+- POP RACE 新增 6 筆：PR640562 Mercedes-AMG GT3 EVO UNO Racing #71 Mumu；PR640563 #98 Momo；PR640583 Nissan Skyline GT-R R32 Pandem Pocket Bunny 32 Yellow；PR640618 Nissan Skyline GT-R R34 Pandem Pocket Bunny 34 Purple；PR640633 Honda Civic Pandem EG6 White/Red；PR640635 Pandem Datsun 620 Grey。
+- 先按品牌＋產品編號查重；Mini GT MGT01419、01420、01421、01422、01424、01435 已存在；INNO64 2027 年 2 月查核的 5 款均已存在；Tarmac Works T64-097-BLK 已存在，均未重複新增。
+- 本輪預購商品均標示預購或通路資訊；未公布的限量數量與確切發售日留空。圖片 URL 未填，圖片授權狀態維持「待確認」。
+
+### 10.2 新增後即時驗證
+- 目錄總量：3,302 筆 approved（本輪前 3,286，淨增加 16）。
+- 品牌仍為 14 個；Mini GT 410、Hobby Japan 124、POP RACE 139、Tarmac Works 178、INNO64 124、Tomica 242、Tomica Limited Vintage 1,381。
+- approved 目錄 brand + product_number 重複群組：0；本輪沒有刪除或覆寫既有資料。
+
+### 10.3 來源與限制
+- Mini GT MGT01400：PulseDrivers 2026-12 目錄及 Syntax Diecast 新品列表；Toys"R"Us 10 週年合作。
+- Hobby Japan：Syntax Diecast 新品列表，Q1 2027 預告。
+- INNO64 已存在商品核對：DiecastCompany、TOMS、164Hunters 等 2027 年 2 月預購資料。
+- Tarmac Works：M&J Toys Hobby64 預購目錄；MiJo 通路限定版本依來源註記。
+- POP RACE：品牌日本官方商品頁（PR640563）、DiecastSociety 2027 新品公告及經銷商預購資料；不同經銷商 ETA 不一致，未寫入確切 release_date。
+- 本輪未將網路商品照片複製到資料庫，圖片授權仍需逐項確認。
+
+### 10.4 尚待處理
+- 本輪已直接寫入 Supabase，尚未確認網站前端是否即時讀取這些資料，也未完成 iPhone 實機驗證。
+- 下一批擴充 AR Box、LCD Models、Kyosho、Para64、Johnny Lightning、Bburago，並確認目錄前端資料來源，避免資料庫與靜態 JSON 不一致。
