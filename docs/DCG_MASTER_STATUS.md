@@ -1,6 +1,6 @@
 # DCG 專案總整合台帳
 
-> 最後盤點：2027-01-01（台灣時間）
+> 最後盤點：2027-01-02（台灣時間）
 > 目的：把分散在不同 ChatGPT 對話中的需求，統一成一份可追蹤的 DCG 工作清單。
 > 原則：免費優先、不擅自啟用付費 API、不破壞現有功能、繁體中文介面、批次處理、資料新增前先去重。
 > 狀態定義：**已驗證**＝本次可查到實際資料或測試結果；**歷史紀錄**＝過去對話曾聲稱完成但本次未重測；**待驗證**＝有程式或資料但未完成實際使用者流程測試；**待開發**＝尚未證實已完成。
@@ -18,7 +18,7 @@
 
 | 模組 | 目前資料量 | 本次盤點狀態 |
 |---|---:|---|
-| 1:64 模型車目錄 | 3,263 筆 approved | 2027-01-02 已重新驗證 |
+| 1:64 模型車目錄 | 3,279 筆 approved | 2027-01-02 已重新驗證 |
 | 一般汽車規格 | 521 筆 | 2027-01-02 已重新驗證 |
 | 商用車規格 | 183 筆 | 已驗證 |
 | 全球汽車新聞 | 41 篇、15 個品牌 | 2027-01-02 最新讀檔；更新流程待追查 |
@@ -31,13 +31,13 @@
 
 | 品牌 | 筆數 |
 |---|---:|
-| Tomica Limited Vintage | 1,367 |
+| Tomica Limited Vintage | 1,374 |
 | Mini GT | 409 |
 | Tomica | 242 |
 | Para64 | 215 |
 | Tarmac Works | 171 |
 | INNO64 | 124 |
-| POP RACE | 124 |
+| POP RACE | 133 |
 | Hobby Japan | 122 |
 | Johnny Lightning | 118 |
 | AR Box | 114 |
@@ -45,7 +45,7 @@
 | Kyosho | 79 |
 | Bburago | 55 |
 | KAIDOHOUSE x MINI GT | 22 |
-| **合計** | **3,263** |
+| **合計** | **3,279** |
 
 - 最近一次重複檢查：approved 目錄中相同 brand + product_number 的重複群組為 0。
 - 最近查得模型車目錄只有 6 筆有非空圖片連結；圖片補齊是高優先待辦。
@@ -382,3 +382,38 @@
 - 繼續擴充 Mini GT、TLV、Tarmac Works、INNO64、POP RACE、AR Box 等 2027 新品，並保持產品編號去重與聯名／通路欄位分離。
 - 針對剩餘 6 個 thin-content 頁面，先辨識是否為 JavaScript 動態資料造成的爬蟲低估，再決定是否補充可見說明。
 - 會員／店家／抽獎／收藏／作品資料尚空白，需在使用者有真實資料或測試帳號後，進行訪客、會員、管理員三種角色的端到端權限測試。
+
+
+## 2027-01-02 第九輪：TLV 與 POP RACE 新品批次擴充
+
+### 9.1 本批新增 16 筆模型車
+- Tomica Limited Vintage 新增 7 筆，使用 TOMYTEC 官方產品搜尋資料，全部標示 1:64：
+  - LV-N392b Mazda Luce Hardtop GSII（Brown，1972）。
+  - LV-N392a Mazda Luce Hardtop GSII（Green，1972）。
+  - LV-N134c Toyota Corolla 1600GT RS Watanabe Wheels（Blue，1979）。
+  - LV-N07d Toyota Corolla 1500GL RS Watanabe Wheels（Silver，1979）。
+  - LV-N83d Toyota Crown 2000 Super Saloon Extra（Gold，1978）。
+  - LV-N83c Toyota Crown 2000 Super Saloon Extra（Brown，1978）。
+  - LV-N386a Nissan Cedric Standard（White，1978）。
+- POP RACE 新增 9 筆 1:64 預告商品：
+  - PR640502 LBWK Mercedes-AMG GT3 EVO Black。
+  - PR640557 LBWK Truck Black。
+  - PRDC013 Mitsubishi Lancer Evolution IV Dark Chrome。
+  - PR640592 Mazda RX-7 FC3S RE-Amemiya Street7 Chrome。
+  - PRDC014 Pandem GR86 Dark Chrome。
+  - PR640274 Top Secret GT300 Supra Gold Chrome。
+  - PR640582 Pagani Zonda R Nürburgring Lap Time Record。
+  - PR640262 POP RACE RE Super G Time Attack TAS 2025。
+  - PR640543 Pandem E30 Touring Red。
+- POP RACE 的來源為 DiecastSociety 新品報導，並非品牌官方公告；資料備註已標明 Q1 2027 預告及發售時間可能變動，不填寫未確認限量數量。
+- 本輪合計新增 16 筆：TLV 7、POP RACE 9；前一批 Tomica 9 筆一併計入本日累計，2027-01-02 當日模型車新增共 **25 筆**。
+- 目錄總量由 3,254 增至 **3,279**；Tomica Limited Vintage 1,374、Tomica 242、POP RACE 133；仍為 14 品牌。非空 product_number 重複群組 0。
+- 新增資料均未附未授權圖片；圖片 URL 仍為 6 筆、image_license_status=verified 為 0，需另行處理圖片來源與授權。
+
+### 9.2 來源
+- TOMYTEC 官方 TLV 產品搜尋：https://minicar.tomytec.co.jp/product/search.html?release=3
+- POP RACE Q1 2027 新品報導：https://diecastsociety.com/pop-race-additional-q1-2027-releases-164/；https://diecastsociety.com/new-releases-from-pop-race-164/；https://diecastsociety.com/more-q1-2027-release-pop-race-164/；https://diecastsociety.com/pop-race-new-tooling-164/
+
+### 9.3 待辦
+- Mini GT 2027 新品中多數已存在於資料庫；查重後未重複新增。後續只新增缺少且產品編號／車名能確認的款式。
+- 持續擴充 AR Box、INNO64、Tarmac Works、Hobby Japan、Para64、Kyosho 等品牌，避免只集中新增 Tomica。
