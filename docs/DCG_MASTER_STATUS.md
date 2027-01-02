@@ -356,3 +356,29 @@
 - SMTP：使用者回報自訂 SMTP 已儲存，Confirm sign up 主旨已更新；Body 與實際寄信、寄件者名稱、驗證連結流程尚待測試。
 - 手機版：未以 iPhone Safari 實機測試 hamburger、遮擋、登入表單及橫向導覽。
 - 合作賣家、抽獎、收藏、社群、改裝預算、雙 AI、節慶模式仍需逐項端到端驗證。
+
+
+## 2027-01-02 第八輪：SEO 複查與 Supabase 功能狀態盤點
+
+### 8.1 SEO 複查結果
+- 最新 OpenSEO crawl 已完成 35/35 頁，audit ID：b64d3c10-5c82-4105-871a-91edd8769e71。
+- Thin-content 警告由 10 降至 6；短 meta description 警告由 2 降至 0。
+- 本輪修改的 giveaways.html、vendors.html、car-news.html、news-center.html、news.html、showcase.html 均回傳 HTTP 200、各有 1 個 H1，且 crawl-visible words 已增加至 127–236 words。
+- 目前仍有 12 個 missing meta description、6 個 thin-content、1 個 missing H1、1 個 multiple H1；另有 13 個 noindex 頁及 1 個 canonicalized page 的資訊型提示。12 個缺少描述頁面多屬登入／管理／訂單等 noindex 私有頁，保留 noindex 策略。
+- Search Console、Google Analytics 未連接 OpenSEO，沒有可驗證的 Google 點擊、曝光或排名資料；本輪未執行 Lighthouse。
+
+### 8.2 Supabase 資料與功能狀態
+- 主要資料表目前筆數：dcg_vendors 0、dcg_vendor_products 0、dcg_giveaways 0、dcg_collections 0、dcg_works 0、dcg_posts 0、dcg_holiday_calendar 11、dcg_holiday_tasks 13、dcg_holiday_votes 0。
+- 以上空表代表尚無真實使用者／店家／抽獎／收藏／作品資料可供端到端測試，不可據此宣稱功能故障；也不可建立假店家或假會員資料填充。
+- 目前 Edge Functions：dcg-dual-ai ACTIVE v15（verify_jwt=true）、shopee-oauth-start ACTIVE v4（verify_jwt=true）、shopee-oauth-callback ACTIVE v5（verify_jwt=false）、shopee-token-refresh ACTIVE v5（verify_jwt=true）。僅確認部署狀態，未完成所有流程的實際請求測試。
+- 對 public schema 的 dcg_* 資料表逐一查核，回傳資料表均啟用 RLS。dcg_private_shopee_credentials 與 dcg_private_shopee_oauth_states 兩個私有憑證／OAuth 狀態表沒有一般角色政策，維持 Service Role／Edge Function 專用，不為消除警告而開放。
+- Supabase warning 仍有兩個 SECURITY DEFINER RPC 對 anon／authenticated 可執行的警告、外洩密碼防護未啟用、Email OTP 長度不足 8 位。尚未改權限或 Auth 安全設定，待確認公開投票結果的產品需求與使用者影響。
+
+### 8.3 郵件與會員登入
+- 使用者回報自訂 SMTP 已儲存；目前未能由可用工具讀取 SMTP 憑證或發送測試郵件。
+- Confirm sign up 主旨已回報儲存；Body 修改尚未確認，需在使用者端完成後測試註冊、寄件者顯示、驗證連結、密碼重設信及重新登入。
+
+### 8.4 下一批優先工作
+- 繼續擴充 Mini GT、TLV、Tarmac Works、INNO64、POP RACE、AR Box 等 2027 新品，並保持產品編號去重與聯名／通路欄位分離。
+- 針對剩餘 6 個 thin-content 頁面，先辨識是否為 JavaScript 動態資料造成的爬蟲低估，再決定是否補充可見說明。
+- 會員／店家／抽獎／收藏／作品資料尚空白，需在使用者有真實資料或測試帳號後，進行訪客、會員、管理員三種角色的端到端權限測試。
