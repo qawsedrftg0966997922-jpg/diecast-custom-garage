@@ -32,20 +32,20 @@
 | 品牌 | 筆數 |
 |---|---:|
 | Tomica Limited Vintage | 1,381 |
-| Mini GT | 409 |
+| Mini GT | 410 |
 | Tomica | 242 |
 | Para64 | 215 |
-| Tarmac Works | 171 |
+| Tarmac Works | 178 |
 | INNO64 | 124 |
-| POP RACE | 133 |
-| Hobby Japan | 122 |
+| POP RACE | 139 |
+| Hobby Japan | 124 |
 | Johnny Lightning | 118 |
 | AR Box | 114 |
 | LCD Models | 101 |
 | Kyosho | 79 |
 | Bburago | 55 |
 | KAIDOHOUSE x MINI GT | 22 |
-| **合計** | **3,286** |
+| **合計** | **3,302** |
 
 - 最近一次重複檢查：approved 目錄中相同 brand + product_number 的重複群組為 0。
 - 最近查得模型車目錄只有 6 筆有非空圖片連結；圖片補齊是高優先待辦。
