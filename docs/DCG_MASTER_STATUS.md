@@ -18,7 +18,7 @@
 
 | 模組 | 目前資料量 | 本次盤點狀態 |
 |---|---:|---|
-| 1:64 模型車目錄 | 3,279 筆 approved | 2027-01-02 已重新驗證 |
+| 1:64 模型車目錄 | 3,286 筆 approved | 2027-01-02 已重新驗證 |
 | 一般汽車規格 | 521 筆 | 2027-01-02 已重新驗證 |
 | 商用車規格 | 183 筆 | 已驗證 |
 | 全球汽車新聞 | 41 篇、15 個品牌 | 2027-01-02 最新讀檔；更新流程待追查 |
@@ -31,7 +31,7 @@
 
 | 品牌 | 筆數 |
 |---|---:|
-| Tomica Limited Vintage | 1,374 |
+| Tomica Limited Vintage | 1,381 |
 | Mini GT | 409 |
 | Tomica | 242 |
 | Para64 | 215 |
@@ -45,7 +45,7 @@
 | Kyosho | 79 |
 | Bburago | 55 |
 | KAIDOHOUSE x MINI GT | 22 |
-| **合計** | **3,279** |
+| **合計** | **3,286** |
 
 - 最近一次重複檢查：approved 目錄中相同 brand + product_number 的重複群組為 0。
 - 最近查得模型車目錄只有 6 筆有非空圖片連結；圖片補齊是高優先待辦。
@@ -417,3 +417,44 @@
 ### 9.3 待辦
 - Mini GT 2027 新品中多數已存在於資料庫；查重後未重複新增。後續只新增缺少且產品編號／車名能確認的款式。
 - 持續擴充 AR Box、INNO64、Tarmac Works、Hobby Japan、Para64、Kyosho 等品牌，避免只集中新增 Tomica。
+
+
+## 2027-01-02 第五輪：TLV 官方新品補錄與自動化查核
+
+### 5.1 模型車資料庫新增（已寫入 Supabase）
+- 依 TOMYTEC 官方 TLV 產品目錄補錄 7 筆，均為 1:64、2027 年 1 月預定發售；官方頁面未列出確切日期，因此 release_date 留空，沒有自行填入日期。
+- 新增：
+  - LV-N360b Lexus LFA（黃色）
+  - LV-N361b Lexus LFA Nürburgring Package（消光黑）
+  - LV-N77c Mercedes-Benz 190 E（珍珠藍，1992）
+  - LV-N77d Mercedes-Benz 190 E（綠色，1992）
+  - LV-N284f Toyota Corolla Levin 2-door GT（黃色，1983）
+  - LV-64c Toyopet Corona 1500 Deluxe 10萬公里高速行駛公開測試車（1964）
+  - LV-222a Toyopet Corona 1500 Deluxe（水藍色，1966）
+- 新增前先按品牌＋產品編號查重；以上 7 筆均未存在，故新增 7 筆。
+- 資料來源與官方來源均記錄 TOMYTEC 官方產品目錄：https://minicar.tomytec.co.jp/lineup/tlv/
+- 圖片網址維持空白，圖片授權狀態標示「待確認」，不直接抓取或轉載未確認授權的商品圖片。
+
+### 5.2 新增後即時驗證
+- 模型車目錄：3,286 筆 approved（新增前 3,279）。
+- Tomica Limited Vintage：1,381 筆（新增前 1,374）。
+- approved 目錄 brand + product_number 重複群組：0。
+- 本輪沒有刪除或覆寫既有模型車資料。
+
+### 5.3 新聞自動化 workflow 靜態查核
+- `.github/workflows/update-car-news.yml` 已啟用，排程為 UTC 02、04、10、14、22 點（台灣時間 10、12、18、22、06 點）。
+- `.github/workflows/update-news.yml` 已啟用，排程為 UTC 22、02、05、08、11、14 點（台灣時間 06、10、13、16、19、22 點）。
+- 1:64 新聞收集程式設定 14 天搜尋窗口、7 天舊聞保留窗口，當新資料不足時最多保留 2 篇近期舊聞；夜間 00:00–05:59 台灣時間當日新聞延後至 06:00 後才納入。
+- 全球新車新聞收集程式設定 7 天搜尋窗口，最多 120 篇；單次翻譯最多 16 筆，避免免費翻譯端點大量請求。
+- 本輪確認 workflow 檔案存在且 state=active；GitHub 連接器未能列出這兩個 workflow 的完整近期排程執行清單，因此未宣稱排程最近每次均成功。
+
+### 5.4 GitHub Actions 狀態
+- commit `32186717b53b884ba055c6fb4eb36ac016360759` 的 push workflow 查詢回傳：
+  - DCG Site Quality Checks #672：completed / success
+  - Deploy static content to Pages #1167：completed / success
+- 上述是該 commit 的檢查與部署結果；不代表本輪 Supabase 直接寫入的 7 筆資料已經經過網站前端實機測試。
+
+### 5.5 本輪限制與後續
+- 模型車圖片覆蓋仍只有 6／3,286 筆；本輪不以未確認授權的圖片填充。
+- 會員驗證信 Body 與實際寄信仍待使用者在 Supabase Dashboard 完成與測試。
+- 安全 Advisor 仍有 2 個私有憑證表無 policy（維持 Service Role 專用，不為消除提示而開放）、2 個公開可執行 SECURITY DEFINER 節慶 RPC，以及 Email OTP 長度和外洩密碼防護提醒；本輪未變更這些安全設定。
