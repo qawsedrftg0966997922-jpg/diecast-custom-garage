@@ -1,7 +1,24 @@
 {
-  "updated": "2027-01-02 18:29（台灣時間）",
+  "updated": "2027-01-02 22:29（台灣時間）",
   "coverage_days": 7,
   "items": [
+    {
+      "title": "2027東京改裝車展：Volkswagen Golf GTI 50週年紀念車領銜、神秘新車將首演 - U-CAR新聞",
+      "title_zh": "2027東京改裝車展：Volkswagen Golf GTI 50週年紀念車領銜、神秘新車將首演 - U-CAR新聞",
+      "summary": "2027東京改裝車展：Volkswagen Golf GTI 50週年紀念車領銜、神秘新車將首演 U-CAR新聞",
+      "summary_zh": "2027東京改裝車展：Volkswagen Golf GTI 50週年紀念車領銜、神秘新車將首演 U-CAR新聞",
+      "link": "https://news.u-car.com.tw/news/article/90647",
+      "source": "news.u-car.com.tw",
+      "date": "2027-01-02 18:48",
+      "brand": "Volkswagen",
+      "type": "新車發表",
+      "event_type": "新車動態",
+      "status": "媒體報導／待官方核實",
+      "image": "https://image.u-car.com.tw/articlethumb_97_90647.jpg",
+      "image_source": "新聞原文頁面圖片",
+      "source_type": "汽車媒體／新聞來源",
+      "market": "全球／市場未明"
+    },
     {
       "title": "睽違13年大改款！Nissan新Skyline日本亮相，V6後驅配6速手排，台灣引進仍在評估｜CARNEWS - 車訊網",
       "title_zh": "睽違13年大改款！Nissan新Skyline日本亮相，V6後驅配6速手排，台灣引進仍在評估｜CARNEWS - 車訊網",
@@ -52,23 +69,6 @@
       "image_source": "新聞原文頁面圖片",
       "source_type": "台灣汽車媒體／一手車訊",
       "market": "海外市場"
-    },
-    {
-      "title": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 - U-CAR新聞",
-      "title_zh": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 - U-CAR新聞",
-      "summary": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 U-CAR新聞",
-      "summary_zh": "[U-EV] Porsche純電跑車新紀元！新世代718 Boxster將於2月23日全球首演 U-CAR新聞",
-      "link": "https://news.u-car.com.tw/news/article/90642",
-      "source": "news.u-car.com.tw",
-      "date": "2027-01-01 03:29",
-      "brand": "Porsche",
-      "type": "電動車",
-      "event_type": "新車動態",
-      "status": "媒體報導／待官方核實",
-      "image": "https://image.u-car.com.tw/articlethumb_97_90642.jpg",
-      "image_source": "新聞原文頁面圖片",
-      "source_type": "汽車媒體／新聞來源",
-      "market": "全球／市場未明"
     },
     {
       "title": "輪圈預計沿用現行款式、共4款車色可選擇，Honda小改款Fit e:HEV實車照曝光 - U-CAR新聞",
